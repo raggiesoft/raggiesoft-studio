@@ -99,7 +99,7 @@ desktop-apps/raggiescript/
 
 ## 4. Declarative In-Window Wizard & Custom Dialog DSL
 
-`wizard { step <Id> [when (cond)] { ... } }` renders **genuine Per-Monitor V2 DPI Win32 controls directly inside a single unified Wizard window** across all 11 RaggieSoft styles (`fluentmica`, `standard`, `aerowizard`, `wizard97`, `wizard95`, `fullscreenblue`, `fullscreenteal`, `autorun16x9`, `oneclick`, `passivetoast`, plus automatic `SPI_GETHIGHCONTRAST` Windows Contrast Theme override): `ui.welcome`, `ui.license`, `ui.readme`, `ui.heading`, `ui.label`, `ui.notice`, `ui.folderPicker`, `ui.filePicker`, `ui.textBox`, `ui.checkbox`, `ui.radioCards`, `ui.comboBox`, `ui.featureTree`, `ui.readySummary`, plus turnkey `RsWelcome`..`RsFinishReboot` helpers and `ui.taskDialog`.
+`wizard { step <Id> [when (cond)] { ... } }` renders **genuine Per-Monitor V2 DPI Win32 controls directly inside a single unified Wizard window** across all 11 RaggieSoft styles (`fluentmica`, `standard`, `aerowizard`, `wizard97`, `wizard95`, `fullscreenblue`, `fullscreenteal`, `autorun16x9`, `oneclick`, `passivetoast`, and `simple` / `WizardStyle.Simple`, plus automatic `SPI_GETHIGHCONTRAST` Windows Contrast Theme override): `ui.welcome`, `ui.license`, `ui.readme`, `ui.heading`, `ui.label`, `ui.notice`, `ui.folderPicker`, `ui.filePicker`, `ui.textBox`, `ui.checkbox`, `ui.radioCards`, `ui.comboBox`, `ui.featureTree`, `ui.readySummary`, plus turnkey `RsWelcome`..`RsFinishReboot` helpers and `ui.taskDialog`. Interactive live previews of all 11 styles + RaggieScript `ui.*` reactive controls can be click-tested without touching disk inside **`DialogSampler.exe`** (`RaggieSoft Dialog Sampler`).
 
 ---
 

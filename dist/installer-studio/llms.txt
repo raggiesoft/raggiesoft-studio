@@ -1,12 +1,12 @@
-# RaggieSoft Installer Studio (Install Without Limits) — v0.9.1
+# RaggieSoft Installer Studio (Install Without Limits) — v0.9.2
 
-> First-party, zero-dependency native Win32 C++20 Windows packaging suite (`InstallerStudio.exe` 12-view Visual IDE + 6 Guided AeroWizards, `instbuild.exe` CLI compiler & JSON linter, `SetupWizard.exe` 11-style WCAG 2.2 AA runtime wizard, `msiprism.exe` 64-bit MSI/MSM/MST/MSP SQL inspector, and `RaggieSoftHelp.exe` native offline Help Viewer) targeting Windows 11 `x64` and `ARM64`. Official portal: https://raggiesoftstudio.com | Editions Matrix: https://raggiesoftstudio.com/installer-studio/editions | Open-source dev hub: https://raggiesoft.dev
+> First-party, zero-dependency native Win32 C++20 Windows packaging suite (`InstallerStudio.exe` 12-view Visual IDE + 8 Guided AeroWizards, `instbuild.exe` CLI compiler & JSON linter, `SetupWizard.exe` 11-style WCAG 2.2 AA runtime wizard, `DialogSampler.exe` interactive 11-style x 7-persona wizard gallery, `msiprism.exe` 64-bit MSI/MSM/MST/MSP SQL inspector, and `RaggieSoftHelp.exe` native offline Help Viewer) targeting Windows 11 `x64` and `ARM64`. Official portal: https://raggiesoftstudio.com | Editions Matrix: https://raggiesoftstudio.com/installer-studio/editions | Open-source dev hub: https://raggiesoft.dev
 
 ## Hybrid Project Architecture (`.rsip` + `.rsis` + `.rsii` + `.rssc`)
 - **`.rsip` (*RaggieSoft Installer Project*)**: 100% standalone single-file INI-style project manifest (similar to a standalone `.csproj`).
 - **`.rsis` (*RaggieSoft Installer Suite*)**: Optional multi-project workspace (similar to `.slnx`) with `[Suite]`, `[Variable]`, and ordered `[Project.<Id>]` entries.
 - **`.rsii` (*RaggieSoft Installer Include*)**: Optional `@include "shared.rsii"` header inherited losslessly across projects.
-- **`.rssc` (*RaggieScript* — `v0.7.0`)**: Modern C#/TypeScript-style curly-brace native scripting language compiling to `RSWBC1` bytecode for zero-MSI setups (standalone `.rssc` or hybrid `.rsip` + `ScriptFile = setup.rssc`).
+- **`.rssc` (*RaggieScript* — `v1.3.0` `RSWBC2`)**: Modern ES2022/TypeScript-style curly-brace native scripting language compiling to `RSWBC2` bytecode for both **RaggieScript MSI** (`Engine = raggiescript-msi` + `RsscMsiCa.dll` in-process Type 1 Custom Actions) and zero-MSI **RaggieScript EXE** (`Engine = raggiescript`) setups.
 
 ## Official Four Editions & Offline Cryptographic `.rswlic` Licensing (`No License File == Community`)
 - **No `.rswlic` License File == Community Edition (`Community == 100% Architect Parity`)**: Free for hobbyists, solo creators, open-source maintainers, students, educators, and non-profits—presented automatically whenever no `.rswlic` file is installed, 100% unlocked with zero watermarks (`VERSIONINFO` & wizard footers belong 100% to `[Package] Manufacturer`).
