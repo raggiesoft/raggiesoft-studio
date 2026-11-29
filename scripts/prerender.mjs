@@ -47,6 +47,8 @@ const installerStudioRoot = path.resolve(projectRoot, '../../../desktop-apps/ins
 const trainingStudioRoot = path.resolve(projectRoot, '../../../desktop-apps/training-studio');
 const helpStudioRoot = path.resolve(projectRoot, '../../../desktop-apps/help-studio');
 const showcaseStudioRoot = path.resolve(projectRoot, '../../../desktop-apps/showcase-studio');
+const publishingStudioRoot = path.resolve(projectRoot, '../../../desktop-apps/publishing-studio');
+const publishingSkillsDir = path.resolve(projectRoot, '../../../.agents/skills/raggiesoft-publishing-studio');
 const workspaceLlmsDir = path.resolve(projectRoot, '../../../llms');
 const a11yDistDir = path.resolve(projectRoot, '../../raggiesoft.com/subdomains/a11y/dist');
 
@@ -83,6 +85,8 @@ const DOCUMENT_OG_IMAGE = `${BOXES_CDN_BASE}/og-document-studio.jpg`;
 const LOCALIZATION_OG_IMAGE = `${BOXES_CDN_BASE}/og-localization-studio.jpg`;
 const LAUNCHER_OG_IMAGE = `${BOXES_CDN_BASE}/og-launcher-studio.jpg`;
 const SHOWCASE_OG_IMAGE = `${BOXES_CDN_BASE}/og-showcase-studio.jpg`;
+const PUBLISHING_OG_IMAGE = `${BOXES_CDN_BASE}/og-publishing-studio.jpg`;
+const AUDIO_OG_IMAGE = `${BOXES_CDN_BASE}/og-audio-studio.jpg`;
 const FAVICON_SVG = 'https://assets.raggiesoft.com/raggiesoft-studio/logo/raggiesoft-studio-logo.svg';
 const INDEXNOW_KEY = '726167676965736f6674696e6465786e';
 
@@ -183,13 +187,31 @@ function resolveOgMedia(routePath) {
       alt: '3D boxed software showcase of RaggieSoft Showcase Studio — 1990s Painted .BMP CD-ROM Menus with WCAG 2.2 AA Safeguards and Modern Windows 11 FluentMica Launchpads.'
     };
   }
+  if (routePath === '/publishing-studio') {
+    return {
+      url: PUBLISHING_OG_IMAGE,
+      mime: 'image/jpeg',
+      width: '1200',
+      height: '630',
+      alt: '3D boxed software showcase of RaggieSoft Publishing Studio v1.0.0 — Literary and Story Crossroads Interactive Novel IDE and Bring-Your-Own Authenticode Packager.'
+    };
+  }
+  if (routePath === '/audio-studio') {
+    return {
+      url: AUDIO_OG_IMAGE,
+      mime: 'image/jpeg',
+      width: '1200',
+      height: '630',
+      alt: '3D boxed software showcase of RaggieSoft Audio Studio — Visual Waveform Timed Lyrics, Booklet Designer, and HQ Album Add-On Packager for The Listening Room.'
+    };
+  }
   if (routePath === '/installer-studio' || routePath.startsWith('/installer-studio/')) {
     return {
       url: INSTALLER_OG_IMAGE,
       mime: 'image/jpeg',
       width: '1200',
       height: '630',
-      alt: '3D boxed software showcase of RaggieSoft Installer Studio v0.5.0 — Install Without Limits (Zero-Dependency Win32 C++20 for Windows 11 x64 and ARM64).'
+      alt: '3D boxed software showcase of RaggieSoft Installer Studio v0.9.3 — Install Without Limits (Zero-Dependency Win32 C++20 for Windows 11 x64 and ARM64).'
     };
   }
   return {
@@ -197,7 +219,7 @@ function resolveOgMedia(routePath) {
     mime: 'image/jpeg',
     width: '1200',
     height: '630',
-    alt: '3D Collector’s Edition boxed software showcase of RaggieSoft Studio Suite — Eight Cohesive Windows 11 Developer, Compliance, and Publishing Tools.'
+    alt: '3D Collector’s Edition boxed software showcase of RaggieSoft Studio Suite — Ten Cohesive Windows 11 Developer, Compliance, and Creator Publishing Tools.'
   };
 }
 
@@ -227,7 +249,7 @@ function buildSeoHead({ seoTitle, seoDescription, canonicalUrl, routePath = '/',
         image: INSTALLER_OG_IMAGE,
         applicationCategory: 'DeveloperApplication',
         operatingSystem: 'Windows 11 (x64, ARM64)',
-        softwareVersion: '0.9.2',
+        softwareVersion: '0.9.3',
         license: 'https://opensource.org/licenses/MIT',
         author: {
           '@type': 'Organization',
@@ -332,12 +354,12 @@ function buildSuiteOverviewLlmsTxt() {
     '> Open-Source Engineering Hub: https://raggiesoft.dev',
     '> License: MIT License (Code) / CC BY-SA 4.0 (Documentation)',
     '',
-    '## Suite Product Lineup (8 Cohesive Developer, Compliance & Publishing Tools)',
+    '## Suite Product Lineup (10 Cohesive Developer, Compliance & Creator Tools — Standardized on Static /MT Win32 C++20)',
     '',
-    '1. **RaggieSoft Installer Studio (`v0.9.2` — Flagship Shipping Now)**:',
+    '1. **RaggieSoft Installer Studio (`v0.9.3` — Flagship Shipping Now)**:',
     '   - Product Portal: https://raggiesoftstudio.com/installer-studio',
-    '   - Centralized Suite Download Center (`v0.9.2` & All Studio Tools): https://raggiesoftstudio.com/download',
-    '   - Previous Versions & Complete Suite Archive (`v0.5.0`–`v0.9.2`): https://raggiesoftstudio.com/download/previous-versions',
+    '   - Centralized Suite Download Center (`v0.9.3` & All Studio Tools): https://raggiesoftstudio.com/download',
+    '   - Previous Versions & Complete Suite Archive (`v0.5.0`–`v0.9.3`): https://raggiesoftstudio.com/download/previous-versions',
     '   - Shared DRY Static-CDN Update Manifest (`RsUpdate.exe` & Launcher): https://assets.raggiesoft.com/desktop-apps/windows/studio-apps-manifest.json',
     '   - Editions & Product Matrix (Community == Architect, Essentials, Developer, Architect): https://raggiesoftstudio.com/installer-studio/editions',
     '   - Raw Editions & RaggieScript Spec: https://raggiesoftstudio.com/installer-studio/EDITIONS_AND_RAGGIESCRIPT.md',
@@ -355,7 +377,7 @@ function buildSuiteOverviewLlmsTxt() {
     '   - Enterprise MSI & GPO Matrix: https://raggiesoftstudio.com/accessibility-studio/enterprise',
     '   - Summary: C# 13 / .NET 11 WinForms + Monaco side-by-side refactoring diff workstation and headless OASIS SARIF 2.1.0 CLI for WCAG 2.2 AA & Revised Section 508 source remediation.',
     '',
-    '3. **RaggieSoft Training Studio (`v0.1.0` — .NET 11 Compiler & Live SCORM 1.2/2004 PoC)**:',
+    '3. **RaggieSoft Training Studio (`v0.7.1` — .NET 11 SCORM 1.2/2004, xAPI & cmi5 Compiler)**:',
     '   - Product Portal & Interactive Demo: https://raggiesoftstudio.com/training-studio',
     '   - Concise AI Spec: https://raggiesoftstudio.com/training-studio/llms.txt',
     '   - Complete `.rstp` Grammar Spec: https://raggiesoftstudio.com/training-studio/llms-full.txt',
@@ -363,7 +385,7 @@ function buildSuiteOverviewLlmsTxt() {
     '   - Sample Auto-VPAT 2.5: https://raggiesoftstudio.com/training-studio/ada-title-ii-fundamentals-vpat-2.5.html',
     '   - Summary: Compiles plain-text `.rstp` manifests, Markdown slides, compact Opus/AAC audio, and verified `.vtt` captions into bandwidth-proof `<50 KB` SCORM 1.2 & 2004 packages with offline Write-Ahead Queue checkpointing and Auto-VPAT 2.5.',
     '',
-    '4. **RaggieSoft Help Studio (`v0.7.0` — Static /MT Win32 C++20 9-View F1 Help IDE, RaggieScript `use help;`, Federated Search, .CHM/.HLP Rescue & RaggieSoft Reference Portal Compiler)**:',
+    '4. **RaggieSoft Help Studio (`v0.7.1` — Static /MT Win32 C++20 9-View F1 Help IDE, RaggieScript `use help;`, Federated Search, .CHM/.HLP Rescue & RaggieSoft Reference Portal Compiler)**:',
     '   - Product Portal: https://raggiesoftstudio.com/help-studio',
     '   - Live Dogfooded RaggieSoft Reference Portals: https://raggiescript.raggiesoft.dev and https://finsharp.raggiesoft.dev',
     '   - Compiled Web Manual: https://raggiesoftstudio.com/help-studio/web-manual/index.html',
@@ -385,15 +407,28 @@ function buildSuiteOverviewLlmsTxt() {
     '   - Product Page: https://raggiesoftstudio.com/launcher-studio',
     '   - Summary: Visual IDE and `.rslp` plain-text manifest compiler for building white-label, zero-account desktop application hubs, offline media shelves, and SHA-256 + Authenticode static-CDN updaters.',
     '',
-    '8. **RaggieSoft Showcase Studio (`v0.5.0` — Static /MT Win32 C++20 Canvas IDE, Shared DRY Studio Designer & _support\\ Installers)**:',
+    '8. **RaggieSoft Showcase Studio (`v0.5.2` — Static /MT Win32 C++20 Canvas IDE, Shared DRY Studio Designer & _support\\ Installers)**:',
     '   - Product Page: https://raggiesoftstudio.com/showcase-studio',
     '   - Concise AI Spec: https://raggiesoftstudio.com/showcase-studio/llms.txt',
     '   - Complete `.rssp` Grammar Spec: https://raggiesoftstudio.com/showcase-studio/llms-full.txt',
     '   - Agent Skill File: https://raggiesoftstudio.com/showcase-studio/SKILL.md',
     '   - Summary: Zero-dependency static `/MT` Win32 C++20 (`x64` & `ARM64`) visual canvas IDE (`ShowcaseStudio.exe`, sharing `RaggieSoftVisualCanvas.hpp` DRY with Installer Studio), CLI (`rssbuild.exe`), and `< 1 MB` runtime (`ShowcaseStub.exe`) compiling 1990s `.BMP` CD-ROM menus upgraded with WCAG 2.2 AA safeguards, modern Windows 11 `FluentMica` launchpads, Kiosk displays, and rollback-journaled `_support\\` self-extracting canvas installers.',
     '',
+    '9. **RaggieSoft Publishing Studio (`v1.0.0` — 100% Free MIT Static /MT Win32 C++20 Creator IDE & CLI for RaggieSoft Book Reader)**:',
+    '   - Product Page: https://raggiesoftstudio.com/publishing-studio',
+    '   - Compiled Web Manual: https://raggiesoftstudio.com/publishing-studio/web-manual/index.html',
+    '   - Concise AI Spec: https://raggiesoftstudio.com/publishing-studio/llms.txt',
+    '   - Complete `.rspub` Grammar Spec: https://raggiesoftstudio.com/publishing-studio/llms-full.txt',
+    '   - Agent Skill File: https://raggiesoftstudio.com/publishing-studio/SKILL.md',
+    '   - Sample Auto-VPAT 2.5: https://raggiesoftstudio.com/publishing-studio/raggiesoft-publishing-studio-help-vpat-2.5.html',
+    '   - Summary: 100% Free (MIT) static `/MT` Win32 C++20 + `WebView2LoaderStatic.lib` (`x64` & `ARM64`) 8-view authoring IDE (`PublishingStudio.exe`) and CLI (`rspub.exe` + `rsbook.exe` alias) with zero-dependency `.epub`/`.docx`/Markdown importers, visual Story Crossroads branch-graph canvas (`RaggieSoftVisualCanvas.hpp` + `use crossroads;` `RSP025` sandbox), WCAG 2.2 AA chapter theme designer (`RSP030`), static indie shelf generator, and mandatory Bring-Your-Own Authenticode (`RSP040`) Book Add-On packager.',
+    '',
+    '10. **RaggieSoft Audio Studio (Architecture Preview — 100% Free MIT Static /MT Win32 C++20 Creator IDE & CLI for The Listening Room)**:',
+    '   - Product Page: https://raggiesoftstudio.com/audio-studio',
+    '   - Summary: Sister creator IDE (`AudioStudio.exe`) and CLI (`rsaudio.exe`) for independent musicians and labels—featuring visual waveform tap-to-sync `.vtt` karaoke/caption authoring, `<= 22 CPS` WCAG & ISO 3901 ISRC validation, digital liner-notes booklet design, and Bring-Your-Own Authenticode (`RSA040`) HQ Album Add-On packaging.',
+    '',
     '## Suite-Wide Editions, RaggieScript (.rssc) & RaggieSoft Labs',
-    '- **Suite-Wide Editions & Licensing Matrix**: https://raggiesoftstudio.com/editions (All 8 Studio tools + All-Access Studio Suites across `Community == 100% Architect Parity`, `Essentials`, `Developer`, and `Architect`).',
+    '- **Suite-Wide Editions & Licensing Matrix**: https://raggiesoftstudio.com/editions (All 8 B2B Studio tools across `Community == 100% Architect Parity`, `Essentials`, `Developer`, and `Architect`, plus 100% Free MIT **Publishing Studio** & **Audio Studio**).',
     '- **RaggieScript (`.rssc`) RaggieSoft Reference Portal & Studio Playground**: https://raggiescript.raggiesoft.dev (17-chapter RaggieSoft Reference Portal) and https://raggiesoftstudio.com/raggiescript (7-profile interactive playground).',
     '- **Fin# (`FinSharp`) RaggieSoft Reference Portal & Compiler R&D**: https://finsharp.raggiesoft.dev (Standalone RaggieSoft Reference Portal & `/books/aubrie` narrative origin) and https://raggiesoft.dev/labs/finsharp (Interactive `finsc` simulator).',
     ''
@@ -577,6 +612,28 @@ async function main() {
     copyDirRecursive(showcaseWebSrc, path.join(showcaseDistDir, 'web-manual'));
   }
 
+  // 5E. Publish Publishing Studio v1.0.0 AI specs (`llms.txt`, `llms-full.txt`, `SKILL.md`),
+  //     dogfooded static HTML5 web manual (`/publishing-studio/web-manual/`), and Auto-VPAT 2.5!
+  const publishingDistDir = path.join(distDir, 'publishing-studio');
+  fs.mkdirSync(publishingDistDir, { recursive: true });
+  for (const specFile of ['llms.txt', 'llms-full.txt', 'SKILL.md']) {
+    const srcSkillSpec = path.join(publishingSkillsDir, specFile);
+    const srcHelpSpec = path.join(publishingStudioRoot, 'help', 'out', specFile);
+    const chosenSpec = fs.existsSync(srcSkillSpec) ? srcSkillSpec : srcHelpSpec;
+    if (fs.existsSync(chosenSpec)) {
+      fs.copyFileSync(chosenSpec, path.join(publishingDistDir, specFile));
+    }
+  }
+  const pubHelpOut = path.join(publishingStudioRoot, 'help', 'out');
+  const pubVpatSrc = path.join(pubHelpOut, 'raggiesoft-publishing-studio-help-vpat-2.5.html');
+  if (fs.existsSync(pubVpatSrc)) {
+    fs.copyFileSync(pubVpatSrc, path.join(publishingDistDir, 'raggiesoft-publishing-studio-help-vpat-2.5.html'));
+  }
+  const pubWebSrc = path.join(pubHelpOut, 'web');
+  if (fs.existsSync(pubWebSrc)) {
+    copyDirRecursive(pubWebSrc, path.join(publishingDistDir, 'web-manual'));
+  }
+
   // 6. Publish Single-Source `/installer-studio/docs/<topicId>` chapters directly from
   //    `desktop-apps/installer-studio/help/raggiesoft.installer-studio/`!
   const helpModuleDir = path.join(installerStudioRoot, 'help', 'raggiesoft.installer-studio');
@@ -717,7 +774,9 @@ async function main() {
         p === '/document-studio' ||
         p === '/localization-studio' ||
         p === '/launcher-studio' ||
-        p === '/showcase-studio';
+        p === '/showcase-studio' ||
+        p === '/publishing-studio' ||
+        p === '/audio-studio';
       const priority = p === '/' ? '1.0' : isPrimaryProductHub ? '0.9' : p.includes('/docs/') ? '0.75' : '0.8';
       return `  <url><loc>${loc}</loc><lastmod>${today}</lastmod><priority>${priority}</priority></url>`;
     }),

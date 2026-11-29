@@ -304,7 +304,7 @@ body {
   }
 }
 
-/* Symmetrical 4x2 Grid for the 8-Product Suite Shelf (4x2 Desktop -> 2x4 Tablet -> 1x8 Mobile — ZERO Orphans!) */
+/* Symmetrical 4x2 Grid for 8-Item Sections (4x2 Desktop -> 2x4 Tablet -> 1x8 Mobile — ZERO Orphans!) */
 .grid-4x2 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -320,6 +320,32 @@ body {
 
 @media (max-width: 680px) {
   .grid-4x2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Symmetrical 5x2 / 2x5 Grid for the 10-Product Suite Shelf & 10-Stage Pipeline
+ * 100-Level CSS Grid Layout Lesson:
+ *   Ten items factor cleanly into 5x2 (wide desktop >= 1220px), 2x5 (laptop/tablet
+ *   681px–1219px), and 1x10 (mobile <= 680px) so no row ever trails with orphan cards! */
+.grid-5x2,
+.pipeline-grid-10 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 2rem;
+}
+
+@media (max-width: 1219px) {
+  .grid-5x2,
+  .pipeline-grid-10 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .grid-5x2,
+  .pipeline-grid-10 {
     grid-template-columns: 1fr;
   }
 }

@@ -1,0 +1,40 @@
+# RaggieSoft Publishing Studio v1.0.0 — Complete Technical Reference (llms-full.txt)
+
+> Offline F1 context help and documentation.
+
+================================================================================
+TOPIC: Welcome to RaggieSoft Publishing Studio (v1.0.0) [welcome] (Getting Started)
+================================================================================
+
+
+
+================================================================================
+TOPIC: The .RSPUB Manifest & Comment-Preserving Schema [manifest-reference] (Authoring Reference)
+================================================================================
+
+
+
+================================================================================
+TOPIC: Importing .EPUB, .DOCX & Markdown Manuscripts [importers] (Authoring Reference)
+================================================================================
+
+
+
+================================================================================
+TOPIC: Story Crossroads Branching Canvas & RaggieScript [story-crossroads] (Interactive Fiction)
+================================================================================
+
+
+
+================================================================================
+TOPIC: Custom Reading Themes, WCAG 2.2 AA & VPAT 2.5 [themes-and-wcag] (Accessibility & Design)
+================================================================================
+
+
+
+================================================================================
+TOPIC: Bring-Your-Own Authenticode & Indie Publisher Shelves [byo-authenticode] (Security & Distribution)
+================================================================================
+
+
+

@@ -1,7 +1,7 @@
 # RaggieSoft Help Studio (v0.7.0) — Documentation & API Index
 
 > Native C++20 F1 Help Authoring IDE, RaggieScript ('use help;') Sandbox, Cross-Suite Federated Search, Legacy .CHM & WinHelp .HLP/.CNT Decompiler, and 3-Column Reference Portal Compiler.
-> Compiled by RaggieSoft Help Studio v0.7.0 (MIT Code / CC BY-SA 4.0 Docs)
+> Compiled by RaggieSoft Help Studio v0.7.1 (MIT Code / CC BY-SA 4.0 Docs)
 
 ## Full Machine-Readable Corpus
 - [Complete Concatenated Reference (llms-full.txt)](https://raggiesoftstudio.com/help-studio/web-manual/llms-full.txt)
