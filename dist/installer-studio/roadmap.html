@@ -61,7 +61,7 @@
     <meta name="twitter:image:alt" content="3D boxed software showcase of RaggieSoft Installer Studio v1.0.0 GA — Install Without Limits (Zero-Dependency Win32 C++20 for Windows 11 x64 and ARM64)." />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://raggiesoftstudio.com/installer-studio#software","name":"RaggieSoft Installer Studio","alternateName":"Install Without Limits","url":"https://raggiesoftstudio.com/installer-studio","image":"https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-installer-studio.jpg","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 11 (x64, ARM64)","softwareVersion":"1.0.0","license":"https://opensource.org/licenses/MIT","author":{"@type":"Organization","name":"RaggieSoft","url":"https://raggiesoft.dev"},"offers":{"@type":"Offer","name":"Community Edition (Free — 100% Architect Parity) & Commercial Editions","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","@id":"https://raggiesoftstudio.com/accessibility-studio#software","name":"RaggieSoft Accessibility Studio","url":"https://raggiesoftstudio.com/accessibility-studio","image":"https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-accessibility-studio.jpg","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 11 (x64, ARM64)","softwareVersion":"1.0.1","license":"https://opensource.org/licenses/MIT","author":{"@type":"Organization","name":"RaggieSoft","url":"https://raggiesoft.dev"}},{"@type":"WebSite","@id":"https://raggiesoftstudio.com/#website","url":"https://raggiesoftstudio.com/","name":"RaggieSoft Studio"},{"@type":"WebPage","@id":"https://raggiesoftstudio.com/installer-studio/roadmap#webpage","url":"https://raggiesoftstudio.com/installer-studio/roadmap","name":"Public Engineering Roadmap | RaggieSoft Installer Studio","description":"Human-readable engineering roadmap for RaggieSoft Installer Studio from v0.5.0 through v1.0.0 GA and v1.1+ across Windows 11 x64 and ARM64.","isPartOf":{"@id":"https://raggiesoftstudio.com/#website"},"about":{"@id":"https://raggiesoftstudio.com/installer-studio#software"}}]}</script>
     <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261126a" />
-    <script type="module" crossorigin src="/assets/index-CopK8ADA.js"></script>
+    <script type="module" crossorigin src="/assets/index-CazUP8KU.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CAgAIcKz.css">
   </head>
   <body>
@@ -128,6 +128,7 @@
               <li><a class="nav-link" href="/localization-studio">Localization</a></li>
               <li><a class="nav-link" href="/launcher-studio">Launcher</a></li>
               <li><a class="nav-link" href="/showcase-studio">Showcase</a></li>
+              <li><a class="nav-link" href="/publishing-studio">Publishing</a></li>
               <li><a class="nav-link" href="/editions">Editions</a></li>
               <li><a class="nav-link" href="/raggiescript">RaggieScript</a></li>
             </ul>
@@ -179,12 +180,12 @@
     <main id="main-content" class="container" tabindex="-1">
       
     <section class="hero" aria-labelledby="roadmap-page-title">
-      <span class="eyebrow">Open Engineering Plan • v0.9.3 Shipped &rarr; v1.0.0 GA Dogfood Cutover</span>
+      <span class="eyebrow">Open Engineering Plan • v1.0.0 GA Shipped &amp; Post-1.0 Roadmap</span>
       <h1 id="roadmap-page-title">Public Engineering Roadmap</h1>
       <p class="lead">
         <strong>RaggieSoft Installer Studio</strong> is built in the open as original, zero-dependency native Win32 C++20
-        software for Windows 11 <code>x64</code> and <code>ARM64</code>. Our <strong><code>v1.0.0 GA</code> North Star</strong>
-        is clear and practical: reaching the exact point where <strong>100% of RaggieSoft's own Windows applications, classic
+        software for Windows 11 <code>x64</code> and <code>ARM64</code>. With <strong><code>v1.0.0 GA</code> now shipped</strong>,
+        we have reached our foundational North Star: <strong>100% of RaggieSoft's own Windows applications, classic
         VB6 utilities (<em>StoreTrainer</em>), interactive novels, and supporter audio archives</strong> are packaged, signed,
         updated, and distributed exclusively with Installer Studio—paired with a genuine, zero-guesswork
         <strong>AI-First Packaging Engine</strong> and permanent
@@ -194,7 +195,7 @@
         <a class="btn btn-primary" href="https://github.com/raggiesoft/installer-studio/blob/main/ROADMAP.md">View ROADMAP.md on GitHub</a>
         <a class="btn btn-outline" href="/installer-studio/ROADMAP.md">Open Raw ROADMAP.md</a>
         <a class="btn btn-outline" href="/installer-studio/editions">Editions &amp; Matrix</a>
-        <a class="btn btn-outline" href="/installer-studio/screenshots">Visual Tour (v0.9.3)</a>
+        <a class="btn btn-outline" href="/installer-studio/screenshots">Visual Tour (v1.0.0 GA)</a>
         <a class="btn btn-outline" href="/installer-studio/faq">Read FAQ</a>
       </div>
     </section>
@@ -261,8 +262,9 @@
           <button type="button" class="btn" :class="phaseFilter === 'v06' ? 'btn-primary' : 'btn-outline'" @click="phaseFilter = 'v06'">v0.6 (SFX &amp; Suites • Shipped)</button>
           <button type="button" class="btn" :class="phaseFilter === 'v07' ? 'btn-primary' : 'btn-outline'" @click="phaseFilter = 'v07'">v0.7 (RaggieScript &amp; Dialogs • Shipped)</button>
           <button type="button" class="btn" :class="phaseFilter === 'v08' ? 'btn-primary' : 'btn-outline'" @click="phaseFilter = 'v08'">v0.8 (Servicing &amp; .rswlic • Shipped)</button>
-          <button type="button" class="btn" :class="phaseFilter === 'v09' ? 'btn-primary' : 'btn-outline'" @click="phaseFilter = 'v09'">v0.9.0–v0.9.3 (Shipped Current)</button>
-          <button type="button" class="btn" :class="phaseFilter === 'v10' ? 'btn-primary' : 'btn-outline'" @click="phaseFilter = 'v10'">v1.0.0 GA &amp; v1.1+ (Next)</button>
+          <button type="button" class="btn" :class="phaseFilter === 'v09' ? 'btn-primary' : 'btn-outline'" @click="phaseFilter = 'v09'">v0.9.0–v0.9.3 (Shipped)</button>
+          <button type="button" class="btn" :class="phaseFilter === 'v10' ? 'btn-primary' : 'btn-outline'" @click="phaseFilter = 'v10'">v1.0.0 GA (Shipped Current)</button>
+          <button type="button" class="btn" :class="phaseFilter === 'v11' ? 'btn-primary' : 'btn-outline'" @click="phaseFilter = 'v11'">v1.1+ (Post-1.0)</button>
         </div>
       </section>
 
@@ -275,8 +277,8 @@
           <li><strong>Dual-Layer Microsoft Azure Artifact Signing, Universal EXEs &amp; 12-View IDE (<code>v0.3.0</code>–<code>v0.4.5</code>)</strong>: Public Trust Authenticode signing with ARM64 <code>/dlib</code> auto-matching, Prism-piercing <code>IsWow64Process2</code> Smart Web Stubs + Combined Offline Universal EXEs, plain-English Feature Inclusion tiers, <code>RegEdit</code> Registry &amp; Dual Folder trees, 64-bit <code>.MSM</code> merging, and native <code>RaggieSoftHelp.exe</code>.</li>
         </ul>
         <div class="btn-row">
-          <a class="btn btn-primary" href="/installer-studio/screenshots">Explore Live v0.9.3 Screenshots</a>
-          <a class="btn btn-outline" href="/installer-studio/changelog">Read Full v0.1.0 &rarr; v0.9.3 Changelog</a>
+          <a class="btn btn-primary" href="/installer-studio/screenshots">Explore Live v1.0.0 GA Screenshots</a>
+          <a class="btn btn-outline" href="/installer-studio/changelog">Read Full v0.1.0 &rarr; v1.0.0 GA Changelog</a>
         </div>
       </section>
 
@@ -315,7 +317,7 @@
 
       <section x-show="phaseFilter === 'all' || phaseFilter === 'v09'" aria-labelledby="phase-v09-heading" class="card" style="margin-bottom: 1.5rem;">
         <div>
-          <span class="status-pill status-shipped">Shipped Current • v0.9.0 – v0.9.3</span>
+          <span class="status-pill status-shipped">Shipped • v0.9.0 – v0.9.3</span>
           <h2 id="phase-v09-heading" style="margin-top: 0.5rem;">Multi-Step Unified Suites, Read-Only Verified Add-Ons, <code>RaggieScript MSI</code> (<code>RsscMsiCa.dll</code>), <code>DialogSampler.exe</code> &amp; Friendly Studio UX</h2>
           <ul class="feature-list">
             <li><strong>Unified Workload Suites &amp; Host-Aware Add-On Installers</strong>: <code>PackageKind = suite</code> (<code>embedded | side-by-side | web</code>, Maintenance Mode, &amp; 100% Cancel LIFO session rollback) and <code>PackageKind = addon</code> matching all 11 parent Wizard Styles while enforcing read-only location verification (<code>AllowChangeFolder = false</code>, <code>RSW056</code>).</li>
@@ -324,14 +326,25 @@
         </div>
       </section>
 
-      <section x-show="phaseFilter === 'all' || phaseFilter === 'v10'" aria-labelledby="phase-v10-heading" class="card">
+      <section x-show="phaseFilter === 'all' || phaseFilter === 'v10'" aria-labelledby="phase-v10-heading" class="card" style="margin-bottom: 1.5rem;">
         <div>
-          <span class="status-pill status-next">Next Release • v1.0.0 GA &amp; v1.1+</span>
-          <h2 id="phase-v10-heading" style="margin-top: 0.5rem;"><code>v1.0.0 GA</code> AI-First Packaging Engine, Clean-Room Importers, Signing Studio &amp; Unified <code>RaggieSoft Studio</code> Path Cutover</h2>
+          <span class="status-pill status-shipped">Shipped Current GA • v1.0.0 GA</span>
+          <h2 id="phase-v10-heading" style="margin-top: 0.5rem;"><code>v1.0.0 GA</code> AI-First Packaging Engine, 6 Clean-Room Importers, Zero-DLL SQL, Touch Swipe &amp; Unified <code>RaggieSoft Studio</code> Path Cutover</h2>
           <ul class="feature-list">
-            <li><strong>AI-First Packaging Architecture (<code>instbuild --mcp</code>, <code>--init-ai</code> &amp; Formal Schemas)</strong>: Built-in local JSON-RPC 2.0 Model Context Protocol server over <code>stdio</code> (zero Node/Python sidecars), <code>instbuild --init-ai</code> (<code>AGENTS.md</code> + coding-agent pointers), deterministic exit codes (<code>0</code>&ndash;<code>5</code>), structured <code>--format=json|sarif</code> diagnostics + <code>--fix</code> auto-remediation, and formal <code>rsip.ebnf</code> + Draft 2020-12 JSON Schemas.</li>
-            <li><strong>100% Clean-Room Safe Project &amp; <code>.MSI</code> Importers</strong>: Vendor-neutral compiled <code>.msi</code> / <code>.msm</code> database decompiler via Windows <code>msi.dll</code>, Visual Studio <code>.slnx</code> / <code>.csproj</code> / <code>.vcxproj</code> / <code>CMakeLists.txt</code> importer (with strictly Opt-In build hook), and Classic Visual Basic 6.0 (<code>.vbp</code>) Reg-Free COM importer—followed in <code>v1.1+</code> by open-source Inno Setup (<code>.iss</code>), NSIS (<code>.nsi</code>), WiX (<code>.wxs</code>), WinGet (<code>.yaml</code>), and <code>package.json</code> / <code>pyproject.toml</code> / <code>Cargo.toml</code> importers.</li>
-            <li><strong>Signing Studio, <code>--emit-winget</code> &amp; Major Upgrade Cutover</strong>: Interactive Certificate Store / Azure Artifact Signing Studio UI, <code>VcRedist2026</code> runtime preset refresh, multi-file WinGet YAML export, and seamless Major Upgrade migration to <code>C:\Program Files\RaggieSoft\RaggieSoft Studio\Installer Studio\</code>—followed in <code>v1.1+</code> by Windows Restart Manager, disposable <code>.wsb</code> Sandbox Setup Capture, <code>.vsix</code>, Services/Firewall patchers, in-process <code>.MSIXBUNDLE</code>, 20+ language <code>I18N</code> + RTL, and <code>--emit-sbom</code>.</li>
+            <li><strong>AI-First Packaging Architecture (<code>instbuild --mcp</code>, <code>--init-ai</code> &amp; Formal Schemas)</strong>: Built-in local JSON-RPC 2.0 Model Context Protocol server over <code>stdio</code> (zero Node/Python sidecars), <code>instbuild --init-ai</code> (<code>AGENTS.md</code> + coding-agent pointers + <code>.mcp.json</code>), deterministic exit codes (<code>0</code>&ndash;<code>5</code>), structured <code>--format=json|sarif</code> diagnostics + comment-preserving <code>--fix</code>, and formal <code>rsip.ebnf</code> + Draft 2020-12 JSON Schemas (<code>/schemas/v1/</code>).</li>
+            <li><strong>6 Clean-Room Safe Importers (<code>RSG001</code>) &amp; Zero-DLL SQL Engine</strong>: Vendor-neutral compiled <code>.msi</code> / <code>.msm</code> database decompiler via Windows <code>msi.dll</code>, Visual Studio <code>.slnx</code> / <code>.csproj</code> / <code>.vcxproj</code> / <code>CMakeLists.txt</code> importer (Opt-In build hook), Classic Visual Basic 6.0 (<code>.vbp</code>) Reg-Free COM importer, and permissive open-source <code>.iss</code>, <code>.nsi</code>/<code>.nsh</code>, and <code>.wxs</code>/<code>.wxi</code> importers—paired with OS-resident <code>winsqlite3.dll</code> &amp; <code>odbc32.dll</code> <code>sql.*</code> / <code>[SqlScript.*]</code> migrations.</li>
+            <li><strong>Touch/Trackpad Swipe, 15 Microsoft Runtimes, Signing Studio, <code>--emit-winget</code> &amp; Major Upgrade Cutover</strong>: Native Win32 <code>WM_GESTURE</code> + <code>WM_MOUSEHWHEEL</code> swipe navigation (zero camera permissions, commit-step locked), 15 curated runtime presets (<code>VcRedist2026</code>, <code>.NET 8&ndash;11</code>, <code>EdgeWebView2</code>), interactive Cert Store &amp; Azure Artifact Signing Studio, multi-file WinGet YAML export, and seamless Major Upgrade migration to <code>C:\Program Files\RaggieSoft\RaggieSoft Studio\Installer Studio\</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section x-show="phaseFilter === 'all' || phaseFilter === 'v11'" aria-labelledby="phase-v11-heading" class="card">
+        <div>
+          <span class="status-pill status-next">Post-1.0 Roadmap • v1.1+</span>
+          <h2 id="phase-v11-heading" style="margin-top: 0.5rem;">Ecosystem Manifest Importers, Sandbox Setup Capture, <code>.MSIXBUNDLE</code> &amp; <code>--emit-sbom</code></h2>
+          <ul class="feature-list">
+            <li><strong>Ecosystem Package Manifest Importers</strong>: WinGet <code>.yaml</code>, <code>AppxManifest.xml</code>, <code>package.json</code>, <code>pyproject.toml</code>, and <code>Cargo.toml</code> scaffolders generating clean-room <code>.rsip</code> projects.</li>
+            <li><strong>Enterprise Deployment &amp; Compliance Extensions</strong>: Disposable Windows 11 Pro Sandbox (<code>.wsb</code>) Setup Capture, Visual Studio <code>.vsix</code> integration, declarative Windows Services/Firewall/XML/JSON config patchers, in-process <code>.MSIXBUNDLE</code> emission, 20+ language <code>I18N</code> + RTL wizard packs, and SPDX/CycloneDX <code>--emit-sbom</code>.</li>
           </ul>
         </div>
       </section>
@@ -355,6 +368,7 @@
           <a href="/localization-studio">Localization Studio</a>
           <a href="/launcher-studio">Launcher Studio</a>
           <a href="/showcase-studio">Showcase Studio (v0.6.0)</a>
+          <a href="/publishing-studio">Publishing Studio (v1.0.1)</a>
           <a href="/installer-studio/editions">Installer Editions</a>
           <a href="/installer-studio/screenshots">Installer Screenshots</a>
           <a href="/installer-studio/roadmap">Installer Roadmap</a>

@@ -61,7 +61,7 @@
     <meta name="twitter:image:alt" content="3D boxed software showcase of RaggieSoft Installer Studio v1.0.0 GA — Install Without Limits (Zero-Dependency Win32 C++20 for Windows 11 x64 and ARM64)." />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://raggiesoftstudio.com/installer-studio#software","name":"RaggieSoft Installer Studio","alternateName":"Install Without Limits","url":"https://raggiesoftstudio.com/installer-studio","image":"https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-installer-studio.jpg","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 11 (x64, ARM64)","softwareVersion":"1.0.0","license":"https://opensource.org/licenses/MIT","author":{"@type":"Organization","name":"RaggieSoft","url":"https://raggiesoft.dev"},"offers":{"@type":"Offer","name":"Community Edition (Free — 100% Architect Parity) & Commercial Editions","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","@id":"https://raggiesoftstudio.com/accessibility-studio#software","name":"RaggieSoft Accessibility Studio","url":"https://raggiesoftstudio.com/accessibility-studio","image":"https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-accessibility-studio.jpg","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 11 (x64, ARM64)","softwareVersion":"1.0.1","license":"https://opensource.org/licenses/MIT","author":{"@type":"Organization","name":"RaggieSoft","url":"https://raggiesoft.dev"}},{"@type":"WebSite","@id":"https://raggiesoftstudio.com/#website","url":"https://raggiesoftstudio.com/","name":"RaggieSoft Studio"},{"@type":"WebPage","@id":"https://raggiesoftstudio.com/installer-studio/editions#webpage","url":"https://raggiesoftstudio.com/installer-studio/editions","name":"Editions & Product Matrix | RaggieSoft Installer Studio","description":"Compare Community (100% Architect parity), Essentials, Developer, and Architect editions of RaggieSoft Installer Studio v1.0.0 GA.","isPartOf":{"@id":"https://raggiesoftstudio.com/#website"},"about":{"@id":"https://raggiesoftstudio.com/installer-studio#software"}}]}</script>
     <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261126a" />
-    <script type="module" crossorigin src="/assets/index-CopK8ADA.js"></script>
+    <script type="module" crossorigin src="/assets/index-CazUP8KU.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CAgAIcKz.css">
   </head>
   <body>
@@ -128,6 +128,7 @@
               <li><a class="nav-link" href="/localization-studio">Localization</a></li>
               <li><a class="nav-link" href="/launcher-studio">Launcher</a></li>
               <li><a class="nav-link" href="/showcase-studio">Showcase</a></li>
+              <li><a class="nav-link" href="/publishing-studio">Publishing</a></li>
               <li><a class="nav-link" href="/editions">Editions</a></li>
               <li><a class="nav-link" href="/raggiescript">RaggieScript</a></li>
             </ul>
@@ -189,11 +190,11 @@
         Authenticode signing are never paywalled in any commercial tier</strong>.
       </p>
       <p style="margin-top: 0.5rem; color: var(--text-muted);">
-        <em>Commercial licensing opens alongside <code>v1.0.0 GA</code>; during active Technical Preview, <code>v0.9.3</code> (plus all historical releases from <code>v0.5.0</code> onward) is free to download and evaluate with full Architect parity unlocked.</em>
+        <em>Now shipping in General Availability (<code>v1.0.0 GA</code>): installing without a <code>.rswlic</code> license file automatically activates <strong>Community Edition</strong> with 100% Architect parity unlocked, while commercial teams license Essentials, Developer, or Architect 100% offline via NIST P-256 ECDSA <code>.rswlic</code> certificates.</em>
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v1.0.0/raggiesoft-installer-studio-v1.0.0-setup.exe">Download Technical Preview v0.9.3 (Auto-Detects CPU)</a>
-        <a class="btn btn-outline" href="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v1.0.0/raggiesoft-installer-studio-v1.0.0-offline-setup.exe">Full Offline v0.9.3 (x64 + ARM64 in One EXE)</a>
+        <a class="btn btn-primary" href="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v1.0.0/raggiesoft-installer-studio-v1.0.0-setup.exe">Download Installer Studio v1.0.0 GA (Auto-Detects CPU)</a>
+        <a class="btn btn-outline" href="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v1.0.0/raggiesoft-installer-studio-v1.0.0-offline-setup.exe">Full Offline v1.0.0 GA (x64 + ARM64 in One EXE)</a>
         <a class="btn btn-outline" href="/download/previous-versions#installer-studio">Previous Versions Archive</a>
         <a class="btn btn-outline" href="#edition-comparison-matrix">Jump to Full Matrix &darr;</a>
       </div>
@@ -276,7 +277,7 @@
       <span class="eyebrow">Complete Capability Breakdown</span>
       <h2 id="matrix-table-heading" style="margin-top: 0.25rem;">Product Editions Comparison Matrix</h2>
       <div class="btn-row" role="group" aria-label="Filter product matrix rows by capability group" style="margin-bottom: 1rem;">
-        <button type="button" class="btn" :class="matrixCat === 'all' ? 'btn-primary' : 'btn-outline'" @click="matrixCat = 'all'">All Capabilities (25)</button>
+        <button type="button" class="btn" :class="matrixCat === 'all' ? 'btn-primary' : 'btn-outline'" @click="matrixCat = 'all'">All Capabilities (27)</button>
         <button type="button" class="btn" :class="matrixCat === 'core' ? 'btn-primary' : 'btn-outline'" @click="matrixCat = 'core'">Core MSI, SFX, UI &amp; Signing</button>
         <button type="button" class="btn" :class="matrixCat === 'dev' ? 'btn-primary' : 'btn-outline'" @click="matrixCat = 'dev'">RaggieScript, .MSM, Dialogs &amp; CI/CD</button>
         <button type="button" class="btn" :class="matrixCat === 'arch' ? 'btn-primary' : 'btn-outline'" @click="matrixCat = 'arch'">Suites, .MSP Deltas &amp; VPAT 2.5</button>
@@ -359,7 +360,14 @@
               <td role="cell" data-label="Architect (Commercial Tier 3)"><strong>Yes</strong></td>
             </tr>
             <tr x-show="matrixCat === 'all' || matrixCat === 'core'" role="row">
-              <th scope="row" role="rowheader">Pre-MSI Runtime Prerequisites (<code>.NET 11 / 10</code>, <code>WebView2</code>, <code>VC++</code>)</th>
+              <th scope="row" role="rowheader">15 Curated Pre-MSI Runtime Presets (<code>.NET 11 / 10 / 9 / 8</code>, <code>WebView2</code>, <code>VC++ 2026 / 2022</code>)</th>
+              <td role="cell" data-label="Community (Free — Hobbyist, EDU & OSS)"><strong>Yes</strong></td>
+              <td role="cell" data-label="Essentials (Commercial Tier 1)"><strong>Yes</strong></td>
+              <td role="cell" data-label="Developer (Commercial Tier 2)"><strong>Yes</strong></td>
+              <td role="cell" data-label="Architect (Commercial Tier 3)"><strong>Yes</strong></td>
+            </tr>
+            <tr x-show="matrixCat === 'all' || matrixCat === 'core'" role="row">
+              <th scope="row" role="rowheader">Native Win32 Touch &amp; Precision Trackpad Swipe Navigation (<code>WM_GESTURE</code> + <code>WM_MOUSEHWHEEL</code>, Zero Camera)</th>
               <td role="cell" data-label="Community (Free — Hobbyist, EDU & OSS)"><strong>Yes</strong></td>
               <td role="cell" data-label="Essentials (Commercial Tier 1)"><strong>Yes</strong></td>
               <td role="cell" data-label="Developer (Commercial Tier 2)"><strong>Yes</strong></td>
@@ -394,7 +402,7 @@
               <td role="cell" data-label="Architect (Commercial Tier 3)"><strong>Yes</strong></td>
             </tr>
             <tr x-show="matrixCat === 'all' || matrixCat === 'dev'" role="row">
-              <th scope="row" role="rowheader"><code>RaggieScript</code> (<code>.rssc</code>), <strong>RaggieScript MSI</strong> (<code>Engine = raggiescript-msi</code> + <code>RsscMsiCa.dll</code>), &amp; <strong>RaggieScript EXE</strong> (<code>Engine = raggiescript</code>)</th>
+              <th scope="row" role="rowheader"><code>RaggieScript</code> (<code>.rssc</code>), Zero-DLL <code>sql.*</code> &amp; <code>[SqlScript.*]</code>, <strong>RaggieScript MSI</strong> (<code>RsscMsiCa.dll</code>), &amp; <strong>RaggieScript EXE</strong></th>
               <td role="cell" data-label="Community (Free — Hobbyist, EDU & OSS)"><strong>Yes</strong></td>
               <td role="cell" data-label="Essentials (Commercial Tier 1)">&mdash;</td>
               <td role="cell" data-label="Developer (Commercial Tier 2)"><strong>Yes</strong></td>
@@ -415,7 +423,14 @@
               <td role="cell" data-label="Architect (Commercial Tier 3)"><strong>Yes</strong></td>
             </tr>
             <tr x-show="matrixCat === 'all' || matrixCat === 'dev'" role="row">
-              <th scope="row" role="rowheader">Solution &amp; Legacy Importers (<code>.slnx</code>, <code>.csproj</code>, VB6 <code>.vbp</code> Reg-Free COM, <code>.msi</code>)</th>
+              <th scope="row" role="rowheader">6 Clean-Room Importers (<code>.msi</code>/<code>.msm</code>, <code>.slnx</code>/<code>.csproj</code>/<code>CMakeLists.txt</code>, VB6 <code>.vbp</code>, <code>.iss</code>, <code>.nsi</code>, <code>.wxs</code>; <code>RSG001</code>)</th>
+              <td role="cell" data-label="Community (Free — Hobbyist, EDU & OSS)"><strong>Yes</strong></td>
+              <td role="cell" data-label="Essentials (Commercial Tier 1)">&mdash;</td>
+              <td role="cell" data-label="Developer (Commercial Tier 2)"><strong>Yes</strong></td>
+              <td role="cell" data-label="Architect (Commercial Tier 3)"><strong>Yes</strong></td>
+            </tr>
+            <tr x-show="matrixCat === 'all' || matrixCat === 'dev'" role="row">
+              <th scope="row" role="rowheader">AI-First Tooling (<code>instbuild --mcp</code>, <code>--init-ai</code>, <code>--format=sarif</code>, <code>--fix</code>, <code>/schemas/v1/</code>)</th>
               <td role="cell" data-label="Community (Free — Hobbyist, EDU & OSS)"><strong>Yes</strong></td>
               <td role="cell" data-label="Essentials (Commercial Tier 1)">&mdash;</td>
               <td role="cell" data-label="Developer (Commercial Tier 2)"><strong>Yes</strong></td>
@@ -517,7 +532,7 @@
             <h3>3. Standalone Folder / <code>.ZIP</code> Self-Extractor Tool</h3>
             <p>
               In addition to <code>PackageKind = sfx</code> inside the main IDE, our lightweight <strong>Self-Extractor</strong>
-              will also ship as a dedicated standalone utility—compressing any folder or <code>.zip</code> into an
+              ships today (<code>v1.0.0</code>) as a dedicated standalone utility—compressing any folder or <code>.zip</code> into an
               <code>LZMS</code> single-file <code>.exe</code> with selectable UAC level, Dark/Light/Contrast UI, and a
               <strong>Software Installation <code>%TEMP%</code> wrapper</strong> that automatically waits for child process trees
               and classic cleanup helpers like <code>_ISDEL.EXE</code> before scrubbing <code>%TEMP%</code>!
@@ -608,6 +623,7 @@ install {
           <a href="/localization-studio">Localization Studio</a>
           <a href="/launcher-studio">Launcher Studio</a>
           <a href="/showcase-studio">Showcase Studio (v0.6.0)</a>
+          <a href="/publishing-studio">Publishing Studio (v1.0.1)</a>
           <a href="/installer-studio/editions">Installer Editions</a>
           <a href="/installer-studio/screenshots">Installer Screenshots</a>
           <a href="/installer-studio/roadmap">Installer Roadmap</a>

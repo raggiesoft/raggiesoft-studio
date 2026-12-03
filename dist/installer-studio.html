@@ -61,7 +61,7 @@
     <meta name="twitter:image:alt" content="3D boxed software showcase of RaggieSoft Installer Studio v1.0.0 GA — Install Without Limits (Zero-Dependency Win32 C++20 for Windows 11 x64 and ARM64)." />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://raggiesoftstudio.com/installer-studio#software","name":"RaggieSoft Installer Studio","alternateName":"Install Without Limits","url":"https://raggiesoftstudio.com/installer-studio","image":"https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-installer-studio.jpg","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 11 (x64, ARM64)","softwareVersion":"1.0.0","license":"https://opensource.org/licenses/MIT","author":{"@type":"Organization","name":"RaggieSoft","url":"https://raggiesoft.dev"},"offers":{"@type":"Offer","name":"Community Edition (Free — 100% Architect Parity) & Commercial Editions","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","@id":"https://raggiesoftstudio.com/accessibility-studio#software","name":"RaggieSoft Accessibility Studio","url":"https://raggiesoftstudio.com/accessibility-studio","image":"https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-accessibility-studio.jpg","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 11 (x64, ARM64)","softwareVersion":"1.0.1","license":"https://opensource.org/licenses/MIT","author":{"@type":"Organization","name":"RaggieSoft","url":"https://raggiesoft.dev"}},{"@type":"WebSite","@id":"https://raggiesoftstudio.com/#website","url":"https://raggiesoftstudio.com/","name":"RaggieSoft Studio"},{"@type":"WebPage","@id":"https://raggiesoftstudio.com/installer-studio#webpage","url":"https://raggiesoftstudio.com/installer-studio","name":"RaggieSoft Installer Studio v1.0 — AI-First C++20 Packager","description":"Zero-dependency Win32 C++20 AI-First MSI, MSP, Suite, Add-On & RaggieScript IDE and compiler (--mcp, Clean-Room Importers, SQL & Auto-VPAT 2.5).","isPartOf":{"@id":"https://raggiesoftstudio.com/#website"},"about":{"@id":"https://raggiesoftstudio.com/installer-studio#software"}}]}</script>
     <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261126a" />
-    <script type="module" crossorigin src="/assets/index-CopK8ADA.js"></script>
+    <script type="module" crossorigin src="/assets/index-CazUP8KU.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CAgAIcKz.css">
   </head>
   <body>
@@ -128,6 +128,7 @@
               <li><a class="nav-link" href="/localization-studio">Localization</a></li>
               <li><a class="nav-link" href="/launcher-studio">Launcher</a></li>
               <li><a class="nav-link" href="/showcase-studio">Showcase</a></li>
+              <li><a class="nav-link" href="/publishing-studio">Publishing</a></li>
               <li><a class="nav-link" href="/editions">Editions</a></li>
               <li><a class="nav-link" href="/raggiescript">RaggieScript</a></li>
             </ul>
@@ -178,25 +179,45 @@
 
     <main id="main-content" class="container" tabindex="-1">
       
+    
+    <aside class="calc-panel" aria-label="RaggieSoft Installer Studio v1.0.0 GA Launch Announcement" style="margin-bottom: 1.5rem; border: 2px solid var(--primary); padding: 1.1rem 1.3rem;">
+      <span class="release-badge">General Availability Launch • December 2, 2026</span>
+      <h2 style="margin: 0.35rem 0 0.45rem; font-size: 1.25rem;">RaggieSoft Installer Studio <code>v1.0.0 GA</code> &amp; Studio Suite <code>v1.0.0</code> Are Here!</h2>
+      <p style="margin: 0 0 0.7rem; font-size: 0.96rem;">
+        28 years after my first Visual Basic 6.0 setup wizard in 1998, <strong>Installer Studio <code>v1.0.0 GA</code></strong>
+        is shipping today as a Dual-Layer Microsoft Azure Artifact Signed native Win32 C++20 release for Windows 11
+        <code>x64</code> &amp; <code>ARM64</code>—introducing a zero-sidecar local <strong>MCP Server (<code>instbuild --mcp</code>)</strong>,
+        formal ISO 14977 EBNF &amp; Draft 2020-12 JSON Schemas (<code>/schemas/v1/</code>), <strong>6 Clean-Room Importers</strong>
+        (<code>RSG001</code>-guarded), <strong>Zero-DLL SQLite &amp; ODBC SQL</strong> (<code>sql.*</code> &amp; <code>[SqlScript.*]</code>),
+        <strong>Win32 Touch &amp; Precision Trackpad Swipe</strong> (zero camera permissions), <strong>15 Microsoft Runtime Presets</strong>
+        (<code>VcRedist2026</code>, <code>.NET 8&ndash;11</code>), and permanent <strong><code>Community == 100% Architect</code> free parity</strong>.
+      </p>
+      <div class="btn-row" style="margin-top: 0.35rem;">
+        <a class="btn btn-primary" href="/download">Download v1.0.0 GA Suite &amp; Tools &rarr;</a>
+        <a class="btn btn-outline" href="/installer-studio/changelog">Read Full v1.0.0 GA Release Notes</a>
+        <a class="btn btn-outline" href="/agents.json">Inspect /agents.json &amp; MCP Spec</a>
+      </div>
+    </aside>
+  
     <section class="hero" aria-labelledby="hero-title" x-data="{ previewTab: 'aero' }">
       <div class="hero-split">
         <div>
-          <span class="eyebrow">RaggieSoft Studio Flagship • v0.9.3 Shipping for Windows 11 x64 &amp; ARM64</span>
+          <span class="eyebrow">RaggieSoft Studio Flagship • v1.0.0 GA Shipping for Windows 11 x64 &amp; ARM64</span>
           <h1 id="hero-title">RaggieSoft Installer Studio — Install Without Limits.</h1>
           <p class="lead">
-            Compile genuine relational Windows Installer (<code>.msi</code>) databases, <strong>RaggieScript MSI</strong>
-            (<code>Engine = raggiescript-msi</code> + <code>RsscMsiCa.dll</code>), 64-bit Merge Modules (<code>.msm</code>),
-            Binary-Delta Patches (<code>.msp</code> &amp; <code>.rswpatch</code> via <code>RsPatch.exe</code>),
-            <strong>Multi-Step Unified Suites</strong> (<code>PackageKind = suite</code> + Maintenance Mode &amp; 100% Cancel LIFO Rollback),
-            <strong>Host-Aware Add-On Installers</strong> (<code>PackageKind = addon</code> matching all 11 Wizard Styles with read-only
-            location verification), <code>LZMS</code> Self-Extractors, <strong>RaggieScript EXE</strong>, and our interactive
-            <strong><code>DialogSampler.exe</code></strong> in zero-dependency static <code>/MT</code> Win32 C++20.
+            Compile genuine relational Windows Installer (<code>.msi</code>) databases, <strong>AI-First MCP Packaging</strong>
+            (<code>instbuild.exe --mcp</code> + SARIF 2.1.0 + <code>/schemas/v1/</code>), <strong>6 Clean-Room Importers</strong>
+            (<code>RSG001</code>-guarded), <strong>Zero-DLL SQLite &amp; ODBC SQL</strong> (<code>sql.*</code> &amp; <code>[SqlScript.*]</code>),
+            <strong>RaggieScript MSI</strong> (<code>Engine = raggiescript-msi</code> + <code>RsscMsiCa.dll</code>), 64-bit Merge Modules
+            (<code>.msm</code>), Binary-Delta Patches (<code>.msp</code> &amp; <code>.rswpatch</code> via <code>RsPatch.exe</code>),
+            <strong>Multi-Step Unified Suites</strong>, <strong>Host-Aware Add-On Installers</strong>, Win32 Touch/Trackpad Swipe,
+            15 Microsoft Runtime Presets, and <strong><code>DialogSampler.exe</code></strong> in zero-dependency static <code>/MT</code> Win32 C++20.
           </p>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v1.0.0/raggiesoft-installer-studio-v1.0.0-setup.exe">Download Installer Studio v0.9.3 (Auto-Detects CPU)</a>
-            <a class="btn btn-outline" href="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v1.0.0/raggiesoft-installer-studio-v1.0.0-offline-setup.exe">Full Offline v0.9.3 (x64 + ARM64 in One EXE)</a>
-            <a class="btn btn-outline" href="https://assets.raggiesoft.com/desktop-apps/windows/apps/raggiesoft-studio-suite/releases/v1.0.0/raggiesoft-studio-suite-v1.0.0-setup.exe">7-Tool Studio Suite v0.9.3</a>
-            <a class="btn btn-outline" href="/download/previous-versions#installer-studio">Previous Versions (v0.5.0&ndash;v0.9.2)</a>
+            <a class="btn btn-primary" href="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v1.0.0/raggiesoft-installer-studio-v1.0.0-setup.exe">Download Installer Studio v1.0.0 GA (Auto-Detects CPU)</a>
+            <a class="btn btn-outline" href="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v1.0.0/raggiesoft-installer-studio-v1.0.0-offline-setup.exe">Full Offline v1.0.0 GA (x64 + ARM64 in One EXE)</a>
+            <a class="btn btn-outline" href="https://assets.raggiesoft.com/desktop-apps/windows/apps/raggiesoft-studio-suite/releases/v1.0.0/raggiesoft-studio-suite-v1.0.0-setup.exe">8-Tool Studio Suite v1.0.0</a>
+            <a class="btn btn-outline" href="/download/previous-versions#installer-studio">Previous Versions (v0.5.0&ndash;v0.9.3)</a>
             <a class="btn btn-outline" href="/installer-studio/editions">Editions &amp; Matrix</a>
           </div>
           
@@ -246,7 +267,7 @@
           </button>
           <button type="button" class="btn" :class="previewTab === 'rsip' ? 'btn-primary' : 'btn-outline'"
                   role="tab" :aria-selected="String(previewTab === 'rsip')" @click="previewTab = 'rsip'">
-            3. AI-Friendly .rsip v0.9 Manifest
+            3. AI-First .rsip v1.0 Manifest
           </button>
         </div>
 
@@ -282,8 +303,9 @@
         </div>
 
         <div x-show="previewTab === 'rsip'" style="margin-top: 1rem; display: none;">
-          <pre aria-label="Plain-Text .rsip v0.5 Project Manifest Example">; Comment-preserving .rsip v0.5 manifest — survives GUI edits byte-for-byte!
+          <pre aria-label="Plain-Text .rsip v1.0 Project Manifest Example">; Comment-preserving .rsip v1.0 manifest — survives GUI &amp; instbuild --fix saves byte-for-byte!
 [Package]
+SchemaVersion     = 1.0
 Name              = Sample Studio IDE
 Version           = 1.0.0
 Manufacturer      = Sample Studio
@@ -300,10 +322,15 @@ WizardLayout      = aerowizard
 SetupTypePreset   = express_custom
 InstallButtonText = &amp;Install
 
-[Prerequisite.DotNet10]
-Preset            = DotNet10Desktop
+[Prerequisite.DotNet11]
+Preset            = DotNet11Desktop
 Distribution      = download
 RebootExitCodes   = 3010, 1641, 23
+
+[SqlScript.LocalCache]
+Driver            = sqlite
+DatabasePath      = [LocalAppDataFolder]SampleStudiocache.db
+ScriptFile        = .sqlinit-schema.sql
 
 [Payload.App]
 Source            = ..publishwin-$(ARCH)SampleIde.exe</pre>
@@ -387,8 +414,8 @@ Source            = ..publishwin-$(ARCH)SampleIde.exe</pre>
             </tr>
             <tr role="row">
               <th scope="row" role="rowheader">Runtime Dependencies</th>
-              <td role="cell" data-label="RaggieSoft Installer Studio"><strong>Zero third-party DLLs</strong> (<code>System32\msi.dll</code>, <code>cabinet.dll</code>, <code>gdiplus.dll</code> &amp; <code>Msftedit.dll</code> only)</td>
-              <td role="cell" data-label="Why It Matters">Even the offline <code>F1</code> Help Viewer runs natively in C++20 on stock Windows 11 (<code>x64</code> &amp; <code>ARM64</code>) with zero <code>.NET</code> or <code>WebView2</code> requirements.</td>
+              <td role="cell" data-label="RaggieSoft Installer Studio"><strong>Zero third-party DLLs</strong> (<code>System32\msi.dll</code>, <code>cabinet.dll</code>, <code>winsqlite3.dll</code>, <code>odbc32.dll</code>, <code>gdiplus.dll</code> &amp; <code>Msftedit.dll</code> only)</td>
+              <td role="cell" data-label="Why It Matters">Even SQLite/ODBC migrations and the offline <code>F1</code> Help Viewer run natively in C++20 on stock Windows 11 (<code>x64</code> &amp; <code>ARM64</code>) with zero <code>.NET</code>, <code>WebView2</code>, or bundled driver bloat.</td>
             </tr>
             <tr role="row">
               <th scope="row" role="rowheader">Tree-First Visual IDE</th>
@@ -406,9 +433,9 @@ Source            = ..publishwin-$(ARCH)SampleIde.exe</pre>
               <td role="cell" data-label="Why It Matters">Community Edition enjoys full Architect feature parity across all 4 tiers (<code>Community</code>, <code>Essentials</code>, <code>Developer</code>, <code>Architect</code>), and compiled <code>Setup.exe</code> / <code>.msi</code> files carry your publisher identity with zero watermarks.</td>
             </tr>
             <tr role="row">
-              <th scope="row" role="rowheader">AI Agent Native</th>
-              <td role="cell" data-label="RaggieSoft Installer Studio"><strong><code>--emit-ai-spec</code> + <code>--diagnostics=json</code></strong></td>
-              <td role="cell" data-label="Why It Matters">Coding agents read deterministic <code>/installer-studio/llms-full.txt</code> and <code>SKILL.md</code> specs to write, lint, and compile installers from scratch.</td>
+              <th scope="row" role="rowheader">AI Agent &amp; MCP Native</th>
+              <td role="cell" data-label="RaggieSoft Installer Studio"><strong><code>instbuild --mcp</code> + SARIF 2.1.0 + <code>/schemas/v1/</code></strong></td>
+              <td role="cell" data-label="Why It Matters">Coding agents connect via local JSON-RPC 2.0 <code>stdio</code> MCP, scaffold <code>AGENTS.md</code> via <code>--init-ai</code>, validate against formal EBNF/JSON Schemas, and auto-remediate via <code>--fix</code>.</td>
             </tr>
           </tbody>
         </table>
@@ -475,6 +502,7 @@ Source            = ..publishwin-$(ARCH)SampleIde.exe</pre>
           <a href="/localization-studio">Localization Studio</a>
           <a href="/launcher-studio">Launcher Studio</a>
           <a href="/showcase-studio">Showcase Studio (v0.6.0)</a>
+          <a href="/publishing-studio">Publishing Studio (v1.0.1)</a>
           <a href="/installer-studio/editions">Installer Editions</a>
           <a href="/installer-studio/screenshots">Installer Screenshots</a>
           <a href="/installer-studio/roadmap">Installer Roadmap</a>

@@ -193,7 +193,7 @@ function resolveOgMedia(routePath) {
       mime: 'image/jpeg',
       width: '1200',
       height: '630',
-      alt: '3D boxed software showcase of RaggieSoft Publishing Studio v1.0.0 — Literary and Story Crossroads Interactive Novel IDE and Bring-Your-Own Authenticode Packager.'
+      alt: '3D boxed software showcase of RaggieSoft Publishing Studio v1.0.1 — Literary and Story Crossroads Interactive Novel IDE and Bring-Your-Own Authenticode Packager.'
     };
   }
   if (routePath === '/audio-studio') {
@@ -809,6 +809,7 @@ async function main() {
   fs.mkdirSync(installerVpatDir, { recursive: true });
   fs.mkdirSync(legacyVpatDir, { recursive: true });
   const vpatCandidates = [
+    path.resolve(projectRoot, '../../raggiesoft-assets/desktop-apps/windows/apps/installer-studio/releases/v1.0.0/raggiesoft-installer-studio-installer-vpat-2.5.html'),
     path.join(installerStudioRoot, 'projects', 'apps', 'installer-studio', 'out', 'raggiesoft-installer-studio-installer-vpat-2.5.html'),
     path.join(installerStudioRoot, 'examples', 'hello-raggiesoft', 'out', 'hello-raggiesoft-installer-vpat-2.5.html')
   ];

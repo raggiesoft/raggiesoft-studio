@@ -61,7 +61,7 @@
     <meta name="twitter:image:alt" content="3D boxed software showcase of RaggieSoft Installer Studio v1.0.0 GA — Install Without Limits (Zero-Dependency Win32 C++20 for Windows 11 x64 and ARM64)." />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://raggiesoftstudio.com/installer-studio#software","name":"RaggieSoft Installer Studio","alternateName":"Install Without Limits","url":"https://raggiesoftstudio.com/installer-studio","image":"https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-installer-studio.jpg","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 11 (x64, ARM64)","softwareVersion":"1.0.0","license":"https://opensource.org/licenses/MIT","author":{"@type":"Organization","name":"RaggieSoft","url":"https://raggiesoft.dev"},"offers":{"@type":"Offer","name":"Community Edition (Free — 100% Architect Parity) & Commercial Editions","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","@id":"https://raggiesoftstudio.com/accessibility-studio#software","name":"RaggieSoft Accessibility Studio","url":"https://raggiesoftstudio.com/accessibility-studio","image":"https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-accessibility-studio.jpg","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 11 (x64, ARM64)","softwareVersion":"1.0.1","license":"https://opensource.org/licenses/MIT","author":{"@type":"Organization","name":"RaggieSoft","url":"https://raggiesoft.dev"}},{"@type":"WebSite","@id":"https://raggiesoftstudio.com/#website","url":"https://raggiesoftstudio.com/","name":"RaggieSoft Studio"},{"@type":"WebPage","@id":"https://raggiesoftstudio.com/installer-studio/docs#webpage","url":"https://raggiesoftstudio.com/installer-studio/docs","name":"Documentation & .rsip v1.0 Spec | Installer Studio","description":"Searchable .rsip v1.0 project and .rsis suite reference covering instbuild --mcp, Clean-Room Importers, [SqlScript], [SuitePackage], and /llms.txt.","isPartOf":{"@id":"https://raggiesoftstudio.com/#website"},"about":{"@id":"https://raggiesoftstudio.com/installer-studio#software"}}]}</script>
     <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261126a" />
-    <script type="module" crossorigin src="/assets/index-CopK8ADA.js"></script>
+    <script type="module" crossorigin src="/assets/index-CazUP8KU.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CAgAIcKz.css">
   </head>
   <body>
@@ -128,6 +128,7 @@
               <li><a class="nav-link" href="/localization-studio">Localization</a></li>
               <li><a class="nav-link" href="/launcher-studio">Launcher</a></li>
               <li><a class="nav-link" href="/showcase-studio">Showcase</a></li>
+              <li><a class="nav-link" href="/publishing-studio">Publishing</a></li>
               <li><a class="nav-link" href="/editions">Editions</a></li>
               <li><a class="nav-link" href="/raggiescript">RaggieScript</a></li>
             </ul>
@@ -179,19 +180,20 @@
     <main id="main-content" class="container" tabindex="-1">
       
     <section class="hero" aria-labelledby="docs-title">
-      <span class="eyebrow">Single-Source Offline &amp; Web Manual • Schema v0.9</span>
-      <h1 id="docs-title">User Guide, .rsip Reference &amp; AI Specifications</h1>
+      <span class="eyebrow">Single-Source Offline &amp; Web Manual • Schema v1.0</span>
+      <h1 id="docs-title">User Guide, .rsip v1.0 Reference &amp; AI Specifications</h1>
       <p class="lead">
         Every chapter below is compiled from the <strong>exact same HTML5 documentation module</strong>
         (<code>help/raggiesoft.installer-studio/</code>) distributed inside RaggieSoft Installer Studio and displayed offline
-        by <code>RaggieSoftHelp.exe</code> whenever you press <code>F1</code> in the IDE—alongside our machine-readable
-        <a href="/installer-studio/llms-full.txt">/installer-studio/llms-full.txt</a> and
+        by <code>RaggieSoftHelp.exe</code> whenever you press <code>F1</code> in the IDE—alongside our formal
+        <a href="/schemas/v1/rsip.ebnf"><code>rsip.ebnf</code></a> &amp; Draft 2020-12 JSON Schemas,
+        <a href="/installer-studio/llms-full.txt">/installer-studio/llms-full.txt</a>, and
         <a href="/installer-studio/SKILL.md">SKILL.md</a> coding-agent specs.
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/installer-studio/docs/welcome-overview">Start Reading Chapter 1 &rarr;</a>
-        <a class="btn btn-outline" href="/installer-studio/docs/updates-and-patching">New: Updates &amp; Patching (Ch. 9) &rarr;</a>
-        <a class="btn btn-outline" href="/installer-studio/llms.txt">Open Installer /llms.txt</a>
+        <a class="btn btn-outline" href="/schemas/v1/rsip.ebnf">Formal rsip.ebnf Grammar</a>
+        <a class="btn btn-outline" href="/agents.json">Open /agents.json</a>
         <a class="btn btn-outline" href="/installer-studio/llms-full.txt">Open Complete /llms-full.txt</a>
         <a class="btn btn-outline" href="/installer-studio/SKILL.md">Download AI SKILL.md</a>
       </div>
@@ -303,16 +305,16 @@
     </section>
 
     <section aria-labelledby="search-schema-heading" x-data="{ q: '' }">
-      <h2 id="search-schema-heading">Interactive .rsip v0.5 &amp; .rsis Section Filter</h2>
+      <h2 id="search-schema-heading">Interactive .rsip v1.0 &amp; .rsis Section Filter</h2>
       <div class="field-group" style="max-width: 32rem; margin-bottom: 1rem;">
         <label for="schema-filter">Filter manifest sections &amp; capabilities:</label>
-        <input id="schema-filter" type="search" placeholder="Type Feature, Registry, Prerequisite, MergeModule, Component, MsiDialog..."
+        <input id="schema-filter" type="search" placeholder="Type SqlScript, Feature, Registry, Prerequisite, SuitePackage, HostApp..."
                x-model="q" style="width: 100%; padding: 0.6rem 0.8rem; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--surface); color: var(--text);" />
       </div>
 
       <div class="table-wrap">
         <table role="table" class="rs-mobile-cards">
-          <caption>Complete .rsip v0.5 Project, .rsis Suite &amp; .rsii Include Sections</caption>
+          <caption>Complete .rsip v1.0 Project, .rsis Suite &amp; .rsii Include Sections</caption>
           <thead role="rowgroup">
             <tr role="row">
               <th scope="col" role="columnheader">Section / Directive</th>
@@ -346,10 +348,15 @@
               <td role="cell" data-label="File Type"><code>.rsip</code> (Optional)</td>
               <td role="cell" data-label="Key Fields & Purpose"><code>Root</code> (<code>HKLM|HKCU|HKCR|HKU|HKMU</code>), <code>Key</code>, <code>Name</code>, <code>Type</code> (<code>string|expand_string|dword</code>), <code>Value</code>, <code>Feature</code>, and optional <code>Component</code>.</td>
             </tr>
-            <tr x-show="!q || 'prerequisite runtime dotnet webview2 vcredist reboot lzms'.includes(q.toLowerCase())" role="row">
+            <tr x-show="!q || 'prerequisite runtime dotnet webview2 vcredist vcredist2026 reboot lzms'.includes(q.toLowerCase())" role="row">
               <th scope="row" role="rowheader"><code>[Prerequisite.&lt;Id&gt;]</code></th>
               <td role="cell" data-label="File Type"><code>.rsip</code> (Optional)</td>
-              <td role="cell" data-label="Key Fields & Purpose"><code>Preset</code> (<code>DotNet10Desktop</code>, <code>EdgeWebView2</code>, <code>VcRedist2022</code>, <code>Custom</code>), <code>Distribution</code> (<code>download|embedded|side-by-side</code>), and <code>RebootExitCodes</code>.</td>
+              <td role="cell" data-label="Key Fields & Purpose">15 curated Microsoft presets (<code>DotNet11/10/9/8</code> <code>Desktop|AspNet|Runtime</code>, <code>EdgeWebView2</code>, <code>VcRedist2026</code>, <code>VcRedist2022</code>, <code>Custom</code>), <code>Distribution</code> (<code>download|embedded|side-by-side</code>), and <code>RebootExitCodes</code>.</td>
+            </tr>
+            <tr x-show="!q || 'sqlscript sql sqlite winsqlite3 odbc odbc32 database migration rollback'.includes(q.toLowerCase())" role="row">
+              <th scope="row" role="rowheader"><code>[SqlScript.&lt;Id&gt;]</code></th>
+              <td role="cell" data-label="File Type"><code>.rsip</code> (v1.0.0+)</td>
+              <td role="cell" data-label="Key Fields & Purpose">Zero-DLL SQLite (<code>System32\winsqlite3.dll</code>) &amp; ODBC (<code>System32\odbc32.dll</code>) database migrations with automatic transactional <code>SQL_ROLLBACK</code> on error.</td>
             </tr>
             <tr x-show="!q || 'mergemodule msm shared library cab'.includes(q.toLowerCase())" role="row">
               <th scope="row" role="rowheader"><code>[MergeModule.&lt;Id&gt;]</code></th>
@@ -439,6 +446,7 @@ jobs:
           <a href="/localization-studio">Localization Studio</a>
           <a href="/launcher-studio">Launcher Studio</a>
           <a href="/showcase-studio">Showcase Studio (v0.6.0)</a>
+          <a href="/publishing-studio">Publishing Studio (v1.0.1)</a>
           <a href="/installer-studio/editions">Installer Editions</a>
           <a href="/installer-studio/screenshots">Installer Screenshots</a>
           <a href="/installer-studio/roadmap">Installer Roadmap</a>

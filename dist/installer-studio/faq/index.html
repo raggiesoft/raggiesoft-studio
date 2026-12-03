@@ -61,7 +61,7 @@
     <meta name="twitter:image:alt" content="3D boxed software showcase of RaggieSoft Installer Studio v1.0.0 GA — Install Without Limits (Zero-Dependency Win32 C++20 for Windows 11 x64 and ARM64)." />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://raggiesoftstudio.com/installer-studio#software","name":"RaggieSoft Installer Studio","alternateName":"Install Without Limits","url":"https://raggiesoftstudio.com/installer-studio","image":"https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-installer-studio.jpg","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 11 (x64, ARM64)","softwareVersion":"1.0.0","license":"https://opensource.org/licenses/MIT","author":{"@type":"Organization","name":"RaggieSoft","url":"https://raggiesoft.dev"},"offers":{"@type":"Offer","name":"Community Edition (Free — 100% Architect Parity) & Commercial Editions","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","@id":"https://raggiesoftstudio.com/accessibility-studio#software","name":"RaggieSoft Accessibility Studio","url":"https://raggiesoftstudio.com/accessibility-studio","image":"https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-accessibility-studio.jpg","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 11 (x64, ARM64)","softwareVersion":"1.0.1","license":"https://opensource.org/licenses/MIT","author":{"@type":"Organization","name":"RaggieSoft","url":"https://raggiesoft.dev"}},{"@type":"WebSite","@id":"https://raggiesoftstudio.com/#website","url":"https://raggiesoftstudio.com/","name":"RaggieSoft Studio"},{"@type":"WebPage","@id":"https://raggiesoftstudio.com/installer-studio/faq#webpage","url":"https://raggiesoftstudio.com/installer-studio/faq","name":"FAQ — Azure Signing, ARM64/x64 & Setup Types | RaggieSoft","description":"Answers on Microsoft Azure Artifact Signing, why IA-64 and 32-bit x86 host builds are skipped, Setup Types, and Community == Architect parity.","isPartOf":{"@id":"https://raggiesoftstudio.com/#website"},"about":{"@id":"https://raggiesoftstudio.com/installer-studio#software"}}]}</script>
     <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261126a" />
-    <script type="module" crossorigin src="/assets/index-CopK8ADA.js"></script>
+    <script type="module" crossorigin src="/assets/index-CazUP8KU.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CAgAIcKz.css">
   </head>
   <body>
@@ -128,6 +128,7 @@
               <li><a class="nav-link" href="/localization-studio">Localization</a></li>
               <li><a class="nav-link" href="/launcher-studio">Launcher</a></li>
               <li><a class="nav-link" href="/showcase-studio">Showcase</a></li>
+              <li><a class="nav-link" href="/publishing-studio">Publishing</a></li>
               <li><a class="nav-link" href="/editions">Editions</a></li>
               <li><a class="nav-link" href="/raggiescript">RaggieScript</a></li>
             </ul>
@@ -179,7 +180,7 @@
     <main id="main-content" class="container" tabindex="-1">
       
     <section class="hero" aria-labelledby="faq-title">
-      <span class="eyebrow">Technical &amp; Consumer Questions Answered • v0.9.3</span>
+      <span class="eyebrow">Technical &amp; Consumer Questions Answered • v1.0.0 GA</span>
       <h1 id="faq-title">Frequently Asked Questions</h1>
       <p class="lead">
         Clear, honest answers about Dual-Layer Microsoft Azure Artifact Signing, why our universal installer targets
@@ -188,10 +189,10 @@
         official four-edition lineup (<a href="/installer-studio/editions"><code>Community == Architect</code> parity</a>).
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v1.0.0/raggiesoft-installer-studio-v1.0.0-setup.exe">Download Installer Studio v0.9.3 (Auto-Detects CPU)</a>
-        <a class="btn btn-outline" href="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v1.0.0/raggiesoft-installer-studio-v1.0.0-offline-setup.exe">Full Offline v0.9.3 (x64 + ARM64 in One EXE)</a>
+        <a class="btn btn-primary" href="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v1.0.0/raggiesoft-installer-studio-v1.0.0-setup.exe">Download Installer Studio v1.0.0 GA (Auto-Detects CPU)</a>
+        <a class="btn btn-outline" href="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v1.0.0/raggiesoft-installer-studio-v1.0.0-offline-setup.exe">Full Offline v1.0.0 GA (x64 + ARM64 in One EXE)</a>
         <a class="btn btn-outline" href="/installer-studio/docs">Read Distributed Manual</a>
-        <a class="btn btn-outline" href="/installer-studio/roadmap">View v1.0 Roadmap</a>
+        <a class="btn btn-outline" href="/installer-studio/roadmap">View Roadmap</a>
       </div>
     </section>
 
@@ -203,7 +204,7 @@
           <div>
             <h3>1. Why does Windows SmartScreen still warn temporarily even though every download is cryptographically signed?</h3>
             <p>
-              <strong>Every <code>v0.9.3</code> (and preserved <code>v0.5.0</code> baseline) installer and inner executable is 100%
+              <strong>Every <code>v1.0.0 GA</code> (and preserved <code>v0.5.0</code> baseline) installer and inner executable is 100%
               Authenticode-signed via Microsoft Azure Artifact Signing</strong> under verified Public Trust identity
               (<strong>Michael Ragsdale</strong>, chaining to <em>Microsoft Identity Verification Root Certificate Authority 2020</em>
               with RFC 3161 SHA-256 timestamps from <code>http://timestamp.acs.microsoft.com</code> and verified via
@@ -258,9 +259,9 @@
             <h3>4. Can a 64-bit Installer Studio still package legacy 32-bit applications (such as classic Visual Basic 6.0 programs)?</h3>
             <p>
               <strong>Yes!</strong> Skipping 32-bit <em>host OS</em> builds does not prevent a 64-bit <code>instbuild.exe</code>
-              from packaging legacy 32-bit payload applications running via <code>SysWOW64</code>. Our <code>v1.0.0</code>
-              roadmap includes a clean-room <strong>Visual Basic 6.0 (<code>.vbp</code>) Importer</strong> emitting
-              <code>Intel;1033</code> metadata and zero-elevation <strong>Reg-Free COM</strong> side-by-side manifests.
+              from packaging legacy 32-bit payload applications running via <code>SysWOW64</code>. Shipping in <code>v1.0.0 GA</code>
+              is our clean-room <strong>Visual Basic 6.0 (<code>.vbp</code>) Importer</strong> emitting
+              <code>Intel;1033</code> metadata and zero-elevation <strong>Reg-Free COM</strong> side-by-side <code>&lt;App&gt;.exe.manifest</code> files.
             </p>
           </div>
         </article>
@@ -300,13 +301,13 @@
 
         <article id="ai-agents-v1" class="card">
           <div>
-            <h3>7. How do AI coding agents use Installer Studio?</h3>
+            <h3>7. How do AI coding agents use Installer Studio v1.0.0 GA?</h3>
             <p>
-              <code>.rsip</code> projects and <code>.rsis</code> suites are diff-friendly plain-text INI manifests whose comments
-              survive GUI saves byte-for-byte. Coding agents read our compiler-emitted
-              <a href="/installer-studio/llms-full.txt">/installer-studio/llms-full.txt</a> and
-              <a href="/installer-studio/SKILL.md">SKILL.md</a> specs and lint manifests via
-              <code>instbuild.exe --validate --diagnostics=json</code>.
+              Run <code>instbuild.exe --init-ai</code> in any repo to scaffold <code>AGENTS.md</code>, coding-agent pointers, and
+              <code>.mcp.json</code>, or connect directly to <strong><code>instbuild.exe --mcp</code></strong> (a zero-sidecar local
+              JSON-RPC 2.0 <code>stdio</code> server exposing 10 tools &amp; 4 schema resources). Agents validate manifests against
+              <a href="/schemas/v1/rsip.ebnf"><code>rsip.ebnf</code></a> &amp; Draft 2020-12 JSON Schemas, emit OASIS SARIF 2.1.0
+              (<code>--format=sarif</code>), and auto-remediate issues with comment-preserving <code>--fix</code>!
             </p>
           </div>
         </article>
@@ -347,6 +348,7 @@
           <a href="/localization-studio">Localization Studio</a>
           <a href="/launcher-studio">Launcher Studio</a>
           <a href="/showcase-studio">Showcase Studio (v0.6.0)</a>
+          <a href="/publishing-studio">Publishing Studio (v1.0.1)</a>
           <a href="/installer-studio/editions">Installer Editions</a>
           <a href="/installer-studio/screenshots">Installer Screenshots</a>
           <a href="/installer-studio/roadmap">Installer Roadmap</a>

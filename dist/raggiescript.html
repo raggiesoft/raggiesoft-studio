@@ -61,7 +61,7 @@
     <meta name="twitter:image:alt" content="3D Collector’s Edition boxed software showcase of RaggieSoft Studio Suite — Ten Cohesive Windows 11 Developer, Compliance, and Creator Publishing Tools." />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://raggiesoftstudio.com/installer-studio#software","name":"RaggieSoft Installer Studio","alternateName":"Install Without Limits","url":"https://raggiesoftstudio.com/installer-studio","image":"https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-installer-studio.jpg","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 11 (x64, ARM64)","softwareVersion":"1.0.0","license":"https://opensource.org/licenses/MIT","author":{"@type":"Organization","name":"RaggieSoft","url":"https://raggiesoft.dev"},"offers":{"@type":"Offer","name":"Community Edition (Free — 100% Architect Parity) & Commercial Editions","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","@id":"https://raggiesoftstudio.com/accessibility-studio#software","name":"RaggieSoft Accessibility Studio","url":"https://raggiesoftstudio.com/accessibility-studio","image":"https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-accessibility-studio.jpg","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 11 (x64, ARM64)","softwareVersion":"1.0.1","license":"https://opensource.org/licenses/MIT","author":{"@type":"Organization","name":"RaggieSoft","url":"https://raggiesoft.dev"}},{"@type":"WebSite","@id":"https://raggiesoftstudio.com/#website","url":"https://raggiesoftstudio.com/","name":"RaggieSoft Studio"},{"@type":"WebPage","@id":"https://raggiesoftstudio.com/raggiescript#webpage","url":"https://raggiesoftstudio.com/raggiescript","name":"RaggieScript (.rssc) — Studio & Micro-App Language","description":"Explore RaggieScript (.rssc): our C-family bytecode scripting language with Zero-DLL sql.*, StoreScript, Story Crossroads, and Windows micro-apps.","isPartOf":{"@id":"https://raggiesoftstudio.com/#website"},"about":{"@id":"https://raggiesoftstudio.com/installer-studio#software"}}]}</script>
     <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261126a" />
-    <script type="module" crossorigin src="/assets/index-CopK8ADA.js"></script>
+    <script type="module" crossorigin src="/assets/index-CazUP8KU.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CAgAIcKz.css">
   </head>
   <body>
@@ -128,6 +128,7 @@
               <li><a class="nav-link" href="/localization-studio">Localization</a></li>
               <li><a class="nav-link" href="/launcher-studio">Launcher</a></li>
               <li><a class="nav-link" href="/showcase-studio">Showcase</a></li>
+              <li><a class="nav-link" href="/publishing-studio">Publishing</a></li>
               <li><a class="nav-link" href="/editions">Editions</a></li>
               <li><a class="nav-link" href="/raggiescript" aria-current="page">RaggieScript</a></li>
             </ul>
@@ -139,7 +140,7 @@
     <main id="main-content" class="container" tabindex="-1">
       
     <section class="hero" aria-labelledby="rssc-hero-title">
-      <span class="eyebrow">RaggieScript v1.3 (.rssc) • 31 Namespaces, defer, ?., Built-In Test Runner, StoreScript &amp; Two-Way .NET Host SDK</span>
+      <span class="eyebrow">RaggieScript v1.3 (.rssc) • 32 Namespaces, Zero-DLL sql.*, defer, ?., Built-In Test Runner, StoreScript &amp; Two-Way .NET Host SDK</span>
       <h1 id="rssc-hero-title">One Clean Curly-Brace Language Across All Eight Studio Tools &amp; Consumer Apps.</h1>
       <p class="lead">
         <strong><code>RaggieScript</code> v1.3 (<code>.rssc</code>)</strong> combines familiar C# / TypeScript curly-brace syntax
@@ -374,12 +375,12 @@ fn applyCreditsBoost(requestedCredits: int) : map {
         <code>defer</code> LIFO cleanup, <code>?.</code> optional chaining, and atomic <code>.rsw-rollback.jnl</code> undo journaling!
       </p>
       <div class="field-group" style="max-width: 28rem; margin-bottom: 1rem;">
-        <label for="rssc-ns-search">Filter namespaces or capabilities (e.g., <code>storescript</code>, <code>com</code>, <code>test</code>, <code>7z</code>, <code>crossroads</code>):</label>
-        <input id="rssc-ns-search" type="search" x-model="nsFilter" placeholder="Filter 31 namespaces &amp; CLI subcommands..." style="border-radius: 0.5rem; border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 0.5rem 0.75rem;" />
+        <label for="rssc-ns-search">Filter namespaces or capabilities (e.g., <code>sql</code>, <code>storescript</code>, <code>com</code>, <code>test</code>, <code>7z</code>, <code>crossroads</code>):</label>
+        <input id="rssc-ns-search" type="search" x-model="nsFilter" placeholder="Filter 32 namespaces &amp; CLI subcommands..." style="border-radius: 0.5rem; border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 0.5rem 0.75rem;" />
       </div>
       <div class="table-wrap">
         <table role="table" class="rs-mobile-cards">
-          <caption>RaggieScript v1.3 31-Namespace Standard Library &amp; CLI Subcommands</caption>
+          <caption>RaggieScript v1.3 32-Namespace Standard Library &amp; CLI Subcommands</caption>
           <thead role="rowgroup">
             <tr role="row">
               <th scope="col" role="columnheader">Namespace / CLI</th>
@@ -392,6 +393,11 @@ fn applyCreditsBoost(requestedCredits: int) : map {
               <th scope="row" role="rowheader"><code>raggiescript.exe</code></th>
               <td role="cell" data-label="Key Methods & Primitives"><code>check [--diagnostics=json]</code>, <strong><code>test [--json]</code></strong>, <code>compile</code> (<code>RSWBC2</code>), <code>disasm</code>, <code>fmt</code>, <code>lsp</code>, <code>transpile-es2022</code>, <code>run</code>, <code>pack-exe</code></td>
               <td role="cell" data-label="Architectural Advantage">Gradual static binder (<code>RSW701</code>&ndash;<code>RSW715</code>), built-in unit test runner, formatter, JSON-RPC 2.0 LSP, &amp; zero-<code>eval()</code> ES2022!</td>
+            </tr>
+            <tr x-show="!nsFilter || 'sql sqlite winsqlite3 odbc odbc32 postgres postgresql mariadb mysql sqlserver oracle db2 firebird query exec'.includes(nsFilter.toLowerCase())" role="row">
+              <th scope="row" role="rowheader"><code>sql.*</code> (Zero-DLL SQLite &amp; ODBC)</th>
+              <td role="cell" data-label="Key Methods & Primitives"><code>sql.drivers()</code> (Wizard-safe!), <code>sql.querySqlite</code>, <code>sql.execSqlite</code>, <code>sql.execSqliteFile</code>, <code>sql.execOdbc</code>, <code>sql.execOdbcFile</code></td>
+              <td role="cell" data-label="Architectural Advantage">Loads OS-resident <code>System32\winsqlite3.dll</code> &amp; <code>odbc32.dll</code> with zero bundled driver bloat, automatic <code>SQL_ROLLBACK</code>, &amp; <code>RSW701</code> wizard lock!</td>
             </tr>
             <tr x-show="!nsFilter || 'sys time math map array defer optional chaining scorm stopwatch clamp lerp arch arm64 x64 prism osbuild osversion'.includes(nsFilter.toLowerCase())" role="row">
               <th scope="row" role="rowheader"><code>sys.*</code>, <code>time.*</code>, <code>math.*</code>, <code>map.*</code>, <code>array.*</code></th>
@@ -514,6 +520,7 @@ fn applyCreditsBoost(requestedCredits: int) : map {
           <a href="/localization-studio">Localization Studio</a>
           <a href="/launcher-studio">Launcher Studio</a>
           <a href="/showcase-studio">Showcase Studio (v0.6.0)</a>
+          <a href="/publishing-studio">Publishing Studio (v1.0.1)</a>
           <a href="/installer-studio/editions">Installer Editions</a>
           <a href="/installer-studio/screenshots">Installer Screenshots</a>
           <a href="/installer-studio/roadmap">Installer Roadmap</a>
