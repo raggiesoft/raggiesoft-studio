@@ -113,7 +113,7 @@ const LIVE_VPAT_URL = '/installer-studio/vpat/raggiesoft-installer-studio-vpat-2
 
 // Mandatory Fictitious Persons & Entities Disclaimer rendered in the global footer of every route.
 const FICTITIOUS_DISCLAIMER =
-  'Fictitious Persons & Entities Disclaimer: All sample narrative characters, bands (including The Stardust Engine), biographies, universities (including Commonwealth Polytechnic Institute / CPI, Virginia Dominion University / VDU, The Forgers, and The Crucible), corporations (including OmniCorp, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (BRT and CVTA), in-universe legal filings, and events referenced in RaggieSoft sample content packs are works of fiction. In real life, RaggieSoft, RaggieSoft Media, Engine Room Records, Ocean View Archives, and RaggieSoft Story Crossroads are unincorporated creative imprints of Michael P. Ragsdale.';
+  'Fictitious Persons & Entities Disclaimer: All sample narrative characters, bands (including The Stardust Engine), biographies, universities (including Commonwealth Polytechnic Institute / CPI, Virginia Dominion University / VDU, The Forgers, and The Crucible), corporations (including OmniCorp, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (BRT and CVTA), in-universe legal filings, and events referenced in RaggieSoft sample content packs are works of fiction. In real life, RaggieSoft, RaggieSoft Studio, RaggieSoft Media, Engine Room Records, Ocean View Archives, and RaggieSoft Story Crossroads are unincorporated personal creative and software imprints of Michael P. Ragsdale (not registered corporations or LLCs).';
 
 // ============================================================================
 // SECTION 1: CURATED SCREENSHOT, MOCKUP & 3D RETAIL BOX GALLERIES (`<dialog>`)
@@ -569,8 +569,9 @@ function renderV1LaunchBanner(): string {
       <p style="margin: 0 0 0.75rem; font-size: 0.95rem;">
         <strong>Try the Community Edition today — it is NOT a time-limited or feature-limited trial:</strong>
         Every <code>v1.0.0 GA</code> download runs out of the box with <strong>100% of Architect Edition unlocked</strong>, zero
-        expiration timers, zero watermarks, and zero account sign-up. <em>RaggieSoft Media is actively working to bring paid
-        commercial and enterprise versions (<code>Essentials</code>, <code>Developer</code>, and <code>Architect</code>) to market!</em>
+        expiration timers, zero watermarks, and zero account sign-up. <em>Paid commercial and enterprise licensing options
+        (<code>Essentials</code>, <code>Developer</code>, and <code>Architect</code>) are currently being prepared by Michael P.
+        Ragsdale under his RaggieSoft Media personal imprint!</em>
       </p>
       <div class="btn-row" style="margin-top: 0.35rem;">
         <a class="btn btn-primary" href="/press">Press Release &amp; Guided Screenshot Tour &rarr;</a>
@@ -969,8 +970,8 @@ function renderSuiteEditionsBody(): string {
       </p>
       <p style="margin-top: 0.5rem; color: var(--text-muted);">
         <strong>Try the Community Edition today — NOT a time-limited or feature-limited trial:</strong> Every <code>v1.0.0 GA</code>
-        download runs with 100% Architect parity unlocked, zero watermarks, and zero expiration timers while <strong>RaggieSoft Media
-        works to bring paid commercial and enterprise versions to market</strong>.
+        download runs with 100% Architect parity unlocked, zero watermarks, and zero expiration timers while <strong>Michael P.
+        Ragsdale prepares paid commercial and enterprise licensing under his RaggieSoft Media personal imprint</strong>.
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/download">Suite Download Center (v1.0.0 GA &amp; Tools)</a>
@@ -2509,9 +2510,9 @@ function renderPressAndTourBody(): string {
             <p style="margin: 0.4rem 0 0; font-size: 0.96rem;">
               <strong>This is NOT a time-limited or feature-limited trial.</strong> Every <code>v1.0.0 GA</code> download runs as
               our full <strong>Community Edition</strong> (<strong>100% technical parity with Architect Edition</strong>, zero
-              expiration timers, zero watermarks, and zero account registration). <strong>RaggieSoft Media is actively working to
-              bring paid commercial and enterprise versions (<code>Essentials</code>, <code>Developer</code>, and
-              <code>Architect</code>) to market!</strong>
+              expiration timers, zero watermarks, and zero account registration). <strong>Paid commercial and enterprise licensing
+              options (<code>Essentials</code>, <code>Developer</code>, and <code>Architect</code>) are currently being prepared by
+              Michael P. Ragsdale under his RaggieSoft Media personal imprint!</strong>
             </p>
           </aside>
           <div class="btn-row">
@@ -2629,10 +2630,10 @@ function renderPressAndTourBody(): string {
         RaggieSoft Launches Installer Studio 1.0 for Windows 11 x64 and ARM64: Native C++20 Packaging Suite With Built-In AI Model Context Protocol (MCP), WCAG 2.2 AA Accessibility, and Free Community-to-Architect Parity
       </h2>
       <p>
-        <strong>NORFOLK, Va. &mdash; Dec. 2, 2026 &mdash;</strong> <strong>RaggieSoft Media</strong>, the independent software
-        engineering and digital publishing studio founded by developer Michael P. Ragsdale, today announced the General Availability
-        release of <strong>RaggieSoft Installer Studio 1.0 (<code>v1.0.0 GA</code>)</strong> alongside the unified eight-tool
-        <strong>RaggieSoft Studio Suite 1.0</strong> for Windows 11 (<code>x64</code> and native <code>ARM64</code>).
+        <strong>NORFOLK, Va. &mdash; Dec. 2, 2026 &mdash;</strong> Norfolk, Virginia software developer <strong>Michael P. Ragsdale</strong>,
+        publishing under his unincorporated personal software engineering and digital media imprint <strong>RaggieSoft Media</strong>,
+        today announced the General Availability release of <strong>RaggieSoft Installer Studio 1.0 (<code>v1.0.0 GA</code>)</strong>
+        alongside the unified eight-tool <strong>RaggieSoft Studio Suite 1.0</strong> for Windows 11 (<code>x64</code> and native <code>ARM64</code>).
       </p>
       <p>
         Twenty-eight years in the making—tracing back to Ragsdale&rsquo;s earliest Windows deployments with Visual Basic 6.0 in
@@ -2645,7 +2646,7 @@ function renderPressAndTourBody(): string {
       <blockquote style="margin: 1.15rem 0; padding: 0.85rem 1.15rem; border-left: 4px solid var(--primary); background: var(--surface);">
         &ldquo;Developers shouldn&rsquo;t have to choose between opaque binary project files, multi-gigabyte legacy IDEs, steep XML
         boilerplate, or installers that break Windows 11 Dark Mode and screen readers,&rdquo; said <strong>Michael P. Ragsdale</strong>,
-        founder of RaggieSoft Media. &ldquo;With Installer Studio 1.0, your project manifest is clean, comment-preserving plain text
+        creator of RaggieSoft. &ldquo;With Installer Studio 1.0, your project manifest is clean, comment-preserving plain text
         that both humans and AI coding assistants can read, validate, and compile deterministically on the first try—and independent
         creators, students, educators, and open-source maintainers get 100 percent of our flagship Architect Edition completely free,
         with zero watermarks.&rdquo;
@@ -2666,16 +2667,17 @@ function renderPressAndTourBody(): string {
         Showcase Studio 0.6, Publishing Studio 1.0.1, Accessibility Studio 1.0.1, Training Studio 0.7.1, MSI Prism 1.0, and
         Self-Extractor 1.0) are available for immediate download today at <a href="/download">https://raggiesoftstudio.com/download</a>.
         <strong>The Community Edition is NOT a time-limited or feature-limited trial</strong>—it unlocks 100% of Architect Edition
-        permanently with zero watermarks or forced registration. <strong>RaggieSoft Media is currently working to bring paid
-        commercial and enterprise editions (<code>Essentials</code>, <code>Developer</code>, and <code>Architect</code>) to market</strong>
-        for commercial organizations and enterprise release teams. Core toolchain source code is available under the MIT License at
+        permanently with zero watermarks or forced registration. <strong>Paid commercial and enterprise licensing options
+        (<code>Essentials</code>, <code>Developer</code>, and <code>Architect</code>) are currently being prepared by Michael P.
+        Ragsdale under his RaggieSoft Media personal imprint</strong> for commercial organizations and enterprise release teams.
+        Core toolchain source code is available under the MIT License at
         <a href="https://raggiesoft.dev">https://raggiesoft.dev</a> and <a href="${GITHUB_INSTALLER_URL}">https://github.com/raggiesoft/installer-studio</a>.
       </p>
 
       <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border);">
         <p style="margin: 0;">
           <strong>Media &amp; Engineering Contact:</strong><br />
-          Michael P. Ragsdale &bull; Founder, RaggieSoft Media &bull; Norfolk, Virginia<br />
+          Michael P. Ragsdale &bull; Creator, RaggieSoft &amp; RaggieSoft Media (Unincorporated Personal Imprint) &bull; Norfolk, Virginia<br />
           Email: <a href="mailto:hello@michaelpragsdale.com">hello@michaelpragsdale.com</a> &bull;
           Web: <a href="https://raggiesoftstudio.com">raggiesoftstudio.com</a> &bull;
           Open Source: <a href="https://raggiesoft.dev">raggiesoft.dev</a>
@@ -2987,9 +2989,9 @@ function renderEditionsBody(): string {
       <p style="margin-top: 0.5rem; color: var(--text-muted);">
         <strong>Try the Community Edition today — it is NOT a time-limited or feature-limited trial:</strong> Installing
         <code>v1.0.0 GA</code> activates our permanent <strong>Community Edition</strong> out of the box with <strong>100% of
-        Architect Edition unlocked</strong>, zero watermarks, and zero expiration timers. <em>RaggieSoft Media is actively working
-        to bring paid commercial and enterprise versions (<code>Essentials</code>, <code>Developer</code>, and
-        <code>Architect</code>) to market!</em>
+        Architect Edition unlocked</strong>, zero watermarks, and zero expiration timers. <em>Paid commercial and enterprise
+        licensing options (<code>Essentials</code>, <code>Developer</code>, and <code>Architect</code>) are currently being
+        prepared by Michael P. Ragsdale under his RaggieSoft Media personal imprint!</em>
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" href="${DOWNLOAD_WEB_SETUP_URL}">Download Community Edition v1.0.0 GA (Auto-Detects CPU)</a>
@@ -4429,8 +4431,8 @@ function renderDownloadCenterBody(): string {
         swipe, 15 runtime presets incl. <code>VcRedist2026</code>, <code>--emit-winget</code>, <code>DialogSampler.exe</code>,
         <code>RsPatch.exe</code>, DRY <code>RsUpdate.exe</code>, &amp; offline ECDSA <code>.rswlic</code> licensing).
         <strong>Try the Community Edition today — it is NOT a time-limited or feature-limited trial</strong> (100% Architect parity
-        unlocked with zero watermarks while RaggieSoft Media works to bring paid commercial and enterprise versions to market). Need
-        any earlier build from <code>v0.5.0</code> onward? Visit <a href="/download/previous-versions"><strong><code>/download/previous-versions</code></strong></a>.
+        unlocked with zero watermarks while Michael P. Ragsdale prepares paid commercial and enterprise licensing under his
+        RaggieSoft Media personal imprint). Need any earlier build from <code>v0.5.0</code> onward? Visit <a href="/download/previous-versions"><strong><code>/download/previous-versions</code></strong></a>.
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" href="${SUITE_WEB_SETUP_URL}">RaggieSoft Studio Suite v1.0.0 (8-Tool Workload Setup)</a>

@@ -252,9 +252,9 @@ function buildSeoHead({ seoTitle, seoDescription, canonicalUrl, routePath = '/',
         softwareVersion: '1.0.0',
         license: 'https://opensource.org/licenses/MIT',
         author: {
-          '@type': 'Organization',
-          name: 'RaggieSoft',
-          url: 'https://raggiesoft.dev'
+          '@type': 'Person',
+          name: 'Michael P. Ragsdale',
+          url: 'https://michaelpragsdale.com'
         },
         offers: {
           '@type': 'Offer',
@@ -274,9 +274,9 @@ function buildSeoHead({ seoTitle, seoDescription, canonicalUrl, routePath = '/',
         softwareVersion: '1.0.1',
         license: 'https://opensource.org/licenses/MIT',
         author: {
-          '@type': 'Organization',
-          name: 'RaggieSoft',
-          url: 'https://raggiesoft.dev'
+          '@type': 'Person',
+          name: 'Michael P. Ragsdale',
+          url: 'https://michaelpragsdale.com'
         }
       },
       {
@@ -536,7 +536,7 @@ async function main() {
 
   const studioAgentsJson = {
     schemaVersion: '1.0',
-    publisher: 'RaggieSoft',
+    publisher: 'Michael P. Ragsdale (RaggieSoft)',
     domain: 'raggiesoftstudio.com',
     llmsTxt: 'https://raggiesoftstudio.com/llms.txt',
     llmsFullTxt: 'https://raggiesoftstudio.com/installer-studio/llms-full.txt',
