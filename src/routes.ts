@@ -816,10 +816,10 @@ function renderSuiteHomeBody(): string {
 
     <section class="calc-panel" aria-labelledby="shared-dna-heading">
       <span class="eyebrow">Shared RaggieSoft Studio Engineering Standards</span>
-      <h2 id="shared-dna-heading" style="margin-top: 0.25rem;">Six Non-Negotiable Commitments Across All Eight Studio Tools</h2>
+      <h2 id="shared-dna-heading" style="margin-top: 0.25rem;">Seven Non-Negotiable Commitments Across All Studio Tools</h2>
       <div class="table-wrap" style="margin-bottom: 0;">
         <table>
-          <caption>Shared Architectural Standards Across the 8-Product RaggieSoft Studio Suite</caption>
+          <caption>Shared Architectural Standards Across the RaggieSoft Studio Suite</caption>
           <thead>
             <tr>
               <th scope="col">Engineering Pillar</th>
@@ -828,6 +828,11 @@ function renderSuiteHomeBody(): string {
             </tr>
           </thead>
           <tbody>
+            <tr>
+              <th scope="row">Switchable Studio UI Shell</th>
+              <td>Live-switchable <strong>Workstation Classic</strong>, <strong>Fluent Compact (<code>Ctrl+P</code>)</strong>, and <strong>Tabbed Ribbon (<code>42px</code>/<code>76px</code>)</strong> + <code>F11</code> Focus Mode via <code>RaggieSoftStudioShell.hpp</code> (<a href="https://raggiesoft.dev/ui-shell">Live Showcase on raggiesoft.dev/ui-shell &rarr;</a>)</td>
+              <td>Every developer chooses classic menus + icon toolbars, a ultra-slim command bar, or categorized ribbons—synchronized instantly across open Studio tools via <code>ui-preferences.json</code>.</td>
+            </tr>
             <tr>
               <th scope="row">Plain-Text Diffable Projects</th>
               <td>Comment-preserving <code>.rsip</code> (Installer), <code>.a11yproj</code> (Accessibility), <code>.rstp</code> (Training), <code>.rshp</code> (Help), <code>.rsdp</code> (Document), <code>.rsloc</code> (Localization), <code>.rslp</code> (Launcher), and <code>.rssp</code> (Showcase)</td>
@@ -5559,6 +5564,7 @@ export function renderStudioPage(routePath: string, customMainInnerHtml?: string
           <a href="/training-studio/llms-full.txt">Training /llms-full.txt</a>
           <a href="${GITHUB_INSTALLER_URL}">Installer GitHub</a>
           <a href="${GITHUB_A11Y_URL}">Accessibility GitHub</a>
+          <a href="https://raggiesoft.dev/ui-shell">Switchable UI Shell Showcase</a>
           <a href="https://raggiesoft.dev">Engineered by RaggieSoft (raggiesoft.dev)</a>
           <a href="https://raggiesoft.com/about/privacy">Privacy Policy</a>
           <a href="https://raggiesoft.com/about/terms">Terms of Service</a>
