@@ -1,0 +1,37 @@
+(* ================================================================================
+   FILE: desktop-apps/studio-shared/grammars/rstp.ebnf
+   STANDARD: ISO/IEC 14977 Extended Backus-Naur Form (EBNF)
+   PROJECT: RaggieSoft Training Studio ("Bandwidth-Resilient SCORM & cmi5")
+   WEBSITE: https://raggiesoftstudio.com/schemas/v1/rstp.ebnf
+   LICENSE: MIT License (Copyright (c) 2026 Michael P. Ragsdale / RaggieSoft)
+
+   PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS & AI AGENTS:
+     Formal grammar for comment-preserving '.rstp' Training Studio courseware
+     manifests compiled by 'rstbuild.exe' into < 50 KB runtime SCORM 1.2,
+     SCORM 2004 4th Edition, xAPI, and cmi5 packages with WCAG 2.2 AA verified
+     WebVTT captions (<= 22 CPS, <= 2 lines) and RST019 raw .mp4 bloat gates.
+   ================================================================================ *)
+
+rstp_project           = { include_directive | rstp_section } ;
+
+rstp_section           = "[Course]", {
+                           ( "SchemaVersion", "=", ( "1.0" | "0.7" ) )
+                         | ( "CourseId" | "Title" | "Version" | "Organization" | "Language"
+                           | "Description" | "RaggieScriptFile" ), "=", text
+                         | ( "Standard", "=", ( "scorm12" | "scorm2004_4th" | "xapi" | "cmi5" ) )
+                         | ( "MasteryScore" | "WalFlushSeconds" ), "=", integer
+                         | ( "LockForwardScrubber" | "AutoPlayMedia" ), "=", boolean }
+                       | "[Module.", id, "]", {
+                           ( "Title" | "Description" ), "=", text
+                         | ( "Order", "=", integer ) }
+                       | "[Slide.", id, "]", {
+                           ( "Module" | "Title" | "MarkdownSource" | "AudioOpus"
+                           | "HlsManifest" | "CaptionsVtt" | "AltText" ), "=", text
+                         | ( "DurationSeconds", "=", integer ) }
+                       | "[Quiz.", id, "]", {
+                           ( "Module" | "Prompt" | "Choices" | "CorrectAnswer" | "Explanation" ), "=", text } ;
+
+boolean                = "true" | "false" ;
+integer                = 1 * ( "0".."9" ) ;
+id                     = ( "A".."Z" | "a".."z" | "0".."9" | "_" ), { "A".."Z" | "a".."z" | "0".."9" | "_" | "-" } ;
+text                   = ? single-line UTF-8 value per rsw-manifest-core.ebnf ? ;

@@ -1,27 +1,27 @@
-# RaggieSoft Installer Studio — Complete `.rsip`, `.rsis` & `.rsii` Reference (v0.9.3)
+# RaggieSoft Installer Studio — Complete `.rsip`, `.rsis` & `.rsii` Reference (v1.0.0)
 
-Generated deterministically by `RaggieSoft Installer Studio (instbuild.exe 0.9.3) --emit-ai-spec`.
+Generated deterministically by `RaggieSoft Installer Studio (instbuild.exe 1.0.0) --emit-ai-spec`.
 
 ## 1. Architectural Rules & AI Pre-Flight Checklist
 1. **Native MSI, MSM, MST, MSP & LZMS SetupWizard.exe Output**: Calls `msiquery.h` (`msi.lib`), `fci.h`/`fdi.h`, and `COMPRESS_ALGORITHM_LZMS` (`Cabinet.lib`) directly from static `/MT` C++20.
-2. **100% White-Label Attribution (`Community == Architect`)**: Visible dialogs and `Setup.exe` `VERSIONINFO` use `[Package] Manufacturer` and `Name` exclusively; `RaggieSoft Installer Studio (instbuild.exe 0.9.3)` is recorded solely in MSI `SummaryInformation` `PID_APPNAME`.
+2. **100% White-Label Attribution (`Community == Architect`)**: Visible dialogs and `Setup.exe` `VERSIONINFO` use `[Package] Manufacturer` and `Name` exclusively; `RaggieSoft Installer Studio (instbuild.exe 1.0.0)` is recorded solely in MSI `SummaryInformation` `PID_APPNAME`.
 3. **3-Part MSI Version Rule**: `[Package] Version` MUST use 3-part `Major.Minor.Build` format (`0..255.0..255.0..65535`, e.g., `1.2.0` — never a 4-part `1.2.0.0` string).
 4. **Uppercase Braced `UpgradeCode` GUID**: `[Package] UpgradeCode` MUST be a permanent `{XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX}` GUID kept identical across all releases of the same product.
 5. **Mandatory `&` Keyboard Mnemonics**: Custom interactive labels (`[UI] InstallButtonText = &Install`, `FinishLaunchCheckbox = &Launch app`) MUST include `&` for WCAG 2.2 AA keyboard access.
 6. **Microsoft Component Rules (`RSW031` & `RSW032`)**: Every `[Payload.*]` assigned to an explicit `[Component.<Id>]` must share one destination directory (`RSW031`), and components targeting per-user folders (`AppDataFolder`, `LocalAppDataFolder`, `StartMenu`, `Desktop`) must use `KeyPathKind = registry` (`HKCU`, `RSW032`).
-7. **Pre-MSI `[Prerequisite.<Id>]` Execution**: Runtimes (`DotNet11Desktop`, `DotNet11AspNet`, `DotNet11Runtime`, `DotNet10Desktop`, `DotNet10AspNet`, `DotNet10Runtime`, `DotNet9Desktop`, `DotNet8Desktop`, `EdgeWebView2`, `VcRedist2022`, or `Custom`) execute BEFORE `msiexec` under a single UAC prompt (`download`, `embedded` LZMS, or `side-by-side` `Redist\`) and latch `RebootExitCodes` (`3010, 1641, 23`).
+7. **Pre-MSI `[Prerequisite.<Id>]` & Zero-DLL `[SqlScript.<Id>]` / `sql.*` Execution**: Runtimes (`DotNet11Desktop`, `DotNet11AspNet`, `DotNet11Runtime`, `DotNet10Desktop`, `DotNet10AspNet`, `DotNet10Runtime`, `DotNet9Desktop`, `DotNet9AspNet`, `DotNet9Runtime`, `DotNet8Desktop`, `DotNet8AspNet`, `DotNet8Runtime`, `EdgeWebView2`, `VcRedist2026`, `VcRedist2022`, or `Custom`) execute BEFORE `msiexec` under a single UAC prompt (`download`, `embedded` LZMS, or `side-by-side` `Redist\`) and latch `RebootExitCodes` (`3010, 1641, 23`). Database schema migrations (`[SqlScript.<Id>]` and RaggieScript `sql.*`) dynamically load OS-resident `System32\winsqlite3.dll` and `System32\odbc32.dll` (`PostgreSQL`, `MariaDB`, `SQL Server`, `Firebird`, `DB2`) with automatic `SQL_ROLLBACK` and zero bundled 3rd-party DLLs.
 8. **64-Bit Silicon & `PID_TEMPLATE` Rules (`x64;1033` vs `Arm64;1033` — Zero `IA-64` / `x86` Host Builds)**: Host toolchain & outer Universal `Setup.exe` stubs are strictly 64-bit (`IMAGE_FILE_MACHINE_AMD64` `0x8664` outer stub using `IsWow64Process2` to pierce Windows 11 Prism and dispatch native `ARM64` `0xAA64` vs `x64` `0x8664`). MSI `SummaryInformation` `PID_TEMPLATE` MUST strictly use `x64;1033` (AMD64/Intel 64-bit) or `Arm64;1033` (64-bit ARM)—NEVER `Intel64;1033` (deceased IA-64 Itanium!).
 9. **Multi-Engine Packaging (`v0.9` `PackageKind = msi|msm|sfx|addon|suite`, `Engine = msi|raggiescript`, `RsPatch.exe` & `RsUpdate.exe`)**: Build enterprise `.msi` databases (including `[Upgrade]` Major/Minor/Small servicing, `[Media]` multi-volume `CAB1.cab..CABN.cab` spanning, `Compression = none` loose source media, `msiexec /a` administrative installs, and `.rswpak` `Delivery = ondemand` feature packs), lightweight self-extracting archives (`PackageKind = sfx` with selectable UAC `RequestedExecutionLevel`), **Host-Aware Add-On / Content Pack Installers (`PackageKind = addon` + `[HostApp]`)** unlocked in ALL 4 Editions for books/albums/plugins, zero-MSI **RaggieScript EXE** (`Engine = raggiescript`) direct transactional setups with retired-file pruning & `RsPatch.exe` `msdelta.dll` `.rswpatch` deltas, `RsUpdate.exe` DRY `apps-manifest.json` client updates, or **Unified Suite & Web Workload Setups (`PackageKind = suite`, `Delivery = embedded|side-by-side|web`, `SuiteRollbackPolicy = rollback_new`, `RollbackBoundary`, & dynamic `ARPSYSTEMCOMPONENT` adoption)**.
-10. **Lossless AST Comments**: `;` and `#` comments plus `@include` directives survive `InstallerStudio.exe` GUI edits byte-for-byte.
+10. **Lossless AST Comments & Clean-Room Importer Guard (`RSG001`)**: `;` and `#` comments plus `@include` directives survive `InstallerStudio.exe` GUI edits and `instbuild.exe --fix` byte-for-byte. Clean-Room importers accept ONLY documented OS/ISO standards (`.msi`, `.msm`, `.slnx`, `.csproj`, `.vcxproj`, `.vbp`) and permissive open-source scripts (`.iss`, `.nsi`, `.wxs`), fatally blocking all proprietary 3rd-party commercial formats via `RSG001` (`Exit Code 2`).
 
-## 2. Complete `.rsip` Project Schema (`v0.9`)
+## 2. Complete `.rsip` Project Schema (`v1.0`)
 
 ### `[Package]` (*Required*)
 Core product identity, PackageKind (msi/msm/sfx/addon/suite), Engine (msi/raggiescript-msi/raggiescript), Script (.rssc), UAC execution level, SuiteRollbackPolicy, target CPU architecture (x64/arm64), and universal output settings.
 
 | Key | Type | Required | Default | Allowed / Notes |
 | :--- | :--- | :---: | :--- | :--- |
-| `SchemaVersion` | `string` | No | `0.9` | Manifest grammar version (`0.9`). |
+| `SchemaVersion` | `string` | No | `1.0` | Manifest grammar version (`1.0`). |
 | `Name` | `string` | **Yes** | — | Consumer-facing ProductName written to MSI Property table and VERSIONINFO. |
 | `Version` | `msi_version (Major.Minor.Build)` | **Yes** | — | Three-part Windows Installer version (`Major.Minor.Build`, max `255.255.65535`). |
 | `Manufacturer` | `string` | **Yes** | — | Publisher name written to MSI `Manufacturer` property and VERSIONINFO `CompanyName`. |
@@ -48,6 +48,15 @@ Core product identity, PackageKind (msi/msm/sfx/addon/suite), Engine (msi/raggie
 | `Tagline` | `string` | No | — | Short subtitle displayed beneath the product title in `SetupWizard.exe` and `InstallerStudio.exe`. |
 | `WebsiteLabel` | `string` | No | — | Optional domain badge shown in the setup wizard footer (left blank if omitted — 100% white-label!). |
 
+### `[BuildHook]` (*Optional*)
+Optional Opt-In pre-packaging build command ([BuildHook] Enabled = false) emitted by Clean-Room Visual Studio/CMake importers; never executes arbitrary shell commands during --validate unless explicitly opted in.
+
+| Key | Type | Required | Default | Allowed / Notes |
+| :--- | :--- | :---: | :--- | :--- |
+| `Enabled` | `bool (true|false)` | No | `false` | Must be explicitly set to `true` before `instbuild.exe --run-build-hook` executes `Command` (`false` by default so AI agents and `--validate` stay 100% side-effect-free). |
+| `Command` | `string` | No | — | Pre-packaging compiler command (`dotnet publish`, `msbuild`, `cmake --build`) run when `Enabled = true` and `--run-build-hook` is passed. |
+| `WorkingDir` | `path (supports $(ARCH))` | No | — | Optional working directory for `Command` (defaults to `.rsip` directory). |
+
 ### `[RaggieScript]` (*Optional*)
 Optional RaggieScript (.rssc) configuration ([RaggieScript] Source = setup.rssc) for RaggieScript MSI (Engine = raggiescript-msi) wizard orchestration and inside-the-MSI Custom Actions.
 
@@ -69,6 +78,19 @@ Declares a native inside-the-MSI RaggieScript Custom Action ([CustomAction.<id>]
 | `Before` | `string` | No | — | Schedules this Custom Action immediately before a standard MSI action (overrides `After` when set). |
 | `Sequence` | `integer` | No | `0` | Optional explicit `InstallExecuteSequence` number (`> 0` overrides `After`/`Before`). |
 | `Condition` | `string` | No | `NOT REMOVE~="ALL"` | Windows Installer conditional expression gating when this Custom Action runs (use `""` or `1` to run on both install and uninstall). |
+
+### `[SqlScript.<id>]` (*Optional*)
+Zero-DLL SQLite (System32\winsqlite3.dll) or ODBC (System32\odbc32.dll: PostgreSQL, MariaDB, MySQL, SQL Server, Firebird, InterBase, DB2) schema migration script ([SqlScript.<id>]) with automatic transaction rollback on failure.
+
+| Key | Type | Required | Default | Allowed / Notes |
+| :--- | :--- | :---: | :--- | :--- |
+| `Engine` | `enum` | No | `sqlite` | Allowed: `sqlite|odbc`. `sqlite` executes via OS-resident `System32\winsqlite3.dll`; `odbc` executes via OS-resident `System32\odbc32.dll` against PostgreSQL, MariaDB/MySQL, SQL Server, Firebird, InterBase, or DB2. |
+| `Target` | `string` | **Yes** | — | For `Engine = sqlite`, target database file path (supports `[INSTALLDIR]` / `[CommonAppDataFolder]`); for `Engine = odbc`, standard ODBC connection string (`Driver={PostgreSQL Unicode(x64)};...`). |
+| `Source` | `path (supports $(ARCH))` | No | — | Optional `.sql` migration file on disk whose contents are executed at install/uninstall time. |
+| `InlineSql` | `string` | No | — | Optional inline SQL statements executed directly when `Source` is omitted. |
+| `Phase` | `enum` | No | `install` | Allowed: `install|uninstall|both`. Lifecycle phase when this SQL migration runs (`install`, `uninstall`, or `both`). |
+| `Transactional` | `bool (true|false)` | No | `true` | Wraps multi-statement execution inside an atomic SQL transaction (`SQL_ROLLBACK` on error). |
+| `Feature` | `string` | No | `Main` | Optional Feature ID gating execution of this SQL migration. |
 
 ### `[HostApp]` (*Optional*)
 Host application discovery & automatic content placement rules ([HostApp]) for PackageKind = addon (locates an installed Host App such as Book Reader or Listening Room via UpgradeCode/Registry/Executable and places books, albums, plugins, or DLC into the right directory with zero full-installer ceremony).
@@ -217,7 +239,7 @@ Runtime prerequisite ([Prerequisite.<id>]: .NET 11, .NET 10 LTS, WebView2, VC++ 
 
 | Key | Type | Required | Default | Allowed / Notes |
 | :--- | :--- | :---: | :--- | :--- |
-| `Preset` | `enum` | No | `Custom` | Allowed: `Custom|DotNet11Desktop|DotNet11AspNet|DotNet11Runtime|DotNet10Desktop|DotNet10AspNet|DotNet10Runtime|DotNet9Desktop|DotNet8Desktop|EdgeWebView2|VcRedist2022`. One-click curated preset (`DotNet10Desktop`, `DotNet10AspNet`, `DotNet9Desktop`, `DotNet8Desktop`, `EdgeWebView2`, `VcRedist2022`) or `Custom`. |
+| `Preset` | `enum` | No | `Custom` | Allowed: `Custom|DotNet11Desktop|DotNet11AspNet|DotNet11Runtime|DotNet10Desktop|DotNet10AspNet|DotNet10Runtime|DotNet9Desktop|DotNet9AspNet|DotNet9Runtime|DotNet8Desktop|DotNet8AspNet|DotNet8Runtime|EdgeWebView2|VcRedist2026|VcRedist2022`. One-click curated preset (`DotNet10Desktop`, `DotNet10AspNet`, `DotNet9Desktop`, `DotNet8Desktop`, `EdgeWebView2`, `VcRedist2022`) or `Custom`. |
 | `Name` | `string` | No | — | Consumer-friendly runtime display name (auto-filled when `Preset` != `Custom`). |
 | `Distribution` | `enum` | No | `download` | Allowed: `download|embedded|side-by-side`. `download` streams over WinHTTP HTTPS on demand; `embedded` packs `SourceFile` inside `Setup.exe` for offline installs; `side-by-side` reads `Redist\<FileName>` next to `Setup.exe` (with URL fallback). |
 | `SourceFile` | `path (supports $(ARCH))` | No | — | Local runtime `.exe` or `.msi` on the build machine (required for `Distribution = embedded`, optional for `side-by-side`, supports `$(ARCH)`). |

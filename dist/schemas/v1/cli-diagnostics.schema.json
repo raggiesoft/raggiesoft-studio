@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raggiesoftstudio.com/schemas/v1/cli-diagnostics.schema.json",
+  "title": "RaggieSoft Studio CLI Diagnostics Schema (v1.0)",
+  "description": "Validates structured JSON diagnostic output (--format=json and --diagnostics=json) across all RaggieSoft Studio compilers (instbuild.exe, rshbuild.exe, rssbuild.exe, rspub.exe, rstbuild.exe, a11y-studio-cli.exe).",
+  "type": "object",
+  "required": ["ok", "diagnostics"],
+  "properties": {
+    "ok": {
+      "type": "boolean",
+      "description": "True when zero error-level diagnostics were emitted."
+    },
+    "tool": {
+      "type": "string",
+      "description": "Compiler CLI binary name (e.g., instbuild.exe)."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "file": {
+      "type": "string"
+    },
+    "architecture": {
+      "type": "string",
+      "enum": ["x64", "arm64", "universal", ""]
+    },
+    "edition": {
+      "type": "string",
+      "enum": ["community", "essentials", "developer", "architect", "free-mit", ""]
+    },
+    "errorCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "warningCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "severity", "message"],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}[0-9]{3,4}$",
+            "description": "Stable diagnostic identifier (e.g., RSG001, RSW011, RSW701, RSH015, RSS030, RSP040)."
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["error", "warning", "info"]
+          },
+          "file": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "column": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "section": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "suggestion": {
+            "type": "string"
+          },
+          "fixable": {
+            "type": "boolean"
+          },
+          "docsUrl": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    }
+  }
+}

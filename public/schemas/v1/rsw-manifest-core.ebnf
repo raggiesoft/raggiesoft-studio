@@ -1,0 +1,87 @@
+(* ================================================================================
+   FILE: desktop-apps/studio-shared/grammars/rsw-manifest-core.ebnf
+   STANDARD: ISO/IEC 14977 Extended Backus-Naur Form (EBNF)
+   PROJECT: RaggieSoft Studio Suite v1.0 ("Author & Package Without Limits")
+   WEBSITE: https://raggiesoftstudio.com/schemas/v1/rsw-manifest-core.ebnf
+   LICENSE: MIT License (Copyright (c) 2026 Michael P. Ragsdale / RaggieSoft)
+
+   PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS & AI AGENTS:
+     What is this file?
+       Every RaggieSoft Studio project file (.rsip, .rsis, .rsii, .rshp, .rssp,
+       .rspub, .rstp, .rsdp, .rsloc, .rslp, .rsap) uses the same human-readable,
+       100% comment-preserving plain-text manifest syntax ("RSW Manifest Core").
+
+     Why publish a formal ISO 14977 EBNF grammar alongside prose docs?
+       Prose documentation describes concepts, whereas a formal EBNF grammar
+       eliminates syntax guesswork for AI coding assistants (Antigravity, Gemini CLI,
+       Claude Code, Cursor, GitHub Copilot):
+         1. Comments start with ';' or '#' and run to the end of the line.
+         2. '@include "relative/path.rsii"' splices shared headers before validation.
+         3. Singleton sections look like '[Package]' or '[UI]'.
+         4. Named collection sections look like '[Feature.Main]' or '[Payload.Core]'.
+         5. Properties look like 'Key = Value' (unquoted or double-quoted) with
+            compile-time '$(VAR)' tokens and runtime '[MSI_PROPERTY]' tokens.
+   ================================================================================ *)
+
+manifest_document      = [ utf8_bom ], { line } ;
+
+utf8_bom               = "\xEF\xBB\xBF" ;
+
+line                   = { hws }, [ statement ], [ inline_comment ], line_ending ;
+
+statement              = include_directive
+                       | section_header
+                       | key_value_pair ;
+
+(* 1. Comments — 100% preserved across GUI saves and '--fix' AST writes *)
+inline_comment         = ( ";" | "#" ), { non_eol_char } ;
+
+(* 2. Shared Header Inclusion — resolved relative to the current manifest's folder *)
+include_directive      = "@include", 1 * hws, '"', relative_path, '"' ;
+
+(* 3. Section Headers — Singleton '[Package]' or Named '[Feature.Main]' *)
+section_header         = "[", { hws }, section_prefix, [ ".", section_item_id ], { hws }, "]" ;
+
+section_prefix         = identifier ;
+section_item_id        = identifier_or_slug ;
+
+(* 4. Key = Value Assignments *)
+key_value_pair         = property_key, { hws }, "=", { hws }, property_value ;
+
+property_key           = identifier ;
+property_value         = quoted_string | unquoted_value ;
+
+quoted_string          = '"', { escaped_char | safe_quoted_char }, '"' ;
+escaped_char           = "\\", ( '"' | "\\" | "n" | "r" | "t" ) ;
+
+unquoted_value         = { value_atom } ;
+value_atom             = compile_var_token
+                       | msi_formatted_token
+                       | guid_literal
+                       | plain_value_char ;
+
+(* Compile-time variable: '$(ARCH)', '$(VERSION)', '$(CONFIGURATION)' *)
+compile_var_token      = "$(", identifier, ")" ;
+
+(* Runtime Windows Installer Formatted token: '[INSTALLDIR]', '[~]', '[ProductName]' *)
+msi_formatted_token    = "[", ( "~" | identifier ), "]" ;
+
+(* Uppercase RFC 4122 / MSI GUID with braces: '{XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX}' *)
+guid_literal           = "{", 8 * hex_upper, "-", 4 * hex_upper, "-",
+                              4 * hex_upper, "-", 4 * hex_upper, "-",
+                              12 * hex_upper, "}" ;
+
+(* 5. Lexical Primitives *)
+identifier             = ( alpha | "_" ), { alpha | digit | "_" } ;
+identifier_or_slug     = ( alpha | digit | "_" ), { alpha | digit | "_" | "-" } ;
+relative_path          = 1 * ( safe_path_char ) ;
+
+alpha                  = "A".."Z" | "a".."z" ;
+digit                  = "0".."9" ;
+hex_upper              = "0".."9" | "A".."F" ;
+hws                    = " " | "\t" ;
+line_ending            = [ "\r" ], "\n" ;
+non_eol_char           = ? any UTF-8 codepoint except CR or LF ? ;
+safe_quoted_char       = ? any UTF-8 codepoint except '"', '\\', CR, or LF ? ;
+safe_path_char         = ? any valid relative file path character except '"' ? ;
+plain_value_char       = ? any UTF-8 codepoint except CR, LF, ';', or '#' ? ;

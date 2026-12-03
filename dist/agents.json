@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0",
+  "publisher": "RaggieSoft",
+  "domain": "raggiesoftstudio.com",
+  "llmsTxt": "https://raggiesoftstudio.com/llms.txt",
+  "llmsFullTxt": "https://raggiesoftstudio.com/installer-studio/llms-full.txt",
+  "cleanRoomPolicy": {
+    "diagnosticCode": "RSG001",
+    "exitCode": 2,
+    "summary": "All RaggieSoft Studio CLIs, IDEs, and MCP servers strictly reject proprietary 3rd-party commercial project/script formats before file I/O (Exit Code 2) and import only documented OS/ISO standards and permissive open-source formats."
+  },
+  "tools": [
+    {
+      "slug": "installer-studio",
+      "name": "RaggieSoft Installer Studio",
+      "version": "1.0.0",
+      "cliBinary": "instbuild.exe",
+      "mcpCommand": "instbuild.exe --mcp",
+      "llmsFullTxt": "https://raggiesoftstudio.com/installer-studio/llms-full.txt",
+      "skillMd": "https://raggiesoftstudio.com/installer-studio/SKILL.md",
+      "ebnfGrammar": "https://raggiesoftstudio.com/schemas/v1/rsip.ebnf",
+      "jsonSchema": "https://raggiesoftstudio.com/schemas/v1/rsip-ast.schema.json"
+    },
+    {
+      "slug": "help-studio",
+      "name": "RaggieSoft Help Studio",
+      "version": "0.8.0",
+      "cliBinary": "rshbuild.exe",
+      "mcpCommand": "rshbuild.exe --mcp",
+      "llmsFullTxt": "https://raggiesoftstudio.com/help-studio/llms-full.txt",
+      "skillMd": "https://raggiesoftstudio.com/help-studio/SKILL.md",
+      "ebnfGrammar": "https://raggiesoftstudio.com/schemas/v1/rshp.ebnf",
+      "jsonSchema": "https://raggiesoftstudio.com/schemas/v1/rshm.schema.json"
+    },
+    {
+      "slug": "showcase-studio",
+      "name": "RaggieSoft Showcase Studio",
+      "version": "0.6.0",
+      "cliBinary": "rssbuild.exe",
+      "mcpCommand": "rssbuild.exe --mcp",
+      "llmsFullTxt": "https://raggiesoftstudio.com/showcase-studio/llms-full.txt",
+      "skillMd": "https://raggiesoftstudio.com/showcase-studio/SKILL.md",
+      "ebnfGrammar": "https://raggiesoftstudio.com/schemas/v1/rssp.ebnf",
+      "jsonSchema": "https://raggiesoftstudio.com/schemas/v1/cli-diagnostics.schema.json"
+    },
+    {
+      "slug": "publishing-studio",
+      "name": "RaggieSoft Publishing Studio",
+      "version": "1.0.1",
+      "cliBinary": "rspub.exe",
+      "mcpCommand": "rspub.exe --mcp",
+      "llmsFullTxt": "https://raggiesoftstudio.com/publishing-studio/llms-full.txt",
+      "skillMd": "https://raggiesoftstudio.com/publishing-studio/SKILL.md",
+      "ebnfGrammar": "https://raggiesoftstudio.com/schemas/v1/rspub.ebnf",
+      "jsonSchema": "https://raggiesoftstudio.com/schemas/v1/crossroads.schema.json"
+    },
+    {
+      "slug": "training-studio",
+      "name": "RaggieSoft Training Studio",
+      "version": "0.7.1",
+      "cliBinary": "rstbuild.exe",
+      "llmsFullTxt": "https://raggiesoftstudio.com/training-studio/llms-full.txt",
+      "skillMd": "https://raggiesoftstudio.com/training-studio/SKILL.md",
+      "ebnfGrammar": "https://raggiesoftstudio.com/schemas/v1/rstp.ebnf",
+      "jsonSchema": "https://raggiesoftstudio.com/schemas/v1/cli-diagnostics.schema.json"
+    },
+    {
+      "slug": "accessibility-studio",
+      "name": "RaggieSoft Accessibility Studio",
+      "version": "1.0.1",
+      "cliBinary": "a11y-studio-cli.exe",
+      "llmsFullTxt": "https://raggiesoftstudio.com/accessibility-studio/docs",
+      "jsonSchema": "https://raggiesoftstudio.com/schemas/v1/cli-diagnostics.schema.json"
+    }
+  ]
+}

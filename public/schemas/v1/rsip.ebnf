@@ -1,0 +1,175 @@
+(* ================================================================================
+   FILE: desktop-apps/studio-shared/grammars/rsip.ebnf
+   STANDARD: ISO/IEC 14977 Extended Backus-Naur Form (EBNF)
+   PROJECT: RaggieSoft Installer Studio v1.0.0 ("Install Without Limits")
+   WEBSITE: https://raggiesoftstudio.com/schemas/v1/rsip.ebnf
+   LICENSE: MIT License (Copyright (c) 2026 Michael P. Ragsdale / RaggieSoft)
+
+   PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS & AI AGENTS:
+     Authoritative formal grammar for RaggieSoft Installer Studio '.rsip' v1.0
+     project manifests (31 sections). Inherits lexical syntax from
+     'rsw-manifest-core.ebnf'.
+
+     Hard Invariants Enforced by 'instbuild.exe --validate':
+       1. Never regenerate '[Package] UpgradeCode' across version bumps of the same app.
+       2. '[Package] Version' MUST be 3-part 'Major.Minor.Build' (0..255.0..255.0..65535).
+       3. Interactive button labels ('InstallButtonText', 'FinishLaunchCheckbox') MUST
+          contain an '&' keyboard accelerator mnemonic (WCAG 2.2 AA).
+       4. '[UI] AccentPrimaryHex' MUST pass >= 4.5:1 contrast in Light & Dark modes.
+       5. '[HostApp]' Add-On projects hard-lock 'AllowChangeFolder = false' (RSW056).
+       6. Never import proprietary 3rd-party formats (RSG001, Exit Code 2).
+   ================================================================================ *)
+
+rsip_project           = { include_directive | rsip_section } ;
+
+rsip_section           = package_section
+                       | upgrade_section
+                       | requirements_section
+                       | install_section
+                       | ui_section
+                       | host_app_section
+                       | build_hook_section
+                       | signing_section
+                       | compliance_section
+                       | prerequisite_section
+                       | merge_module_section
+                       | feature_section
+                       | setup_type_section
+                       | component_section
+                       | payload_section
+                       | folder_section
+                       | shortcut_section
+                       | registry_section
+                       | environment_section
+                       | ini_file_section
+                       | file_assoc_section
+                       | dialog_section
+                       | control_section
+                       | msi_dialog_section
+                       | msi_control_section
+                       | billboard_section
+                       | service_section
+                       | firewall_section
+                       | custom_action_section
+                       | sql_script_section
+                       | suite_package_section ;
+
+(* --- Singleton Sections --- *)
+package_section        = "[Package]", { package_prop } ;
+package_prop           = ( "SchemaVersion", "=", ( "1.0" | "0.9" | "0.8" ) )
+                       | ( "Name" | "Tagline" | "Description" | "Manufacturer" | "WebsiteLabel" | "AboutUrl" ), "=", text
+                       | ( "Version", "=", three_part_version )
+                       | ( "UpgradeCode" | "ProductCode" ), "=", guid_literal
+                       | ( "PackageKind", "=", ( "msi" | "msm" | "sfx" | "addon" | "suite" ) )
+                       | ( "Engine", "=", ( "msi" | "raggiescript-msi" | "raggiescript" | "native" ) )
+                       | ( "RaggieScriptFile" | "OutputName" | "UniversalOutputName" | "UniversalDownloadBaseUrl" | "OutputDir" ), "=", text
+                       | ( "Architecture", "=", ( "x64" | "arm64" | "$(ARCH)" ) )
+                       | ( "Scope", "=", ( "machine" | "user" ) )
+                       | ( "RequestedExecutionLevel", "=", ( "asInvoker" | "highestAvailable" | "requireAdministrator" ) )
+                       | ( "BuildBootstrapper" | "BuildUniversal" | "HideFromInstalledApps" ), "=", boolean
+                       | ( "CabinetCompression", "=", ( "mszip" | "lzx" | "none" ) )
+                       | ( "SuiteRollbackPolicy", "=", ( "rollback_new" | "keep_completed" ) ) ;
+
+upgrade_section        = "[Upgrade]", {
+                           ( "Strategy", "=", ( "major" | "minor" | "small" | "side_by_side" ) )
+                         | ( "Schedule", "=", ( "early" | "late" ) )
+                         | ( "MigrateFeatures" | "AllowSameVersion" | "AllowDowngrade" ), "=", boolean
+                         | ( "BaselineMsi" | "UpdateFeedUrl" ), "=", text } ;
+
+requirements_section   = "[Requirements]", {
+                           ( "MinWindowsBuild", "=", integer )
+                         | ( "RequireAdmin" | "BlockArm64Emulation" ), "=", boolean
+                         | ( "OsLaunchMessage", "=", text ) } ;
+
+install_section        = "[Install]", {
+                           ( "DefaultSubdir" | "StartMenuFolder" | "MainExecutable" | "MainArguments" | "ArpInstallLocation" ), "=", text } ;
+
+ui_section             = "[UI]", {
+                           ( "WizardLayout", "=", wizard_layout_enum )
+                         | ( "SetupTypePreset", "=", ( "express_custom" | "win95_classic" ) )
+                         | ( "MsiDialogPreset", "=", ( "express_custom" | "minimal" ) )
+                         | ( "AccentPrimaryHex" | "AccentSecondaryHex" ), "=", hex_color
+                         | ( "LicenseRtf" | "IconFile" | "BannerImage" | "WelcomeHeadline" ), "=", text
+                         | ( "InstallButtonText" | "FinishLaunchCheckbox" ), "=", mnemonic_text
+                         | ( "AllowChangeFolder" | "OfferLaunchOnFinish" | "ShowComponentProgressBar" ), "=", boolean } ;
+
+wizard_layout_enum     = "standard" | "fluentmica" | "aerowizard" | "autorun16x9"
+                       | "simple" | "oneclick" | "passivetoast" | "wizard97"
+                       | "wizard95" | "fullscreenblue" | "fullscreenteal" ;
+
+host_app_section       = "[HostApp]", {
+                           ( "Name" | "UpgradeCode" | "RegistryRoot" | "RegistryKey" | "RegistryValue"
+                           | "ExecutableName" | "ContentRoot" | "ContentSubdir" | "DownloadUrl" | "MissingMessage" ), "=", text } ;
+
+build_hook_section     = "[BuildHook]", {
+                           ( "Enabled", "=", boolean )
+                         | ( "Command" | "WorkingDir" ), "=", text
+                         | ( "TimeoutSeconds", "=", integer ) } ;
+
+signing_section        = "[Signing]", {
+                           ( "Enabled", "=", boolean )
+                         | ( "Thumbprint" | "TimestampUrl" | "AzureDlibPath" | "AzureMetadataJson" | "Description" ), "=", text } ;
+
+compliance_section     = "[Compliance]", {
+                           ( "Organization" | "ContactEmail" | "ProductReportTitle" ), "=", text } ;
+
+(* --- Named Collection Sections --- *)
+prerequisite_section   = "[Prerequisite.", id, "]", {
+                           ( "Preset", "=", prereq_preset_enum )
+                         | ( "Distribution", "=", ( "download" | "embedded" | "side-by-side" ) )
+                         | ( "Name" | "Url" | "UrlX64" | "UrlArm64" | "SourceFile" | "SilentArgs"
+                           | "SuccessExitCodes" | "RebootExitCodes" | "DetectRegistryKey" | "DetectMinVersion" ), "=", text } ;
+
+prereq_preset_enum     = "DotNet11Desktop" | "DotNet11AspNet" | "DotNet11Runtime"
+                       | "DotNet10Desktop" | "DotNet10AspNet" | "DotNet10Runtime"
+                       | "DotNet9Desktop"  | "DotNet9AspNet"  | "DotNet9Runtime"
+                       | "DotNet8Desktop"  | "DotNet8AspNet"  | "DotNet8Runtime"
+                       | "EdgeWebView2"    | "VcRedist2026"   | "VcRedist2022" | "Custom" ;
+
+merge_module_section   = "[MergeModule.", id, "]", { ( "Source" | "Feature" | "TargetRoot" | "TargetSubdir" | "Language" ), "=", text } ;
+feature_section        = "[Feature.", id, "]", { ( "Title" | "Description" | "Parent" ), "=", text | ( "Inclusion", "=", inclusion_tier ) | ( "DisallowAbsent", "=", boolean ) } ;
+setup_type_section     = "[SetupType.", id, "]", { ( "Title" | "Description" | "Glyph" ), "=", text | ( "Tier", "=", ( inclusion_tier | "custom" ) ) | ( "Recommended", "=", boolean ) } ;
+component_section      = "[Component.", id, "]", { ( "Feature" | "TargetRoot" | "TargetSubdir" | "Guid" | "Condition" | "KeyPathKind" | "KeyPathTarget" ), "=", text | ( "Permanent" | "Win64" ), "=", boolean } ;
+payload_section        = "[Payload.", id, "]", { ( "Source" | "TargetRoot" | "TargetSubdir" | "TargetName" | "Feature" | "Component" | "ExcludePattern" ), "=", text } ;
+folder_section         = "[Folder.", id, "]", { ( "TargetRoot" | "TargetSubdir" | "Feature" ), "=", text | ( "RemoveOnUninstall", "=", boolean ) } ;
+shortcut_section       = "[Shortcut.", id, "]", { ( "Name" | "TargetFile" | "Arguments" | "WorkingDir" | "IconFile" | "Description" | "Feature" ), "=", text | ( "Location", "=", ( "StartMenu" | "Desktop" ) ) } ;
+registry_section       = "[Registry.", id, "]", { ( "Root", "=", ( "HKLM" | "HKCU" | "HKCR" | "HKU" | "HKMU" ) ) | ( "Key" | "Name" | "Value" | "Feature" | "Component" ), "=", text | ( "Type", "=", ( "string" | "expand_string" | "dword" ) ) } ;
+environment_section    = "[Environment.", id, "]", { ( "Name" | "Value" | "Feature" ), "=", text | ( "Action", "=", ( "append_path" | "prepend_path" | "set" ) ) | ( "Scope", "=", ( "auto" | "machine" | "user" ) ) | ( "OnUninstall" | "RemoveOnUninstall" ), "=", text } ;
+ini_file_section       = "[IniFile.", id, "]", { ( "FileName" | "TargetRoot" | "TargetSubdir" | "Section" | "Key" | "Value" | "Feature" ), "=", text | ( "Action", "=", ( "set" | "create_only" | "remove" ) ) } ;
+file_assoc_section     = "[FileAssociation.", id, "]", { ( "Extension" | "ProgId" | "Description" | "TargetFile" | "ContentType" | "PerceivedType" | "Verbs" | "IconFile" | "Feature" ), "=", text | ( "Advertise", "=", boolean ) } ;
+dialog_section         = "[Dialog.", id, "]", { ( "Title" | "Subtitle" | "AfterPage" | "Condition" ), "=", text } ;
+control_section        = "[Control.", id, "]", { ( "Dialog" | "Type" | "Property" | "Text" | "Items" | "DefaultValue" ), "=", text | ( "X" | "Y" | "Width" | "Height" ), "=", integer } ;
+msi_dialog_section     = "[MsiDialog.", id, "]", { ( "Title" | "HeaderTitle" | "HeaderSubText" | "PrevDialog" | "NextDialog" ), "=", text | ( "Width" | "Height" ), "=", integer | ( "Banner", "=", boolean ) } ;
+msi_control_section    = "[MsiControl.", id, "]", { ( "Dialog" | "Type" | "Property" | "Text" | "Items" | "DefaultValue" ), "=", text | ( "X" | "Y" | "Width" | "Height" ), "=", integer } ;
+billboard_section      = "[Billboard.", id, "]", { ( "Headline" | "Body" | "Glyph" | "Image" ), "=", text } ;
+service_section        = "[Service.", id, "]", { ( "Name" | "DisplayName" | "Description" | "TargetFile" | "Arguments" | "StartType" | "Account" | "Feature" ), "=", text | ( "StartOnInstall" | "StopOnUninstall" | "DeleteOnUninstall" ), "=", boolean } ;
+firewall_section       = "[Firewall.", id, "]", { ( "Name" | "Program" | "Protocol" | "Port" | "Direction" | "Profile" | "Feature" ), "=", text } ;
+custom_action_section  = "[CustomAction.", id, "]", { ( "Function" | "RollbackFunction" | "Execution" | "Schedule" | "AfterAction" | "Condition" | "Properties" ), "=", text | ( "CheckReturn", "=", boolean ) } ;
+
+(* v1.0 Zero-DLL SQLite ('winsqlite3.dll') & ODBC ('odbc32.dll') SQL Script Runner *)
+sql_script_section     = "[SqlScript.", id, "]", {
+                           ( "Engine", "=", ( "sqlite" | "odbc" ) )
+                         | ( "DatabasePath" | "ConnectionStringProperty" | "ConnectionString"
+                           | "ScriptFile" | "InlineSql" | "RollbackScriptFile" | "RollbackSql"
+                           | "Feature" | "Condition" ), "=", text
+                         | ( "RunOn", "=", ( "install" | "uninstall" | "both" ) )
+                         | ( "Transaction" | "ContinueOnError" ), "=", boolean } ;
+
+suite_package_section  = "[SuitePackage.", id, "]", {
+                           ( "Name" | "Description" | "Category" | "Version" | "DownloadUrl"
+                           | "SourceFile" | "Sha256X64" | "Sha256Arm64" | "UpgradeCode" | "SilentArgs" ), "=", text
+                         | ( "Engine", "=", ( "msi" | "exe" | "raggiescript" | "addon" ) )
+                         | ( "Delivery", "=", ( "web" | "embedded" | "side-by-side" ) )
+                         | ( "Inclusion", "=", inclusion_tier )
+                         | ( "EstimatedSizeKB", "=", integer )
+                         | ( "Required" | "SelectedByDefault" | "RollbackBoundary" ), "=", boolean } ;
+
+inclusion_tier         = "minimal" | "typical" | "complete" | "hidden" ;
+boolean                = "true" | "false" ;
+three_part_version     = integer, ".", integer, ".", integer ;
+hex_color              = "#", 6 * ( "0".."9" | "A".."F" | "a".."f" ) ;
+mnemonic_text          = { ? char ? }, "&", ( "A".."Z" | "a".."z" | "0".."9" ), { ? char ? } ;
+integer                = 1 * ( "0".."9" ) ;
+id                     = ( "A".."Z" | "a".."z" | "0".."9" | "_" ), { "A".."Z" | "a".."z" | "0".."9" | "_" | "-" } ;
+text                   = ? any single-line UTF-8 value per rsw-manifest-core.ebnf ? ;
+guid_literal           = ? uppercase {GUID} per rsw-manifest-core.ebnf ? ;

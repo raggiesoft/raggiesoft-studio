@@ -1,0 +1,37 @@
+(* ================================================================================
+   FILE: desktop-apps/studio-shared/grammars/rshp.ebnf
+   STANDARD: ISO/IEC 14977 Extended Backus-Naur Form (EBNF)
+   PROJECT: RaggieSoft Help Studio v0.8.0 ("Context Help That Wakes Up on F1")
+   WEBSITE: https://raggiesoftstudio.com/schemas/v1/rshp.ebnf
+   LICENSE: MIT License (Copyright (c) 2026 Michael P. Ragsdale / RaggieSoft)
+
+   PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS & AI AGENTS:
+     Formal grammar for comment-preserving '.rshp' Help Studio projects compiled by
+     'rshbuild.exe' into modular '.rshm.json' v2 packs, standalone LZMS '<App>Help.exe'
+     viewers, 3-column RaggieSoft Reference Portals (+ <link rel="llms-txt">),
+     C++/C#/VB6/TS F1 Context-ID SDK headers, and WCAG 2.2 AA VPAT 2.5 reports.
+   ================================================================================ *)
+
+rshp_project           = { include_directive | rshp_section } ;
+
+rshp_section           = "[HelpProject]", {
+                           ( "SchemaVersion", "=", ( "1.0" | "0.8" | "0.7" ) )
+                         | ( "ModuleId" | "ProductName" | "Version" | "Manufacturer" | "Language"
+                           | "Description" | "DefaultTopic" | "RaggieScriptFile" | "OemFilter" ), "=", text
+                         | ( "AccentPrimaryHex" | "AccentSecondaryHex" ), "=", hex_color
+                         | ( "EmitModulePack" | "EmitStandaloneExe" | "EmitWebPortal" | "EmitSdkHeaders" | "EmitLlmsTxt" ), "=", boolean }
+                       | "[Portal]", {
+                           ( "CanonicalBaseUrl" | "PortalSubtitle" | "GitHubRepoUrl" | "DownloadUrl" | "OgImageUrl" ), "=", text }
+                       | "[Topic.", id, "]", {
+                           ( "Title" | "Source" | "Parent" | "Category" | "Keywords" | "Summary" | "OemTags" ), "=", text
+                         | ( "ContextId" | "Order" ), "=", integer }
+                       | "[ContextMap]", { symbol_name, "=", integer_or_topic }
+                       | "[Index.", id, "]", { ( "Keyword" | "TargetTopic" | "Anchor" ), "=", text } ;
+
+boolean                = "true" | "false" ;
+hex_color              = "#", 6 * ( "0".."9" | "A".."F" | "a".."f" ) ;
+integer                = 1 * ( "0".."9" ) ;
+id                     = ( "A".."Z" | "a".."z" | "0".."9" | "_" ), { "A".."Z" | "a".."z" | "0".."9" | "_" | "-" } ;
+symbol_name            = ( "A".."Z" | "_" ), { "A".."Z" | "0".."9" | "_" } ;
+integer_or_topic       = ? numeric F1 context ID or '1001:getting-started#overview' ? ;
+text                   = ? single-line UTF-8 value per rsw-manifest-core.ebnf ? ;

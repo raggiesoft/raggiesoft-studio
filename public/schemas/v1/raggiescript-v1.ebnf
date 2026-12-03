@@ -1,0 +1,137 @@
+(* ================================================================================
+   FILE: desktop-apps/studio-shared/grammars/raggiescript-v1.ebnf
+   STANDARD: ISO/IEC 14977 Extended Backus-Naur Form (EBNF)
+   PROJECT: RaggieScript v1.3 Language & Multi-Target SDK (.rssc -> RSWBC2 / ES2022)
+   WEBSITE: https://raggiesoftstudio.com/schemas/v1/raggiescript-v1.ebnf
+   DEV HUB: https://raggiesoft.dev/raggiescript
+   LICENSE: MIT License (Copyright (c) 2026 Michael P. Ragsdale / RaggieSoft)
+
+   PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS & AI AGENTS:
+     Formal grammar for RaggieScript (.rssc) across Installer Studio, Help Studio
+     ('use help;'), Showcase Studio ('use showcase;'), Publishing Studio
+     ('use crossroads;'), Training Studio ('use training;'), Accessibility Studio
+     ('use a11y;'), and StoreTrainer ('use storescript;').
+
+     Key Compile-Time Safety Rules Enforced by RsscTypeBinder (RSW701 - RSW715):
+       - RSW701: 'wizard { ... }' is strictly UI/read-only. Mutating calls (fs.*,
+         reg.write*, service.*, proc.run, sql.exec*) MUST live in 'install { ... }',
+         'uninstall { ... }', or 'rollback { ... }'.
+       - RSW702: 'use <domain>;' capability sandboxes block unauthorized OS namespaces.
+       - RSW710-RSW715: Gradual static type inference checks variables, struct fields,
+         immutable 'const' ref bindings, and non-void return paths at compile time.
+   ================================================================================ *)
+
+script_unit            = { capability_directive | include_directive },
+                         { top_level_decl } ;
+
+capability_directive   = "use", capability_domain, ";" ;
+capability_domain      = "installer" | "help" | "showcase" | "crossroads"
+                       | "training" | "a11y" | "localization" | "storescript" ;
+
+include_directive      = "@include", string_literal, ";" ;
+
+top_level_decl         = struct_decl
+                       | enum_decl
+                       | fn_decl
+                       | phase_block
+                       | test_block
+                       | var_stmt ;
+
+(* 1. Gradual Type Annotations, Structs & Enums *)
+type_expr              = primitive_type | array_type | map_type | identifier ;
+primitive_type         = "bool" | "int" | "float" | "string" | "void" | "any" ;
+array_type             = "array", "<", type_expr, ">" ;
+map_type               = "map", "<", type_expr, ",", type_expr, ">" ;
+
+struct_decl            = "struct", identifier, "{", { struct_field }, "}" ;
+struct_field           = identifier, ":", type_expr, [ "=", expr ], ( ";" | "," ) ;
+
+enum_decl              = "enum", identifier, "{", identifier, { ",", identifier }, [ "," ], "}" ;
+
+fn_decl                = "fn", identifier, "(", [ param_list ], ")", [ "->", type_expr ], block ;
+param_list             = param, { ",", param } ;
+param                  = [ "ref" ], identifier, [ ":", type_expr ] ;
+
+(* 2. Lifecycle Phase Blocks & Unit Tests *)
+phase_block            = ( "wizard" | "install" | "uninstall" | "rollback" ), block ;
+test_block             = "test", string_literal, block ;
+
+(* 3. Statements *)
+block                  = "{", { stmt }, "}" ;
+
+stmt                   = var_stmt
+                       | assign_stmt
+                       | if_stmt
+                       | while_stmt
+                       | for_in_stmt
+                       | match_stmt
+                       | defer_stmt
+                       | wizard_step_stmt
+                       | return_stmt
+                       | "break", ";"
+                       | "continue", ";"
+                       | expr, ";" ;
+
+var_stmt               = ( "let" | "const" ), identifier, [ ":", type_expr ], "=", expr, ";" ;
+assign_stmt            = lvalue, ( "=" | "+=" | "-=" ), expr, ";" ;
+lvalue                 = identifier, { ".", identifier | "[", expr, "]" } ;
+
+if_stmt                = "if", [ "(" ], expr, [ ")" ], block, [ "else", ( if_stmt | block ) ] ;
+while_stmt             = "while", [ "(" ], expr, [ ")" ], block ;
+for_in_stmt            = "for", identifier, "in", expr, block ;
+defer_stmt             = "defer", block ;
+return_stmt            = "return", [ expr ], ";" ;
+
+match_stmt             = "match", expr, "{", { match_arm }, "}" ;
+match_arm              = ( literal | enum_pattern | "_" ), "=>", ( block | expr, "," ) ;
+enum_pattern           = identifier, ".", identifier ;
+
+(* 4. Declarative In-Window Wizard Step DSL (Valid inside 'wizard { ... }') *)
+wizard_step_stmt       = "step", identifier, "{", { step_property | widget_decl }, "}" ;
+step_property          = ( "title" | "subtitle" | "when" | "validate" ), ":", expr, [ ";" ] ;
+widget_decl            = ( "label" | "textbox" | "password" | "pathedit" | "checkbox" | "dropdown" ),
+                         identifier, "{", { identifier, ":", expr, [ ";" ] }, "}" ;
+
+(* 5. Expressions, Closures ('=>') & Optional Chaining ('?.') *)
+expr                   = closure_expr | null_coalesce_expr ;
+closure_expr           = "(", [ identifier, { ",", identifier } ], ")", "=>", ( block | expr ) ;
+null_coalesce_expr     = logical_or_expr, { "??", logical_or_expr } ;
+logical_or_expr        = logical_and_expr, { "||", logical_and_expr } ;
+logical_and_expr       = equality_expr, { "&&", equality_expr } ;
+equality_expr          = relational_expr, { ( "==" | "!=" ), relational_expr } ;
+relational_expr        = additive_expr, { ( "<" | "<=" | ">" | ">=" ), additive_expr } ;
+additive_expr          = multiplicative_expr, { ( "+" | "-" ), multiplicative_expr } ;
+multiplicative_expr    = unary_expr, { ( "*" | "/" | "%" ), unary_expr } ;
+unary_expr             = [ "!" | "-" ], postfix_expr ;
+
+postfix_expr           = primary_expr, { member_suffix | call_suffix | index_suffix } ;
+member_suffix          = ( "." | "?." ), identifier ;
+call_suffix            = "(", [ arg_list ], ")" ;
+index_suffix           = "[", expr, "]" ;
+arg_list               = call_arg, { ",", call_arg } ;
+call_arg               = [ "ref" ], expr ;
+
+primary_expr           = literal
+                       | array_literal
+                       | struct_or_map_literal
+                       | host_namespace_call
+                       | identifier
+                       | "(", expr, ")" ;
+
+(* 6. Canonical Standard Library & Host Namespaces (incl. v1.0 Zero-DLL 'sql.*') *)
+host_namespace_call    = namespace_id, ".", identifier, "(", [ arg_list ], ")" ;
+namespace_id           = "env" | "fs" | "reg" | "ini" | "json" | "msi" | "service"
+                       | "proc" | "net" | "http" | "crypto" | "archive" | "com"
+                       | "font" | "sign" | "cert" | "mutex" | "activesetup"
+                       | "restartmgr" | "firewall" | "shortcut" | "feature" | "uac"
+                       | "sql" | "ffi" | "log" | "str" | "math" | "time" | "array"
+                       | "map" | "semver" | "help" | "showcase" | "crossroads"
+                       | "training" | "a11y" | "localization" | "storescript" ;
+
+array_literal          = "[", [ expr, { ",", expr } ], "]" ;
+struct_or_map_literal  = [ identifier ], "{", [ identifier, ":", expr, { ",", identifier, ":", expr } ], "}" ;
+literal                = "true" | "false" | "null" | number_literal | string_literal ;
+number_literal         = 1 * digit, [ ".", 1 * digit ] ;
+string_literal         = '"', { '\\', ? any char ? | ? char except '"' ? }, '"' ;
+identifier             = ( "A".."Z" | "a".."z" | "_" ), { "A".."Z" | "a".."z" | "0".."9" | "_" } ;
+digit                  = "0".."9" ;

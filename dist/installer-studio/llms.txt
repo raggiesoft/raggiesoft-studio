@@ -1,4 +1,4 @@
-# RaggieSoft Installer Studio (Install Without Limits) — v0.9.3
+# RaggieSoft Installer Studio (Install Without Limits) — v1.0.0
 
 > First-party, zero-dependency native Win32 C++20 Windows packaging suite (`InstallerStudio.exe` 12-view Visual IDE + 8 Guided AeroWizards, `instbuild.exe` CLI compiler & JSON linter, `SetupWizard.exe` 11-style WCAG 2.2 AA runtime wizard, `DialogSampler.exe` interactive 11-style x 7-persona wizard gallery, `msiprism.exe` 64-bit MSI/MSM/MST/MSP SQL inspector, and `RaggieSoftHelp.exe` native offline Help Viewer) targeting Windows 11 `x64` and `ARM64`. Official portal: https://raggiesoftstudio.com | Editions Matrix: https://raggiesoftstudio.com/installer-studio/editions | Open-source dev hub: https://raggiesoft.dev
 
@@ -18,7 +18,13 @@
 - **100% Lossless IDE Parity & White-Label Output**: `InstallerStudio.exe` preserves every comment and `@include` byte-for-byte, and Community Edition maintains 100% feature parity with Architect Edition with zero UI watermarks.
 
 ## Core CLI Commands (`instbuild.exe`, `msiprism.exe`, & `RaggieSoftHelp.exe`)
-- `instbuild.exe --validate --diagnostics=json <project.rsip|suite.rsis> [--arch=x64|arm64]`: Sub-millisecond schema, GUID, 3-part MSI version, Component rule (`RSW031`/`RSW032`), filesystem, and `&` mnemonic linter.
+- `instbuild.exe --mcp`: Launches the zero-dependency JSON-RPC 2.0 Model Context Protocol (`stdio`) server exposing 10 deterministic packaging tools and 4 documentation/schema resources to Antigravity, Claude Code, Cursor, Gemini CLI, and GitHub Copilot.
+- `instbuild.exe --init-ai [--dir=<repo>] [--agents=all]`: Scaffolds `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `.cursor/rules/raggiesoft-installer-studio.mdc`, and `.mcp.json`.
+- `instbuild.exe --validate [--format=text|json|sarif] <project.rsip|suite.rsis|script.rssc> [--arch=x64|arm64]`: Sub-millisecond schema, GUID, 3-part MSI version, Component rule (`RSW031`/`RSW032`), WCAG 2.2 AA contrast, `&` mnemonic, and `RSW701`/`RSW702` linter emitting text, JSON, or OASIS SARIF 2.1.0.
+- `instbuild.exe --fix [--dry-run] [--format=text|json] <project.rsip>`: Comment-preserving AST auto-remediation (mints missing `UpgradeCode`, normalizes 4-part -> 3-part MSI `Version`, inserts `&` mnemonics, snaps low-contrast `AccentPrimaryHex`).
+- `instbuild.exe --import <source> <out-dir> [--format=text|json]`: Clean-Room imports compiled `.msi`/`.msm` (`msi.dll`), `.slnx`/`.sln`/`.csproj`/`.vcxproj`/`CMakeLists.txt` (Opt-In `[BuildHook] Enabled = false`), Classic VB6 `.vbp` (Reg-Free COM `.exe.manifest` + SysWOW64 WRP guard), or permissive open-source `.iss`, `.nsi`, and `.wxs` scripts — while fatally rejecting proprietary 3rd-party project/script formats (`RSG001`, Exit Code `2`).
+- `instbuild.exe --emit-winget <project.rsip> <artifact-dir> <out-dir> [--web-base-url=<https://...>]`: Emits multi-file WinGet `1.9.0` YAML manifests (`version`, `defaultLocale`, `installer`) with SHA-256 hashes.
+- `instbuild.exe --explain <CODE> [--format=text|json]` & `instbuild.exe --emit-cli-spec`: Offline diagnostic encyclopedia (`RSG001`, `RSW011`, `RSW701`, etc.) and machine-readable CLI capability schema (`0..6` exit codes).
 - `instbuild.exe <project.rsip|suite.rsis> [--arch=x64|arm64] [--universal] [--category=<cat>] [--project=<id>] [--with-vpat]`: Compiles standalone Enterprise `<OutputName>.msi` + LZMS-compressed `<OutputName>-setup.exe`—plus combined Universal Single-File outputs (`<UniversalOutputName>-offline-setup.exe` with x64+ARM64 in one EXE, and `<UniversalOutputName>-setup.exe` CPU-aware WinHTTP Web Stub) when `BuildUniversal = true` or `--universal` is passed.
 - `instbuild.exe --emit-vpat <project.rsip> <out-dir>`: Generates an audited WCAG 2.2 AA & Revised Section 508 HTML5 VPAT 2.5 Conformance Report.
 - `instbuild.exe --emit-msm <project.rsip> <out.msm> [--arch=x64|arm64]`: Compiles a 64-bit Windows Installer Merge Module (`.msm`).
@@ -30,10 +36,12 @@
 - `RaggieSoftHelp.exe [--module raggiesoft.installer-studio] [--topic <id>]`: Opens the offline C++20 Help Viewer.
 - `<product>-setup.exe --extract-msi <dir>`: Extracts the embedded `Product.msi` for enterprise deployment.
 
-## `.rsip` Manifest Sections (`v0.9`)
+## `.rsip` Manifest Sections (`v1.0`)
 - `[Package]`: Core product identity, PackageKind (msi/msm/sfx/addon/suite), Engine (msi/raggiescript-msi/raggiescript), Script (.rssc), UAC execution level, SuiteRollbackPolicy, target CPU architecture (x64/arm64), and universal output settings.
+- `[BuildHook]`: Optional Opt-In pre-packaging build command ([BuildHook] Enabled = false) emitted by Clean-Room Visual Studio/CMake importers; never executes arbitrary shell commands during --validate unless explicitly opted in.
 - `[RaggieScript]`: Optional RaggieScript (.rssc) configuration ([RaggieScript] Source = setup.rssc) for RaggieScript MSI (Engine = raggiescript-msi) wizard orchestration and inside-the-MSI Custom Actions.
 - `[CustomAction.<id>]`: Declares a native inside-the-MSI RaggieScript Custom Action ([CustomAction.<id>]: immediate, deferred, rollback, or commit) executed via embedded static /MT RsscMsiCa.dll with full msiexec /qn GPO parity and atomic rollback.
+- `[SqlScript.<id>]`: Zero-DLL SQLite (System32\winsqlite3.dll) or ODBC (System32\odbc32.dll: PostgreSQL, MariaDB, MySQL, SQL Server, Firebird, InterBase, DB2) schema migration script ([SqlScript.<id>]) with automatic transaction rollback on failure.
 - `[HostApp]`: Host application discovery & automatic content placement rules ([HostApp]) for PackageKind = addon (locates an installed Host App such as Book Reader or Listening Room via UpgradeCode/Registry/Executable and places books, albums, plugins, or DLC into the right directory with zero full-installer ceremony).
 - `[Requirements]`: Minimum Windows 11 build gate (RtlGetVersion & MSI LaunchCondition), downgrade protection, and silent reboot exit code.
 - `[Upgrade]`: Declarative update & servicing policy ([Upgrade]): Strategy (major|minor|small_hotfix), RemoveExistingProducts Schedule (early 1525 vs late 6550), MigrateFeatures (257), BaselineMsi, and RsUpdate.exe UpdateFeedUrl.

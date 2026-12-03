@@ -1,0 +1,47 @@
+(* ================================================================================
+   FILE: desktop-apps/studio-shared/grammars/rspub.ebnf
+   STANDARD: ISO/IEC 14977 Extended Backus-Naur Form (EBNF)
+   PROJECT: RaggieSoft Publishing Studio v1.0.1 ("Digital Press for Book Reader")
+   WEBSITE: https://raggiesoftstudio.com/schemas/v1/rspub.ebnf
+   LICENSE: MIT License (Copyright (c) 2026 Michael P. Ragsdale / RaggieSoft)
+
+   PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS & AI AGENTS:
+     Formal grammar for '.rspub' (and '.rsbp') Publishing Studio book projects.
+     Enforces WCAG 2.2 AA >= 4.5:1 theme contrast (RSP030), Story Crossroads
+     graph integrity (RSP020-RSP025; never use banned third-party interactive
+     trademarks), and mandatory Bring-Your-Own Authenticode signing (RSP040).
+   ================================================================================ *)
+
+rspub_project          = { include_directive | rspub_section } ;
+
+rspub_section          = ( "[Publication]" | "[Book]" ), {
+                           ( "SchemaVersion", "=", ( "1.0" | "1.0.1" ) )
+                         | ( "Title" | "Slug" | "Author" | "Publisher" | "PublisherSlug"
+                           | "Version" | "Description" | "License" | "Language" ), "=", text
+                         | ( "UpgradeCode", "=", guid_literal )
+                         | ( "InteractiveCrossroads", "=", boolean ) }
+                       | "[Assets]", {
+                           ( "Cover2x3" | "Cover16x9" | "ChaptersDir" | "ScenesDir"
+                           | "AudioDir" | "CrossroadsJson" | "CrossroadsScript" | "ArcsJson" | "LandingMarkdown" ), "=", text }
+                       | "[Theme.", id, "]", {
+                           ( "DisplayName", "=", text )
+                         | ( "BackgroundHex" | "SurfaceHex" | "TextHex" | "MutedTextHex" | "AccentHex" ), "=", hex_color }
+                       | "[Installer]", {
+                           ( "WizardLayout", "=", wizard_layout_enum )
+                         | ( "AccentPrimaryHex" | "AccentSecondaryHex" ), "=", hex_color
+                         | ( "BuildUniversal", "=", boolean ) }
+                       | "[Signing]", {
+                           ( "Mode", "=", ( "store_thumbprint" | "pfx_file" | "azure_trusted_signing" ) )
+                         | ( "Thumbprint" | "PfxPath" | "PfxPasswordEnv" | "TimestampUrl"
+                           | "AzureDlibPath" | "AzureMetadataJson" ), "=", text }
+                       | "[Shelf]", {
+                           ( "ShelfTitle" | "BaseDownloadUrl" | "StorefrontUrl" ), "=", text } ;
+
+wizard_layout_enum     = "simple" | "standard" | "fluentmica" | "aerowizard" | "autorun16x9"
+                       | "oneclick" | "passivetoast" | "wizard97" | "wizard95"
+                       | "fullscreenblue" | "fullscreenteal" ;
+boolean                = "true" | "false" ;
+hex_color              = "#", 6 * ( "0".."9" | "A".."F" | "a".."f" ) ;
+id                     = ( "A".."Z" | "a".."z" | "0".."9" | "_" ), { "A".."Z" | "a".."z" | "0".."9" | "_" | "-" } ;
+text                   = ? single-line UTF-8 value per rsw-manifest-core.ebnf ? ;
+guid_literal           = ? uppercase {GUID} per rsw-manifest-core.ebnf ? ;

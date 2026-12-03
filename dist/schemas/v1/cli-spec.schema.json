@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raggiesoftstudio.com/schemas/v1/cli-spec.schema.json",
+  "title": "RaggieSoft Studio Self-Describing CLI Specification Schema (v1.0)",
+  "description": "Validates the JSON capability document emitted by '--emit-cli-spec' across RaggieSoft Studio compilers.",
+  "type": "object",
+  "required": ["schemaVersion", "toolSlug", "toolDisplayName", "cliBinary", "version", "exitCodes", "flags", "cleanRoomGuardrail"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "toolSlug": {
+      "type": "string"
+    },
+    "toolDisplayName": {
+      "type": "string"
+    },
+    "cliBinary": {
+      "type": "string"
+    },
+    "ideBinary": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "manifestExtensions": {
+      "type": "string"
+    },
+    "mcpStdioSupported": {
+      "type": "boolean"
+    },
+    "sarifSupported": {
+      "type": "boolean"
+    },
+    "specs": {
+      "type": "object",
+      "properties": {
+        "llmsTxtUrl": { "type": "string", "format": "uri" },
+        "llmsFullUrl": { "type": "string", "format": "uri" },
+        "skillMdUrl": { "type": "string", "format": "uri" },
+        "ebnfUrl": { "type": "string", "format": "uri" },
+        "jsonSchemaUrl": { "type": "string", "format": "uri" }
+      }
+    },
+    "cleanRoomGuardrail": {
+      "type": "object",
+      "required": ["code", "exitCode", "policy"],
+      "properties": {
+        "code": { "type": "string", "const": "RSG001" },
+        "exitCode": { "type": "integer", "const": 2 },
+        "policy": { "type": "string" }
+      }
+    },
+    "exitCodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "name", "meaning"],
+        "properties": {
+          "code": { "type": "integer", "minimum": 0, "maximum": 255 },
+          "name": { "type": "string" },
+          "meaning": { "type": "string" }
+        }
+      }
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["flag", "description"],
+        "properties": {
+          "flag": { "type": "string" },
+          "valueSyntax": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  }
+}

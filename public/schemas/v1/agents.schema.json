@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raggiesoftstudio.com/schemas/v1/agents.schema.json",
+  "title": "RaggieSoft Domain AI Agent Discovery Manifest Schema (agents.json v1.0)",
+  "description": "Validates /agents.json published at the root of raggiesoftstudio.com and raggiesoft.dev so autonomous coding agents discover llms.txt, EBNF grammars, JSON Schemas, and local MCP stdio servers in one fetch.",
+  "type": "object",
+  "required": ["schemaVersion", "publisher", "domain", "llmsTxt", "cleanRoomPolicy", "tools"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "publisher": { "type": "string" },
+    "domain": { "type": "string" },
+    "llmsTxt": { "type": "string", "format": "uri" },
+    "llmsFullTxt": { "type": "string", "format": "uri" },
+    "cleanRoomPolicy": {
+      "type": "object",
+      "required": ["diagnosticCode", "exitCode", "summary"],
+      "properties": {
+        "diagnosticCode": { "type": "string", "const": "RSG001" },
+        "exitCode": { "type": "integer", "const": 2 },
+        "summary": { "type": "string" }
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slug", "name", "version", "cliBinary"],
+        "properties": {
+          "slug": { "type": "string" },
+          "name": { "type": "string" },
+          "version": { "type": "string" },
+          "cliBinary": { "type": "string" },
+          "mcpCommand": { "type": "string" },
+          "llmsFullTxt": { "type": "string", "format": "uri" },
+          "skillMd": { "type": "string", "format": "uri" },
+          "ebnfGrammar": { "type": "string", "format": "uri" },
+          "jsonSchema": { "type": "string", "format": "uri" }
+        }
+      }
+    }
+  }
+}

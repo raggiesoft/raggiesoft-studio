@@ -1,0 +1,42 @@
+(* ================================================================================
+   FILE: desktop-apps/studio-shared/grammars/rssp.ebnf
+   STANDARD: ISO/IEC 14977 Extended Backus-Naur Form (EBNF)
+   PROJECT: RaggieSoft Showcase Studio v0.6.0 ("1990s CD-ROM Magic + WCAG 2.2 AA")
+   WEBSITE: https://raggiesoftstudio.com/schemas/v1/rssp.ebnf
+   LICENSE: MIT License (Copyright (c) 2026 Michael P. Ragsdale / RaggieSoft)
+
+   PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS & AI AGENTS:
+     Formal grammar for '.rssp' Showcase Studio projects compiled by 'rssbuild.exe'
+     into < 1 MB zero-dependency Windows 11 x64/ARM64 launchpads, 1990s painted .BMP
+     CD-ROM menus, kiosk displays, and bespoke '_support\' self-extracting setups.
+     Note: 'AutoPlayAudio' MUST always be 'false' (RSS030 WCAG 2.2 AA gate).
+   ================================================================================ *)
+
+rssp_project           = { include_directive | rssp_section } ;
+
+rssp_section           = "[Showcase]", {
+                           ( "SchemaVersion", "=", ( "1.0" | "0.6" | "0.5" ) )
+                         | ( "Title" | "Subtitle" | "Version" | "Publisher" | "EntryPage" | "RaggieScriptFile" | "IconFile" ), "=", text
+                         | ( "VisualMode", "=", ( "retro_bmp95" | "fluentmica_16x9" | "kiosk_fullscreen" ) )
+                         | ( "MediaLayout", "=", ( "single_exe" | "disc_folder" ) )
+                         | ( "LogicalWidth" | "LogicalHeight" ), "=", integer
+                         | ( "BackdropHex" | "AccentPrimaryHex" | "FocusRingHex" ), "=", hex_color
+                         | ( "AutoPlayAudio", "=", "false" ) }
+                       | "[Page.", id, "]", {
+                           ( "Title" | "BackgroundImage" | "AudioTrack" ), "=", text }
+                       | "[Hotspot.", id, "]", {
+                           ( "Page" | "Action" | "Target" | "Arguments" | "UpgradeCode" | "Tooltip"
+                           | "FocusUp" | "FocusDown" | "FocusLeft" | "FocusRight" | "PolygonPoints" ), "=", text
+                         | ( "Label", "=", mnemonic_text )
+                         | ( "Shape", "=", ( "rect" | "polygon" ) )
+                         | ( "X" | "Y" | "Width" | "Height" | "TabOrder" ), "=", integer }
+                       | "[Track.", id, "]", { ( "Title" | "AudioFile" | "CaptionsVtt" ), "=", text }
+                       | "[Booklet.", id, "]", { ( "Title" | "MarkdownFile" ), "=", text }
+                       | "[Slide.", id, "]", { ( "Title" | "ImageFile" | "Caption" ), "=", text }
+                       | "[SupportPayload.", id, "]", { ( "Source" | "TargetSubdir" ), "=", text } ;
+
+hex_color              = "#", 6 * ( "0".."9" | "A".."F" | "a".."f" ) ;
+mnemonic_text          = { ? char ? }, "&", ( "A".."Z" | "a".."z" | "0".."9" ), { ? char ? } ;
+integer                = 1 * ( "0".."9" ) ;
+id                     = ( "A".."Z" | "a".."z" | "0".."9" | "_" ), { "A".."Z" | "a".."z" | "0".."9" | "_" | "-" } ;
+text                   = ? single-line UTF-8 value per rsw-manifest-core.ebnf ? ;

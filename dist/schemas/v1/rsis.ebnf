@@ -1,0 +1,31 @@
+(* ================================================================================
+   FILE: desktop-apps/studio-shared/grammars/rsis.ebnf
+   STANDARD: ISO/IEC 14977 Extended Backus-Naur Form (EBNF)
+   PROJECT: RaggieSoft Installer Studio v1.0.0 — Multi-Project Workspace (.rsis)
+   WEBSITE: https://raggiesoftstudio.com/schemas/v1/rsis.ebnf
+   LICENSE: MIT License (Copyright (c) 2026 Michael P. Ragsdale / RaggieSoft)
+
+   PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS & AI AGENTS:
+     Formal grammar for '.rsis' multi-project workspace suites (such as our 82-item
+     RaggieSoft.rsis workspace). 'instbuild.exe <suite.rsis>' topologically sorts
+     projects by 'BuildOrder' (.msm Merge Modules before .msi apps before Suites).
+   ================================================================================ *)
+
+rsis_workspace         = [ suite_section ], [ variables_section ], 1 * { project_section } ;
+
+suite_section          = "[Suite]", {
+                           ( "SchemaVersion", "=", ( "1.0" | "0.9" ) )
+                         | ( "Name" | "Description" | "Manufacturer" | "DefaultOutputDir" ), "=", text
+                         | ( "Architectures", "=", ( "x64, arm64" | "arm64, x64" | "x64" | "arm64" ) ) } ;
+
+variables_section      = "[Variables]", { identifier, "=", text } ;
+
+project_section        = "[Project.", id, "]", {
+                           ( "Path" | "Category" | "DependsOn" ), "=", text
+                         | ( "BuildOrder", "=", integer )
+                         | ( "Enabled", "=", ( "true" | "false" ) ) } ;
+
+id                     = ( "A".."Z" | "a".."z" | "0".."9" | "_" ), { "A".."Z" | "a".."z" | "0".."9" | "_" | "-" } ;
+identifier             = ( "A".."Z" | "a".."z" | "_" ), { "A".."Z" | "a".."z" | "0".."9" | "_" } ;
+integer                = 1 * ( "0".."9" ) ;
+text                   = ? any single-line UTF-8 value per rsw-manifest-core.ebnf ? ;

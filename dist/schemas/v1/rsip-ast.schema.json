@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raggiesoftstudio.com/schemas/v1/rsip-ast.schema.json",
+  "title": "RaggieSoft Installer Studio Project AST Schema (.rsip v1.0)",
+  "description": "Draft 2020-12 JSON Schema modeling all 31 declarative sections of a RaggieSoft Installer Studio v1.0 .rsip manifest so AI coding assistants never hallucinate keys, enums, GUIDs, or version strings.",
+  "type": "object",
+  "required": ["Package", "Install"],
+  "properties": {
+    "Package": {
+      "type": "object",
+      "required": ["Name", "Version", "Manufacturer", "UpgradeCode"],
+      "properties": {
+        "SchemaVersion": { "type": "string", "enum": ["1.0", "0.9", "0.8"] },
+        "Name": { "type": "string", "minLength": 1 },
+        "Tagline": { "type": "string" },
+        "Description": { "type": "string" },
+        "Version": {
+          "type": "string",
+          "pattern": "^(25[0-5]|2[0-4][0-9]|1?[0-9]{1,2})\\.(25[0-5]|2[0-4][0-9]|1?[0-9]{1,2})\\.(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5]?[0-9]{1,4})$",
+          "description": "Strict 3-part Windows Installer ProductVersion (0..255.0..255.0..65535)."
+        },
+        "Manufacturer": { "type": "string", "minLength": 1 },
+        "UpgradeCode": {
+          "type": "string",
+          "pattern": "^\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}$",
+          "description": "Permanent uppercase {GUID} shared across all versions of the same product."
+        },
+        "PackageKind": { "type": "string", "enum": ["msi", "msm", "sfx", "addon", "suite"] },
+        "Engine": { "type": "string", "enum": ["msi", "raggiescript-msi", "raggiescript", "native"] },
+        "Architecture": { "type": "string", "enum": ["x64", "arm64", "$(ARCH)"] },
+        "Scope": { "type": "string", "enum": ["machine", "user"] },
+        "RequestedExecutionLevel": { "type": "string", "enum": ["asInvoker", "highestAvailable", "requireAdministrator"] },
+        "BuildBootstrapper": { "type": "boolean" },
+        "BuildUniversal": { "type": "boolean" },
+        "SuiteRollbackPolicy": { "type": "string", "enum": ["rollback_new", "keep_completed"] }
+      }
+    },
+    "Upgrade": {
+      "type": "object",
+      "properties": {
+        "Strategy": { "type": "string", "enum": ["major", "minor", "small", "side_by_side"] },
+        "Schedule": { "type": "string", "enum": ["early", "late"] },
+        "MigrateFeatures": { "type": "boolean" },
+        "AllowSameVersion": { "type": "boolean" },
+        "BaselineMsi": { "type": "string" },
+        "UpdateFeedUrl": { "type": "string", "format": "uri" }
+      }
+    },
+    "Install": {
+      "type": "object",
+      "required": ["DefaultSubdir"],
+      "properties": {
+        "DefaultSubdir": { "type": "string", "minLength": 1 },
+        "StartMenuFolder": { "type": "string" },
+        "MainExecutable": { "type": "string" }
+      }
+    },
+    "UI": {
+      "type": "object",
+      "properties": {
+        "WizardLayout": {
+          "type": "string",
+          "enum": ["standard", "fluentmica", "aerowizard", "autorun16x9", "simple", "oneclick", "passivetoast", "wizard97", "wizard95", "fullscreenblue", "fullscreenteal"]
+        },
+        "SetupTypePreset": { "type": "string", "enum": ["express_custom", "win95_classic"] },
+        "AccentPrimaryHex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "AccentSecondaryHex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "InstallButtonText": { "type": "string", "pattern": ".*&[A-Za-z0-9].*" },
+        "FinishLaunchCheckbox": { "type": "string", "pattern": ".*&[A-Za-z0-9].*" },
+        "AllowChangeFolder": { "type": "boolean" }
+      }
+    },
+    "HostApp": {
+      "type": "object",
+      "properties": {
+        "Name": { "type": "string" },
+        "UpgradeCode": { "type": "string", "pattern": "^\\{[0-9A-F-]{36}\\}$" },
+        "ContentRoot": { "type": "string", "enum": ["LOCALAPPDATA", "APPDATA", "PROGRAMDATA", "HOSTDIR"] },
+        "ContentSubdir": { "type": "string" }
+      }
+    },
+    "BuildHook": {
+      "type": "object",
+      "properties": {
+        "Enabled": { "type": "boolean", "default": false },
+        "Command": { "type": "string" },
+        "WorkingDir": { "type": "string" },
+        "TimeoutSeconds": { "type": "integer", "minimum": 1, "maximum": 7200 }
+      }
+    },
+    "Prerequisites": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["Preset"],
+        "properties": {
+          "Preset": {
+            "type": "string",
+            "enum": ["DotNet11Desktop", "DotNet11AspNet", "DotNet11Runtime", "DotNet10Desktop", "DotNet10AspNet", "DotNet10Runtime", "DotNet9Desktop", "DotNet9AspNet", "DotNet9Runtime", "DotNet8Desktop", "DotNet8AspNet", "DotNet8Runtime", "EdgeWebView2", "VcRedist2026", "VcRedist2022", "Custom"]
+          },
+          "Distribution": { "type": "string", "enum": ["download", "embedded", "side-by-side"] },
+          "SourceFile": { "type": "string" },
+          "Url": { "type": "string" },
+          "RebootExitCodes": { "type": "string" }
+        }
+      }
+    },
+    "SqlScripts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["Engine"],
+        "properties": {
+          "Engine": { "type": "string", "enum": ["sqlite", "odbc"] },
+          "DatabasePath": { "type": "string" },
+          "ConnectionStringProperty": { "type": "string" },
+          "ScriptFile": { "type": "string" },
+          "InlineSql": { "type": "string" },
+          "RollbackSql": { "type": "string" },
+          "RunOn": { "type": "string", "enum": ["install", "uninstall", "both"] },
+          "Transaction": { "type": "boolean", "default": true }
+        }
+      }
+    }
+  }
+}

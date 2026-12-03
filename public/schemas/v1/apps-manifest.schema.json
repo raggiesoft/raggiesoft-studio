@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raggiesoftstudio.com/schemas/v1/apps-manifest.schema.json",
+  "title": "RaggieSoft Static CDN App Release Feed Schema (v1.0)",
+  "description": "Validates studio-apps-manifest.json and apps-manifest.json consumed by RsUpdate.exe and RaggieSoft Launcher.",
+  "type": "object",
+  "required": ["schemaVersion", "apps"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "minimum": 1 },
+    "generatedAt": { "type": "string" },
+    "apps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slug", "name", "version", "upgradeCode"],
+        "properties": {
+          "slug": { "type": "string" },
+          "name": { "type": "string" },
+          "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+          "upgradeCode": { "type": "string", "pattern": "^\\{[0-9A-F-]{36}\\}$" },
+          "universalSetupUrl": { "type": "string", "format": "uri" },
+          "x64SetupUrl": { "type": "string", "format": "uri" },
+          "arm64SetupUrl": { "type": "string", "format": "uri" },
+          "x64MsiUrl": { "type": "string", "format": "uri" },
+          "arm64MsiUrl": { "type": "string", "format": "uri" },
+          "sha256UniversalSetup": { "type": "string", "pattern": "^[0-9A-Fa-f]{64}$" },
+          "sha256X64Msi": { "type": "string", "pattern": "^[0-9A-Fa-f]{64}$" },
+          "sha256Arm64Msi": { "type": "string", "pattern": "^[0-9A-Fa-f]{64}$" }
+        }
+      }
+    }
+  }
+}

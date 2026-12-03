@@ -2,7 +2,7 @@
 
 > **MANDATORY COLD-START INSTRUCTION FOR AI AGENTS**:
 > Whenever authoring, editing, formatting, type-checking, unit-testing, or extending **`RaggieScript` (`.rssc`)**, read **100% of this file** alongside [`.agents/skills/raggiesoft-raggiescript/SKILL.md`](../.agents/skills/raggiesoft-raggiescript/SKILL.md) and [`llms/llms-desktop-and-studio-apps.txt`](llms-desktop-and-studio-apps.txt).
-> **Canonical RaggieSoft Reference Portal**: [`https://raggiescript.raggiesoft.dev`](https://raggiescript.raggiesoft.dev) (17 chapters, 275+ indexed APIs including `msi.session.*` & **RaggieScript MSI**, compiled by **RaggieSoft Help Studio v0.7.0**).
+> **Canonical RaggieSoft Reference Portal**: [`https://raggiescript.raggiesoft.dev`](https://raggiescript.raggiesoft.dev) (17 chapters, 280+ indexed APIs including `sql.*`, `msi.session.*` & **RaggieScript MSI**, compiled by **RaggieSoft Help Studio v0.8.0**).
 
 ---
 
@@ -18,13 +18,13 @@ desktop-apps/raggiescript/
 │   ├── RsscDomainEngines.hpp          # v1.3 time.*, math.*, Reg-Free COM, Font, Sign/Cert, Mutex, ActiveSetup, StoreScript, WebVTT
 │   ├── RsscArchive.hpp                # v1.2 23-method zero-DLL archive.* (.zip, .7z/LZMA2, .rswpak, .cab, .tar.zst, .iso, .wim)
 │   ├── RsscAstAndLexer.hpp            # Preprocessor, (line,col) Lexer, & Parser (struct, enum, match, =>, defer, ?., test)
-│   ├── RsscTypeBinder.hpp             # Gradual Type-Inferred Static Binder (RSW701–RSW715) & 31-Namespace Signature Catalog
+│   ├── RsscTypeBinder.hpp             # Gradual Type-Inferred Static Binder (RSW701–RSW715) & 32-Namespace Signature Catalog
 │   ├── RsscBytecodeIsa.hpp            # Linear Stack Bytecode Compiler, RSWBC2 SHA-256 Codec (+ DEFER_PUSH), & Disassembler
 │   ├── RsscFormatAndLsp.hpp           # Canonical `fmt` Code Formatter, JSON-RPC 2.0 `lsp` Server, & Sandboxed ES2022 Transpiler
 │   ├── RsscWizardUiEngine.hpp         # Native Win32 Multi-Control In-Window Wizard & Custom Dialog Renderer (11 Themes + WCAG 2.2 AA)
 │   └── RaggieScriptSdk.hpp            # Umbrella C++20 SDK + Win32 Runtime, RunTests(), StoreScript, Crossroads, & LIFO Rollback Ledger
 ├── src/cli/RaggieScriptMain.cpp       # Standalone `raggiescript.exe` (x64 & ARM64 — incl. `raggiescript.exe test [--json]`)
-├── src/tests/RaggieScriptTests.cpp    # Automated C++20 verification suite (`raggiescript-tests.exe` — 44 assertions across 9 suites)
+├── src/tests/RaggieScriptTests.cpp    # Automated C++20 verification suite (`raggiescript-tests.exe` — 46 assertions across 10 suites)
 ├── dotnet/RaggieScript.slnx           # .NET Managed Host (`RaggieScript.Core` v1.3.0 + `RaggieScript.Tests`)
 ├── help/source/raggiescript-docs.rshp # Dogfooded Help Studio project powering https://raggiescript.raggiesoft.dev (17 chapters)
 └── examples/*.rssc                    # Canonical v1.3 samples (Wizard DSL, SCORM ES2022, A11y Rules, StoreScript, Story Crossroads)
@@ -136,13 +136,14 @@ raggiescript.exe transpile-es2022 <scenario.rssc> <scenario.mjs>
 
 ---
 
-## 7. Standard Library, Packaging, Studio & Consumer Namespace Summary (`31` Built-In Namespaces)
+## 7. Standard Library, Packaging, Studio & Consumer Namespace Summary (`32` Built-In Namespaces)
 
 | Namespace | Capability Profile | Key Methods & Properties |
 | :--- | :--- | :--- |
 | **`sys`, `time`, `math`** | All Profiles | `sys.{arch,isArm64,isEmulatedUnderPrism,isAdmin,osBuild,osVersion,isDarkMode,isHighContrast,freeDiskMB,programFiles,localAppData,supportDir}`, `time.{nowUtc,nowLocal,unixSeconds,unixMillis,stopwatchMs,formatUtc,formatLocal,parseIso,formatScormDuration}`, `math.{min,max,clamp,abs,round,floor,ceil,pow,sqrt,lerp,PI,E}` |
 | **`str`, `regex`, `json`, `array`, `map`, `ini`, `xml`, `crypto`, `log`** | Core / Host | `str.*`, `regex.*`, `json.{parse,stringify}`, `array.{push,contains,map,filter,find,any,all,reduce,sort,unique,slice,reverse}`, `map.{keys,values,entries,has,merge,remove}`, `ini.*`, `xml.*`, `crypto.{sha256,sha256File,newGuid,uuid5,verifyAuthenticode}`, `log.{info,warn,error}` |
 | **`archive`** (`23` methods) | `installer` / `showcase` / `std` | `list`, `verify` (Wizard-safe!), `create`, `extract`, `createZip`/`extractZip`, `create7z`/`extract7z`, `createLzma`/`extractLzma`, `createPak`/`extractPak`/`downloadPak`, `createCab`/`extractCab`, `createTar`/`extractTar`, `createZst`/`extractZst`, `createIso`/`extractIso`, `createWim`/`extractWim` (`.rar` permanently blocked for EULA safety!) |
+| **`sql`** (`6` methods) | `installer` / `std` (`v1.0 GA`) | **`sql.drivers`** (Wizard-safe!), **`sql.querySqlite`**, **`sql.execSqlite`**, **`sql.execSqliteFile`**, **`sql.execOdbc`**, **`sql.execOdbcFile`** (zero-DLL `System32\winsqlite3.dll` & `odbc32.dll` across SQL Server, PostgreSQL, MariaDB, MySQL, Oracle, DB2, Firebird, & cloud DSNs; `RSW701` mutating lock inside `wizard`) |
 | **`fs`, `reg`, `msi`, `rm`, `proc`, `ffi`** | `installer` / `showcase` / `std` | `fs.*` (`.rswbak` rollback), stateless `reg.*` (`RegView.Native64 \| Wow32 \| Both`), `msi.*` (direct SQL + `.mst` + ExternalUI + `setSessionProperty` / `getSessionProperty` / `installEmbedded` + **`msi.session.*`** live `MSIHANDLE` & `CustomActionData` JSON inside `RsscMsiCa.dll`), `rm.*` (`Rstrtmgr.dll`), `proc.*` (`Token.Desktop` de-elevation), `ffi.call` |
 | **`com`, `font`, `sign`, `cert`, `mutex`, `activesetup`, `net`, `shortcut`, `shell`, `env`, `arp`, `svc`, `task`, `firewall`, `acl`** | `installer` / `std` (`v1.3`) | **`com.{inspectTypeLib,generateRegFreeManifest,registerInproc,unregisterInproc}`** (zero-`HKCR` VB6/ActiveX SxS `.manifest`!), **`font.{isInstalled,install,uninstall}`** (`WM_FONTCHANGE`), **`sign.inspect`**, **`cert.{isInstalled,importTrustedPublisher,remove}`**, **`mutex.{isHeld,waitRelease}`**, **`activesetup.{isRegistered,register,unregister}`**, **`net.{download,getJson,isPortFree,findFreePort}`** |
 | **`showcase`** (`12` methods) | `showcase` (`v1.3`) | `navigate`, `setHotspotEnabled`, `setHotspotVisible`, `setHotspotLabel`, `setHotspotBadge`, `setHotspotTooltip`, `focusHotspot`, `openBooklet`, `openGallery`, `announceSr`, `playAudio`, `stopAudio` |
