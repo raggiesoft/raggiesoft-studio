@@ -557,18 +557,25 @@ function renderV1LaunchBanner(): string {
     <aside class="calc-panel" aria-label="RaggieSoft Installer Studio v1.0.0 GA Launch Announcement" style="margin-bottom: 1.5rem; border: 2px solid var(--primary); padding: 1.1rem 1.3rem;">
       <span class="release-badge">General Availability Launch • December 2, 2026</span>
       <h2 style="margin: 0.35rem 0 0.45rem; font-size: 1.25rem;">RaggieSoft Installer Studio <code>v1.0.0 GA</code> &amp; Studio Suite <code>v1.0.0</code> Are Here!</h2>
-      <p style="margin: 0 0 0.7rem; font-size: 0.96rem;">
+      <p style="margin: 0 0 0.55rem; font-size: 0.96rem;">
         28 years after my first Visual Basic 6.0 setup wizard in 1998, <strong>Installer Studio <code>v1.0.0 GA</code></strong>
         is shipping today as a Dual-Layer Microsoft Azure Artifact Signed native Win32 C++20 release for Windows 11
         <code>x64</code> &amp; <code>ARM64</code>—introducing a zero-sidecar local <strong>MCP Server (<code>instbuild --mcp</code>)</strong>,
         formal ISO 14977 EBNF &amp; Draft 2020-12 JSON Schemas (<code>/schemas/v1/</code>), <strong>6 Clean-Room Importers</strong>
         (<code>RSG001</code>-guarded), <strong>Zero-DLL SQLite &amp; ODBC SQL</strong> (<code>sql.*</code> &amp; <code>[SqlScript.*]</code>),
-        <strong>Win32 Touch &amp; Precision Trackpad Swipe</strong> (zero camera permissions), <strong>15 Microsoft Runtime Presets</strong>
-        (<code>VcRedist2026</code>, <code>.NET 8&ndash;11</code>), and permanent <strong><code>Community == 100% Architect</code> free parity</strong>.
+        <strong>Win32 Touch &amp; Precision Trackpad Swipe</strong> (zero camera permissions), and <strong>15 Microsoft Runtime Presets</strong>
+        (<code>VcRedist2026</code>, <code>.NET 8&ndash;11</code>).
+      </p>
+      <p style="margin: 0 0 0.75rem; font-size: 0.95rem;">
+        <strong>Try the Community Edition today — it is NOT a time-limited or feature-limited trial:</strong>
+        Every <code>v1.0.0 GA</code> download runs out of the box with <strong>100% of Architect Edition unlocked</strong>, zero
+        expiration timers, zero watermarks, and zero account sign-up. <em>RaggieSoft Media is actively working to bring paid
+        commercial and enterprise versions (<code>Essentials</code>, <code>Developer</code>, and <code>Architect</code>) to market!</em>
       </p>
       <div class="btn-row" style="margin-top: 0.35rem;">
-        <a class="btn btn-primary" href="/download">Download v1.0.0 GA Suite &amp; Tools &rarr;</a>
-        <a class="btn btn-outline" href="/installer-studio/changelog">Read Full v1.0.0 GA Release Notes</a>
+        <a class="btn btn-primary" href="/press">Press Release &amp; Guided Screenshot Tour &rarr;</a>
+        <a class="btn btn-outline" href="/download">Download Free Community Edition (v1.0.0 GA)</a>
+        <a class="btn btn-outline" href="/installer-studio/changelog">v1.0.0 GA Release Notes</a>
         <a class="btn btn-outline" href="/agents.json">Inspect /agents.json &amp; MCP Spec</a>
       </div>
     </aside>
@@ -960,8 +967,14 @@ function renderSuiteEditionsBody(): string {
         unified <strong>All-Access RaggieSoft Studio Suite</strong> license—explicitly including our free
         <strong>RaggieSoft Studio Community Edition Suite</strong>.
       </p>
+      <p style="margin-top: 0.5rem; color: var(--text-muted);">
+        <strong>Try the Community Edition today — NOT a time-limited or feature-limited trial:</strong> Every <code>v1.0.0 GA</code>
+        download runs with 100% Architect parity unlocked, zero watermarks, and zero expiration timers while <strong>RaggieSoft Media
+        works to bring paid commercial and enterprise versions to market</strong>.
+      </p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/download">Suite Download Center (v1.0.0 GA &amp; Tools)</a>
+        <a class="btn btn-outline" href="/press">Press Release &amp; Guided Tour &rarr;</a>
         <a class="btn btn-outline" href="/download/previous-versions">Previous Versions (v0.5.0&ndash;v0.9.3)</a>
         <a class="btn btn-outline" href="/installer-studio/editions">Detailed 27-Row Installer Matrix &rarr;</a>
         <a class="btn btn-outline" href="/raggiescript">Explore RaggieScript (.rssc) &rarr;</a>
@@ -2452,6 +2465,226 @@ function renderPublishingStudioBody(): string {
   `;
 }
 
+/**
+ * Renders `/press` — Official December 2, 2026 Norfolk, VA Launch Press Release + 6-Stop Guided
+ * Visual Product Tour with Full-Size Native Windows 11 C++20 Screenshots.
+ */
+function renderPressAndTourBody(): string {
+  const tourStop1 = IDE_SCREENSHOT_ITEMS.filter((i) =>
+    ['dlg-ide-features', 'dlg-ide-runtimes', 'dlg-ide-registry'].includes(i.dialogId)
+  );
+  const tourStop2 = [
+    ...IDE_SCREENSHOT_ITEMS.filter((i) => i.dialogId === 'dlg-ide-designer'),
+    ...V060_LAB_PREVIEW_ITEMS.filter((i) =>
+      ['dlg-prev-v070-cpp-designer', 'dlg-prev-v070-msi-designer'].includes(i.dialogId)
+    )
+  ];
+  const tourStop3 = TOOLS_SCREENSHOT_ITEMS.filter((i) =>
+    ['dlg-dialog-sampler', 'dlg-addon-verify-loc'].includes(i.dialogId)
+  );
+  const tourStop4 = WIZARD_SCREENSHOT_ITEMS.filter((i) =>
+    ['dlg-wiz-dark', 'dlg-wiz-light', 'dlg-wiz-mica', 'dlg-wiz-acme-teal'].includes(i.dialogId)
+  );
+  const tourStop5 = V060_LAB_PREVIEW_ITEMS.filter((i) =>
+    ['dlg-prev-suite-dual', 'dlg-prev-sfx-compact'].includes(i.dialogId)
+  );
+  const tourStop6 = TOOLS_SCREENSHOT_ITEMS.filter((i) =>
+    ['dlg-msiprism', 'dlg-help-viewer'].includes(i.dialogId)
+  );
+
+  return `
+    <section class="hero" aria-labelledby="press-hero-title">
+      <div class="hero-split">
+        <div>
+          <span class="eyebrow">Official Launch Press Release &amp; Guided Product Tour • Norfolk, VA • December 2, 2026</span>
+          <h1 id="press-hero-title">RaggieSoft Launches Installer Studio 1.0 &amp; Studio Suite 1.0 for Windows 11 x64 &amp; ARM64</h1>
+          <p class="lead">
+            28 years in the making—rebuilt from first principles in zero-dependency static <code>/MT</code> Win32 C++20 with a
+            built-in local <strong>Model Context Protocol (<code>instbuild --mcp</code>)</strong> server, <strong>6 Clean-Room
+            Importers</strong>, <strong>Zero-DLL SQLite &amp; ODBC SQL</strong>, <strong>WCAG 2.2 Level AA</strong> runtime UI,
+            and Dual-Layer Microsoft Azure Artifact Signing.
+          </p>
+          <aside class="calc-panel" aria-label="Community Edition and Upcoming Commercial Availability" style="margin: 1rem 0; border: 2px solid var(--primary); padding: 1rem 1.15rem;">
+            <span class="release-badge">Try the Community Edition Today — Zero Trial Limits</span>
+            <p style="margin: 0.4rem 0 0; font-size: 0.96rem;">
+              <strong>This is NOT a time-limited or feature-limited trial.</strong> Every <code>v1.0.0 GA</code> download runs as
+              our full <strong>Community Edition</strong> (<strong>100% technical parity with Architect Edition</strong>, zero
+              expiration timers, zero watermarks, and zero account registration). <strong>RaggieSoft Media is actively working to
+              bring paid commercial and enterprise versions (<code>Essentials</code>, <code>Developer</code>, and
+              <code>Architect</code>) to market!</strong>
+            </p>
+          </aside>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#guided-product-tour">Start 6-Stop Guided Screenshot Tour &darr;</a>
+            <a class="btn btn-outline" href="#official-press-release">Jump to Official Press Release &darr;</a>
+            <a class="btn btn-outline" href="${DOWNLOAD_WEB_SETUP_URL}">Download Community Edition v1.0.0 GA</a>
+            <a class="btn btn-outline" href="/download">All 8-Tool Suite Downloads</a>
+          </div>
+        </div>
+        <figure class="hero-box-showcase">
+          <img
+            src="${INSTALLER_BOX_URL}"
+            width="1200"
+            height="960"
+            alt="Collector's Edition 3D boxed software render of RaggieSoft Installer Studio v1.0.0 GA — Install Without Limits (Native C++20 for Windows 11 x64 and ARM64)."
+          />
+        </figure>
+      </div>
+    </section>
+
+    <section id="guided-product-tour" aria-labelledby="tour-main-heading">
+      <span class="eyebrow">Interactive 6-Stop Guided Product Tour • Click Any Screenshot for Full 1:1 Native Resolution</span>
+      <h2 id="tour-main-heading" style="margin-top: 0.25rem;">Tour RaggieSoft Installer Studio 1.0 in Action</h2>
+      <p>
+        Every screen below was captured directly from our shipping Windows 11 <code>v1.0.0 GA</code> static <code>/MT</code> C++20
+        executables—zero browser wrappers, zero mockups, and 100% unlocked in the free Community Edition.
+      </p>
+
+      <div class="calc-panel" style="margin-bottom: 1.5rem;">
+        <span class="eyebrow">Tour Stop 1 of 6 • InstallerStudio.exe Tree-First Workstation</span>
+        <h3 style="margin-top: 0.2rem;">1. 12-View Hierarchical IDE, Plain-English Inclusion Tiers, 15 Microsoft Runtimes &amp; RegEdit Tree</h3>
+        <p>
+          Author standalone <code>.rsip</code> manifests, multi-product <code>.rsis</code> suites, or imported <code>.msi</code> /
+          Visual Studio / Classic VB6 <code>.vbp</code> projects inside keyboard-accessible <code>SysTreeView32</code> hierarchies—complete
+          with 15 curated Microsoft runtime presets (<code>.NET 11/10/9/8</code>, <code>EdgeWebView2</code>, <code>VcRedist2026</code>)
+          and byte-for-byte comment preservation on save.
+        </p>
+        <div class="shot-grid">
+          ${tourStop1.map(renderScreenshotCardAndModal).join('\n')}
+        </div>
+      </div>
+
+      <div class="calc-panel" style="margin-bottom: 1.5rem;">
+        <span class="eyebrow">Tour Stop 2 of 6 • Live Style Switching &amp; Dual WYSIWYG Dialog Stages</span>
+        <h3 style="margin-top: 0.2rem;">2. 11 Era-Spanning Wizard Styles, Auto-Fix WCAG Contrast &amp; Drag-and-Drop Dialog Designers</h3>
+        <p>
+          Preview all 11 runtime styles live inside the IDE, snap custom brand colors to <code>&ge; 4.5:1</code> WCAG 2.2 Level AA
+          contrast in one click, and visually lay out custom C++ <code>SetupWizard.exe</code> pages or relational
+          <code>370&times;270</code> DLU <code>MSI.DLL</code> SQL dialogs with 8-grip handles and <code>#Tab</code> / <code>Alt+Key</code> badges.
+        </p>
+        <div class="shot-grid">
+          ${tourStop2.map(renderScreenshotCardAndModal).join('\n')}
+        </div>
+      </div>
+
+      <div class="calc-panel" style="margin-bottom: 1.5rem;">
+        <span class="eyebrow">Tour Stop 3 of 6 • Safe Live Simulation &amp; Host-Aware Content Packs</span>
+        <h3 style="margin-top: 0.2rem;">3. Interactive Dialog Sampler (11 Styles &times; 7 Personas) &amp; Verified Add-On Installers</h3>
+        <p>
+          Launch <code>DialogSampler.exe</code> to click-test every wizard style and project persona without touching your disk or
+          registry—including <code>PackageKind = addon</code> content packs that match their parent app's visual style while locking
+          destination paths as read-only so users never misplace books, albums, or plugins.
+        </p>
+        <div class="shot-grid">
+          ${tourStop3.map(renderScreenshotCardAndModal).join('\n')}
+        </div>
+      </div>
+
+      <div class="calc-panel" style="margin-bottom: 1.5rem;">
+        <span class="eyebrow">Tour Stop 4 of 6 • SetupWizard.exe Customer Experience</span>
+        <h3 style="margin-top: 0.2rem;">4. Sub-16ms Dark &harr; Light Hot-Swap, Windows 11 Fluent Mica, Touch Swipe &amp; 1995 Desktop Teal</h3>
+        <p>
+          Whether you ship modern Windows 11 Fluent Mica or a nostalgic 1995 <code>#008080</code> Desktop Teal tribute, every
+          installer supports touchscreen and two-finger Precision Trackpad horizontal swipe on non-commit steps (with zero camera
+          permissions and hard safety locks on Ready/Installing/Finish), full Narrator/NVDA/JAWS UI Automation, and live OS theme switching.
+        </p>
+        <div class="shot-grid">
+          ${tourStop4.map(renderScreenshotCardAndModal).join('\n')}
+        </div>
+      </div>
+
+      <div class="calc-panel" style="margin-bottom: 1.5rem;">
+        <span class="eyebrow">Tour Stop 5 of 6 • Multi-Product Suites &amp; Single-File Self-Extractors</span>
+        <h3 style="margin-top: 0.2rem;">5. Monotonic Dual-Bar Workload Suites ( LIFO Cancel Rollback ) &amp; LZMS Self-Extractors</h3>
+        <p>
+          Chain dozens of <code>.msi</code>, <code>RaggieScript</code>, and Add-On packages under one UAC prompt with
+          <code>SuiteRollbackPolicy = rollback_new</code> LIFO session rollback and Maintenance Mode—or wrap any folder/<code>.zip</code>
+          into a compact <code>LZMS</code> self-extractor via <code>rswsfx.exe</code>.
+        </p>
+        <div class="shot-grid">
+          ${tourStop5.map(renderScreenshotCardAndModal).join('\n')}
+        </div>
+      </div>
+
+      <div class="calc-panel" style="margin-bottom: 1.5rem;">
+        <span class="eyebrow">Tour Stop 6 of 6 • Companion Inspection &amp; Instant Offline F1 Help</span>
+        <h3 style="margin-top: 0.2rem;">6. 64-Bit Read/Write SQL Table Surgery (MSI Prism) &amp; Sub-5ms Offline C++20 Help</h3>
+        <p>
+          Inspect and edit all 44+ Windows Installer SQL tables directly in 64-bit Dark Mode with <code>msiprism.exe</code>, and
+          press <code>F1</code> anywhere in the IDE to open instant Named Pipe documentation in <code>RaggieSoftHelp.exe</code>.
+        </p>
+        <div class="shot-grid">
+          ${tourStop6.map(renderScreenshotCardAndModal).join('\n')}
+        </div>
+        <div class="btn-row" style="margin-top: 1rem;">
+          <a class="btn btn-primary" href="/installer-studio/screenshots">View Complete 18-Screenshot Archive &rarr;</a>
+          <a class="btn btn-outline" href="/download">Download Community Edition v1.0.0 GA</a>
+        </div>
+      </div>
+    </section>
+
+    <article id="official-press-release" class="calc-panel" aria-labelledby="pr-headline">
+      <span class="release-badge">FOR IMMEDIATE RELEASE • December 2, 2026</span>
+      <h2 id="pr-headline" style="margin-top: 0.45rem;">
+        RaggieSoft Launches Installer Studio 1.0 for Windows 11 x64 and ARM64: Native C++20 Packaging Suite With Built-In AI Model Context Protocol (MCP), WCAG 2.2 AA Accessibility, and Free Community-to-Architect Parity
+      </h2>
+      <p>
+        <strong>NORFOLK, Va. &mdash; Dec. 2, 2026 &mdash;</strong> <strong>RaggieSoft Media</strong>, the independent software
+        engineering and digital publishing studio founded by developer Michael P. Ragsdale, today announced the General Availability
+        release of <strong>RaggieSoft Installer Studio 1.0 (<code>v1.0.0 GA</code>)</strong> alongside the unified eight-tool
+        <strong>RaggieSoft Studio Suite 1.0</strong> for Windows 11 (<code>x64</code> and native <code>ARM64</code>).
+      </p>
+      <p>
+        Twenty-eight years in the making—tracing back to Ragsdale&rsquo;s earliest Windows deployments with Visual Basic 6.0 in
+        1998—RaggieSoft Installer Studio rebuilds Windows software packaging from first principles in zero-dependency static Win32
+        C++20. The toolchain compiles genuine relational Windows Installer (<code>.msi</code>) databases, 64-bit Merge Modules
+        (<code>.msm</code>), binary-delta patches (<code>.msp</code> and <code>.rswpatch</code>), multi-product workload suites,
+        host-aware add-on installers, and <code>LZMS</code> self-extracting archives without requiring <code>.NET</code>,
+        <code>WebView2</code>, Java, or third-party runtime DLLs.
+      </p>
+      <blockquote style="margin: 1.15rem 0; padding: 0.85rem 1.15rem; border-left: 4px solid var(--primary); background: var(--surface);">
+        &ldquo;Developers shouldn&rsquo;t have to choose between opaque binary project files, multi-gigabyte legacy IDEs, steep XML
+        boilerplate, or installers that break Windows 11 Dark Mode and screen readers,&rdquo; said <strong>Michael P. Ragsdale</strong>,
+        founder of RaggieSoft Media. &ldquo;With Installer Studio 1.0, your project manifest is clean, comment-preserving plain text
+        that both humans and AI coding assistants can read, validate, and compile deterministically on the first try—and independent
+        creators, students, educators, and open-source maintainers get 100 percent of our flagship Architect Edition completely free,
+        with zero watermarks.&rdquo;
+      </blockquote>
+
+      <h3>Key Highlights of RaggieSoft Installer Studio 1.0 (<code>v1.0.0 GA</code>)</h3>
+      <ul class="feature-list">
+        <li><strong>Built-In AI-First Architecture &amp; Local MCP Server:</strong> Includes a zero-sidecar JSON-RPC 2.0 Model Context Protocol server directly inside the native C++20 compiler (<code>instbuild.exe --mcp</code>), repository scaffolding (<code>--init-ai</code> for <code>AGENTS.md</code> and coding-agent rules), formal ISO 14977 EBNF grammars and Draft 2020-12 JSON Schemas (<a href="/schemas/v1/rsip.ebnf"><code>/schemas/v1/</code></a>), OASIS SARIF 2.1.0 diagnostics, and comment-preserving auto-remediation (<code>--fix</code>).</li>
+        <li><strong>Six Clean-Room Project &amp; MSI Importers:</strong> Migrates existing compiled <code>.msi</code> and <code>.msm</code> databases via Windows <code>msi.dll</code>, Visual Studio (<code>.slnx</code>, <code>.csproj</code>, <code>.vcxproj</code>) and CMake projects, Classic Visual Basic 6.0 (<code>.vbp</code>) projects with zero-elevation Registration-Free COM manifests, and permissive open-source installer scripts (<code>.iss</code>, <code>.nsi</code>, <code>.wxs</code>).</li>
+        <li><strong>Zero-DLL SQLite &amp; ODBC Database Migrations:</strong> Executes transactional SQLite and enterprise ODBC schema scripts via <code>RaggieScript</code> (<code>sql.*</code>) and declarative <code>[SqlScript.*]</code> sections by dynamically loading stock Windows <code>System32\\winsqlite3.dll</code> and <code>odbc32.dll</code>—adding zero megabytes of driver bloat.</li>
+        <li><strong>11 Era-Spanning Wizard Styles, Touch/Trackpad Swipe &amp; WCAG 2.2 AA Accessibility:</strong> Ships 11 selectable runtime styles (from 1995 beveled and teal retro tributes to Windows 11 Fluent Mica), native touchscreen and Precision Trackpad swipe navigation (zero camera permissions; locked on commit steps), live Dark/Light/High-Contrast switching, compile-time WCAG 2.2 Level AA contrast verification, and automated HTML5 VPAT 2.5 report generation.</li>
+        <li><strong>15 Microsoft Runtime Presets &amp; Dual-Layer Azure Signing:</strong> Includes curated presets for <code>.NET 11</code>, <code>.NET 10</code>, <code>.NET 9</code>, <code>.NET 8</code>, <code>Edge WebView2</code>, and <code>Visual C++ 2026/2022</code>, paired with built-in Microsoft Azure Artifact Signing and offline NIST P-256 ECDSA (<code>.rswlic</code>) licensing with zero telemetry or activation servers.</li>
+      </ul>
+
+      <h3>Availability: Full Unrestricted Community Edition Today &amp; Upcoming Enterprise Editions</h3>
+      <p>
+        <strong>RaggieSoft Installer Studio 1.0</strong> and <strong>RaggieSoft Studio Suite 1.0</strong> (including Help Studio 0.8,
+        Showcase Studio 0.6, Publishing Studio 1.0.1, Accessibility Studio 1.0.1, Training Studio 0.7.1, MSI Prism 1.0, and
+        Self-Extractor 1.0) are available for immediate download today at <a href="/download">https://raggiesoftstudio.com/download</a>.
+        <strong>The Community Edition is NOT a time-limited or feature-limited trial</strong>—it unlocks 100% of Architect Edition
+        permanently with zero watermarks or forced registration. <strong>RaggieSoft Media is currently working to bring paid
+        commercial and enterprise editions (<code>Essentials</code>, <code>Developer</code>, and <code>Architect</code>) to market</strong>
+        for commercial organizations and enterprise release teams. Core toolchain source code is available under the MIT License at
+        <a href="https://raggiesoft.dev">https://raggiesoft.dev</a> and <a href="${GITHUB_INSTALLER_URL}">https://github.com/raggiesoft/installer-studio</a>.
+      </p>
+
+      <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+        <p style="margin: 0;">
+          <strong>Media &amp; Engineering Contact:</strong><br />
+          Michael P. Ragsdale &bull; Founder, RaggieSoft Media &bull; Norfolk, Virginia<br />
+          Email: <a href="mailto:hello@michaelpragsdale.com">hello@michaelpragsdale.com</a> &bull;
+          Web: <a href="https://raggiesoftstudio.com">raggiesoftstudio.com</a> &bull;
+          Open Source: <a href="https://raggiesoft.dev">raggiesoft.dev</a>
+        </p>
+      </div>
+    </article>
+  `;
+}
+
 // ============================================================================
 // SECTION 4: DEDICATED INSTALLER STUDIO SUB-PAGE RENDERERS (`/installer-studio/*`)
 // ============================================================================
@@ -2752,11 +2985,16 @@ function renderEditionsBody(): string {
         Authenticode signing are never paywalled in any commercial tier</strong>.
       </p>
       <p style="margin-top: 0.5rem; color: var(--text-muted);">
-        <em>Now shipping in General Availability (<code>v1.0.0 GA</code>): installing without a <code>.rswlic</code> license file automatically activates <strong>Community Edition</strong> with 100% Architect parity unlocked, while commercial teams license Essentials, Developer, or Architect 100% offline via NIST P-256 ECDSA <code>.rswlic</code> certificates.</em>
+        <strong>Try the Community Edition today — it is NOT a time-limited or feature-limited trial:</strong> Installing
+        <code>v1.0.0 GA</code> activates our permanent <strong>Community Edition</strong> out of the box with <strong>100% of
+        Architect Edition unlocked</strong>, zero watermarks, and zero expiration timers. <em>RaggieSoft Media is actively working
+        to bring paid commercial and enterprise versions (<code>Essentials</code>, <code>Developer</code>, and
+        <code>Architect</code>) to market!</em>
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="${DOWNLOAD_WEB_SETUP_URL}">Download Installer Studio v1.0.0 GA (Auto-Detects CPU)</a>
+        <a class="btn btn-primary" href="${DOWNLOAD_WEB_SETUP_URL}">Download Community Edition v1.0.0 GA (Auto-Detects CPU)</a>
         <a class="btn btn-outline" href="${DOWNLOAD_OFFLINE_UNIV_URL}">Full Offline v1.0.0 GA (x64 + ARM64 in One EXE)</a>
+        <a class="btn btn-outline" href="/press">Official Press Release &amp; Guided Tour &rarr;</a>
         <a class="btn btn-outline" href="/download/previous-versions#installer-studio">Previous Versions Archive</a>
         <a class="btn btn-outline" href="#edition-comparison-matrix">Jump to Full Matrix &darr;</a>
       </div>
@@ -4189,8 +4427,10 @@ function renderDownloadCenterBody(): string {
         <code>v1.0.0 GA</code></strong> (built-in local <code>instbuild --mcp</code> server, <code>--init-ai</code>, SARIF +
         <code>--fix</code>, 6 <code>RSG001</code>-guarded Clean-Room Importers, Zero-DLL SQLite/ODBC SQL engine, Win32 Touch/Trackpad
         swipe, 15 runtime presets incl. <code>VcRedist2026</code>, <code>--emit-winget</code>, <code>DialogSampler.exe</code>,
-        <code>RsPatch.exe</code>, DRY <code>RsUpdate.exe</code>, &amp; offline ECDSA <code>.rswlic</code> licensing). Need any earlier
-        build from <code>v0.5.0</code> onward? Visit <a href="/download/previous-versions"><strong><code>/download/previous-versions</code></strong></a>.
+        <code>RsPatch.exe</code>, DRY <code>RsUpdate.exe</code>, &amp; offline ECDSA <code>.rswlic</code> licensing).
+        <strong>Try the Community Edition today — it is NOT a time-limited or feature-limited trial</strong> (100% Architect parity
+        unlocked with zero watermarks while RaggieSoft Media works to bring paid commercial and enterprise versions to market). Need
+        any earlier build from <code>v0.5.0</code> onward? Visit <a href="/download/previous-versions"><strong><code>/download/previous-versions</code></strong></a>.
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" href="${SUITE_WEB_SETUP_URL}">RaggieSoft Studio Suite v1.0.0 (8-Tool Workload Setup)</a>
@@ -5652,6 +5892,15 @@ export const STUDIO_ROUTES: readonly StudioRoute[] = [
     seoDescription:
       'Free MIT static C++20 Digital Press IDE & rspub CLI: .epub/.docx importers, Story Crossroads branch graph, MCP server, & BYO-Authenticode Add-Ons.',
     renderBody: renderPublishingStudioBody
+  },
+  {
+    path: '/press',
+    navGroup: 'suite',
+    navLabel: 'Press & Tour',
+    seoTitle: 'Launch Press Release & Product Tour | RaggieSoft Studio',
+    seoDescription:
+      'Official Norfolk, VA launch press release and guided 6-stop visual screenshot tour of RaggieSoft Installer Studio v1.0.0 GA for Windows 11 x64 & ARM64.',
+    renderBody: renderPressAndTourBody
   }
 ];
 
@@ -5695,6 +5944,7 @@ export function renderStudioPage(routePath: string, customMainInnerHtml?: string
     { href: '/showcase-studio', label: 'Showcase', isCurrent: routePath === '/showcase-studio', isSection: false },
     { href: '/publishing-studio', label: 'Publishing', isCurrent: routePath === '/publishing-studio', isSection: false },
     { href: '/editions', label: 'Editions', isCurrent: routePath === '/editions', isSection: false },
+    { href: '/press', label: 'Press &amp; Tour', isCurrent: routePath === '/press', isSection: false },
     { href: '/raggiescript', label: 'RaggieScript', isCurrent: routePath === '/raggiescript', isSection: false }
   ];
 
@@ -5724,6 +5974,7 @@ export function renderStudioPage(routePath: string, customMainInnerHtml?: string
                   return `<li><a class="product-subnav-link" href="${r.path}"${cur}>${r.navLabel}</a></li>`;
                 })
                 .join('\n              ')}
+              <li><a class="product-subnav-link" href="/press">Press &amp; Tour</a></li>
               <li><a class="product-subnav-link" href="/download#installer-studio">Suite Downloads</a></li>
               <li><a class="product-subnav-link" href="/download/previous-versions#installer-studio">Previous Versions</a></li>
               <li><a class="product-subnav-link" href="${GITHUB_INSTALLER_URL}">GitHub</a></li>
@@ -5786,7 +6037,9 @@ export function renderStudioPage(routePath: string, customMainInnerHtml?: string
                 ? 'Showcase Studio v0.6.0 • Accessible 1990s .BMP, FluentMica, --mcp &amp; _support\\ Installers'
                 : routePath === '/publishing-studio'
                   ? 'Publishing Studio v1.0.1 • Free MIT Digital Press, Story Crossroads &amp; BYO-Authenticode'
-                  : routePath === '/editions'
+                  : routePath === '/press'
+                    ? 'Official Launch Press Release &amp; 6-Stop Guided Visual Product Tour (Norfolk, VA)'
+                    : routePath === '/editions'
                   ? 'Suite-Wide Editions • Community == 100% Architect Parity Across All 8 Tools'
                   : routePath === '/raggiescript'
                     ? 'RaggieScript (.rssc) • Unified Studio &amp; Windows Micro-App Scripting Engine'
@@ -5842,6 +6095,7 @@ export function renderStudioPage(routePath: string, customMainInnerHtml?: string
       <div class="footer-inner">
         <div class="footer-links">
           <a href="/">Suite Overview</a>
+          <a href="/press">Launch Press Release &amp; Tour</a>
           <a href="/download">Suite Download Center (v1.0.0 GA)</a>
           <a href="/download/previous-versions">Previous Versions Archive</a>
           <a href="/editions">Suite Editions &amp; Bundles</a>

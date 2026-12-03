@@ -205,7 +205,7 @@ function resolveOgMedia(routePath) {
       alt: '3D boxed software showcase of RaggieSoft Audio Studio — Visual Waveform Timed Lyrics, Booklet Designer, and HQ Album Add-On Packager for The Listening Room.'
     };
   }
-  if (routePath === '/installer-studio' || routePath.startsWith('/installer-studio/')) {
+  if (routePath === '/press' || routePath === '/installer-studio' || routePath.startsWith('/installer-studio/')) {
     return {
       url: INSTALLER_OG_IMAGE,
       mime: 'image/jpeg',
