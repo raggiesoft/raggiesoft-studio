@@ -42,10 +42,10 @@
     instead of raw <code>[1]</code> placeholders.
   </p>
 
-  <!-- Custom C++ SetupWizard & MSI.DLL SQL Dialog Designers + Turnkey RsDialog & Environment/INI (v0.7.0) -->
-  <h2 id="dual-dialog-designers">Dual WYSIWYG Dialog Designers, Turnkey <code>RsDialog</code> Functions &amp; Non-Clobbering <code>PATH</code> (v0.7.0)</h2>
+  <!-- Custom C++ SetupWizard & MSI.DLL SQL Dialog Designers + Turnkey RsDialog & Environment/INI -->
+  <h2 id="dual-dialog-designers">Dual WYSIWYG Dialog Designers, Turnkey <code>RsDialog</code> Functions &amp; Non-Clobbering <code>PATH</code></h2>
   <p>
-    Starting in <strong>v0.7.0</strong> (<strong>Community</strong>, <strong>Developer</strong>, and <strong>Architect</strong> Editions),
+    Across <strong>Community</strong>, <strong>Developer</strong>, and <strong>Architect</strong> Editions,
     <code>InstallerStudio.exe</code> ships two interactive WYSIWYG visual dialog stages powered by our shared
     <code>RaggieSoftVisualCanvas.hpp</code> authoring engine:
   </p>
@@ -56,10 +56,10 @@
     <li><strong>Declarative Non-Clobbering <code>[Environment.&lt;Id&gt;]</code> &amp; <code>[IniFile.&lt;Id&gt;]</code> Sections</strong>: Safely append or prepend directories to <code>PATH</code> (<code>Action = append_path</code> -&gt; MSI <code>[~];[INSTALLDIR]</code> + segment-only uninstall removal) without ever truncating or clobbering existing user <code>PATH</code> variables, and stamp <code>.ini</code> settings cleanly across both <code>Engine = msi</code> and <strong>RaggieScript EXE</strong> (<code>Engine = raggiescript</code>).</li>
   </ul>
 
-  <!-- Anchor target for v0.5.1 Configurable RequestedExecutionLevel & UAC-Off Admin Checks -->
-  <h2 id="uac-elevation-timing">Outer Setup.exe Execution Level (<code>asInvoker</code>, <code>highestAvailable</code>, <code>requireAdministrator</code>) &amp; UAC-Off Admin Checks (v0.5.1)</h2>
+  <!-- Anchor target for Configurable RequestedExecutionLevel & UAC-Off Admin Checks -->
+  <h2 id="uac-elevation-timing">Outer Setup.exe Execution Level (<code>asInvoker</code>, <code>highestAvailable</code>, <code>requireAdministrator</code>) &amp; UAC-Off Admin Checks</h2>
   <p>
-    Starting in <strong>v0.5.1</strong>, authors can explicitly choose which Windows execution level <code>instbuild.exe</code>
+    Authors can explicitly choose which Windows execution level <code>instbuild.exe</code>
     stamps into the outer <code>Setup.exe</code> Win32 <code>RT_MANIFEST</code> (<code>#1</code>) via
     <code>[Package] RequestedExecutionLevel</code> (in both <code>.rsip</code> manifests and the <code>InstallerStudio.exe</code>
     Application Information view):
@@ -98,7 +98,7 @@ RequestedExecutionLevel = asInvoker
     <code>requireAdministrator</code> manifests and <code>runas</code> prompts no longer pop an elevation dialog for Standard Users!
   </p>
   <p>
-    In <strong>v0.5.1</strong>, <code>SetupWizard.exe</code> verifies actual NT security group membership via Win32
+    <code>SetupWizard.exe</code> verifies actual NT security group membership via Win32
     <code>CheckTokenMembership(nullptr, BuiltinAdministratorsSid, &amp;isAdmin)</code> (<code>DOMAIN_ALIAS_RID_ADMINS</code>)
     alongside <code>Product.msi</code> <code>Privileged</code> <code>LaunchCondition</code> checks whenever
     <code>Scope = machine</code> (or <code>RequestedExecutionLevel = requireAdministrator</code>):

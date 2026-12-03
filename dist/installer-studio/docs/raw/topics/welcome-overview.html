@@ -57,7 +57,7 @@
     <li><strong>.rsip (RaggieSoft Installer Project)</strong>: Standalone plain-text INI-style manifest describing one installer, self-extractor, or Merge Module. Comments (<code>;</code> and <code>#</code>) survive GUI edits byte-for-byte.</li>
     <li><strong>.rsis (RaggieSoft Installer Suite)</strong>: Optional multi-project workspace grouping multiple <code>.rsip</code> manifests with shared <code>[Variable]</code> tokens, deterministic <code>BuildOrder</code> sorting, and single-UAC Suite chaining.</li>
     <li><strong>.rsii (RaggieSoft Installer Include)</strong>: Optional <code>@include "shared.rsii"</code> header inherited cleanly across projects.</li>
-    <li><strong>.rssc (RaggieScript — v0.7.0)</strong>: Curly-brace zero-MSI native scripting language compiling to compact <code>RSWBC1</code> bytecode—usable either as a 100% standalone <code>setup.rssc</code> project or attached to a <code>.rsip</code> manifest via <code>ScriptFile</code>.</li>
+    <li><strong>.rssc (RaggieScript)</strong>: Curly-brace scripting language compiling to compact <code>RSWBC2</code> bytecode—usable as a standalone <code>setup.rssc</code> project, inside <code>Engine = raggiescript-msi</code>, or attached to a <code>.rsip</code> manifest via <code>ScriptFile</code>.</li>
   </ol>
 
   <hr />

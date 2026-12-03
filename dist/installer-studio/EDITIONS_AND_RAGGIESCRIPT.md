@@ -60,17 +60,15 @@ This canonical comparison table is synchronized between `EDITIONS_AND_RAGGIESCRI
 | **Host-Aware Add-On / Content Pack Installers (`PackageKind = addon` + `[HostApp]`, All 11 Styles + Read-Only Location Verification)** | **Yes** | **Yes** | **Yes** | **Yes** |
 | **Basic Folder / `.ZIP` Self-Extractor (`PackageKind = sfx` + `%TEMP%` Wrapper Across All 11 Styles)** | **Yes** | **Yes** | **Yes** | **Yes** |
 | **Standalone Self-Extractor Desktop Utility (`rswsfx.exe`)** | **Yes** | **Yes** | **Yes** | **Yes** |
-| **15 Curated Pre-MSI Runtime Prerequisites (`.NET 11 / 10 / 9 / 8`, `WebView2`, `VC++ 2026 / 2022`)** | **Yes** | **Yes** | **Yes** | **Yes** |
-| **Native Win32 Touch & Precision Trackpad Swipe Navigation (`WM_GESTURE` + `WM_MOUSEHWHEEL`, Zero Camera)** | **Yes** | **Yes** | **Yes** | **Yes** |
+| **Pre-MSI Runtime Prerequisites (`.NET 11 / 10`, `WebView2`, `VC++`)** | **Yes** | **Yes** | **Yes** | **Yes** |
 | **Dual-Layer Authenticode & Microsoft Azure Artifact Signing** | **Yes** | **Yes** | **Yes** | **Yes** |
 | **Consume Existing `.MSM` Merge Modules (`[MergeModule.*]`)** | **Yes** | **Yes** | **Yes** | **Yes** |
 | **Application Version Servicing (`1.0.0` → `1.0.1`)** | Major Upgrade + `.MSP` Delta | **Major Upgrade Only** *(Fresh `ProductCode`)* | **Major Upgrade Only** *(Fresh `ProductCode`)* | **Major Upgrade + `.MSP` Binary-Delta Patches** |
 | **Create / Compile New `.MSM` Merge Modules (`PackageKind = msm`)** | **Yes** | — | **Yes** | **Yes** |
-| **`RaggieScript` (`.rssc`), `sql.*` (`winsqlite3.dll` & `odbc32.dll`), `[SqlScript.<Id>]`, `RaggieScript MSI`, & `RaggieScript EXE`** | **Yes** | — | **Yes** | **Yes** |
+| **`RaggieScript` (`.rssc`), `RaggieScript MSI` (`Engine = raggiescript-msi` + `RsscMsiCa.dll`), & `RaggieScript EXE` (`Engine = raggiescript`)** | **Yes** | — | **Yes** | **Yes** |
 | **From-Scratch C++ (`[Dialog.*]`) & `370×270` `MSI.DLL` Dialog Designers** | **Yes** | — | **Yes** | **Yes** |
 | **Custom Author-Defined `[SetupType.<Id>]` Cards & `@include` `.rsii` Libraries** | **Yes** | — | **Yes** | **Yes** |
-| **6 Clean-Room Importers (`.msi`/`.msm`, `.slnx`/`.csproj`/`CMakeLists.txt`, VB6 `.vbp`, `.iss`, `.nsi`, `.wxs`; `RSG001`-Guarded)** | **Yes** | — | **Yes** | **Yes** |
-| **AI-First Tooling (`instbuild --mcp`, `--init-ai`, `--format=sarif`, `--fix`, `--explain`, `--emit-cli-spec`)** | **Yes** | — | **Yes** | **Yes** |
+| **Solution & Legacy Importers (`.slnx`, `.csproj`, VB6 `.vbp` Reg-Free COM, `.msi`)** | **Yes** | — | **Yes** | **Yes** |
 | **`msiprism.exe` Read/Write SQL Table Editor (Bundled & Standalone), `RsUpdate.exe` & `--emit-winget`** | **Yes** | — | **Yes** | **Yes** |
 | **Commercial CI/CD Build Server Agents (GitHub Actions / Azure DevOps)** | OSS / Personal Repos | Workstation CLI (`1` Seat) | **Yes** | **Yes** |
 | **Multi-Product Unified `.rsis` Suites + `Showcase Studio` Front-Door** | **Yes** | — | — | **Yes** |

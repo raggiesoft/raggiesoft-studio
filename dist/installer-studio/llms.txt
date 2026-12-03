@@ -1,4 +1,4 @@
-# RaggieSoft Installer Studio (Install Without Limits) — v1.0.0
+# RaggieSoft Installer Studio (Install Without Limits) — v0.9.3
 
 > First-party, zero-dependency native Win32 C++20 Windows packaging suite (`InstallerStudio.exe` 12-view Visual IDE + 8 Guided AeroWizards, `instbuild.exe` CLI compiler & JSON linter, `SetupWizard.exe` 11-style WCAG 2.2 AA runtime wizard, `DialogSampler.exe` interactive 11-style x 7-persona wizard gallery, `msiprism.exe` 64-bit MSI/MSM/MST/MSP SQL inspector, and `RaggieSoftHelp.exe` native offline Help Viewer) targeting Windows 11 `x64` and `ARM64`. Official portal: https://raggiesoftstudio.com | Editions Matrix: https://raggiesoftstudio.com/installer-studio/editions | Open-source dev hub: https://raggiesoft.dev
 
@@ -36,7 +36,7 @@
 - `RaggieSoftHelp.exe [--module raggiesoft.installer-studio] [--topic <id>]`: Opens the offline C++20 Help Viewer.
 - `<product>-setup.exe --extract-msi <dir>`: Extracts the embedded `Product.msi` for enterprise deployment.
 
-## `.rsip` Manifest Sections (`v1.0`)
+## `.rsip` Manifest Sections (`v0.9`)
 - `[Package]`: Core product identity, PackageKind (msi/msm/sfx/addon/suite), Engine (msi/raggiescript-msi/raggiescript), Script (.rssc), UAC execution level, SuiteRollbackPolicy, target CPU architecture (x64/arm64), and universal output settings.
 - `[BuildHook]`: Optional Opt-In pre-packaging build command ([BuildHook] Enabled = false) emitted by Clean-Room Visual Studio/CMake importers; never executes arbitrary shell commands during --validate unless explicitly opted in.
 - `[RaggieScript]`: Optional RaggieScript (.rssc) configuration ([RaggieScript] Source = setup.rssc) for RaggieScript MSI (Engine = raggiescript-msi) wizard orchestration and inside-the-MSI Custom Actions.

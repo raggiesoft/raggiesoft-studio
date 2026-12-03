@@ -1,10 +1,10 @@
-# RaggieSoft Installer Studio — Complete `.rsip`, `.rsis` & `.rsii` Reference (v1.0.0)
+# RaggieSoft Installer Studio — Complete `.rsip`, `.rsis` & `.rsii` Reference (v0.9.3)
 
-Generated deterministically by `RaggieSoft Installer Studio (instbuild.exe 1.0.0) --emit-ai-spec`.
+Generated deterministically by `RaggieSoft Installer Studio (instbuild.exe 0.9.3) --emit-ai-spec`.
 
 ## 1. Architectural Rules & AI Pre-Flight Checklist
 1. **Native MSI, MSM, MST, MSP & LZMS SetupWizard.exe Output**: Calls `msiquery.h` (`msi.lib`), `fci.h`/`fdi.h`, and `COMPRESS_ALGORITHM_LZMS` (`Cabinet.lib`) directly from static `/MT` C++20.
-2. **100% White-Label Attribution (`Community == Architect`)**: Visible dialogs and `Setup.exe` `VERSIONINFO` use `[Package] Manufacturer` and `Name` exclusively; `RaggieSoft Installer Studio (instbuild.exe 1.0.0)` is recorded solely in MSI `SummaryInformation` `PID_APPNAME`.
+2. **100% White-Label Attribution (`Community == Architect`)**: Visible dialogs and `Setup.exe` `VERSIONINFO` use `[Package] Manufacturer` and `Name` exclusively; `RaggieSoft Installer Studio (instbuild.exe 0.9.3)` is recorded solely in MSI `SummaryInformation` `PID_APPNAME`.
 3. **3-Part MSI Version Rule**: `[Package] Version` MUST use 3-part `Major.Minor.Build` format (`0..255.0..255.0..65535`, e.g., `1.2.0` — never a 4-part `1.2.0.0` string).
 4. **Uppercase Braced `UpgradeCode` GUID**: `[Package] UpgradeCode` MUST be a permanent `{XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX}` GUID kept identical across all releases of the same product.
 5. **Mandatory `&` Keyboard Mnemonics**: Custom interactive labels (`[UI] InstallButtonText = &Install`, `FinishLaunchCheckbox = &Launch app`) MUST include `&` for WCAG 2.2 AA keyboard access.
@@ -14,7 +14,7 @@ Generated deterministically by `RaggieSoft Installer Studio (instbuild.exe 1.0.0
 9. **Multi-Engine Packaging (`v0.9` `PackageKind = msi|msm|sfx|addon|suite`, `Engine = msi|raggiescript`, `RsPatch.exe` & `RsUpdate.exe`)**: Build enterprise `.msi` databases (including `[Upgrade]` Major/Minor/Small servicing, `[Media]` multi-volume `CAB1.cab..CABN.cab` spanning, `Compression = none` loose source media, `msiexec /a` administrative installs, and `.rswpak` `Delivery = ondemand` feature packs), lightweight self-extracting archives (`PackageKind = sfx` with selectable UAC `RequestedExecutionLevel`), **Host-Aware Add-On / Content Pack Installers (`PackageKind = addon` + `[HostApp]`)** unlocked in ALL 4 Editions for books/albums/plugins, zero-MSI **RaggieScript EXE** (`Engine = raggiescript`) direct transactional setups with retired-file pruning & `RsPatch.exe` `msdelta.dll` `.rswpatch` deltas, `RsUpdate.exe` DRY `apps-manifest.json` client updates, or **Unified Suite & Web Workload Setups (`PackageKind = suite`, `Delivery = embedded|side-by-side|web`, `SuiteRollbackPolicy = rollback_new`, `RollbackBoundary`, & dynamic `ARPSYSTEMCOMPONENT` adoption)**.
 10. **Lossless AST Comments & Clean-Room Importer Guard (`RSG001`)**: `;` and `#` comments plus `@include` directives survive `InstallerStudio.exe` GUI edits and `instbuild.exe --fix` byte-for-byte. Clean-Room importers accept ONLY documented OS/ISO standards (`.msi`, `.msm`, `.slnx`, `.csproj`, `.vcxproj`, `.vbp`) and permissive open-source scripts (`.iss`, `.nsi`, `.wxs`), fatally blocking all proprietary 3rd-party commercial formats via `RSG001` (`Exit Code 2`).
 
-## 2. Complete `.rsip` Project Schema (`v1.0`)
+## 2. Complete `.rsip` Project Schema (`v0.9`)
 
 ### `[Package]` (*Required*)
 Core product identity, PackageKind (msi/msm/sfx/addon/suite), Engine (msi/raggiescript-msi/raggiescript), Script (.rssc), UAC execution level, SuiteRollbackPolicy, target CPU architecture (x64/arm64), and universal output settings.
