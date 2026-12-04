@@ -92,6 +92,11 @@ const DOCUMENT_BOX_URL = `${STUDIO_BOXES_BASE}/box-document-studio.png`;
 const LOCALIZATION_BOX_URL = `${STUDIO_BOXES_BASE}/box-localization-studio.png`;
 const LAUNCHER_BOX_URL = `${STUDIO_BOXES_BASE}/box-launcher-studio.png`;
 const SHOWCASE_BOX_URL = `${STUDIO_BOXES_BASE}/box-showcase-studio.png`;
+const PUBLISHING_BOX_URL = `${STUDIO_BOXES_BASE}/box-publishing-studio.png`;
+const AUDIO_BOX_URL = `${STUDIO_BOXES_BASE}/box-audio-studio.png`;
+const PUBLISHING_V010_BASE = `${APPS_CDN_BASE}/publishing-studio/releases/v0.1.0`;
+const PUBLISHING_WEB_SETUP_URL = `${PUBLISHING_V010_BASE}/raggiesoft-publishing-studio-v0.1.0-setup.exe`;
+const PUBLISHING_OFFLINE_URL = `${PUBLISHING_V010_BASE}/raggiesoft-publishing-studio-v0.1.0-offline-setup.exe`;
 const SUITE_V091_BASE = `${APPS_CDN_BASE}/raggiesoft-studio-suite/releases/v0.1.0`;
 const SUITE_WEB_SETUP_URL = `${SUITE_V091_BASE}/raggiesoft-studio-suite-v0.1.0-setup.exe`;
 const SUITE_OFFLINE_UNIV_URL = `${SUITE_V091_BASE}/raggiesoft-studio-suite-v0.1.0-offline-setup.exe`;
@@ -108,7 +113,7 @@ const LIVE_VPAT_URL = '/installer-studio/vpat/raggiesoft-installer-studio-vpat-2
 
 // Mandatory Fictitious Persons & Entities Disclaimer rendered in the global footer of every route.
 const FICTITIOUS_DISCLAIMER =
-  'Fictitious Persons & Entities Disclaimer: All sample narrative characters, bands (including The Stardust Engine), biographies, universities (including Commonwealth Polytechnic Institute / CPI, Virginia Dominion University / VDU, The Forgers, and The Crucible), corporations (including OmniCorp, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (BRT and CVTA), in-universe legal filings, and events referenced in RaggieSoft sample content packs are works of fiction. In real life, RaggieSoft, RaggieSoft Studio, RaggieSoft Media, Engine Room Records, Ocean View Archives, and RaggieSoft Story Crossroads are unincorporated personal creative and software imprints of Michael P. Ragsdale (not registered corporations or LLCs).';
+  'Fictitious Persons & Entities Disclaimer: All sample narrative characters, bands (including The Stardust Engine), biographies, universities (including Commonwealth Polytechnic Institute / CPI, Virginia Dominion University / VDU, The Forgers, and The Crucible), corporations (including OmniCorp, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (BRT and CVTA), in-universe legal filings, and events referenced in RaggieSoft sample content packs are works of fiction. In real life, RaggieSoft, RaggieSoft Home, RaggieSoft Studio, RaggieSoft Media, Engine Room Records, Ocean View Archives, and RaggieSoft Story Crossroads are unincorporated personal creative and software imprints of Michael P. Ragsdale (not registered corporations or LLCs).';
 
 // ============================================================================
 // SECTION 1: CURATED SCREENSHOT, MOCKUP & 3D RETAIL BOX GALLERIES (`<dialog>`)
@@ -2467,6 +2472,127 @@ FocusUp           = InstallApps</pre>
   `;
 }
 
+/**
+ * Renders `/publishing-studio` — RaggieSoft Publishing Studio (100% Free MIT Creator IDE & CLI for RaggieSoft Book Reader).
+ */
+function renderPublishingStudioBody(): string {
+  return `
+    <section class="hero" aria-labelledby="pub-studio-title">
+      <div class="hero-split">
+        <div>
+          <span class="eyebrow">RaggieSoft Publishing Studio • 100% Free MIT Creator IDE &amp; CLI for RaggieSoft Book Reader</span>
+          <h1 id="pub-studio-title">Author Illustrated Novels, Story Crossroads Fiction &amp; Signed Indie Book Shelves.</h1>
+          <p class="lead">
+            <strong>RaggieSoft Publishing Studio</strong> gives independent solo authors and small presses a zero-dependency
+            static <code>/MT</code> Win32 C++20 authoring studio (<code>PublishingStudio.exe</code>) and headless compiler
+            (<code>rspub.exe</code>) to import <code>.epub</code>, <code>.docx</code>, and Markdown manuscripts, design
+            WCAG 2.2 AA reading palettes, wire interactive <em>Story Crossroads</em> branching graphs on our shared visual
+            canvas, and package Bring-Your-Own Authenticode Add-On installers for <strong>RaggieSoft Book Reader</strong>
+            (part of <strong>RaggieSoft Home</strong>).
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="${PUBLISHING_WEB_SETUP_URL}">Download Publishing Studio (Smart Web Setup)</a>
+            <a class="btn btn-outline" href="${PUBLISHING_OFFLINE_URL}">Universal Offline Installer</a>
+            <a class="btn btn-outline" href="/publishing-studio/web-manual/index.html">Read Online Manual &rarr;</a>
+          </div>
+          ${renderAzureSigningAssuranceNotice()}
+        </div>
+        <figure class="hero-box-showcase">
+          <img
+            src="${PUBLISHING_BOX_URL}"
+            width="1200"
+            height="960"
+            alt="3D boxed software render of RaggieSoft Publishing Studio — Free MIT Digital Book Press and Story Crossroads IDE."
+          />
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="pub-pillars-heading">
+      <span class="eyebrow">100% Free (MIT License) for Solo &amp; Commercial Publishers</span>
+      <h2 id="pub-pillars-heading" style="margin-top: 0.25rem;">Core Architectural Pillars of Publishing Studio</h2>
+      <div class="grid-2x2">
+        <article class="card card-highlight">
+          <h3>1. Inbox <code>.epub</code>, <code>.docx</code> &amp; Plain-Text Markdown Importers</h3>
+          <p>Zip-Slip-safe OPF/XHTML <code>.epub</code> and OpenXML <code>.docx</code> converters turn existing manuscripts into clean YAML-frontmatter Markdown chapters inside comment-preserving <code>.rspub</code> projects.</p>
+        </article>
+        <article class="card card-highlight">
+          <h3>2. Live Split-Pane <code>BookReader</code> Preview &amp; Story Crossroads Canvas</h3>
+          <p>Preview Daylight, Sepia, Night, Warm Night, and OpenDyslexic typography side-by-side while visually wiring interactive branching routes on <code>RaggieSoftVisualCanvas.hpp</code> with orphan/cycle diagnostics (<code>RSP020</code>&ndash;<code>RSP025</code>).</p>
+        </article>
+        <article class="card">
+          <h3>3. Compile-Time WCAG 2.2 AA Contrast &amp; Alt-Text Gates (<code>RSP012</code> / <code>RSP030</code>)</h3>
+          <p>Verifies <code>&gt;= 4.5:1</code> chapter theme contrast, mandatory illustration alt text, <code>autoplay = false</code> chapter soundtracks, and exports standalone HTML5 VPAT 2.5 reports.</p>
+        </article>
+        <article class="card">
+          <h3>4. Indie Publisher Web Shelves &amp; Bring-Your-Own Authenticode (<code>RSP040</code>)</h3>
+          <p>Generates static <code>publisher-shelf.html</code> + SHA-256 JSON feeds and compiles per-user Book Reader Add-On installers signed strictly with each publisher’s own Authenticode certificate.</p>
+        </article>
+      </div>
+    </section>
+  `;
+}
+
+/**
+ * Renders `/audio-studio` — RaggieSoft Audio Studio (100% Free MIT Sister Creator IDE & CLI for The Listening Room).
+ */
+function renderAudioStudioBody(): string {
+  return `
+    <section class="hero" aria-labelledby="audio-studio-title">
+      <div class="hero-split">
+        <div>
+          <span class="eyebrow">RaggieSoft Audio Studio • 100% Free MIT Creator IDE &amp; CLI for The Listening Room</span>
+          <h1 id="audio-studio-title">Tap-to-Sync Timed Lyrics, Digital Liner Notes &amp; Signed HQ Album Add-Ons.</h1>
+          <p class="lead">
+            <strong>RaggieSoft Audio Studio</strong> is the free open-source (MIT) sister workstation to Publishing Studio,
+            engineered in static <code>/MT</code> Win32 C++20 + Media Foundation / WASAPI for independent musicians and
+            labels releasing albums into <strong>The Listening Room</strong> (part of <strong>RaggieSoft Home</strong>).
+            Scrub waveforms at <code>0.5&times;&ndash;1.5&times;</code> pitch-preserved speed, stamp human-verified
+            millisecond <code>.vtt</code> lyric cues, design accessible digital booklets, and compile Bring-Your-Own
+            Authenticode album installers.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/download">Explore Studio Downloads &rarr;</a>
+            <a class="btn btn-outline" href="https://music.raggiesoft.com">Open The Listening Room</a>
+            <a class="btn btn-outline" href="/">Back to Suite Overview</a>
+          </div>
+        </div>
+        <figure class="hero-box-showcase">
+          <img
+            src="${AUDIO_BOX_URL}"
+            width="1200"
+            height="960"
+            alt="3D boxed software render of RaggieSoft Audio Studio — Waveform Timed-Lyric Studio and Album Packager."
+          />
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="audio-pillars-heading">
+      <span class="eyebrow">Zero-Guesswork Human Lyric Verification &amp; Direct Indie Distribution</span>
+      <h2 id="audio-pillars-heading" style="margin-top: 0.25rem;">Core Architectural Pillars of Audio Studio</h2>
+      <div class="grid-2x2">
+        <article class="card card-highlight">
+          <h3>1. Visual Waveform &amp; Tap-to-Sync <code>.vtt</code> Lyric Studio</h3>
+          <p>Real-time waveform scrubbing, pitch-preserved slow-down auditioning, tap-to-stamp millisecond cue boundaries, and live synchronized <em>Listening Room</em> lyric preview inside comment-preserving <code>.rsap</code> projects.</p>
+        </article>
+        <article class="card card-highlight">
+          <h3>2. Compile-Time WCAG 2.2 AA Caption, Loudness &amp; ISO 3901 ISRC Gates</h3>
+          <p>Enforces <code>&lt;= 22 CPS</code> and <code>&lt;= 2</code>-line caption readability, <code>autoplay = false</code> compliance, and strict US/ISO ISRC validation without overwriting existing catalog codes.</p>
+        </article>
+        <article class="card">
+          <h3>3. Accessible Digital Liner-Notes Booklet Designer</h3>
+          <p>Author illustrated Markdown album booklets, track-by-track credits, and verified cover art alt text with guaranteed Dark &amp; Light Mode contrast.</p>
+        </article>
+        <article class="card">
+          <h3>4. Static Indie Label Shelves &amp; Bring-Your-Own Authenticode (<code>RSA040</code>)</h3>
+          <p>100% Free (MIT) for solo artists and independent record labels; compiles static web shelves, HTML5 VPAT 2.5 reports, and per-user HQ Album Add-On installers signed with the artist’s or label’s own Authenticode certificate.</p>
+        </article>
+      </div>
+    </section>
+  `;
+}
+
 // ============================================================================
 // SECTION 4: DEDICATED INSTALLER STUDIO SUB-PAGE RENDERERS (`/installer-studio/*`)
 // ============================================================================
@@ -4702,6 +4828,24 @@ export const STUDIO_ROUTES: readonly StudioRoute[] = [
     seoDescription:
       'Author classic 1990s .BMP CD-ROM menus with WCAG 2.2 AA safeguards and modern Windows 11 FluentMica launchpads in zero-dependency Win32 C++20.',
     renderBody: renderShowcaseStudioBody
+  },
+  {
+    path: '/publishing-studio',
+    navGroup: 'suite',
+    navLabel: 'Publishing Studio',
+    seoTitle: 'RaggieSoft Publishing Studio — Indie Digital Book Press',
+    seoDescription:
+      'Free MIT Win32 C++20 visual IDE and CLI for authoring illustrated novels, Story Crossroads interactive fiction, and signed Book Reader Add-On shelves.',
+    renderBody: renderPublishingStudioBody
+  },
+  {
+    path: '/audio-studio',
+    navGroup: 'suite',
+    navLabel: 'Audio Studio',
+    seoTitle: 'RaggieSoft Audio Studio — Timed Lyrics & Album Packager',
+    seoDescription:
+      'Free MIT Win32 C++20 waveform timed-lyric studio, liner-notes designer, and Bring-Your-Own Authenticode album packager for The Listening Room.',
+    renderBody: renderAudioStudioBody
   }
 ];
 
@@ -4735,7 +4879,9 @@ export function renderStudioPage(routePath: string, customMainInnerHtml?: string
     { href: '/showcase-studio', label: 'Showcase Studio', meta: 'v0.1.0 • .BMP &amp; FluentMica Menus', isCurrent: routePath === '/showcase-studio', isSection: false },
     { href: '/document-studio', label: 'Document Studio', meta: 'Tagged ISO PDF/UA-1', isCurrent: routePath === '/document-studio', isSection: false },
     { href: '/localization-studio', label: 'Localization Studio', meta: '.RESX, XLIFF &amp; WebVTT', isCurrent: routePath === '/localization-studio', isSection: false },
-    { href: '/launcher-studio', label: 'Launcher Studio', meta: 'Desktop App Hubs &amp; Updaters', isCurrent: routePath === '/launcher-studio', isSection: false }
+    { href: '/launcher-studio', label: 'Launcher Studio', meta: 'Desktop App Hubs &amp; Updaters', isCurrent: routePath === '/launcher-studio', isSection: false },
+    { href: '/publishing-studio', label: 'Publishing Studio', meta: 'Free MIT • Books &amp; Story Crossroads', isCurrent: routePath === '/publishing-studio', isSection: false },
+    { href: '/audio-studio', label: 'Audio Studio', meta: 'Free MIT • Timed Lyrics &amp; Albums', isCurrent: routePath === '/audio-studio', isSection: false }
   ];
 
   const isAnyProductActive =
