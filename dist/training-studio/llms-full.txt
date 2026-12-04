@@ -1,4 +1,4 @@
-# RaggieSoft Training Studio — Complete `.rstp` & Slide Markdown Reference (`v0.7.0`)
+# RaggieSoft Training Studio — Complete `.rstp` & Slide Markdown Reference (`v0.1.0`)
 
 Generated deterministically by `RaggieSoft Training Studio (rstbuild 0.7.0) emit-ai-spec`.
 

@@ -1,9 +1,9 @@
-# RaggieSoft Publishing Studio v1.0.0 — Complete Technical Reference (llms-full.txt)
+# RaggieSoft Publishing Studio v0.1.0 — Complete Technical Reference (llms-full.txt)
 
 > Offline F1 context help and documentation.
 
 ================================================================================
-TOPIC: Welcome to RaggieSoft Publishing Studio (v1.0.0) [welcome] (Getting Started)
+TOPIC: Welcome to RaggieSoft Publishing Studio (v0.1.0) [welcome] (Getting Started)
 ================================================================================
 
 

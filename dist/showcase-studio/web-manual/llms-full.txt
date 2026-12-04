@@ -1,9 +1,9 @@
-# RaggieSoft Showcase Studio v1.0.0 — Complete Technical Reference (llms-full.txt)
+# RaggieSoft Showcase Studio v0.1.0 — Complete Technical Reference (llms-full.txt)
 
 > Offline F1 context help and documentation.
 
 ================================================================================
-TOPIC: Welcome to RaggieSoft Showcase Studio (v0.5.0) [overview] (Getting Started)
+TOPIC: Welcome to RaggieSoft Showcase Studio (v0.1.0) [overview] (Getting Started)
 ================================================================================
 
 

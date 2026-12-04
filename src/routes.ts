@@ -17,10 +17,10 @@
  *       1. `/`                     — Suite Overview: 8-Product Quick Cards,
  *                                    3D Collector's Box Showcase, Publisher
  *                                    Pipeline, & Live Downloads / Demos
- *       2. `/training-studio`      — RaggieSoft Training Studio (`v0.7.1`):
+ *       2. `/training-studio`      — RaggieSoft Training Studio (`v0.1.0`):
  *                                    Plain-text `.rstp` SCORM 1.2, 2004, xAPI &
  *                                    cmi5 compiler + Hostile LMS Demo
- *       3. `/help-studio`          — RaggieSoft Help Studio (`v0.7.1`): Offline
+ *       3. `/help-studio`          — RaggieSoft Help Studio (`v0.1.0`): Offline
  *                                    `F1` Help, `.chm`/`.hlp` rescue & Portals
  *       4. `/document-studio`      — RaggieSoft Document Studio: Tagged
  *                                    `PDF/UA-1` & Section 508 form compiler
@@ -28,18 +28,18 @@
  *                                    `.RESX`, `XLIFF`, `.rsip` & `WebVTT` IDE
  *       6. `/launcher-studio`      — RaggieSoft Launcher Studio: Visual IDE &
  *                                    `.rslp` Manifest Compiler for App Hubs
- *       7. `/showcase-studio`      — RaggieSoft Showcase Studio (`v0.5.2`):
+ *       7. `/showcase-studio`      — RaggieSoft Showcase Studio (`v0.1.0`):
  *                                    1990s `.BMP` Showcases + `FluentMica`
  *       (Plus `/accessibility-studio/*`, compiled by the IBM Carbon Design
  *        System SSG in `subdomains/a11y` and mounted at build time!)
  *
  *     B. DEDICATED INSTALLER STUDIO SUB-PAGES (`/installer-studio/*`):
- *       8. `/installer-studio`               — Flagship v0.10.0 Overview & Downloads
- *       9. `/installer-studio/screenshots`   — v0.10.0 Convertible UI, .ico Suite & 24 Captures
+ *       8. `/installer-studio`               — Flagship v0.1.0 Overview & Downloads
+ *       9. `/installer-studio/screenshots`   — v0.1.0 Convertible UI, .ico Suite & 24 Captures
  *      10. `/installer-studio/roadmap`       — Public v0.1 -> v1.0 GA Roadmap
  *      11. `/installer-studio/docs`          — Distributed Manual & `.rsip` Spec
  *      12. `/installer-studio/faq`           — Signing, Silicon & Setup Types FAQ
- *      13. `/installer-studio/changelog`     — v0.1.0 -> v0.10.0 Release Notes
+ *      13. `/installer-studio/changelog`     — v0.1.0 -> v0.1.0 Release Notes
  *      14. `/installer-studio/vpat`          — WCAG 2.2 AA & VPAT 2.5 Center
  *      15. `/installer-studio/accessibility` — Canonical Alias View for `/vpat`
  *      16. `/installer-studio/security`      — Static `/MT` SBOM & Zero Telemetry
@@ -92,16 +92,13 @@ const DOCUMENT_BOX_URL = `${STUDIO_BOXES_BASE}/box-document-studio.png`;
 const LOCALIZATION_BOX_URL = `${STUDIO_BOXES_BASE}/box-localization-studio.png`;
 const LAUNCHER_BOX_URL = `${STUDIO_BOXES_BASE}/box-launcher-studio.png`;
 const SHOWCASE_BOX_URL = `${STUDIO_BOXES_BASE}/box-showcase-studio.png`;
-const SUITE_V091_BASE = `${APPS_CDN_BASE}/raggiesoft-studio-suite/releases/v0.10.0`;
-const SUITE_WEB_SETUP_URL = `${SUITE_V091_BASE}/raggiesoft-studio-suite-v0.10.0-setup.exe`;
-const SUITE_OFFLINE_UNIV_URL = `${SUITE_V091_BASE}/raggiesoft-studio-suite-v0.10.0-offline-setup.exe`;
-const DOWNLOAD_V091_BASE = `${ASSET_BASE}/releases/v0.10.0`;
-const DOWNLOAD_WEB_SETUP_URL = `${DOWNLOAD_V091_BASE}/raggiesoft-installer-studio-v0.10.0-setup.exe`;
-const DOWNLOAD_OFFLINE_UNIV_URL = `${DOWNLOAD_V091_BASE}/raggiesoft-installer-studio-v0.10.0-offline-setup.exe`;
+const SUITE_V091_BASE = `${APPS_CDN_BASE}/raggiesoft-studio-suite/releases/v0.1.0`;
+const SUITE_WEB_SETUP_URL = `${SUITE_V091_BASE}/raggiesoft-studio-suite-v0.1.0-setup.exe`;
+const SUITE_OFFLINE_UNIV_URL = `${SUITE_V091_BASE}/raggiesoft-studio-suite-v0.1.0-offline-setup.exe`;
+const DOWNLOAD_V091_BASE = `${ASSET_BASE}/releases/v0.1.0`;
+const DOWNLOAD_WEB_SETUP_URL = `${DOWNLOAD_V091_BASE}/raggiesoft-installer-studio-v0.1.0-setup.exe`;
+const DOWNLOAD_OFFLINE_UNIV_URL = `${DOWNLOAD_V091_BASE}/raggiesoft-installer-studio-v0.1.0-offline-setup.exe`;
 const STUDIO_MANIFEST_URL = 'https://assets.raggiesoft.com/desktop-apps/windows/studio-apps-manifest.json';
-const BASELINE_V050_WEB_SETUP_URL = `${ASSET_BASE}/raggiesoft-installer-studio-setup.exe`;
-const A11Y_STUDIO_WEB_SETUP_URL =
-  'https://assets.raggiesoft.com/desktop-apps/windows/apps/accessibility-studio/raggiesoft-accessibility-studio-setup.exe';
 const SHOT_BASE = `${ASSET_BASE}/screenshots`;
 const STUDIO_MOCKUP_BASE = 'https://assets.raggiesoft.com/raggiesoft-studio/mockups';
 const STUDIO_PREVIEWS_BASE = 'https://assets.raggiesoft.com/raggiesoft-studio/previews';
@@ -126,14 +123,14 @@ const SUITE_SLIPCASE_BOX_ITEM: ScreenshotFeatureItem = {
   summaryHtml:
     'Eight focused developer, compliance, documentation, and publishing tools built on plain-text Git-diffable manifests, code-level WCAG 2.2 Level AA &amp; Section 508 accessibility, native <code>x64</code> &amp; <code>ARM64</code> performance, and automated HTML5 VPAT 2.5 conformance reports.',
   detailHtml:
-    'Anchored by our flagship <strong>Installer Studio v0.10.0</strong>, <strong>RaggieSoft Studio Suite v0.10.0</strong>, and <strong>Accessibility Studio v1.0.1</strong>, expanded with <strong>Training Studio v0.7.1</strong> (bandwidth-proof SCORM 1.2, 2004, xAPI &amp; cmi5 courseware), <strong>Help Studio v0.7.1</strong> (<code>.CHM</code> / <code>.hlp</code> migration &amp; native <code>F1</code> clients), <strong>Showcase Studio v0.5.2</strong>, <strong>Document Studio</strong> (<code>PDF/UA-1</code>), <strong>Localization Studio</strong>, and <strong>Launcher Studio</strong>.'
+    'Anchored by our flagship <strong>Installer Studio v0.1.0</strong>, <strong>RaggieSoft Studio Suite v0.1.0</strong>, and <strong>Accessibility Studio v0.1.0</strong>, expanded with <strong>Training Studio v0.1.0</strong> (bandwidth-proof SCORM 1.2, 2004, xAPI &amp; cmi5 courseware), <strong>Help Studio v0.1.0</strong> (<code>.CHM</code> / <code>.hlp</code> migration &amp; native <code>F1</code> clients), <strong>Showcase Studio v0.1.0</strong>, <strong>Document Studio</strong> (<code>PDF/UA-1</code>), <strong>Localization Studio</strong>, and <strong>Launcher Studio</strong>.'
 };
 
 const PRODUCT_BOX_GALLERY_ITEMS: readonly ScreenshotFeatureItem[] = [
   {
     dialogId: 'dlg-box-installer',
     imgUrl: `${STUDIO_BOXES_BASE}/box-installer-studio.png`,
-    badge: '1 • Flagship v0.10.0 Shipping • Convertible UI & .ico Suite',
+    badge: '1 • Flagship v0.1.0 Shipping • Convertible UI & .ico Suite',
     title: 'RaggieSoft Installer Studio',
     alt: '3D 1990s-style retail box for RaggieSoft Installer Studio featuring interlocking chrome, brass, and royal-cobalt glass puzzle cubes and gears above a perspective blueprint grid.',
     summaryHtml:
@@ -143,12 +140,12 @@ const PRODUCT_BOX_GALLERY_ITEMS: readonly ScreenshotFeatureItem[] = [
     actionHref: '/installer-studio',
     actionLabel: 'Installer Studio Hub →',
     secondaryHref: '/download#installer-studio',
-    secondaryLabel: 'Download v0.10.0'
+    secondaryLabel: 'Download v0.1.0'
   },
   {
     dialogId: 'dlg-box-a11y',
     imgUrl: `${STUDIO_BOXES_BASE}/box-accessibility-studio.png`,
-    badge: '2 • v1.0.1 Shipping (.NET 11) • .a11yproj',
+    badge: '2 • v0.1.0 Shipping (.NET 11) • .a11yproj',
     title: 'RaggieSoft Accessibility Studio',
     alt: '3D 1990s-style retail box for RaggieSoft Accessibility Studio featuring a crystal optical prism refracting light into emerald, gold, and sapphire pathways above a golden bridge arch.',
     summaryHtml:
@@ -158,12 +155,12 @@ const PRODUCT_BOX_GALLERY_ITEMS: readonly ScreenshotFeatureItem[] = [
     actionHref: '/accessibility-studio',
     actionLabel: 'Accessibility Studio →',
     secondaryHref: '/download',
-    secondaryLabel: 'Download v1.0.1'
+    secondaryLabel: 'Download v0.1.0'
   },
   {
     dialogId: 'dlg-box-training',
     imgUrl: `${STUDIO_BOXES_BASE}/box-training-studio.png`,
-    badge: '3 • v0.7.1 Shipping (.NET 11) • .rstp',
+    badge: '3 • v0.1.0 Shipping (.NET 11) • .rstp',
     title: 'RaggieSoft Training Studio',
     alt: '3D 1990s-style retail box for RaggieSoft Training Studio featuring a brushed-brass and royal-amethyst crystal lighthouse-chronometer beacon radiating golden checkpoint rings and soundwave arcs.',
     summaryHtml:
@@ -176,7 +173,7 @@ const PRODUCT_BOX_GALLERY_ITEMS: readonly ScreenshotFeatureItem[] = [
   {
     dialogId: 'dlg-box-help',
     imgUrl: `${STUDIO_BOXES_BASE}/box-help-studio.png`,
-    badge: '4 • v0.7.1 Static C++20 Shipping • .rshp / .rssc / .chm / .hlp',
+    badge: '4 • v0.1.0 Static C++20 Shipping • .rshp / .rssc / .chm / .hlp',
     title: 'RaggieSoft Help Studio',
     alt: '3D 1990s-style retail box for RaggieSoft Help Studio featuring an illuminated crystal codex on a bronze pedestal beneath floating golden index folders and a brass compass rose.',
     summaryHtml:
@@ -228,7 +225,7 @@ const PRODUCT_BOX_GALLERY_ITEMS: readonly ScreenshotFeatureItem[] = [
   {
     dialogId: 'dlg-box-showcase',
     imgUrl: `${STUDIO_BOXES_BASE}/box-showcase-studio.png`,
-    badge: '8 • v0.5.2 Static C++20 Shipping • .rssp + .rssc',
+    badge: '8 • v0.1.0 Static C++20 Shipping • .rssp + .rssc',
     title: 'RaggieSoft Showcase Studio',
     alt: '3D 1990s-style retail box for RaggieSoft Showcase Studio featuring an iridescent optical disc, ruby sphere, teal crystal pyramid, and brass soundwave ribbon.',
     summaryHtml:
@@ -291,16 +288,16 @@ const STUDIO_MOCKUP_ITEMS: Record<
 };
 
 /**
- * Featured `v0.10.0` Spotlight Tour: 3-Mode Convertible Commercial UI Shell & 11-Asset Multi-DPI `.ico` Suite!
+ * Featured `v0.1.0` Spotlight Tour: 3-Mode Convertible Commercial UI Shell & 11-Asset Multi-DPI `.ico` Suite!
  * Rendered on `/`, `/installer-studio`, and at the top of `/installer-studio/screenshots`.
  */
 const V0100_CONVERTIBLE_UI_TOUR_ITEMS: readonly ScreenshotFeatureItem[] = [
   {
     dialogId: 'dlg-v0100-ui-classic',
     imgUrl: `${SHOT_BASE}/v0100-ide-classic-ui.png`,
-    badge: 'New in v0.10.0 • Mode 1: Workstation Classic',
+    badge: 'New in v0.1.0 • Mode 1: Workstation Classic',
     title: 'Convertible UI Mode 1: Workstation Classic (Menu Bar + Vector Icon Toolbar)',
-    alt: 'RaggieSoft Installer Studio v0.10.0 running in Workstation Classic UI mode showing the custom InstallerStudio.ico title-bar icon, Dark Menu Bar (File, View, Wizards, Build, Tools, Help), grouped multi-DPI vector toolbar with Royal Cobalt Build split-button, flush 28px Features mini-toolbar, and 24px status bar.',
+    alt: 'RaggieSoft Installer Studio v0.1.0 running in Workstation Classic UI mode showing the custom InstallerStudio.ico title-bar icon, Dark Menu Bar (File, View, Wizards, Build, Tools, Help), grouped multi-DPI vector toolbar with Royal Cobalt Build split-button, flush 28px Features mini-toolbar, and 24px status bar.',
     summaryHtml:
       '<strong>Commercial Workstation Chrome:</strong> Retires prototype text-button grids in favor of an owner-drawn Dark/Light/High-Contrast Menu Bar (with <code>&amp;Help</code> strictly rightmost), grouped multi-DPI GDI+ vector toolbar icons, a <code>[&#9654; Build &#9662;]</code> split-button, flush <code>28px</code> in-pane mini-toolbars, and a clickable <code>24px</code> status bar.',
     detailHtml:
@@ -311,9 +308,9 @@ const V0100_CONVERTIBLE_UI_TOUR_ITEMS: readonly ScreenshotFeatureItem[] = [
   {
     dialogId: 'dlg-v0100-ui-compact',
     imgUrl: `${SHOT_BASE}/v0100-ide-compact-ui.png`,
-    badge: 'New in v0.10.0 • Mode 2: Fluent Compact (Ctrl+P)',
+    badge: 'New in v0.1.0 • Mode 2: Fluent Compact (Ctrl+P)',
     title: 'Convertible UI Mode 2: Fluent Compact + Instant Ctrl+P Quick Jump',
-    alt: 'RaggieSoft Installer Studio v0.10.0 running in Fluent Compact UI mode showing inline top menus, centered Search views, commands, or symbols (Ctrl+P) quick-jump pill, UI mode switcher button, and compact 38px command strip.',
+    alt: 'RaggieSoft Installer Studio v0.1.0 running in Fluent Compact UI mode showing inline top menus, centered Search views, commands, or symbols (Ctrl+P) quick-jump pill, UI mode switcher button, and compact 38px command strip.',
     summaryHtml:
       '<strong>Maximum Vertical Workspace:</strong> Unifies the menu strip and a centered <code>Ctrl+P</code> Quick Command &amp; View Search pill into a single compact header above a slim <code>38px</code> command strip—giving <code>SysTreeView32</code> hierarchies, Dialog Designers, and <code>RaggieScript</code> editors maximum vertical room.',
     detailHtml:
@@ -324,22 +321,22 @@ const V0100_CONVERTIBLE_UI_TOUR_ITEMS: readonly ScreenshotFeatureItem[] = [
   {
     dialogId: 'dlg-v0100-ui-ribbon',
     imgUrl: `${SHOT_BASE}/v0100-ide-ribbon-ui.png`,
-    badge: 'New in v0.10.0 • Mode 3: Tabbed Ribbon (42px / 76px)',
+    badge: 'New in v0.1.0 • Mode 3: Tabbed Ribbon (42px / 76px)',
     title: 'Convertible UI Mode 3: LibreOffice-Style Category Tabs & Expanded Ribbon',
-    alt: 'RaggieSoft Installer Studio v0.10.0 running in Tabbed Ribbon UI mode showing Home, Wizards, Packaging, RaggieScript, and Help category tabs with expanded 76px large vector icons and clear text labels.',
+    alt: 'RaggieSoft Installer Studio v0.1.0 running in Tabbed Ribbon UI mode showing Home, Wizards, Packaging, RaggieScript, and Help category tabs with expanded 76px large vector icons and clear text labels.',
     summaryHtml:
       '<strong>Discoverable Category Tabs:</strong> Groups commands into clean <em>Home</em>, <em>Wizards</em>, <em>Packaging</em>, <em>RaggieScript</em>, and <em>Help</em> category tabs—toggleable in one click between a <code>42px</code> Simplified Single-Row Ribbon and a <code>76px</code> Expanded Labeled Ribbon.',
     detailHtml:
       'Users can also keep the classic Menu Bar pinned above the Tabbed Ribbon via <em>View &rarr; User Interface...</em> so traditional <code>Alt+F</code> / <code>Alt+B</code> / <code>Alt+H</code> mnemonics remain visible alongside visual ribbon groups.',
     actionHref: '/download#installer-studio',
-    actionLabel: 'Download v0.10.0 →'
+    actionLabel: 'Download v0.1.0 →'
   },
   {
     dialogId: 'dlg-v0100-ui-switcher',
     imgUrl: `${SHOT_BASE}/v0100-ui-switcher-dialog.png`,
-    badge: 'New in v0.10.0 • Per-Tool or Suite-Wide Sync',
+    badge: 'New in v0.1.0 • Per-Tool or Suite-Wide Sync',
     title: 'Zero-Restart UI Mode Chooser — Per-Tool or Across All Studio Apps',
-    alt: 'Select User Interface Mode modal dialog in RaggieSoft Installer Studio v0.10.0 showing Workstation Classic, Fluent Compact, and Tabbed Ribbon radio choices, ribbon customization checkboxes, and unclipped Apply to RaggieSoft Installer Studio and Apply to All RaggieSoft Studio Apps buttons.',
+    alt: 'Select User Interface Mode modal dialog in RaggieSoft Installer Studio v0.1.0 showing Workstation Classic, Fluent Compact, and Tabbed Ribbon radio choices, ribbon customization checkboxes, and unclipped Apply to RaggieSoft Installer Studio and Apply to All RaggieSoft Studio Apps buttons.',
     summaryHtml:
       '<strong>Your Workflow, Your Choice:</strong> Open <em>View &rarr; User Interface...</em> (or click the right-hand <code>UI &#9662;</code> pill) to apply your preferred layout <strong>just to the current tool</strong> or <strong>across all RaggieSoft Studio workstations</strong> in under 16ms—with zero restart!',
     detailHtml:
@@ -350,28 +347,28 @@ const V0100_CONVERTIBLE_UI_TOUR_ITEMS: readonly ScreenshotFeatureItem[] = [
   {
     dialogId: 'dlg-v0100-msiprism-compact',
     imgUrl: `${SHOT_BASE}/v0100-msiprism-compact-ui.png`,
-    badge: 'New in v0.10.0 • MSI Prism Convertible UI + MsiPrism.ico',
-    title: 'RaggieSoft MSI Prism v0.10.0 — Convertible Shell, Flush Row Bar & Rightmost Help',
-    alt: 'RaggieSoft MSI Prism v0.10.0 in Fluent Compact mode showing custom optical prism title-bar icon, File View Table Tools Help menu order with Help strictly rightmost, Ctrl+P search pill, SQL query bar, and flush 28px Add/Edit/Delete/Export JSON row mini-toolbar.',
+    badge: 'New in v0.1.0 • MSI Prism Convertible UI + MsiPrism.ico',
+    title: 'RaggieSoft MSI Prism v0.1.0 — Convertible Shell, Flush Row Bar & Rightmost Help',
+    alt: 'RaggieSoft MSI Prism v0.1.0 in Fluent Compact mode showing custom optical prism title-bar icon, File View Table Tools Help menu order with Help strictly rightmost, Ctrl+P search pill, SQL query bar, and flush 28px Add/Edit/Delete/Export JSON row mini-toolbar.',
     summaryHtml:
       '<strong>Suite-Wide Consistency:</strong> <code>msiprism.exe</code> adopts the exact same 3-mode Convertible UI Shell, flush <code>28px</code> row-action mini-toolbar, <code>24px</code> database status bar, rightmost <code>&amp;Help</code> menu, and bespoke optical-prism <code>MsiPrism.ico</code> emblem.',
     detailHtml:
       'Switch UI modes suite-wide inside Installer Studio while MSI Prism is open side-by-side and watch both windows update their chrome instantaneously.',
     actionHref: '/download#msi-prism',
-    actionLabel: 'Get MSI Prism v0.10.0 →'
+    actionLabel: 'Get MSI Prism v0.1.0 →'
   },
   {
     dialogId: 'dlg-v0100-icons',
     imgUrl: `${SHOT_BASE}/v0100-icon-suite-sheet.png`,
-    badge: 'New in v0.10.0 • 11 Multi-DPI (16px–256px) ARGB .ico Assets',
+    badge: 'New in v0.1.0 • 11 Multi-DPI (16px–256px) ARGB .ico Assets',
     title: 'Complete 11-Asset Windows 11 Application & Explorer Document .ico Suite',
-    alt: 'Contact sheet of all 11 bespoke RaggieSoft Installer Studio v0.10.0 multi-resolution (16px to 256px 7-frame 32-bit ARGB) icons: InstallerStudio, SetupWizard, MsiPrism, DialogSampler, SelfExtractor, RsPatch, RsUpdate, HelpViewer, and .rsip, .rsis, and .rssc Explorer document badges.',
+    alt: 'Contact sheet of all 11 bespoke RaggieSoft Installer Studio v0.1.0 multi-resolution (16px to 256px 7-frame 32-bit ARGB) icons: InstallerStudio, SetupWizard, MsiPrism, DialogSampler, SelfExtractor, RsPatch, RsUpdate, HelpViewer, and .rsip, .rsis, and .rssc Explorer document badges.',
     summaryHtml:
       '<strong>Zero Generic Windows Icons Anywhere:</strong> Every executable across the 12-binary toolchain embeds a bespoke 7-frame (<code>16</code>, <code>20</code>, <code>24</code>, <code>32</code>, <code>48</code>, <code>64</code>, and <code>256px</code>) 32-bit ARGB <code>.ico</code> resource—verified automatically by <code>RT_GROUP_ICON &ge; 1</code> in <code>insttests.exe</code>!',
     detailHtml:
       'Includes distinct Windows Explorer document-badge icons for <code>.rsip</code> Installer Projects, <code>.rsis</code> Multi-Product Suites, and <code>.rssc</code> <code>RaggieScript</code> source files so developers can tell every file apart at a glance in File Explorer, Taskbar, and Alt+Tab.',
     actionHref: '/download#installer-studio',
-    actionLabel: 'Download v0.10.0 Suite →'
+    actionLabel: 'Download v0.1.0 Suite →'
   }
 ];
 
@@ -381,7 +378,7 @@ const IDE_SCREENSHOT_ITEMS: readonly ScreenshotFeatureItem[] = [
     imgUrl: `${SHOT_BASE}/ide-features-tree.png`,
     badge: 'Setup Architecture • Included In Tiers',
     title: '1. Dedicated Features Hierarchy & Plain-English Inclusion Tiers',
-    alt: 'RaggieSoft Installer Studio v0.5.0 Visual IDE showing the categorized 12-view left sidebar tree and the dedicated All Features hierarchy with plain-English Minimal and Typical inclusion badges, Move Up/Down ordering, DisallowAbsent lock, and Included In dropdown.',
+    alt: 'RaggieSoft Installer Studio v0.1.0 Visual IDE showing the categorized 12-view left sidebar tree and the dedicated All Features hierarchy with plain-English Minimal and Typical inclusion badges, Move Up/Down ordering, DisallowAbsent lock, and Included In dropdown.',
     summaryHtml:
       'Organize root features and nested sub-features inside an <code>All Features</code> <code>SysTreeView32</code>, choose plain-English <strong>Included In</strong> tiers (<em>Minimal / Compact</em>, <em>Typical / Express</em>, <em>Complete Only</em>, or <em>Hidden</em>) instead of raw MSI <code>InstallLevel</code> numbers, and reorder display priority with <strong>Move Up / Move Down</strong>.',
     detailHtml:
@@ -392,7 +389,7 @@ const IDE_SCREENSHOT_ITEMS: readonly ScreenshotFeatureItem[] = [
     imgUrl: `${SHOT_BASE}/ide-registry-tree.png`,
     badge: 'Setup Architecture • RegEdit Hierarchy',
     title: '2. RegEdit-Style Registry Tree, Feature Filter & .REG Importer',
-    alt: 'RaggieSoft Installer Studio v0.4.5 Registry view displaying HKEY_CLASSES_ROOT, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE\\Software\\RaggieSoft\\Installer Studio, HKEY_USERS, and HKMU folders on the left alongside typed REG_SZ values on the right.',
+    alt: 'RaggieSoft Installer Studio v0.1.0 Registry view displaying HKEY_CLASSES_ROOT, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE\\Software\\RaggieSoft\\Installer Studio, HKEY_USERS, and HKMU folders on the left alongside typed REG_SZ values on the right.',
     summaryHtml:
       'Navigate target registry keys just like Windows Registry Editor across <code>HKCR</code>, <code>HKCU</code>, <code>HKLM</code>, <code>HKU</code>, and <code>HKMU</code> nested folders, inspect typed <code>REG_SZ</code> / <code>REG_EXPAND_SZ</code> / <code>REG_DWORD</code> values on the right, filter keys by Feature, or import <code>.reg</code> scripts in one click.',
     detailHtml:
@@ -403,7 +400,7 @@ const IDE_SCREENSHOT_ITEMS: readonly ScreenshotFeatureItem[] = [
     imgUrl: `${SHOT_BASE}/ide-destination-folders.png`,
     badge: 'Dual-Tree Explorer • ICE18 / ICE38 / ICE64',
     title: '3. Destination Computer & Folder Contents Dual Trees',
-    alt: 'RaggieSoft Installer Studio v0.4.5 Files and Folders view showing the Destination Computer folder tree on the left and the filtered Staged Contents tree with Component and KeyPath badges on the right.',
+    alt: 'RaggieSoft Installer Studio v0.1.0 Files and Folders view showing the Destination Computer folder tree on the left and the filtered Staged Contents tree with Component and KeyPath badges on the right.',
     summaryHtml:
       'Map files and <code>CreateFolder</code> directories across 9 standard Windows Installer roots (<code>INSTALLDIR</code>, <code>ProgramData</code>, <code>AppData</code>, <code>StartMenu</code>, <code>Desktop</code>, <code>System32</code>, <code>Fonts</code>) with automatic UUIDv5 File KeyPaths and <code>ICE38</code> per-user registry KeyPaths.',
     detailHtml:
@@ -414,7 +411,7 @@ const IDE_SCREENSHOT_ITEMS: readonly ScreenshotFeatureItem[] = [
     imgUrl: `${SHOT_BASE}/ide-runtimes-msm.png`,
     badge: 'Application Information • Pre-MSI Broker',
     title: '4. Pre-MSI Application Runtimes & 64-Bit .MSM Tree',
-    alt: 'RaggieSoft Installer Studio v0.4.5 Application Runtimes and Merge Modules tree grouping Pre-MSI Runtime Prerequisites and Windows Installer .MSM Merge Modules with 32-bit ARGB vector icons.',
+    alt: 'RaggieSoft Installer Studio v0.1.0 Application Runtimes and Merge Modules tree grouping Pre-MSI Runtime Prerequisites and Windows Installer .MSM Merge Modules with 32-bit ARGB vector icons.',
     summaryHtml:
       'Stage unlimited <code>.NET</code>, <code>WebView2</code>, <code>VC++</code>, or custom runtimes (<code>WinHTTP</code> download, <code>LZMS</code> offline embed, or <code>Redist\\</code>) with custom reboot exit-code latching (<code>3010, 1641, 23</code>) alongside native 64-bit <code>.msm</code> Merge Modules.',
     detailHtml:
@@ -423,9 +420,9 @@ const IDE_SCREENSHOT_ITEMS: readonly ScreenshotFeatureItem[] = [
   {
     dialogId: 'dlg-ide-designer',
     imgUrl: `${SHOT_BASE}/ide-wizard-designer.png`,
-    badge: 'v0.9.3 • 11 Friendly Styles + WCAG Auto-Fix',
+    badge: 'v0.1.0 • 11 Friendly Styles + WCAG Auto-Fix',
     title: '5. Live 11-Style C++ Wizard Designer & WCAG 2.2 AA Contrast Enforcer',
-    alt: 'RaggieSoft Installer Studio v0.9.3 C++ Wizard Designer showcasing the 11 Setup.exe styles dropdown with friendly labels (Full-Screen 1995 Teal Backdrop) and Classic 4-Card Typical/Compact/Complete/Custom Setup Types rendered live alongside the Auto-Fix WCAG button and WCAG 2.2 AA PASS badge.',
+    alt: 'RaggieSoft Installer Studio v0.1.0 C++ Wizard Designer showcasing the 11 Setup.exe styles dropdown with friendly labels (Full-Screen 1995 Teal Backdrop) and Classic 4-Card Typical/Compact/Complete/Custom Setup Types rendered live alongside the Auto-Fix WCAG button and WCAG 2.2 AA PASS badge.',
     summaryHtml:
       'Switch live across all <strong>11 <code>SetupWizard.exe</code> styles</strong> using human-friendly Studio labels (from <em>Full-Screen 1995 Teal Backdrop</em> &amp; <em>Full-Screen 1995 Cobalt Backdrop</em> through <em>Classic Wizard &rsquo;95</em>, <em>Windows Aero Wizard</em>, <em>Windows 11 Fluent Mica</em>, and <em>RaggieSoft Glass</em>), pick <strong>Typical / Compact / Complete / Custom</strong> Setup Types, and click <strong>Auto-Fix WCAG</strong> to guarantee dual-theme contrast.',
     detailHtml:
@@ -483,7 +480,7 @@ const WIZARD_SCREENSHOT_ITEMS: readonly ScreenshotFeatureItem[] = [
     imgUrl: `${SHOT_BASE}/setupwizard-setup-type.png`,
     badge: 'SetupWizard.exe • Windows 11 Dark Mode',
     title: '10. Accessible Option Cards & Custom-Subclassed Dark Buttons',
-    alt: 'SetupWizard.exe v0.5.0 running in Windows 11 Dark Mode displaying Express, Compact, and Custom Setup option cards alongside slate-navy Back and Cancel buttons and a Royal Cobalt Next button.',
+    alt: 'SetupWizard.exe v0.1.0 running in Windows 11 Dark Mode displaying Express, Compact, and Custom Setup option cards alongside slate-navy Back and Cancel buttons and a Royal Cobalt Next button.',
     summaryHtml:
       'Genuine Win32 <code>BS_AUTORADIOBUTTON</code> option cards (<code>&ge; 68px</code> tall, exceeding WCAG 2.5.8) and custom-subclassed <code>&lt; Back</code>, Royal Cobalt <code>Next &gt;</code>, and <code>Cancel</code> buttons expose full UI Automation roles and keyboard mnemonics.',
     detailHtml:
@@ -494,7 +491,7 @@ const WIZARD_SCREENSHOT_ITEMS: readonly ScreenshotFeatureItem[] = [
     imgUrl: `${SHOT_BASE}/setupwizard-setup-type-light.png`,
     badge: 'Live Broadcast • WM_SETTINGCHANGE(ImmersiveColorSet)',
     title: '11. Sub-16ms Live OS Dark ↔ Light Palette Hot-Swap',
-    alt: 'The exact same open SetupWizard.exe v0.5.0 window after receiving WM_SETTINGCHANGE ImmersiveColorSet, dynamically flipped into crisp Windows 11 Light Mode without restarting.',
+    alt: 'The exact same open SetupWizard.exe v0.1.0 window after receiving WM_SETTINGCHANGE ImmersiveColorSet, dynamically flipped into crisp Windows 11 Light Mode without restarting.',
     summaryHtml:
       'Toggle Windows 11 (or automatic sunset/sunrise utilities) between Dark Mode, Light Mode, or Contrast Themes mid-install and the open wizard flips its titlebar, cards, and buttons live in under 16 milliseconds.',
     detailHtml:
@@ -505,7 +502,7 @@ const WIZARD_SCREENSHOT_ITEMS: readonly ScreenshotFeatureItem[] = [
     imgUrl: `${SHOT_BASE}/setupwizard-selection-tree.png`,
     badge: 'SetupWizard.exe • Custom Setup & Modify',
     title: '12. Authentic 32-Bit ARGB Windows Installer SelectionTree',
-    alt: 'SetupWizard.exe v0.5.0 Custom Features page showing the Windows Installer SelectionTree with 32-bit ARGB split-dropdown state icons and live disk space cost card.',
+    alt: 'SetupWizard.exe v0.1.0 Custom Features page showing the Windows Installer SelectionTree with 32-bit ARGB split-dropdown state icons and live disk space cost card.',
     summaryHtml:
       'Reads <code>Feature</code>, <code>FeatureComponents</code>, and <code>File</code> SQL tables directly from <code>Product.msi</code> in under 2ms—rendering crisp 32-bit ARGB split-dropdown icons, <code>DisallowAbsent</code> locks, and live byte costing.',
     detailHtml:
@@ -517,20 +514,20 @@ const V060_LAB_PREVIEW_ITEMS: readonly ScreenshotFeatureItem[] = [
   {
     dialogId: 'dlg-prev-suite-dual',
     imgUrl: `${STUDIO_PREVIEWS_BASE}/preview-v090-suite-workloads.png`,
-    badge: 'Shipped in v0.9.3 • Multi-Step Unified Workload Suite (.rsip / .rsis)',
+    badge: 'Shipped in v0.1.0 • Multi-Step Unified Workload Suite (.rsip / .rsis)',
     title: 'Multi-Step Suite Wizard, Maintenance Mode & Monotonic Dual-Bar Rollback',
     alt: 'Real Windows 11 C++20 capture of RaggieSoft Studio Suite showing billboard cards above a monotonic 58% Overall Suite Progress bar, live 64% Current Component progress bar, and Cancel rollback button.',
     summaryHtml:
       '<strong>Full Multi-Step Wizard, Maintenance Mode &amp; Zero 2 GB PE Limit:</strong> Guides users through <em>Welcome &rarr; Setup Type (Express/Typical/Compact/Complete/Custom) &rarr; Checklist &rarr; Ready &rarr; Installing</em> with rotating billboards and byte-weighted Dual Progress Bars.',
     detailHtml:
-      'Powers both the 7-tool <strong>RaggieSoft Studio Suite v0.9.3</strong> (<code>Delivery = web</code> with <code>bcrypt.dll</code> SHA-256 verification) and multi-gigabyte DVD/USB box sets (<code>Delivery = side-by-side</code> <code>packages\\</code>), with Suite Maintenance Mode (<em>Modify / Repair / Remove</em> + <code>--suite-uninstall</code>) and 100% Cancel LIFO session rollback.',
+      'Powers both the 7-tool <strong>RaggieSoft Studio Suite v0.1.0</strong> (<code>Delivery = web</code> with <code>bcrypt.dll</code> SHA-256 verification) and multi-gigabyte DVD/USB box sets (<code>Delivery = side-by-side</code> <code>packages\\</code>), with Suite Maintenance Mode (<em>Modify / Repair / Remove</em> + <code>--suite-uninstall</code>) and 100% Cancel LIFO session rollback.',
     actionHref: '/download',
-    actionLabel: 'Download Studio Suite v0.9.3 →'
+    actionLabel: 'Download Studio Suite v0.1.0 →'
   },
   {
     dialogId: 'dlg-prev-sfx-compact',
     imgUrl: `${STUDIO_PREVIEWS_BASE}/preview-v060-sfx-compact.png`,
-    badge: 'Shipped in v0.6.0 • Self-Extractor & Standalone rswsfx.exe',
+    badge: 'Shipped in v0.1.0 • Self-Extractor & Standalone rswsfx.exe',
     title: 'Compact LZMS Self-Extractor & %TEMP% Software Wrapper',
     alt: 'Real Windows 11 Dark Mode C++20 capture of Portable Zip Utility Self-Extracting Archive showing destination folder C:\\RaggieSoft\\Samples\\ZipUtility, live 42% LZMS unpacking progress bar, Open document after extraction checkbox, and Extract button.',
     summaryHtml:
@@ -543,7 +540,7 @@ const V060_LAB_PREVIEW_ITEMS: readonly ScreenshotFeatureItem[] = [
   {
     dialogId: 'dlg-prev-aero-dark',
     imgUrl: `${STUDIO_PREVIEWS_BASE}/preview-v060-aerowizard-true-dark.png`,
-    badge: 'Shipped in v0.9.3 • 8 Guided IDE AeroWizards',
+    badge: 'Shipped in v0.1.0 • 8 Guided IDE AeroWizards',
     title: 'True Dark Mode Native Win32 AeroWizards (SFX, Add-Ons, Native & Suites)',
     alt: 'Real Windows 11 Dark Mode C++20 capture of InstallerStudio.exe Self-Extracting .EXE and Simple Native Setup Wizard showing dark titlebar, back navigation button, cyan instruction heading, dark combobox and text inputs, and Next/Cancel buttons.',
     summaryHtml:
@@ -556,7 +553,7 @@ const V060_LAB_PREVIEW_ITEMS: readonly ScreenshotFeatureItem[] = [
   {
     dialogId: 'dlg-prev-v070-cpp-designer',
     imgUrl: `${STUDIO_PREVIEWS_BASE}/preview-v070-cpp-dialog-designer.png`,
-    badge: 'Shipped in v0.7.0 • WYSIWYG C++ Dialog Stage',
+    badge: 'Shipped in v0.1.0 • WYSIWYG C++ Dialog Stage',
     title: 'Interactive C++ SetupWizard Page Designer & Shared Studio Canvas',
     alt: 'Real Windows 11 Dark Mode C++20 capture of InstallerStudio.exe C++ Wizard Designer editing custom EndpointSetup dialog with 8-grip gold selection handles on EndpointEdit, #Tab + Alt+Key mnemonic badges, and Export -> .rssc button.',
     summaryHtml:
@@ -569,7 +566,7 @@ const V060_LAB_PREVIEW_ITEMS: readonly ScreenshotFeatureItem[] = [
   {
     dialogId: 'dlg-prev-v070-msi-designer',
     imgUrl: `${STUDIO_PREVIEWS_BASE}/preview-v070-msi-dialog-designer.png`,
-    badge: 'Shipped in v0.7.0 • 370×270 DLU MSI.DLL Form Stage',
+    badge: 'Shipped in v0.1.0 • 370×270 DLU MSI.DLL Form Stage',
     title: 'Interactive 370×270 DLU MSI.DLL SQL Dialog Designer',
     alt: 'Real Windows 11 Dark Mode C++20 capture of InstallerStudio.exe MSI.DLL Dialog Designer editing ServerConfigDlg (370x270 DLU) with 10-DLU alignment grid, 8-grip selection handles on MsiUrlEdit, #Tab + Alt+P badges, and Export -> .rssc button.',
     summaryHtml:
@@ -585,9 +582,9 @@ const TOOLS_SCREENSHOT_ITEMS: readonly ScreenshotFeatureItem[] = [
   {
     dialogId: 'dlg-dialog-sampler',
     imgUrl: `${SHOT_BASE}/dialog-sampler.png`,
-    badge: 'DialogSampler.exe • v0.9.3 Interactive 11-Style × 7-Persona Gallery',
+    badge: 'DialogSampler.exe • v0.1.0 Interactive 11-Style × 7-Persona Gallery',
     title: '13. RaggieSoft Dialog & Wizard Sampler — Zero-Mutation Live Wizard Explorer',
-    alt: 'RaggieSoft Dialog and Wizard Sampler v0.9.3 native Win32 C++20 gallery showing all 11 categorized Wizard Styles with clean human-friendly names on the left, live miniature Windows Aero Wizard Add-On Host Verified preview on top right, WCAG 2.2 AA contrast enforcer, and ready-to-copy .rsip configuration snippet.',
+    alt: 'RaggieSoft Dialog and Wizard Sampler v0.1.0 native Win32 C++20 gallery showing all 11 categorized Wizard Styles with clean human-friendly names on the left, live miniature Windows Aero Wizard Add-On Host Verified preview on top right, WCAG 2.2 AA contrast enforcer, and ready-to-copy .rsip configuration snippet.',
     summaryHtml:
       'Browse and click-test <strong>all 11 RaggieSoft Wizard Styles</strong> across <strong>7 live project personas</strong> (Standard App, Add-On Host Verified, Add-On Host Missing, Suite First-Run, Suite Maintenance Hub, SFX Archive, and Declarative <code>RaggieScript</code> <code>ui.*</code>) in 100% safe simulation mode—with zero disk or registry changes!',
     detailHtml:
@@ -596,7 +593,7 @@ const TOOLS_SCREENSHOT_ITEMS: readonly ScreenshotFeatureItem[] = [
   {
     dialogId: 'dlg-addon-verify-loc',
     imgUrl: `${SHOT_BASE}/setupwizard-addon-verify-locations.png`,
-    badge: 'SetupWizard.exe • v0.9.3 Read-Only Add-On Location Verification',
+    badge: 'SetupWizard.exe • v0.1.0 Read-Only Add-On Location Verification',
     title: '14. Host-Aware Add-On Installer — Parent Wizard Style Match + Read-Only Location Lock',
     alt: 'Escape Velocity - Ad Astra Book Add-On Setup running in AeroWizard style showing the HOST VERIFIED READ-ONLY emerald status pill, read-only Verified Parent Application path, and read-only Verified Add-On Content Library Folder with no Browse button.',
     summaryHtml:
@@ -609,7 +606,7 @@ const TOOLS_SCREENSHOT_ITEMS: readonly ScreenshotFeatureItem[] = [
     imgUrl: `${SHOT_BASE}/helpviewer-contents.png`,
     badge: 'RaggieSoftHelp.exe • Named Pipe F1 IPC',
     title: '15. Zero-Dependency Native C++20 Offline Help Viewer',
-    alt: 'RaggieSoftHelp.exe v0.5.0 native C++20 offline Help Viewer showing the 32-bit ARGB Contents tree on the left and formatted MSI SelectionTree documentation on the right.',
+    alt: 'RaggieSoftHelp.exe v0.1.0 native C++20 offline Help Viewer showing the 32-bit ARGB Contents tree on the left and formatted MSI SelectionTree documentation on the right.',
     summaryHtml:
       'Press <code>F1</code> inside any IDE view to open searchable offline HTML5 chapters in under 5ms via Named Pipe IPC—rendered natively through <code>System32\\Msftedit.dll</code> with zero <code>.NET</code> or <code>WebView2</code> dependencies.',
     detailHtml:
@@ -644,8 +641,8 @@ function renderAzureSigningAssuranceNotice(): string {
         <strong>100% Cryptographically Signed:</strong>
         Every official RaggieSoft Studio download—including Universal Web &amp; Offline <code>Setup.exe</code> launchers,
         inner <code>x64</code> &amp; <code>ARM64</code> <code>.msi</code> databases, <strong>Installer Studio
-        <code>v0.9.3</code></strong> (plus our hash-frozen <code>v0.5.0</code> baseline), <strong>RaggieSoft Studio Suite
-        <code>v0.9.3</code></strong>, and <strong>Accessibility Studio <code>v1.0.1</code></strong>—is Dual-Layer
+        <code>v0.1.0</code></strong> (plus our hash-frozen <code>v0.1.0</code> baseline), <strong>RaggieSoft Studio Suite
+        <code>v0.1.0</code></strong>, and <strong>Accessibility Studio <code>v0.1.0</code></strong>—is Dual-Layer
         Authenticode-signed via <strong>Microsoft Azure Artifact Signing</strong> (<code>Verified publisher: Michael Ragsdale</code>,
         RFC 3161 timestamped, and verified with <code>signtool verify /pa</code>).
       </p>
@@ -736,20 +733,20 @@ function renderSuiteHomeBody(): string {
           <span class="eyebrow">RaggieSoft Studio • Eight-Tool Developer, Compliance &amp; Publishing Suite</span>
           <h1 id="suite-hero-title">Zero-Bloat Engineering Tools Built on Plain-Text Manifests &amp; WCAG 2.2 AA.</h1>
           <p class="lead">
-            Anchored by our pride-and-joy <strong>Installer Studio <code>v0.10.0</code></strong> (28 years in the making since
+            Anchored by our pride-and-joy <strong>Installer Studio <code>v0.1.0</code></strong> (28 years in the making since
             the 1998 Visual Basic 6.0 Package &amp; Deployment Wizard—now featuring our <strong>3-Mode Convertible Commercial UI</strong>
-            and <strong>11 Multi-DPI Windows 11 <code>.ico</code> Assets</strong>) and <strong>Accessibility Studio <code>v1.0.1</code></strong>,
+            and <strong>11 Multi-DPI Windows 11 <code>.ico</code> Assets</strong>) and <strong>Accessibility Studio <code>v0.1.0</code></strong>,
             <strong>RaggieSoft Studio</strong> unites focused developer tools that replace bloated, legacy enterprise
-            authoring suites—joined by <strong>Training Studio <code>v0.7.1</code></strong> (bandwidth-proof SCORM 1.2,
-            2004, xAPI &amp; cmi5 courseware), <strong>Help Studio <code>v0.7.1</code></strong> (turnkey <code>.CHM</code> / <code>.HLP</code>
-            rescue, native <code>F1</code> clients &amp; 3-column Reference Portals), <strong>Showcase Studio <code>v0.5.2</code></strong>,
+            authoring suites—joined by <strong>Training Studio <code>v0.1.0</code></strong> (bandwidth-proof SCORM 1.2,
+            2004, xAPI &amp; cmi5 courseware), <strong>Help Studio <code>v0.1.0</code></strong> (turnkey <code>.CHM</code> / <code>.HLP</code>
+            rescue, native <code>F1</code> clients &amp; 3-column Reference Portals), <strong>Showcase Studio <code>v0.1.0</code></strong>,
             <strong>Document Studio</strong>, <strong>Localization Studio</strong>, and <strong>Launcher Studio</strong>.
           </p>
           <div class="btn-row">
-            <a class="btn btn-primary" href="/download">Suite Download Center (v0.10.0 Suite &amp; Tools) &rarr;</a>
-            <a class="btn btn-outline" href="${SUITE_WEB_SETUP_URL}">Get Studio Suite v0.10.0</a>
-            <a class="btn btn-outline" href="/installer-studio/screenshots">v0.10.0 Convertible UI &amp; Icon Tour &rarr;</a>
-            <a class="btn btn-outline" href="/installer-studio">Installer Studio (v0.10.0 Flagship) &rarr;</a>
+            <a class="btn btn-primary" href="/download">Suite Download Center (v0.1.0 Suite &amp; Tools) &rarr;</a>
+            <a class="btn btn-outline" href="${SUITE_WEB_SETUP_URL}">Get Studio Suite v0.1.0</a>
+            <a class="btn btn-outline" href="/installer-studio/screenshots">v0.1.0 Convertible UI &amp; Icon Tour &rarr;</a>
+            <a class="btn btn-outline" href="/installer-studio">Installer Studio (v0.1.0 Flagship) &rarr;</a>
             <a class="btn btn-outline" href="/editions">Suite Editions &amp; Free Community &rarr;</a>
           </div>
           ${renderAzureSigningAssuranceNotice()}
@@ -805,8 +802,8 @@ function renderSuiteHomeBody(): string {
     </section>
 
     <section id="v0100-convertible-ui" aria-labelledby="home-v0100-tour-heading">
-      <span class="eyebrow">New in v0.10.0 • Live Convertible Commercial UI &amp; 11 Multi-DPI .ico Assets (Click Any Image for 1:1 View)</span>
-      <h2 id="home-v0100-tour-heading" style="margin-top: 0.25rem;">Tour the v0.10.0 Convertible UI Shell &amp; Custom Windows 11 Icon Suite</h2>
+      <span class="eyebrow">New in v0.1.0 • Live Convertible Commercial UI &amp; 11 Multi-DPI .ico Assets (Click Any Image for 1:1 View)</span>
+      <h2 id="home-v0100-tour-heading" style="margin-top: 0.25rem;">Tour the v0.1.0 Convertible UI Shell &amp; Custom Windows 11 Icon Suite</h2>
       <p>
         Switch live—per tool or across the entire RaggieSoft Studio suite with zero restart—between
         <strong>Workstation Classic</strong> (owner-drawn Menu Bar + multi-DPI vector toolbar),
@@ -827,7 +824,7 @@ function renderSuiteHomeBody(): string {
           <span class="pipeline-num">1 • Installer Studio</span>
           <h3>Package &amp; Dual-Sign</h3>
           <p style="margin-bottom: 0;">
-            Our <code>v0.9.3</code> C++20 flagship compiles native <code>x64</code> &amp; <code>ARM64</code> <code>.msi</code>
+            Our <code>v0.1.0</code> C++20 flagship compiles native <code>x64</code> &amp; <code>ARM64</code> <code>.msi</code>
             databases, 11-style <code>SetupWizard.exe</code> installers, Unified Suites, Add-Ons, and VPAT 2.5 reports.
           </p>
         </div>
@@ -891,10 +888,10 @@ function renderSuiteHomeBody(): string {
     </section>
 
     <section aria-labelledby="lab-v060-heading">
-      <span class="eyebrow">Shipped in v0.6.0&ndash;v0.9.3 • Real Native Win32 C++20 Captures (Click for 1:1 View)</span>
+      <span class="eyebrow">Shipped in v0.1.0 • Real Native Win32 C++20 Captures (Click for 1:1 View)</span>
       <h2 id="lab-v060-heading" style="margin-top: 0.25rem;">Unified Dual-Bar Suites, %TEMP% Self-Extractors, True Dark AeroWizards &amp; Dual Dialog Stages</h2>
       <p>
-        Shipping today in <strong>Installer Studio <code>v0.9.3</code></strong> and <strong>RaggieSoft Studio Suite <code>v0.9.3</code></strong>:
+        Shipping today in <strong>Installer Studio <code>v0.1.0</code></strong> and <strong>RaggieSoft Studio Suite <code>v0.1.0</code></strong>:
         multi-product <code>.rsis</code> Suites with <strong>zero-reset monotonic Overall + Component dual progress bars</strong> and
         100% Cancel LIFO rollback, compact <code>LZMS</code> self-extractors (<code>_ISDEL.EXE</code>-aware <code>%TEMP%</code> wrappers +
         standalone <code>rswsfx.exe</code>), Dual WYSIWYG Dialog Designers, and Suite-wide
@@ -1038,8 +1035,8 @@ function renderSuiteEditionsBody(): string {
         <strong>RaggieSoft Studio Community Edition Suite</strong>.
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="/download">Suite Download Center (v0.9.3 &amp; Tools)</a>
-        <a class="btn btn-outline" href="/download/previous-versions">Previous Versions (v0.5.0&ndash;v0.9.3)</a>
+        <a class="btn btn-primary" href="/download">Suite Download Center (v0.1.0 &amp; Tools)</a>
+        <a class="btn btn-outline" href="/download/previous-versions">Release Archive (v0.1.0)</a>
         <a class="btn btn-outline" href="/installer-studio/editions">Detailed 26-Row Installer Matrix &rarr;</a>
         <a class="btn btn-outline" href="/raggiescript">Explore RaggieScript (.rssc) &rarr;</a>
       </div>
@@ -1072,7 +1069,7 @@ function renderSuiteEditionsBody(): string {
       <div class="lms-sim-card" aria-live="polite">
         <div x-show="toolScope === 'sfx_only'">
           <span class="release-badge">Recommended: Standalone Self-Extractor Utility (rswsfx.exe)</span>
-          <h3>Standalone RaggieSoft Self-Extractor (<code>rswsfx.exe</code> — Shipped in <code>v0.9.3</code>)</h3>
+          <h3>Standalone RaggieSoft Self-Extractor (<code>rswsfx.exe</code> — Shipped in <code>v0.1.0</code>)</h3>
           <p style="margin-bottom: 0;">
             If you only need to wrap a folder or <code>.zip</code> into a signed <code>LZMS</code> single-file <code>.exe</code>
             (including silent extraction to <code>%TEMP%</code>, launching an inner setup, waiting on child cleanup helpers like
@@ -1203,17 +1200,17 @@ function renderSuiteEditionsBody(): string {
 function renderRaggieScriptHubBody(): string {
   return `
     <section class="hero" aria-labelledby="rssc-hero-title">
-      <span class="eyebrow">RaggieScript v1.3 (.rssc) • 31 Namespaces, defer, ?., Built-In Test Runner, StoreScript &amp; Two-Way .NET Host SDK</span>
+      <span class="eyebrow">RaggieScript v0.1.0 (.rssc) • 31 Namespaces, defer, ?., Built-In Test Runner, StoreScript &amp; Two-Way .NET Host SDK</span>
       <h1 id="rssc-hero-title">One Clean Curly-Brace Language Across All Eight Studio Tools &amp; Consumer Apps.</h1>
       <p class="lead">
-        <strong><code>RaggieScript</code> v1.3 (<code>.rssc</code>)</strong> combines familiar C# / TypeScript curly-brace syntax
+        <strong><code>RaggieScript</code> v0.1.0 (<code>.rssc</code>)</strong> combines familiar C# / TypeScript curly-brace syntax
         (<code>struct</code>, <code>enum</code>, <code>match</code>, first-class <code>=&gt;</code> closures, <code>defer</code> LIFO
         cleanup, <code>?.</code> optional chaining, built-in <code>test "..."</code> suites, and gradual static type inference
         <code>RSW701</code>&ndash;<code>RSW715</code>) with a compact static <code>/MT</code> C++20 <strong>Linear Stack Bytecode VM
         (<code>RSWBC2</code>)</strong>, a <strong>Per-Monitor V2 DPI Declarative In-Window Win32 Wizard UI Engine</strong>, Reg-Free COM
         <code>.manifest</code> generation, <strong><code>StoreScript</code> (<code>use storescript;</code> for StoreTrainer)</strong>,
         <strong><code>Story Crossroads</code> (<code>use crossroads;</code>)</strong>, a <strong>two-way managed <code>.NET</code> Host SDK
-        (<code>RaggieScript.Core</code> v1.3)</strong>, and a zero-<code>eval()</code> <code>ES2022</code> transpiler!
+        (<code>RaggieScript.Core</code> v0.1.0)</strong>, and a zero-<code>eval()</code> <code>ES2022</code> transpiler!
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" href="https://raggiescript.raggiesoft.dev">Open Full 17-Chapter Language Portal (raggiescript.raggiesoft.dev) &rarr;</a>
@@ -1430,7 +1427,7 @@ fn applyCreditsBoost(requestedCredits: int) : map {
 
     <section aria-labelledby="rssc-stdlib-heading" x-data="{ nsFilter: '' }">
       <span class="eyebrow">Shipped Static /MT C++20 &amp; .NET 11 Standard Library • 31 Built-In Win32, Studio &amp; Consumer Namespaces</span>
-      <h2 id="rssc-stdlib-heading" style="margin-top: 0.25rem;">Complete <code>RaggieScript v1.3</code> Standard Library &amp; <code>raggiescript.exe</code> CLI Reference</h2>
+      <h2 id="rssc-stdlib-heading" style="margin-top: 0.25rem;">Complete <code>RaggieScript v0.1.0</code> Standard Library &amp; <code>raggiescript.exe</code> CLI Reference</h2>
       <p>
         Compiled directly into <code>raggiescript.exe</code>, <code>instbuild.exe</code>, <code>SetupWizard.exe</code>, and
         <code>RaggieSoft.RaggieScript.Core</code> across Windows 11 <code>x64</code>, <code>ARM64</code>, <code>.NET</code>, and
@@ -1443,7 +1440,7 @@ fn applyCreditsBoost(requestedCredits: int) : map {
       </div>
       <div class="table-wrap">
         <table>
-          <caption>RaggieScript v1.3 31-Namespace Standard Library &amp; CLI Subcommands</caption>
+          <caption>RaggieScript v0.1.0 31-Namespace Standard Library &amp; CLI Subcommands</caption>
           <thead>
             <tr>
               <th scope="col">Namespace / CLI</th>
@@ -1563,14 +1560,14 @@ fn applyCreditsBoost(requestedCredits: int) : map {
 }
 
 /**
- * Renders `/training-studio` — RaggieSoft Training Studio (`v0.7.1` .NET 11 Compiler + Interactive Hostile LMS Demo).
+ * Renders `/training-studio` — RaggieSoft Training Studio (`v0.1.0` .NET 11 Compiler + Interactive Hostile LMS Demo).
  */
 function renderTrainingStudioBody(): string {
   return `
     <section class="hero" aria-labelledby="training-studio-title">
       <div class="hero-split">
         <div>
-          <span class="eyebrow">RaggieSoft Training Studio • v0.7.1 Shipping (.NET 11) • SCORM 1.2 / 2004, xAPI, cmi5 &amp; .pptx Importer</span>
+          <span class="eyebrow">RaggieSoft Training Studio • v0.1.0 Shipping (.NET 11) • SCORM 1.2 / 2004, xAPI, cmi5 &amp; .pptx Importer</span>
           <h1 id="training-studio-title">Bandwidth-Proof WCAG 2.2 AA Compliance Courseware — Zero 400 MB MP4 Stalls.</h1>
           <p class="lead">
             Born from rescuing a 14-slide municipal ADA Title II training module that baked static slides into 400+ MB
@@ -1747,7 +1744,7 @@ function renderTrainingStudioBody(): string {
 
     ${renderProductFourEditionStrip({
       productName: 'RaggieSoft Training Studio',
-      statusNote: 'v0.7.1 Visual IDE & CLI Shipping • Live SCORM Demo Above',
+      statusNote: 'v0.1.0 Visual IDE & CLI Shipping • Live SCORM Demo Above',
       essentialsSummary:
         'Visual <code>.rstp</code> + Markdown + verified <code>.vtt</code> compiler emitting <code>&lt;50 KB</code> proxy-proof SCORM 1.2 &amp; 2004 packages.',
       developerSummary:
@@ -1766,15 +1763,15 @@ function renderHelpStudioBody(): string {
     <section class="hero" aria-labelledby="help-studio-title">
       <div class="hero-split">
         <div>
-          <span class="eyebrow">RaggieSoft Help Studio v0.7.1 • Static /MT Win32 C++20 • .CHM/.HLP Rescue, RaggieScript ('use help;') &amp; Federated Search</span>
+          <span class="eyebrow">RaggieSoft Help Studio v0.1.0 • Static /MT Win32 C++20 • .CHM/.HLP Rescue, RaggieScript ('use help;') &amp; Federated Search</span>
           <h1 id="help-studio-title">Context Help That Wakes Up on F1 — Plus Turnkey .CHM/.HLP Rescue &amp; 3-Column Reference Portals.</h1>
           <p class="lead">
             Millions of desktop, CAD, laboratory, and industrial Windows applications still depend on 1990s Compiled HTML Help
             (<code>.chm</code> — blocked over network shares under Mark-of-the-Web) or classic WinHelp (<code>.hlp</code> +
             <code>.cnt</code> — completely removed from Windows 10 and 11).
-            <strong>RaggieSoft Help Studio (<code>v0.7.1</code>)</strong> is a 100% zero-dependency static <code>/MT</code>
+            <strong>RaggieSoft Help Studio (<code>v0.1.0</code>)</strong> is a 100% zero-dependency static <code>/MT</code>
             Win32 C++20 suite (<code>HelpStudio.exe</code> 9-View IDE, <code>rshbuild.exe</code>, &amp; <code>RaggieSoftHelp.exe</code>)
-            with offline ECDSA P-256 <code>.rswlic</code> licensing, sandboxed <strong><code>RaggieScript v1.3</code> (<code>use help;</code>)</strong>
+            with offline ECDSA P-256 <code>.rswlic</code> licensing, sandboxed <strong><code>RaggieScript v0.1.0</code> (<code>use help;</code>)</strong>
             hooks, <strong>Cross-Suite Federated Search</strong>, raw <strong><code>.chm</code> / <code>.hlp</code> / <code>.cnt</code> /
             Word footnote <code>.rtf</code></strong> decompilers, <strong>3-column RaggieSoft Reference Portals</strong>, and VPAT 2.5!
           </p>
@@ -1799,7 +1796,7 @@ function renderHelpStudioBody(): string {
 
     <section aria-labelledby="help-pillars-heading">
       <span class="eyebrow">100% Zero-Dependency Static /MT Win32 C++20 Across x64 &amp; ARM64</span>
-      <h2 id="help-pillars-heading" style="margin-top: 0.25rem;">Core Capabilities of RaggieSoft Help Studio v0.7.0</h2>
+      <h2 id="help-pillars-heading" style="margin-top: 0.25rem;">Core Capabilities of RaggieSoft Help Studio v0.1.0</h2>
       <div class="grid-2x2">
         <article class="card card-highlight">
           <h3>1. Raw <code>.CHM</code> (<code>ITSF/LZX</code>) &amp; WinHelp <code>.HLP</code>/<code>.CNT</code> Decompilers</h3>
@@ -1841,12 +1838,12 @@ function renderHelpStudioBody(): string {
       <h2 id="help-shots-heading" style="margin-top: 0.25rem;">Inside <code>HelpStudio.exe</code> &amp; Live WinHelp <code>.HLP</code> Rescue</h2>
       <div class="grid-2x2">
         <article class="card">
-          <img src="${STUDIO_PREVIEWS_BASE}/helpstudio-ide-topics.png" alt="Real Windows 11 Dark Mode capture of HelpStudio.exe v0.7.0 showing the 9-view tree-first sidebar, TOC hierarchy, Markdown/HTML5 source editor, and live in-process Msftedit.dll F1 preview." style="width:100%;height:auto;border-radius:8px;margin-bottom:0.75rem;" />
+          <img src="${STUDIO_PREVIEWS_BASE}/helpstudio-ide-topics.png" alt="Real Windows 11 Dark Mode capture of HelpStudio.exe v0.1.0 showing the 9-view tree-first sidebar, TOC hierarchy, Markdown/HTML5 source editor, and live in-process Msftedit.dll F1 preview." style="width:100%;height:auto;border-radius:8px;margin-bottom:0.75rem;" />
           <h3>9-View Tree-First C++20 IDE, <code>use help;</code> Scripting &amp; Live Preview</h3>
-          <p style="margin-bottom:0;">Includes 2-column Reference Portal settings, sandboxed <code>RaggieScript v1.3</code> (<code>use help;</code>) editor, offline <code>.rswlic</code> P-256 activation, and live <code>Msftedit.dll</code> preview.</p>
+          <p style="margin-bottom:0;">Includes 2-column Reference Portal settings, sandboxed <code>RaggieScript v0.1.0</code> (<code>use help;</code>) editor, offline <code>.rswlic</code> P-256 activation, and live <code>Msftedit.dll</code> preview.</p>
         </article>
         <article class="card">
-          <img src="${STUDIO_PREVIEWS_BASE}/helpstudio-viewer-legacy-rescue.png" alt="Real Windows 11 Dark Mode capture of RaggieSoftHelp.exe v0.7.0 opening StoreTrainer 1.1 Classic WinHelp .HLP and .CNT directly in Legacy WinHelp Rescue Mode with Cross-Suite Federated Search." style="width:100%;height:auto;border-radius:8px;margin-bottom:0.75rem;" />
+          <img src="${STUDIO_PREVIEWS_BASE}/helpstudio-viewer-legacy-rescue.png" alt="Real Windows 11 Dark Mode capture of RaggieSoftHelp.exe v0.1.0 opening StoreTrainer 1.1 Classic WinHelp .HLP and .CNT directly in Legacy WinHelp Rescue Mode with Cross-Suite Federated Search." style="width:100%;height:auto;border-radius:8px;margin-bottom:0.75rem;" />
           <h3>Federated Suite Search &amp; Direct <code>.HLP</code> + <code>.CNT</code> / <code>.CHM</code> Rescue</h3>
           <p style="margin-bottom:0;">Searches across all installed Studio <code>HelpModules</code> at once and opens 1990s <code>3F 5F 03 00</code> WinHelp binaries and UNC-share <code>.chm</code> archives directly in memory.</p>
         </article>
@@ -1883,11 +1880,11 @@ function renderHelpStudioBody(): string {
 
     ${renderProductFourEditionStrip({
       productName: 'RaggieSoft Help Studio',
-      statusNote: 'v0.7.0 Shipping • Static /MT Win32 C++20 IDE, RaggieScript, Federated Search & .CHM/.HLP Rescue',
+      statusNote: 'v0.1.0 Shipping • Static /MT Win32 C++20 IDE, RaggieScript, Federated Search & .CHM/.HLP Rescue',
       essentialsSummary:
         'Visual <code>.rshp</code> Markdown/HTML5 IDE compiling modular <code>.rshm</code> packs, single-EXE <code>LZMS</code> <code>Help.exe</code> clients, &amp; 3-column Reference Portals.',
       developerSummary:
-        'Adds turnkey raw <code>.CHM</code> / <code>.hhp</code> &amp; WinHelp <code>.HLP</code> / <code>.cnt</code> / Word <code>.rtf</code> decompilers, <code>RaggieScript v1.3</code> (<code>use help;</code>), &amp; C++/C#/VB6/TS <code>F1</code> SDKs.',
+        'Adds turnkey raw <code>.CHM</code> / <code>.hhp</code> &amp; WinHelp <code>.HLP</code> / <code>.cnt</code> / Word <code>.rtf</code> decompilers, <code>RaggieScript v0.1.0</code> (<code>use help;</code>), &amp; C++/C#/VB6/TS <code>F1</code> SDKs.',
       architectSummary:
         'Adds Cross-Suite Federated Help Search across multi-product installations, OEM conditional build tags, &amp; Auto-VPAT 2.5.'
     })}
@@ -2081,7 +2078,7 @@ function renderLauncherStudioBody(): string {
           <div class="btn-row">
             <a class="btn btn-primary" href="#launcher-mockup-section">Inspect Launcher Studio IDE Mockup &darr;</a>
             <a class="btn btn-outline" href="https://launcher.raggiesoft.com">See Live RaggieSoft Launcher Inspiration</a>
-            <a class="btn btn-outline" href="/download#installer-studio">Download Installer Studio v0.9.3 Today</a>
+            <a class="btn btn-outline" href="/download#installer-studio">Download Installer Studio v0.1.0 Today</a>
           </div>
         </div>
         <figure class="hero-box-showcase">
@@ -2146,7 +2143,7 @@ function renderLauncherStudioBody(): string {
             <h3>4. WCAG 2.2 AA Contrast &amp; Full Keyboard / Gamepad Nav</h3>
             <p>
               Customize Light Mode, Dark Mode, and brand accent tokens with the same live W3C luminance enforcer shipped in
-              Installer Studio <code>v0.9.3</code>—guaranteeing <code>&ge; 4.5:1</code> button contrast, clean <code>Tab</code>
+              Installer Studio <code>v0.1.0</code>—guaranteeing <code>&ge; 4.5:1</code> button contrast, clean <code>Tab</code>
               and arrow-key shelf navigation, screen-reader download progress announcements, and instant
               <code>SPI_GETHIGHCONTRAST</code> compliance.
             </p>
@@ -2459,7 +2456,7 @@ FocusUp           = InstallApps</pre>
 
     ${renderProductFourEditionStrip({
       productName: 'RaggieSoft Showcase Studio',
-      statusNote: 'v0.5.2 Static /MT C++20 Shipping (x64 & ARM64) • Shared DRY Studio Canvas + _support\\ Installers',
+      statusNote: 'v0.1.0 Static /MT C++20 Shipping (x64 & ARM64) • Shared DRY Studio Canvas + _support\\ Installers',
       essentialsSummary:
         'Visual <code>.rssp</code> 1990s <code>.BMP</code> &amp; Windows 11 <code>FluentMica</code> menus, Rect &amp; Polygon hotspots, <code>.vtt</code> audio, &amp; 4-way focus routing.',
       developerSummary:
@@ -2475,17 +2472,17 @@ FocusUp           = InstallApps</pre>
 // ============================================================================
 
 /**
- * Renders `/installer-studio` — Flagship RaggieSoft Installer Studio v0.9.3 Hub.
+ * Renders `/installer-studio` — Flagship RaggieSoft Installer Studio v0.1.0 Hub.
  */
 function renderInstallerOverviewBody(): string {
   return `
     <section class="hero" aria-labelledby="hero-title" x-data="{ previewTab: 'aero' }">
       <div class="hero-split">
         <div>
-          <span class="eyebrow">RaggieSoft Studio Flagship • v0.10.0 Shipping for Windows 11 x64 &amp; ARM64</span>
+          <span class="eyebrow">RaggieSoft Studio Flagship • v0.1.0 Shipping for Windows 11 x64 &amp; ARM64</span>
           <h1 id="hero-title">RaggieSoft Installer Studio — Install Without Limits.</h1>
           <p class="lead">
-            Now in <strong><code>v0.10.0</code></strong> with our <strong>3-Mode Convertible Commercial UI Shell</strong>
+            Now in <strong><code>v0.1.0</code></strong> with our <strong>3-Mode Convertible Commercial UI Shell</strong>
             (<em>Workstation Classic</em>, <em>Fluent Compact <code>Ctrl+P</code></em>, &amp; <em>Tabbed Ribbon</em>—live-switchable
             per-tool or suite-wide) and <strong>11 bespoke <code>16px</code>&ndash;<code>256px</code> ARGB <code>.ico</code> assets</strong>!
             Compile genuine relational Windows Installer (<code>.msi</code>) databases, <strong>RaggieScript MSI</strong>
@@ -2495,11 +2492,11 @@ function renderInstallerOverviewBody(): string {
             static <code>/MT</code> Win32 C++20.
           </p>
           <div class="btn-row">
-            <a class="btn btn-primary" href="${DOWNLOAD_WEB_SETUP_URL}">Download Installer Studio v0.10.0 (Auto-Detects CPU)</a>
-            <a class="btn btn-outline" href="${DOWNLOAD_OFFLINE_UNIV_URL}">Full Offline v0.10.0 (x64 + ARM64 in One EXE)</a>
-            <a class="btn btn-outline" href="${SUITE_WEB_SETUP_URL}">Studio Suite v0.10.0</a>
+            <a class="btn btn-primary" href="${DOWNLOAD_WEB_SETUP_URL}">Download Installer Studio v0.1.0 (Auto-Detects CPU)</a>
+            <a class="btn btn-outline" href="${DOWNLOAD_OFFLINE_UNIV_URL}">Full Offline v0.1.0 (x64 + ARM64 in One EXE)</a>
+            <a class="btn btn-outline" href="${SUITE_WEB_SETUP_URL}">Studio Suite v0.1.0</a>
             <a class="btn btn-outline" href="#v0100-tour">Tour Convertible UI &amp; Icons &darr;</a>
-            <a class="btn btn-outline" href="/download/previous-versions#installer-studio">Previous Versions (v0.5.0&ndash;v0.9.3)</a>
+            <a class="btn btn-outline" href="/download/previous-versions#installer-studio">Release Archive (v0.1.0)</a>
             <a class="btn btn-outline" href="/installer-studio/editions">Editions &amp; Matrix</a>
           </div>
           ${renderAzureSigningAssuranceNotice()}
@@ -2526,7 +2523,7 @@ function renderInstallerOverviewBody(): string {
           </button>
           <button type="button" class="btn" :class="previewTab === 'rsip' ? 'btn-primary' : 'btn-outline'"
                   role="tab" :aria-selected="String(previewTab === 'rsip')" @click="previewTab = 'rsip'">
-            3. AI-Friendly .rsip v0.9 Manifest
+            3. AI-Friendly .rsip Manifest
           </button>
         </div>
 
@@ -2562,7 +2559,7 @@ function renderInstallerOverviewBody(): string {
         </div>
 
         <div x-show="previewTab === 'rsip'" style="margin-top: 1rem; display: none;">
-          <pre aria-label="Plain-Text .rsip v0.5 Project Manifest Example">; Comment-preserving .rsip v0.5 manifest — survives GUI edits byte-for-byte!
+          <pre aria-label="Plain-Text .rsip Project Manifest Example">; Comment-preserving .rsip manifest — survives GUI edits byte-for-byte!
 [Package]
 Name              = Sample Studio IDE
 Version           = 1.0.0
@@ -2592,10 +2589,10 @@ Source            = ..\publish\win-$(ARCH)\SampleIde.exe</pre>
     </section>
 
     <section id="v0100-tour" aria-labelledby="is-v0100-tour-heading">
-      <span class="eyebrow">Headline Feature in v0.10.0 • Click Any Screenshot for Full 1:1 Native Resolution</span>
-      <h2 id="is-v0100-tour-heading" style="margin-top: 0.25rem;">v0.10.0 Spotlight: 3-Mode Convertible Commercial UI &amp; 11-Asset Multi-DPI .ico Suite</h2>
+      <span class="eyebrow">Headline Feature in v0.1.0 • Click Any Screenshot for Full 1:1 Native Resolution</span>
+      <h2 id="is-v0100-tour-heading" style="margin-top: 0.25rem;">v0.1.0 Spotlight: 3-Mode Convertible Commercial UI &amp; 11-Asset Multi-DPI .ico Suite</h2>
       <p>
-        Inspired by classic commercial IDEs and LibreOffice's user-selectable interface philosophy, <strong><code>v0.10.0</code></strong>
+        Inspired by classic commercial IDEs and LibreOffice's user-selectable interface philosophy, <strong><code>v0.1.0</code></strong>
         replaces top grids of wide text buttons with a live-switchable vector shell (<em>Workstation Classic</em>,
         <em>Fluent Compact <code>Ctrl+P</code></em>, and <em>Tabbed Ribbon</em>) plus 11 bespoke 7-frame ARGB Windows 11
         application and Explorer document icons:
@@ -2631,9 +2628,9 @@ Source            = ..\publish\win-$(ARCH)\SampleIde.exe</pre>
       <div class="card-grid" style="margin-top: 1.25rem;">
         <article class="card">
           <div>
-            <h3>Shipping Today in Technical Preview (<code>v0.10.0</code>)</h3>
+            <h3>Shipping Today in Technical Preview (<code>v0.1.0</code>)</h3>
             <ul class="feature-list">
-              <li><strong>3-Mode Convertible Commercial UI Shell &amp; 11 Multi-DPI <code>.ico</code> Assets (<code>v0.10.0</code>)</strong>: Live-switchable <em>Workstation Classic</em>, <em>Fluent Compact (<code>Ctrl+P</code>)</em>, and <em>Tabbed Ribbon</em> chrome (synced per-tool or suite-wide with zero restart), default <code>SW_SHOWMAXIMIZED</code> startup, rightmost <code>&amp;Help</code> menus, and 11 bespoke 7-frame ARGB <code>.ico</code> emblems across every executable and Explorer document type</li>
+              <li><strong>3-Mode Convertible Commercial UI Shell &amp; 11 Multi-DPI <code>.ico</code> Assets (<code>v0.1.0</code>)</strong>: Live-switchable <em>Workstation Classic</em>, <em>Fluent Compact (<code>Ctrl+P</code>)</em>, and <em>Tabbed Ribbon</em> chrome (synced per-tool or suite-wide with zero restart), default <code>SW_SHOWMAXIMIZED</code> startup, rightmost <code>&amp;Help</code> menus, and 11 bespoke 7-frame ARGB <code>.ico</code> emblems across every executable and Explorer document type</li>
               <li><strong>All 11 Era-Spanning Wizard Styles &amp; Interactive <code>DialogSampler.exe</code></strong>: Switch from 1995 <strong>Microsoft ACME <code>#008080</code> Teal</strong>, <strong><code>#000080</code> Cobalt Backdrop</strong>, &amp; <em>Classic Wizard &rsquo;95</em> through <em>Windows Aero Wizard</em>, <em>Windows 11 Fluent Mica</em>, &amp; <em>Compact Single-Dialog Setup</em> across every project type—and preview all 11 styles &times; 7 personas live in <code>DialogSampler.exe</code> with WCAG 2.2 AA Auto-Contrast</li>
               <li><strong>Multi-Step Unified Suites, Read-Only Verified Add-Ons &amp; <code>RaggieScript MSI</code></strong>: Ship <code>PackageKind = suite</code> (<code>embedded | side-by-side | web</code> + Maintenance Mode &amp; 100% Cancel LIFO undo), host-aware <code>PackageKind = addon</code> content packs with read-only location verification, and <code>Engine = raggiescript-msi</code> (<code>RsscMsiCa.dll</code>)</li>
               <li><strong>Complete Servicing (<code>RsPatch.exe</code> + DRY <code>RsUpdate.exe</code>) &amp; Offline <code>.rswlic</code> Licensing</strong>: Declarative <code>[Upgrade]</code> Major/Minor/Small servicing, <code>msdelta.dll</code> binary deltas, 100% DRY <code>apps-manifest.json</code> static-CDN updates, Dual-Layer Azure Artifact Signing, and <code>&lt;0.2ms</code> ECDSA P-256 offline licensing (<a href="/installer-studio/editions"><code>Community == 100% Architect</code> parity</a>)</li>
@@ -2649,9 +2646,9 @@ Source            = ..\publish\win-$(ARCH)\SampleIde.exe</pre>
           <div>
             <h3>Focused Path to <code>v1.0.0 GA</code> (Dogfood North Star)</h3>
             <ul class="feature-list">
-              <li><strong><code>v0.6.0</code> &amp; <code>v0.7.0</code> (Shipped) — SFX <code>.EXE</code>, Disk Spanning, <code>RaggieScript</code> &amp; Dual Dialog Stages</strong>: <code>rswsfx.exe</code> + <code>%TEMP%</code> software wrappers, multi-disc <code>CAB1..N.cab</code> sets, <code>RSWBC2</code> bytecode VM, turnkey <code>RsDialog</code> functions, and shared C++ &amp; <code>370&times;270</code> <code>MSI.DLL</code> WYSIWYG designers</li>
-              <li><strong><code>v0.8.0</code> (Shipped) — Complete Servicing, <code>RsPatch.exe</code>, DRY <code>RsUpdate.exe</code> &amp; Offline <code>.rswlic</code></strong>: Declarative <code>[Upgrade]</code> servicing, <code>--plan-update</code> Component-Rule verifier, binary-delta patching, and zero-telemetry NIST P-256 ECDSA offline licensing</li>
-              <li><strong><code>v0.9.0</code>&ndash;<code>v0.10.0</code> (Shipped) — Convertible Commercial UI, 11 Multi-DPI <code>.ico</code> Assets, Suites, Verified Add-Ons &amp; <code>DialogSampler.exe</code></strong>: 3-mode live-switchable Studio Shell, 11 custom Windows 11 icons, DVD/Web Workload Suites with Maintenance Mode &amp; LIFO rollback, 11-style verified <code>[HostApp]</code> Add-Ons, hybrid <code>RaggieScript MSI</code>, and interactive <code>DialogSampler.exe</code></li>
+              <li><strong><code>v0.1.0</code> &amp; <code>v0.1.0</code> (Shipped) — SFX <code>.EXE</code>, Disk Spanning, <code>RaggieScript</code> &amp; Dual Dialog Stages</strong>: <code>rswsfx.exe</code> + <code>%TEMP%</code> software wrappers, multi-disc <code>CAB1..N.cab</code> sets, <code>RSWBC2</code> bytecode VM, turnkey <code>RsDialog</code> functions, and shared C++ &amp; <code>370&times;270</code> <code>MSI.DLL</code> WYSIWYG designers</li>
+              <li><strong><code>v0.1.0</code> (Shipped) — Complete Servicing, <code>RsPatch.exe</code>, DRY <code>RsUpdate.exe</code> &amp; Offline <code>.rswlic</code></strong>: Declarative <code>[Upgrade]</code> servicing, <code>--plan-update</code> Component-Rule verifier, binary-delta patching, and zero-telemetry NIST P-256 ECDSA offline licensing</li>
+              <li><strong><code>v0.1.0</code>&ndash;<code>v0.1.0</code> (Shipped) — Convertible Commercial UI, 11 Multi-DPI <code>.ico</code> Assets, Suites, Verified Add-Ons &amp; <code>DialogSampler.exe</code></strong>: 3-mode live-switchable Studio Shell, 11 custom Windows 11 icons, DVD/Web Workload Suites with Maintenance Mode &amp; LIFO rollback, 11-style verified <code>[HostApp]</code> Add-Ons, hybrid <code>RaggieScript MSI</code>, and interactive <code>DialogSampler.exe</code></li>
               <li><strong><code>v1.0.0 GA</code> (Next Release) — AI-First Packaging Engine, Clean-Room Importers &amp; Production Cutover</strong>: Built-in local <code>instbuild --mcp</code> server over <code>stdio</code>, <code>--init-ai</code> <code>AGENTS.md</code> scaffolding, <code>--format=json|sarif</code> + <code>--fix</code>, <code>rsip.ebnf</code> + JSON Schemas, clean-room <code>.msi</code> / <code>.slnx</code> / VB6 <code>.vbp</code> Reg-Free COM importers, Signing Studio, <code>--emit-winget</code>, and Major Upgrade cutover to <code>%PROGRAMFILES%\\RaggieSoft\\RaggieSoft Studio\\Installer Studio</code></li>
             </ul>
           </div>
@@ -2779,12 +2776,12 @@ function renderEditionsBody(): string {
         Authenticode signing are never paywalled in any commercial tier</strong>.
       </p>
       <p style="margin-top: 0.5rem; color: var(--text-muted);">
-        <em>Commercial licensing opens alongside <code>v1.0.0 GA</code>; during active Technical Preview, <code>v0.10.0</code> (plus all historical releases from <code>v0.5.0</code> onward) is free to download and evaluate with full Architect parity unlocked.</em>
+        <em>Commercial licensing opens alongside <code>v1.0.0 GA</code>; during active Technical Preview, <code>v0.1.0</code> (across our <code>0.1.x</code> Technical Preview series) is free to download and evaluate with full Architect parity unlocked.</em>
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="${DOWNLOAD_WEB_SETUP_URL}">Download Technical Preview v0.10.0 (Auto-Detects CPU)</a>
-        <a class="btn btn-outline" href="${DOWNLOAD_OFFLINE_UNIV_URL}">Full Offline v0.10.0 (x64 + ARM64 in One EXE)</a>
-        <a class="btn btn-outline" href="/download/previous-versions#installer-studio">Previous Versions Archive</a>
+        <a class="btn btn-primary" href="${DOWNLOAD_WEB_SETUP_URL}">Download Technical Preview v0.1.0 (Auto-Detects CPU)</a>
+        <a class="btn btn-outline" href="${DOWNLOAD_OFFLINE_UNIV_URL}">Full Offline v0.1.0 (x64 + ARM64 in One EXE)</a>
+        <a class="btn btn-outline" href="/download/previous-versions#installer-studio">Release Archive (v0.1.0)</a>
         <a class="btn btn-outline" href="#edition-comparison-matrix">Jump to Full Matrix &darr;</a>
       </div>
       ${renderAzureSigningAssuranceNotice()}
@@ -3108,7 +3105,7 @@ function renderEditionsBody(): string {
     </section>
 
     <section id="raggiescript-preview" class="calc-panel" aria-labelledby="raggiescript-heading">
-      <span class="eyebrow">Shipped Since v0.7.0 • Community, Developer &amp; Architect Editions</span>
+      <span class="eyebrow">Shipped Since v0.1.0 • Community, Developer &amp; Architect Editions</span>
       <h2 id="raggiescript-heading" style="margin-top: 0.25rem;"><code>RaggieScript</code> (<code>.rssc</code>) Zero-MSI &amp; Hybrid MSI Scripting Engine</h2>
       <p>
         When you want full programmatic control—either with <strong>zero <code>msi.dll</code> dependency</strong> and zero
@@ -3153,7 +3150,7 @@ install {
 }</pre>
       <div class="btn-row" style="margin-top: 1rem;">
         <a class="btn btn-primary" href="/installer-studio/EDITIONS_AND_RAGGIESCRIPT.md">Open Raw Editions &amp; RaggieScript Spec (.md)</a>
-        <a class="btn btn-outline" href="/installer-studio/roadmap">View v0.6 &rarr; v1.0 Roadmap</a>
+        <a class="btn btn-outline" href="/installer-studio/roadmap">View v0.1 &rarr; v1.0 Roadmap</a>
       </div>
     </section>
   `;
@@ -3165,28 +3162,28 @@ install {
 function renderScreenshotsBody(): string {
   return `
     <section class="hero" aria-labelledby="tour-title">
-      <span class="eyebrow">Real Native Win32 C++20 Captures • v0.10.0 on Windows 11</span>
-      <h1 id="tour-title">v0.10.0 Visual Tour: Convertible UI, Custom .ico Suite &amp; Full-Size Screenshots</h1>
+      <span class="eyebrow">Real Native Win32 C++20 Captures • v0.1.0 on Windows 11</span>
+      <h1 id="tour-title">v0.1.0 Visual Tour: Convertible UI, Custom .ico Suite &amp; Full-Size Screenshots</h1>
       <p class="lead">
         Every window on this page is rendered natively at runtime by static <code>/MT</code> Win32 C++20 executables
         (<code>InstallerStudio.exe</code>, <code>DialogSampler.exe</code>, <code>SetupWizard.exe</code>,
-        <code>RaggieSoftHelp.exe</code>, and <code>msiprism.exe</code>)—now showcasing <strong><code>v0.10.0</code>'s 3-Mode
+        <code>RaggieSoftHelp.exe</code>, and <code>msiprism.exe</code>)—now showcasing <strong><code>v0.1.0</code>'s 3-Mode
         Convertible Commercial UI</strong>, <strong>11 multi-DPI (<code>16px</code>&ndash;<code>256px</code>) ARGB <code>.ico</code>
         assets</strong>, <strong>all 11 selectable era-spanning wizard styles</strong>, and live Dark &harr; Light hot-swapping.
         <strong>Click or press Enter on any screenshot to inspect it at full 1:1 native size.</strong>
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="${DOWNLOAD_WEB_SETUP_URL}">Download Installer Studio v0.10.0 (Auto-Detects CPU)</a>
-        <a class="btn btn-outline" href="${DOWNLOAD_OFFLINE_UNIV_URL}">Full Offline v0.10.0 (x64 + ARM64 in One EXE)</a>
+        <a class="btn btn-primary" href="${DOWNLOAD_WEB_SETUP_URL}">Download Installer Studio v0.1.0 (Auto-Detects CPU)</a>
+        <a class="btn btn-outline" href="${DOWNLOAD_OFFLINE_UNIV_URL}">Full Offline v0.1.0 (x64 + ARM64 in One EXE)</a>
         <a class="btn btn-outline" href="https://raggiesoft.dev/ui-shell">Interactive UI Shell Sandbox</a>
-        <a class="btn btn-outline" href="/installer-studio/changelog">v0.10.0 Release Notes</a>
+        <a class="btn btn-outline" href="/installer-studio/changelog">v0.1.0 Release Notes</a>
         <a class="btn btn-outline" href="/installer-studio/roadmap">Explore v1.0 Roadmap</a>
       </div>
       ${renderAzureSigningAssuranceNotice()}
     </section>
 
     <section id="convertible-ui-and-icons" aria-labelledby="tour-v0100-heading">
-      <span class="eyebrow">New in v0.10.0 • Live Convertible Commercial UI Shell &amp; 11 Multi-DPI .ico Emblems</span>
+      <span class="eyebrow">New in v0.1.0 • Live Convertible Commercial UI Shell &amp; 11 Multi-DPI .ico Emblems</span>
       <h2 id="tour-v0100-heading" style="margin-top: 0.25rem;">Featured Tour: Three Live-Switchable UI Modes &amp; Complete Windows 11 Icon Suite</h2>
       <p>
         Switch live via <em>View &rarr; User Interface...</em> (or the top-right <code>UI &#9662;</code> / bottom-right status pill)
@@ -3233,10 +3230,10 @@ function renderScreenshotsBody(): string {
     </section>
 
     <section id="v060-lab-previews" aria-labelledby="tour-lab-heading">
-      <span class="eyebrow">Part 4 • Shipped in v0.6.0&ndash;v0.9.3 • Suites, SFX, AeroWizards &amp; Dual Dialog Stages</span>
+      <span class="eyebrow">Part 4 • Shipped in v0.1.0 • Suites, SFX, AeroWizards &amp; Dual Dialog Stages</span>
       <h2 id="tour-lab-heading" style="margin-top: 0.25rem;">Dual WYSIWYG Dialog Designers, Monotonic Dual-Bar Suites &amp; Compact SFX</h2>
       <p>
-        Captured directly from our shipping Win32 C++20 builds across <code>v0.6.0</code> through <code>v0.9.3</code>:
+        Captured directly from our shipping Win32 C++20 builds in <code>v0.1.0</code>:
       </p>
       <div class="shot-grid">
         ${V060_LAB_PREVIEW_ITEMS.map(renderScreenshotCardAndModal).join('\n')}
@@ -3251,22 +3248,22 @@ function renderScreenshotsBody(): string {
 function renderRoadmapBody(): string {
   return `
     <section class="hero" aria-labelledby="roadmap-page-title">
-      <span class="eyebrow">Open Engineering Plan • v0.10.0 Shipped &rarr; v1.0.0 GA Dogfood Cutover</span>
+      <span class="eyebrow">Open Engineering Plan • v0.1.0 Public Baseline &rarr; 0.1.x Series &rarr; v1.0.0 GA</span>
       <h1 id="roadmap-page-title">Public Engineering Roadmap</h1>
       <p class="lead">
         <strong>RaggieSoft Installer Studio</strong> is built in the open as original, zero-dependency native Win32 C++20
-        software for Windows 11 <code>x64</code> and <code>ARM64</code>. Our <strong><code>v1.0.0 GA</code> North Star</strong>
-        is clear and practical: reaching the exact point where <strong>100% of RaggieSoft's own Windows applications, classic
-        VB6 utilities (<em>StoreTrainer</em>), interactive novels, and supporter audio archives</strong> are packaged, signed,
-        updated, and distributed exclusively with Installer Studio—paired with a genuine, zero-guesswork
-        <strong>AI-First Packaging Engine</strong> and permanent
+        software for Windows 11 <code>x64</code> and <code>ARM64</code>. Every product across <strong>RaggieSoft Studio</strong>
+        and our consumer desktop lineup begins cleanly at <strong><code>v0.1.0</code></strong>, advancing through deliberate
+        <strong><code>0.1.x</code></strong> point releases toward our <strong><code>v1.0.0 GA</code> North Star</strong>:
+        reaching the exact point where 100% of RaggieSoft's Windows applications, classic VB6 utilities, interactive novels,
+        and audio archives are packaged, documented, signed, and updated exclusively with RaggieSoft Studio—with permanent
         <strong><a href="/installer-studio/editions">Community == 100% Architect parity</a></strong>.
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" href="${GITHUB_INSTALLER_URL}/blob/main/ROADMAP.md">View ROADMAP.md on GitHub</a>
         <a class="btn btn-outline" href="/installer-studio/ROADMAP.md">Open Raw ROADMAP.md</a>
         <a class="btn btn-outline" href="/installer-studio/editions">Editions &amp; Matrix</a>
-        <a class="btn btn-outline" href="/installer-studio/screenshots">Visual Tour (v0.10.0)</a>
+        <a class="btn btn-outline" href="/installer-studio/screenshots">Visual Tour (v0.1.0)</a>
         <a class="btn btn-outline" href="/installer-studio/faq">Read FAQ</a>
       </div>
     </section>
@@ -3276,7 +3273,7 @@ function renderRoadmapBody(): string {
       <h2 id="roadmap-matrix-heading">Milestone Overview Matrix</h2>
       <div class="table-wrap">
         <table>
-          <caption>RaggieSoft Installer Studio Milestones from Technical Preview to v1.0.0 GA and Post-1.0</caption>
+          <caption>RaggieSoft Installer Studio Milestones from v0.1.0 Public Baseline to v1.0.0 GA and Post-1.0</caption>
           <thead>
             <tr>
               <th scope="col">Milestone</th>
@@ -3286,38 +3283,28 @@ function renderRoadmapBody(): string {
           </thead>
           <tbody>
             <tr>
-              <th scope="row"><code>v0.1.0</code> – <code>v0.5.1</code></th>
-              <td>Selectable Era-Spanning Wizard Styles (<code>FullScreenBlue</code> &amp; <code>FullScreenTeal</code> <code>#008080</code> ACME Callback, <code>Wizard95</code>..<code>FluentMica</code>), Classic &amp; Custom Setup Types, Configurable Outer <code>Setup.exe</code> UAC Level + UAC-Off Admin Gate, Polite Cross-Product <code>Global\_MSIExecute</code> Auto-Queue, WCAG Auto-Contrast, Microsoft Azure Artifact Signing, Universal Web &amp; Offline EXEs (<code>x64 + ARM64</code>), 12-View IDE, <code>SelectionTree</code>, Pre-MSI Runtimes, 64-bit <code>.MSM</code>, &amp; native <code>F1</code> Help</td>
-              <td><span class="status-pill status-shipped">Shipped</span></td>
-            </tr>
-            <tr>
-              <th scope="row"><code>v0.6.0</code></th>
-              <td>Lightweight Self-Extracting <code>.EXE</code> Builder (<code>PackageKind = sfx</code> + <code>%TEMP%</code> Software Wrapper &amp; Standalone <code>rswsfx.exe</code>), Multi-Volume Disk Spanning (<code>CAB1..N.cab</code>), Loose Uncompressed Source Media (<code>msiexec.exe /a</code> Admin Installs), <code>.rswpak</code> Packs, <code>.NET 11</code> presets, Read/Write <code>msiprism.exe</code>, &amp; Monotonic Dual-Bar Suites</td>
-              <td><span class="status-pill status-shipped">Shipped</span></td>
-            </tr>
-            <tr>
-              <th scope="row"><code>v0.7.0</code></th>
-              <td><strong><code>RaggieScript</code> (<code>.rssc</code>)</strong> <code>RSWBC2</code> VM + <code>fmt</code> + Turnkey <strong><code>RsDialog</code> Wizard Suite</strong> (<code>RsWelcome</code>..<code>RsFinish</code>), Shared <code>RaggieSoftVisualCanvas</code> <strong>Dual WYSIWYG Dialog Designers</strong> (C++ <code>SetupWizard.exe</code> + <code>370&times;270</code> <code>MSI.DLL</code> SQL), &amp; Declarative Non-Clobbering <code>[Environment.*]</code> <code>PATH</code> + <code>[IniFile.*]</code></td>
-              <td><span class="status-pill status-shipped">Shipped</span></td>
-            </tr>
-            <tr>
-              <th scope="row"><code>v0.8.0</code></th>
-              <td>Declarative <code>[Upgrade]</code> Major/Minor/Small Servicing, <code>instbuild --plan-update</code> Component-Rule Verifier (<code>RSW080</code>&ndash;<code>RSW088</code>), <code>RsPatch.exe</code> (<code>msdelta.dll</code> <code>.msp</code> &amp; <code>.rswpatch</code> Binary Deltas), 100% DRY <code>RsUpdate.exe</code> (<code>apps-manifest.json</code> shared with Launcher), &amp; Zero-Telemetry ECDSA P-256 <code>.rswlic</code> Offline Licensing</td>
-              <td><span class="status-pill status-shipped">Shipped</span></td>
-            </tr>
-            <tr>
-              <th scope="row"><code>v0.9.0</code> – <code>v0.10.0</code></th>
-              <td><strong>3-Mode Convertible Commercial UI Shell &amp; 11 Multi-DPI <code>.ico</code> Assets (<code>v0.10.0</code>)</strong>, Multi-Step Unified Suites (<code>PackageKind = suite</code>, <code>embedded | side-by-side | web</code>, Maintenance Mode &amp; 100% Cancel LIFO Rollback), Host-Aware Read-Only Verified Add-Ons (<code>PackageKind = addon</code> + <code>[HostApp]</code>), Hybrid <strong><code>RaggieScript MSI</code></strong> (<code>RsscMsiCa.dll</code>), All 11 Wizard Styles Everywhere, Interactive <strong><code>DialogSampler.exe</code></strong>, &amp; Suite-Wide Human-Friendly Studio UX</td>
+              <th scope="row"><code>v0.1.0</code></th>
+              <td><strong>Unified Suite-Wide Public Baseline</strong>: 3-Mode Convertible Commercial UI Shell (<em>Workstation Classic</em>, <em>Fluent Compact <code>Ctrl+P</code></em>, &amp; <em>Tabbed Ribbon</em>), 11 Multi-DPI (<code>16px</code>&ndash;<code>256px</code>) ARGB <code>.ico</code> Assets, 12-View C++20 IDE, All 11 Selectable Wizard Styles &amp; <code>DialogSampler.exe</code>, Relational <code>.MSI</code> / <code>.MSM</code> / <code>.MST</code> / <code>.MSP</code>, Hybrid <code>RaggieScript MSI</code> (<code>RsscMsiCa.dll</code>) &amp; <code>RaggieScript EXE</code>, Multi-Step Unified Suites, Read-Only Verified Add-Ons, <code>rswsfx.exe</code>, <code>msiprism.exe</code>, <code>RsPatch.exe</code>, DRY <code>RsUpdate.exe</code>, Offline ECDSA <code>.rswlic</code> Licensing, &amp; Microsoft Azure Artifact Signing</td>
               <td><span class="status-pill status-shipped">Shipped (Current)</span></td>
             </tr>
             <tr>
+              <th scope="row"><code>v0.1.x</code></th>
+              <td><strong>Iterative Quality, Convertible UI Rollout &amp; Authoring Refinements</strong>: Continuous polish across all shipped Studio IDEs, expanded <code>RaggieScript</code> standard library &amp; reference documentation via Help Studio, dialog layout ergonomics, and real-world packaging dogfood feedback</td>
+              <td><span class="status-pill status-next">Active Point-Release Track</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>v0.2</code> – <code>v0.9</code></th>
+              <td><strong>Remaining Studio Workstations &amp; Comprehensive Reference Manual</strong>: Native static <code>/MT</code> C++20 implementations of <em>Document Studio</em> (<code>PDF/UA-1</code>), <em>Localization Studio</em>, <em>Launcher Studio</em>, &amp; <em>Audio Studio</em>, C++20 migrations for <em>Accessibility</em> &amp; <em>Training Studio</em>, Signing Studio UI, and exhaustive NSIS/<code>MSI.CHM</code>-caliber Help Studio documentation</td>
+              <td><span class="status-pill">Planned Pre-GA</span></td>
+            </tr>
+            <tr>
               <th scope="row"><code>v1.0.0 GA</code></th>
-              <td><strong>AI-First Packaging Engine</strong> (built-in local <code>instbuild --mcp</code> over <code>stdio</code>, <code>--init-ai</code> <code>AGENTS.md</code>, <code>--format=json|sarif</code> + <code>--fix</code>, <code>rsip.ebnf</code> + JSON Schemas), Clean-Room Safe Importers (compiled <code>.msi</code>/<code>.msm</code>, Visual Studio <code>.slnx</code>/<code>.csproj</code>/<code>.vcxproj</code> Opt-In build, &amp; VB6 <code>.vbp</code> Reg-Free COM), Signing Studio UI, <code>VcRedist2026</code> + <code>--emit-winget</code>, &amp; Major Upgrade Cutover to <code>%PROGRAMFILES%\\RaggieSoft\\RaggieSoft Studio\\Installer Studio</code></td>
-              <td><span class="status-pill status-next">Next GA Release</span></td>
+              <td><strong>Production General Availability Cutover</strong>: Full 10-tool static <code>/MT</code> Win32 C++20 RaggieSoft Studio suite, complete multi-book offline &amp; web <code>F1</code> manuals with caret-aware symbol lookup, hardened clean-room OS/OSS importers, and 100% production dogfood cutover</td>
+              <td><span class="status-pill">GA Target</span></td>
             </tr>
             <tr>
               <th scope="row"><code>v1.1+</code> (Post-1.0)</th>
-              <td>Open-Source Script &amp; Ecosystem Importers (Inno Setup <code>.iss</code>, NSIS <code>.nsi</code>, WiX <code>.wxs</code>, WinGet <code>.yaml</code>, <code>package.json</code>/<code>pyproject.toml</code>/<code>Cargo.toml</code>), Windows Restart Manager (<code>Rstrtmgr.dll</code>), Disposable Windows 11 Pro Sandbox (<code>.wsb</code>) Setup Capture, Visual Studio <code>.vsix</code>, Services/Firewall/Config Patchers, in-process <code>.MSIXBUNDLE</code>, 20-lang <code>I18N</code> + RTL, &amp; <code>--emit-sbom</code></td>
+              <td>Disposable Windows 11 Pro Sandbox (<code>.wsb</code>) Setup Capture, Visual Studio <code>.vsix</code> extension, Services/Firewall/XML/JSON config patchers, in-process <code>.MSIXBUNDLE</code>, 20-language <code>I18N</code> + RTL, &amp; CycloneDX/SPDX <code>--emit-sbom</code></td>
               <td><span class="status-pill">Post-1.0</span></td>
             </tr>
           </tbody>
@@ -3327,83 +3314,46 @@ function renderRoadmapBody(): string {
 
     <div x-data="{ phaseFilter: 'all' }">
       <section aria-label="Filter Roadmap Milestones" style="margin-bottom: 1.5rem;">
-        <div class="btn-row" role="group" aria-label="Show all milestones or focus on one release">
+        <div class="btn-row" role="group" aria-label="Show all milestones or focus on one track">
           <button type="button" class="btn" :class="phaseFilter === 'all' ? 'btn-primary' : 'btn-outline'" @click="phaseFilter = 'all'">All Milestones</button>
-          <button type="button" class="btn" :class="phaseFilter === 'shipped' ? 'btn-primary' : 'btn-outline'" @click="phaseFilter = 'shipped'">v0.1–v0.5.1 (Shipped)</button>
-          <button type="button" class="btn" :class="phaseFilter === 'v06' ? 'btn-primary' : 'btn-outline'" @click="phaseFilter = 'v06'">v0.6 (SFX &amp; Suites • Shipped)</button>
-          <button type="button" class="btn" :class="phaseFilter === 'v07' ? 'btn-primary' : 'btn-outline'" @click="phaseFilter = 'v07'">v0.7 (RaggieScript &amp; Dialogs • Shipped)</button>
-          <button type="button" class="btn" :class="phaseFilter === 'v08' ? 'btn-primary' : 'btn-outline'" @click="phaseFilter = 'v08'">v0.8 (Servicing &amp; .rswlic • Shipped)</button>
-          <button type="button" class="btn" :class="phaseFilter === 'v09' ? 'btn-primary' : 'btn-outline'" @click="phaseFilter = 'v09'">v0.9.0–v0.10.0 (Shipped Current)</button>
-          <button type="button" class="btn" :class="phaseFilter === 'v10' ? 'btn-primary' : 'btn-outline'" @click="phaseFilter = 'v10'">v1.0.0 GA &amp; v1.1+ (Next)</button>
+          <button type="button" class="btn" :class="phaseFilter === 'v010' ? 'btn-primary' : 'btn-outline'" @click="phaseFilter = 'v010'">v0.1.0 Baseline (Shipped Current)</button>
+          <button type="button" class="btn" :class="phaseFilter === 'v01x' ? 'btn-primary' : 'btn-outline'" @click="phaseFilter = 'v01x'">v0.1.x &amp; Pre-GA (Active)</button>
+          <button type="button" class="btn" :class="phaseFilter === 'v10' ? 'btn-primary' : 'btn-outline'" @click="phaseFilter = 'v10'">v1.0.0 GA &amp; v1.1+ (Target)</button>
         </div>
       </section>
 
-      <section x-show="phaseFilter === 'all' || phaseFilter === 'shipped'" aria-labelledby="phase-shipped-heading" class="calc-panel">
-        <span class="status-pill status-shipped">Shipped • v0.1.0 – v0.5.1</span>
-        <h2 id="phase-shipped-heading" style="margin-top: 0.5rem;">Core C++20 Foundation, Era-Spanning Wizards, UAC Timing &amp; Azure Signing</h2>
+      <section x-show="phaseFilter === 'all' || phaseFilter === 'v010'" aria-labelledby="phase-shipped-heading" class="calc-panel">
+        <span class="status-pill status-shipped">Shipped Current • v0.1.0 Public Baseline</span>
+        <h2 id="phase-shipped-heading" style="margin-top: 0.5rem;">Static /MT C++20 Foundation, Convertible Commercial UI, 11 Wizard Styles, RaggieScript, Suites &amp; Azure Signing</h2>
         <ul class="feature-list">
-          <li><strong>Configurable UAC Timing, UAC-Off Admin Gate &amp; Polite Cross-Product Auto-Queue (<code>v0.5.1</code>)</strong>: Outer <code>Setup.exe</code> <code>RequestedExecutionLevel</code> (<code>asInvoker</code> | <code>highestAvailable</code> | <code>requireAdministrator</code>), <code>CheckTokenMembership</code> when <code>EnableLUA = 0</code>, per-product single-instance focus handoff, and polite <code>Global\_MSIExecute</code> auto-queuing with amber <code>ITaskbarList3</code> progress instead of MSI <code>Error 1618</code>.</li>
-          <li><strong>Era-Spanning Wizard Styles, Classic Setup Types &amp; WCAG Auto-Contrast (<code>v0.5.0</code>)</strong>: Classic 1995 ACME <code>#008080</code> Teal &amp; Cobalt washes, <em>Classic Wizard &rsquo;95 / &rsquo;97</em>, <em>Windows Aero Wizard</em>, <em>Windows 11 Fluent Mica</em>, <em>One-Click Express Splash</em>, <em>Unattended Progress Banner</em>, &amp; <em>16:9 Media Autorun</em>, plus <strong>Typical / Compact / Complete / Custom</strong> Setup Types and one-click WCAG 2.2 AA Auto-Contrast.</li>
-          <li><strong>Dual-Layer Microsoft Azure Artifact Signing, Universal EXEs &amp; 12-View IDE (<code>v0.3.0</code>–<code>v0.4.5</code>)</strong>: Public Trust Authenticode signing with ARM64 <code>/dlib</code> auto-matching, Prism-piercing <code>IsWow64Process2</code> Smart Web Stubs + Combined Offline Universal EXEs, plain-English Feature Inclusion tiers, <code>RegEdit</code> Registry &amp; Dual Folder trees, 64-bit <code>.MSM</code> merging, and native <code>RaggieSoftHelp.exe</code>.</li>
+          <li><strong>3-Mode Convertible Commercial UI Shell &amp; 11 Multi-DPI <code>.ico</code> Assets</strong>: Live zero-restart switching across <em>Workstation Classic</em>, <em>Fluent Compact (<code>Ctrl+P</code>)</em>, and <em>Tabbed Ribbon</em> (per-tool or suite-wide via <code>HWND_BROADCAST</code>), default <code>SW_SHOWMAXIMIZED</code> startup, rightmost <code>&amp;Help</code> menus, and 7-frame ARGB icons across all 12 executables + <code>.rsip</code>/<code>.rsis</code>/<code>.rssc</code> files.</li>
+          <li><strong>Complete Packaging &amp; Servicing Engines</strong>: Relational <code>.msi</code>, 64-bit <code>.msm</code>, <code>.mst</code>, <code>RsPatch.exe</code> (<code>msdelta.dll</code> <code>.msp</code> &amp; <code>.rswpatch</code>), hybrid <strong>RaggieScript MSI</strong> (<code>RsscMsiCa.dll</code>), <strong>RaggieScript EXE</strong>, <code>PackageKind = sfx</code> (<code>rswsfx.exe</code>), read-only verified <code>PackageKind = addon</code> content packs, and multi-step <code>PackageKind = suite</code> chainers across all 11 Wizard Styles.</li>
+          <li><strong>Interactive <code>DialogSampler.exe</code>, Read/Write <code>msiprism.exe</code>, DRY <code>RsUpdate.exe</code> &amp; Offline <code>.rswlic</code></strong>: Safe zero-mutation 11-style &times; 7-persona wizard gallery, 64-bit SQL database editor, static-CDN updater shared with RaggieSoft Launcher, offline NIST P-256 ECDSA licensing (<code>Community == 100% Architect</code>), built-in <code>instbuild --mcp</code> server, clean-room OS/OSS importers, and Dual-Layer Microsoft Azure Artifact Signing.</li>
         </ul>
         <div class="btn-row">
-          <a class="btn btn-primary" href="/installer-studio/screenshots">Explore Live v0.10.0 Screenshots</a>
-          <a class="btn btn-outline" href="/installer-studio/changelog">Read Full v0.1.0 &rarr; v0.10.0 Changelog</a>
+          <a class="btn btn-primary" href="/installer-studio/screenshots">Explore Live v0.1.0 Screenshots</a>
+          <a class="btn btn-outline" href="/installer-studio/changelog">Read v0.1.0 Release Notes</a>
         </div>
       </section>
 
-      <section x-show="phaseFilter === 'all' || phaseFilter === 'v06'" aria-labelledby="phase-v06-heading" class="card" style="margin-bottom: 1.5rem;">
+      <section x-show="phaseFilter === 'all' || phaseFilter === 'v01x'" aria-labelledby="phase-v01x-heading" class="card" style="margin-bottom: 1.5rem;">
         <div>
-          <span class="status-pill status-shipped">Shipped • v0.6.0</span>
-          <h2 id="phase-v06-heading" style="margin-top: 0.5rem;">SFX <code>.EXE</code> Builder (<code>rswsfx.exe</code>), Disk Spanning, Loose Source Media (<code>msiexec /a</code>), Read/Write MSI Prism &amp; Dual-Bar Suites</h2>
+          <span class="status-pill status-next">Active Track • v0.1.x &amp; Pre-GA Expansion</span>
+          <h2 id="phase-v01x-heading" style="margin-top: 0.5rem;">Iterative <code>0.1.x</code> Refinements, Suite-Wide Convertible UI Rollout &amp; Extensive Help Reference</h2>
           <ul class="feature-list">
-            <li><strong>Self-Extracting Archive Builder (<code>PackageKind = sfx</code> &amp; Standalone <code>rswsfx.exe</code>)</strong>: Zero-dependency Dark-Mode-aware <code>LZMS</code> single-file <code>.exe</code> builder plus <code>_ISDEL.EXE</code>-aware <code>%TEMP%</code> software installation wrappers.</li>
-            <li><strong>Multi-Volume Disk Spanning, Loose Media &amp; Standalone Read/Write <code>msiprism.exe</code></strong>: Numbered external <code>CAB1..CABN.cab</code> volumes, <code>msiexec.exe /a</code> administrative installs, <code>.rswpak</code> on-demand feature packs, and 64-bit interactive MSI/MSM/MST/MSP SQL editing.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section x-show="phaseFilter === 'all' || phaseFilter === 'v07'" aria-labelledby="phase-v07-heading" class="card" style="margin-bottom: 1.5rem;">
-        <div>
-          <span class="status-pill status-shipped">Shipped • v0.7.0</span>
-          <h2 id="phase-v07-heading" style="margin-top: 0.5rem;"><code>RaggieScript</code> (<code>.rssc</code>) <code>RSWBC2</code> VM, Turnkey <code>RsDialog</code> Functions &amp; Shared Dual WYSIWYG Dialog Designers</h2>
-          <ul class="feature-list">
-            <li><strong><code>RaggieScript</code> (<code>.rssc</code>) &amp; C++20 <code>RSWBC2</code> Bytecode VM</strong>: Compile-time <code>wizard</code> vs. <code>install</code> phase isolation (<code>RSW701</code>), 12 turnkey <code>RsWelcome</code>..<code>RsFinish</code> wizard calls with automatic <code>&larr; Back</code> rewinding, <code>.rsw-rollback.jnl</code> undo ledger, and <code>/DELAYLOAD:msi.dll</code> zero-MSI execution.</li>
-            <li><strong>Shared Cross-Studio <code>RaggieSoftVisualCanvas.hpp</code> Dual Dialog Designers &amp; Non-Clobbering <code>PATH</code></strong>: Drag/resize WYSIWYG editors for both C++ <code>SetupWizard.exe</code> (<code>[Dialog.*]</code>) and <code>370&times;270</code> DLU <code>MSI.DLL</code> SQL forms (<code>[MsiDialog.*]</code>), plus safe segment-only <code>[Environment.*]</code> <code>PATH</code> and <code>[IniFile.*]</code> management.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section x-show="phaseFilter === 'all' || phaseFilter === 'v08'" aria-labelledby="phase-v08-heading" class="card" style="margin-bottom: 1.5rem;">
-        <div>
-          <span class="status-pill status-shipped">Shipped • v0.8.0</span>
-          <h2 id="phase-v08-heading" style="margin-top: 0.5rem;">Complete Servicing (<code>[Upgrade]</code> &amp; <code>--plan-update</code>), <code>RsPatch.exe</code>, DRY <code>RsUpdate.exe</code> &amp; Offline <code>.rswlic</code> Licensing</h2>
-          <ul class="feature-list">
-            <li><strong>Declarative Servicing &amp; Binary Deltas</strong>: Major/Minor/Small MSI servicing, automated <code>--plan-update</code> Component-Rule checks (<code>RSW080</code>&ndash;<code>RSW088</code>), native <code>msdelta.dll</code> <code>RsPatch.exe</code> (<code>.msp</code> &amp; <code>.rswpatch</code>), and zero-service <code>RsUpdate.exe</code> sharing 100% DRY <code>apps-manifest.json</code> with RaggieSoft Launcher.</li>
-            <li><strong>Zero-Telemetry Offline Cryptographic <code>.rswlic</code> Licensing (<code>bcrypt.dll</code>)</strong>: Verified 100% offline in <code>&lt;0.2ms</code> via NIST P-256 ECDSA—automatically presenting <strong>Community Edition</strong> (<code>100% Architect Parity</code>, zero watermarks) whenever no <code>.rswlic</code> file is present, with zero activation servers and zero hardware lock-in.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section x-show="phaseFilter === 'all' || phaseFilter === 'v09'" aria-labelledby="phase-v09-heading" class="card" style="margin-bottom: 1.5rem;">
-        <div>
-          <span class="status-pill status-shipped">Shipped Current • v0.9.0 – v0.9.3</span>
-          <h2 id="phase-v09-heading" style="margin-top: 0.5rem;">Multi-Step Unified Suites, Read-Only Verified Add-Ons, <code>RaggieScript MSI</code> (<code>RsscMsiCa.dll</code>), <code>DialogSampler.exe</code> &amp; Friendly Studio UX</h2>
-          <ul class="feature-list">
-            <li><strong>Unified Workload Suites &amp; Host-Aware Add-On Installers</strong>: <code>PackageKind = suite</code> (<code>embedded | side-by-side | web</code>, Maintenance Mode, &amp; 100% Cancel LIFO session rollback) and <code>PackageKind = addon</code> matching all 11 parent Wizard Styles while enforcing read-only location verification (<code>AllowChangeFolder = false</code>, <code>RSW056</code>).</li>
-            <li><strong>Hybrid <code>RaggieScript MSI</code>, Interactive <code>DialogSampler.exe</code> &amp; Human-Friendly Studio Labels</strong>: Embedded static <code>/MT</code> <code>RsscMsiCa.dll</code> Type 1 Custom Actions with 100% silent <code>msiexec /qn</code> parity, zero-mutation 11-Style &times; 7-Persona <code>DialogSampler.exe</code> gallery, and clean human-friendly property names across every Studio IDE.</li>
+            <li><strong>Deliberate <code>0.1.x</code> Engineering Discipline</strong>: Continuous UX, compiler, validator, and runtime refinements across <code>0.1.1</code>, <code>0.1.2</code>, and subsequent point releases—reserving minor and major version milestones strictly for human-reviewed architectural leaps.</li>
+            <li><strong>Extensive NSIS &amp; <code>MSI.CHM</code>-Caliber Documentation + Full 10-Tool Static C++20 Completion</strong>: Authoring deep, multi-book reference manuals for <code>.rsip</code>, <code>RaggieScript</code>, and Windows Installer internals in Help Studio alongside completing the remaining static <code>/MT</code> C++20 Studio workstations.</li>
           </ul>
         </div>
       </section>
 
       <section x-show="phaseFilter === 'all' || phaseFilter === 'v10'" aria-labelledby="phase-v10-heading" class="card">
         <div>
-          <span class="status-pill status-next">Next Release • v1.0.0 GA &amp; v1.1+</span>
-          <h2 id="phase-v10-heading" style="margin-top: 0.5rem;"><code>v1.0.0 GA</code> AI-First Packaging Engine, Clean-Room Importers, Signing Studio &amp; Unified <code>RaggieSoft Studio</code> Path Cutover</h2>
+          <span class="status-pill">Target • v1.0.0 GA &amp; v1.1+</span>
+          <h2 id="phase-v10-heading" style="margin-top: 0.5rem;"><code>v1.0.0 GA</code> Production Cutover &amp; Post-1.0 Enterprise Expansion</h2>
           <ul class="feature-list">
-            <li><strong>AI-First Packaging Architecture (<code>instbuild --mcp</code>, <code>--init-ai</code> &amp; Formal Schemas)</strong>: Built-in local JSON-RPC 2.0 Model Context Protocol server over <code>stdio</code> (zero Node/Python sidecars), <code>instbuild --init-ai</code> (<code>AGENTS.md</code> + coding-agent pointers), deterministic exit codes (<code>0</code>&ndash;<code>5</code>), structured <code>--format=json|sarif</code> diagnostics + <code>--fix</code> auto-remediation, and formal <code>rsip.ebnf</code> + Draft 2020-12 JSON Schemas.</li>
-            <li><strong>100% Clean-Room Safe Project &amp; <code>.MSI</code> Importers</strong>: Vendor-neutral compiled <code>.msi</code> / <code>.msm</code> database decompiler via Windows <code>msi.dll</code>, Visual Studio <code>.slnx</code> / <code>.csproj</code> / <code>.vcxproj</code> / <code>CMakeLists.txt</code> importer (with strictly Opt-In build hook), and Classic Visual Basic 6.0 (<code>.vbp</code>) Reg-Free COM importer—followed in <code>v1.1+</code> by open-source Inno Setup (<code>.iss</code>), NSIS (<code>.nsi</code>), WiX (<code>.wxs</code>), WinGet (<code>.yaml</code>), and <code>package.json</code> / <code>pyproject.toml</code> / <code>Cargo.toml</code> importers.</li>
-            <li><strong>Signing Studio, <code>--emit-winget</code> &amp; Major Upgrade Cutover</strong>: Interactive Certificate Store / Azure Artifact Signing Studio UI, <code>VcRedist2026</code> runtime preset refresh, multi-file WinGet YAML export, and seamless Major Upgrade migration to <code>C:\\Program Files\\RaggieSoft\\RaggieSoft Studio\\Installer Studio\\</code>—followed in <code>v1.1+</code> by Windows Restart Manager, disposable <code>.wsb</code> Sandbox Setup Capture, <code>.vsix</code>, Services/Firewall patchers, in-process <code>.MSIXBUNDLE</code>, 20+ language <code>I18N</code> + RTL, and <code>--emit-sbom</code>.</li>
+            <li><strong><code>v1.0.0 GA</code> Bar</strong>: 100% QA-verified across every RaggieSoft Studio and Consumer desktop release, complete caret-aware <code>F1</code> language &amp; schema documentation, interactive Signing Studio UI, and full 10-tool static <code>/MT</code> Win32 C++20 parity.</li>
+            <li><strong><code>v1.1+</code> Expansion</strong>: Disposable Windows 11 Pro Sandbox (<code>.wsb</code>) setup capture, Visual Studio <code>.vsix</code> integration, declarative Windows Service / Firewall / scheduled-task / XML &amp; JSON config patchers, in-process <code>.MSIXBUNDLE</code> generation, 20+ language RTL/LTR localization packs, and <code>--emit-sbom</code>.</li>
           </ul>
         </div>
       </section>
@@ -3417,7 +3367,7 @@ function renderRoadmapBody(): string {
 function renderDocsBody(): string {
   return `
     <section class="hero" aria-labelledby="docs-title">
-      <span class="eyebrow">Single-Source Offline &amp; Web Manual • Schema v0.9</span>
+      <span class="eyebrow">Single-Source Offline &amp; Web Manual • v0.1.0</span>
       <h1 id="docs-title">User Guide, .rsip Reference &amp; AI Specifications</h1>
       <p class="lead">
         Every chapter below is compiled from the <strong>exact same HTML5 documentation module</strong>
@@ -3513,7 +3463,7 @@ function renderDocsBody(): string {
 
         <article class="card card-highlight">
           <div>
-            <span class="eyebrow">Chapter 9 • Updates, Servicing &amp; Patching (New in v0.8.0)</span>
+            <span class="eyebrow">Chapter 9 • Updates, Servicing &amp; Patching (New in v0.1.0)</span>
             <h3><a href="/installer-studio/docs/updates-and-patching" style="color: inherit; text-decoration: none;">Major/Minor/Small Servicing, RsPatch.exe &amp; DRY RsUpdate.exe</a></h3>
             <p>Configure <code>[Upgrade]</code>, verify Component Rules via <code>--plan-update</code> (<code>RSW080</code>&ndash;<code>RSW086</code>), compile <code>msdelta.dll</code> <code>.msp</code> &amp; <strong>RaggieScript EXE</strong> <code>.rswpatch</code> deltas, and publish shared <code>apps-manifest.json</code> feeds.</p>
           </div>
@@ -3533,7 +3483,7 @@ function renderDocsBody(): string {
         <a class="btn btn-outline" href="/installer-studio/docs/runtimes-and-merge-modules#prerequisites">[Prerequisite.*] Pre-MSI Runtimes</a>
         <a class="btn btn-outline" href="/installer-studio/docs/runtimes-and-merge-modules#mergemodules">[MergeModule.*] (.MSM)</a>
         <a class="btn btn-outline" href="/installer-studio/docs/selection-tree-and-dialogs#selection-tree">MSI SelectionTree</a>
-        <a class="btn btn-outline" href="/installer-studio/docs/selection-tree-and-dialogs#uac-elevation-timing">RequestedExecutionLevel &amp; UAC (v0.5.1)</a>
+        <a class="btn btn-outline" href="/installer-studio/docs/selection-tree-and-dialogs#uac-elevation-timing">RequestedExecutionLevel &amp; UAC (v0.1.0)</a>
         <a class="btn btn-outline" href="/installer-studio/docs/cli-and-ai-agents#ai-specs">llms.txt &amp; SKILL.md</a>
         <a class="btn btn-outline" href="/installer-studio/docs/accessibility-and-vpat#vpat-export">VPAT 2.5 Export</a>
         <a class="btn btn-outline" href="/installer-studio/docs/msiprism-and-patches#msiprism">MSI Prism Inspector</a>
@@ -3541,7 +3491,7 @@ function renderDocsBody(): string {
     </section>
 
     <section aria-labelledby="search-schema-heading" x-data="{ q: '' }">
-      <h2 id="search-schema-heading">Interactive .rsip v0.5 &amp; .rsis Section Filter</h2>
+      <h2 id="search-schema-heading">Interactive .rsip &amp; .rsis Section Filter</h2>
       <div class="field-group" style="max-width: 32rem; margin-bottom: 1rem;">
         <label for="schema-filter">Filter manifest sections &amp; capabilities:</label>
         <input id="schema-filter" type="search" placeholder="Type Feature, Registry, Prerequisite, MergeModule, Component, MsiDialog..."
@@ -3550,7 +3500,7 @@ function renderDocsBody(): string {
 
       <div class="table-wrap">
         <table>
-          <caption>Complete .rsip v0.5 Project, .rsis Suite &amp; .rsii Include Sections</caption>
+          <caption>Complete .rsip Project, .rsis Suite &amp; .rsii Include Sections</caption>
           <thead>
             <tr>
               <th scope="col">Section / Directive</th>
@@ -3571,7 +3521,7 @@ function renderDocsBody(): string {
             </tr>
             <tr x-show="!q || 'upgrade servicing major minor small hotfix baselinemsi msp rswpatch rsupdate updatefeedurl migratefeatures removeexistingproducts'.includes(q.toLowerCase())">
               <th scope="row"><code>[Upgrade]</code></th>
-              <td><code>.rsip</code> (v0.8.0+)</td>
+              <td><code>.rsip</code> (v0.1.0+)</td>
               <td><code>Strategy</code> (<code>major|minor|small_hotfix</code>), <code>Schedule</code> (<code>early</code> <code>1525</code> | <code>late</code> <code>6550</code>), <code>MigrateFeatures</code> (<code>257</code>), <code>BaselineMsi</code>, and DRY <code>UpdateFeedUrl</code> (<code>apps-manifest.json</code> for <code>RsUpdate.exe</code> &amp; Launcher).</td>
             </tr>
             <tr x-show="!q || 'feature parent subfeature inclusion level minimal typical complete disallowabsent selectiontree'.includes(q.toLowerCase())">
@@ -3626,12 +3576,12 @@ function renderDocsBody(): string {
             </tr>
             <tr x-show="!q || 'hostapp addon content pack book music plugin upgradecode registrykey refreshargs'.includes(q.toLowerCase())">
               <th scope="row"><code>[HostApp]</code></th>
-              <td><code>.rsip</code> (<code>PackageKind = addon</code>, v0.9.0+)</td>
+              <td><code>.rsip</code> (<code>PackageKind = addon</code>, v0.1.0+)</td>
               <td>Verifies installed host app (<code>Name</code>, <code>UpgradeCode</code>, <code>RegistryKey</code>, <code>Executable</code>), exits with <code>1605</code> silently when missing or offers <code>&amp;Get Host App...</code>, unpacks to <code>ContentTargetRoot</code>/<code>ContentSubdir</code>, and pings live hosts via <code>RefreshArgs</code>.</td>
             </tr>
             <tr x-show="!q || 'suitepackage suite embedded side-by-side web workload sha256 rollbackboundary rollback_new arpsystemcomponent'.includes(q.toLowerCase())">
               <th scope="row"><code>[SuitePackage.&lt;Id&gt;]</code></th>
-              <td><code>.rsip</code> (<code>PackageKind = suite</code>, v0.9.0+)</td>
+              <td><code>.rsip</code> (<code>PackageKind = suite</code>, v0.1.0+)</td>
               <td><code>Delivery</code> (<code>embedded|side-by-side|web</code>), <code>Engine</code> (<code>msi|raggiescript|addon|exe</code>), <code>DownloadUrl</code>, <code>Sha256X64</code>/<code>Sha256Arm64</code>, <code>RollbackBoundary</code>, <code>ForwardInstallDir</code>, and <code>SuiteRollbackPolicy = rollback_new</code> LIFO session rollback.</td>
             </tr>
             <tr x-show="!q || 'suite project buildorder rsis slnx'.includes(q.toLowerCase())">
@@ -3667,7 +3617,7 @@ jobs:
 function renderFaqBody(): string {
   return `
     <section class="hero" aria-labelledby="faq-title">
-      <span class="eyebrow">Technical &amp; Consumer Questions Answered • v0.9.3</span>
+      <span class="eyebrow">Technical &amp; Consumer Questions Answered • v0.1.0</span>
       <h1 id="faq-title">Frequently Asked Questions</h1>
       <p class="lead">
         Clear, honest answers about Dual-Layer Microsoft Azure Artifact Signing, why our universal installer targets
@@ -3676,8 +3626,8 @@ function renderFaqBody(): string {
         official four-edition lineup (<a href="/installer-studio/editions"><code>Community == Architect</code> parity</a>).
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="${DOWNLOAD_WEB_SETUP_URL}">Download Installer Studio v0.9.3 (Auto-Detects CPU)</a>
-        <a class="btn btn-outline" href="${DOWNLOAD_OFFLINE_UNIV_URL}">Full Offline v0.9.3 (x64 + ARM64 in One EXE)</a>
+        <a class="btn btn-primary" href="${DOWNLOAD_WEB_SETUP_URL}">Download Installer Studio v0.1.0 (Auto-Detects CPU)</a>
+        <a class="btn btn-outline" href="${DOWNLOAD_OFFLINE_UNIV_URL}">Full Offline v0.1.0 (x64 + ARM64 in One EXE)</a>
         <a class="btn btn-outline" href="/installer-studio/docs">Read Distributed Manual</a>
         <a class="btn btn-outline" href="/installer-studio/roadmap">View v1.0 Roadmap</a>
       </div>
@@ -3691,7 +3641,7 @@ function renderFaqBody(): string {
           <div>
             <h3>1. Why does Windows SmartScreen still warn temporarily even though every download is cryptographically signed?</h3>
             <p>
-              <strong>Every <code>v0.9.3</code> (and preserved <code>v0.5.0</code> baseline) installer and inner executable is 100%
+              <strong>Every <code>v0.1.0</code>  installer and inner executable is 100%
               Authenticode-signed via Microsoft Azure Artifact Signing</strong> under verified Public Trust identity
               (<strong>Michael Ragsdale</strong>, chaining to <em>Microsoft Identity Verification Root Certificate Authority 2020</em>
               with RFC 3161 SHA-256 timestamps from <code>http://timestamp.acs.microsoft.com</code> and verified via
@@ -3702,7 +3652,7 @@ function renderFaqBody(): string {
               SmartScreen bypasses for all newly issued certificates (including EV and cloud HSM keys). Because our Azure
               Artifact Signing identity went live on <strong>November 25, 2026</strong>, Windows Defender SmartScreen displays
               <em>&ldquo;Windows protected your PC&rdquo;</em> until initial download reputation builds and
-              <strong>Microsoft Security Intelligence (WDSI)</strong> completes its review of our submitted <code>v0.5.0</code>
+              <strong>Microsoft Security Intelligence (WDSI)</strong> completes its review of our submitted <code>v0.1.0</code>
               binaries (which are hash-frozen on the CDN during review).
             </p>
             <p>
@@ -3803,7 +3753,7 @@ function renderFaqBody(): string {
           <div>
             <h3>8. Can I stamp outer <code>Setup.exe</code> as <code>asInvoker</code>, <code>highestAvailable</code>, or <code>requireAdministrator</code>—and what if UAC is turned off?</h3>
             <p>
-              <strong>Yes (shipped since <code>v0.5.1</code>):</strong> <code>[Package] RequestedExecutionLevel</code> gives you a
+              <strong>Yes (shipped since <code>v0.1.0</code>):</strong> <code>[Package] RequestedExecutionLevel</code> gives you a
               direct choice of <code>asInvoker</code> (default just-in-time elevation on <strong>Install</strong>),
               <code>highestAvailable</code>, or <code>requireAdministrator</code> (<code>0.0s</code> launch elevation) stamped
               into the outer <code>Setup.exe</code> manifest. And even if UAC is completely disabled on the PC
@@ -3820,7 +3770,7 @@ function renderFaqBody(): string {
 }
 
 /**
- * Renders `/installer-studio/changelog` — Public Version History (`v0.1.0` -> `v0.5.0`).
+ * Renders `/installer-studio/changelog` — Public Version History (`v0.1.0` -> `v0.1.0`).
  */
 function renderChangelogBody(): string {
   return `
@@ -3828,179 +3778,27 @@ function renderChangelogBody(): string {
       <span class="eyebrow">Public Engineering Log • Signed Universal x64 &amp; Native ARM64</span>
       <h1 id="chg-title">Version History &amp; Release Notes</h1>
       <p class="lead">
-        Follow every milestone of <strong>RaggieSoft Installer Studio</strong> as it evolves in public as original,
-        zero-dependency native Win32 C++20 software.
+        Follow every public release of <strong>RaggieSoft Installer Studio</strong> and the unified
+        <strong>RaggieSoft Studio</strong> suite—starting from our clean <strong><code>v0.1.0</code></strong>
+        public baseline and advancing through deliberate <code>0.1.x</code> point releases toward <code>v1.0.0 GA</code>.
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="${DOWNLOAD_WEB_SETUP_URL}">Download Latest v0.10.0 (Auto-Detects CPU)</a>
-        <a class="btn btn-outline" href="${DOWNLOAD_OFFLINE_UNIV_URL}">Full Offline v0.10.0 (x64 + ARM64 in One EXE)</a>
-        <a class="btn btn-outline" href="${SUITE_WEB_SETUP_URL}">Studio Suite v0.10.0</a>
-        <a class="btn btn-outline" href="/download/previous-versions#installer-studio">Previous Versions (v0.5.0&ndash;v0.9.3)</a>
+        <a class="btn btn-primary" href="${DOWNLOAD_WEB_SETUP_URL}">Download Latest v0.1.0 (Auto-Detects CPU)</a>
+        <a class="btn btn-outline" href="${DOWNLOAD_OFFLINE_UNIV_URL}">Full Offline v0.1.0 (x64 + ARM64 in One EXE)</a>
+        <a class="btn btn-outline" href="${SUITE_WEB_SETUP_URL}">Studio Suite v0.1.0</a>
+        <a class="btn btn-outline" href="/download/previous-versions">Suite Binary Archive (v0.1.0)</a>
       </div>
     </section>
 
-    <section aria-labelledby="v0100-heading" class="calc-panel">
-      <span class="release-badge">Latest Release • December 3, 2026</span>
-      <h2 id="v0100-heading" style="margin-top: 0.25rem;">v0.10.0 — 3-Mode Convertible Commercial UI Shell, 11-Asset Multi-DPI .ico Suite, Rightmost &amp;Help &amp; SetupWizard UX Polish</h2>
+    <section aria-labelledby="v010-baseline-heading" class="calc-panel">
+      <span class="release-badge">Current Public Baseline • v0.1.0 • December 2026</span>
+      <h2 id="v010-baseline-heading" style="margin-top: 0.25rem;">v0.1.0 — Unified Suite-Wide Public Baseline: Convertible Commercial UI, Multi-DPI .ico Suite, 11 Wizard Styles, RaggieScript, Suites &amp; Azure Signing</h2>
       <ul class="feature-list">
-        <li><strong>Live 3-Mode Convertible Commercial UI Shell (<code>RaggieSoftStudioShell.hpp</code> + <code>RaggieSoftStudioIcons.hpp</code>)</strong>: Replaced prototype top text-button grids across <code>InstallerStudio.exe</code> and <code>msiprism.exe</code> with three live-switchable commercial layouts—<strong>Workstation Classic</strong> (owner-drawn Dark/Light/HC Menu Bar + grouped multi-DPI vector toolbar + <code>[&#9654; Build &#9662;]</code> split-button), <strong>Fluent Compact</strong> (inline Menu + centered <code>Ctrl+P</code> Quick Command &amp; View Search + slim <code>38px</code> strip), and <strong>Tabbed Ribbon</strong> (toggleable <code>42px</code> Simplified / <code>76px</code> Expanded Ribbon)—paired with flush <code>28px</code> in-pane mini-toolbars, a <code>24px</code> status bar, and instant zero-restart per-tool or suite-wide preference sync (<code>HWND_BROADCAST</code>).</li>
-        <li><strong>Complete 11-Asset Multi-DPI (<code>16px</code>&ndash;<code>256px</code>) 32-Bit ARGB <code>.ico</code> &amp; Explorer Document Suite</strong>: Embedded bespoke 7-frame PNG-compressed ARGB icons across all 12 compiled executables (<code>InstallerStudio.ico</code>, <code>SetupWizard.ico</code>, <code>MsiPrism.ico</code>, <code>DialogSampler.ico</code>, <code>SelfExtractor.ico</code>, <code>RsPatch.ico</code>, <code>RsUpdate.ico</code>, <code>HelpViewer.ico</code>—enforced by <code>RT_GROUP_ICON &ge; 1</code> in <code>insttests.exe</code>) plus distinct File Explorer document icons for <code>.rsip</code>, <code>.rsis</code>, and <code>.rssc</code> files.</li>
-        <li><strong>Suite-Wide Windows Ergonomics &amp; SetupWizard Polish</strong>: Enforced <code>&amp;Help</code> as the rightmost menu across all RaggieSoft Studio tools, defaulted all Studio IDEs and desktop tools to <code>SW_SHOWMAXIMIZED</code> on interactive startup, added DPI-measured unclipped buttons on the UI Mode Switcher dialog, synchronized <code>PBS_SMOOTH</code> progress fill 1:1 on fast NVMe installs, and upgraded <code>SetupWizard.exe</code>'s <code>Select Program Features</code> details card with 2-line titles and automatic vertical scrolling whenever <code>FeatureDescription</code> overflows (98/98 self-tests passing).</li>
+        <li><strong>Unified <code>v0.1.0</code> Baseline Across RaggieSoft Studio &amp; Consumer Desktop Apps</strong>: Standardized every RaggieSoft Studio workstation, CLI, standalone utility, and consumer desktop app onto a clean <strong><code>v0.1.0</code></strong> version baseline (<code>0.1.x</code> point-release engineering track).</li>
+        <li><strong>Live 3-Mode Convertible Commercial UI Shell &amp; 11-Asset Multi-DPI <code>.ico</code> Suite</strong>: Live zero-restart switching across <strong>Workstation Classic</strong> (owner-drawn Dark/Light/HC Menu Bar + grouped multi-DPI vector toolbar + <code>[&#9654; Build &#9662;]</code> split-button), <strong>Fluent Compact</strong> (inline Menu + centered <code>Ctrl+P</code> Quick Command Search + slim <code>38px</code> strip), and <strong>Tabbed Ribbon</strong> (<code>42px</code> Simplified / <code>76px</code> Expanded)—paired with flush <code>28px</code> mini-toolbars, a <code>24px</code> status bar, default <code>SW_SHOWMAXIMIZED</code> startup, rightmost <code>&amp;Help</code> menu ordering, and 7-frame (<code>16px</code>&ndash;<code>256px</code>) ARGB icons across all 12 executables + <code>.rsip</code>/<code>.rsis</code>/<code>.rssc</code> document types.</li>
+        <li><strong>All 11 Selectable Wizard Styles, Interactive <code>DialogSampler.exe</code> &amp; WCAG 2.2 AA Runtime</strong>: <em>RaggieSoft Glass</em>, <em>Classic Wizard &rsquo;95</em>, <em>Classic Wizard &rsquo;97</em>, <em>Windows Aero Wizard</em>, <em>Windows 11 Fluent Mica</em>, <em>One-Click Express Splash</em>, <em>Unattended Progress Banner</em>, <em>Full-Screen 1995 Cobalt</em>, <em>Full-Screen 1995 Teal ACME</em>, <em>16:9 Media Autorun</em>, and <em>Compact Single-Dialog Setup</em>—all honoring OS Dark/Light Mode and High Contrast with compiler-emitted HTML5 <strong>VPAT 2.5</strong> reports.</li>
+        <li><strong>Complete Packaging, Scripting &amp; Servicing Toolchain</strong>: Zero-dependency static <code>/MT</code> Win32 C++20 compiler (<code>instbuild.exe</code>, including built-in <code>--mcp</code> JSON-RPC 2.0 server, SARIF 2.1.0 diagnostics, &amp; clean-room OS/OSS importers), relational <code>.msi</code> / <code>.msm</code> / <code>.mst</code>, hybrid <strong>RaggieScript MSI</strong> (<code>RsscMsiCa.dll</code>), <strong>RaggieScript EXE</strong> (<code>RSWBC2</code> bytecode VM), read-only verified <code>[HostApp]</code> Add-On installers, multi-step <code>embedded | side-by-side | web</code> Workload Suites with Maintenance Mode &amp; 100% Cancel LIFO rollback, <code>RsPatch.exe</code> (<code>msdelta.dll</code>), 100% DRY <code>RsUpdate.exe</code>, <code>msiprism.exe</code>, <code>rswsfx.exe</code>, offline NIST P-256 ECDSA <code>.rswlic</code> licensing (<code>Community == 100% Architect</code>), and Dual-Layer Microsoft Azure Artifact Signing (98/98 C++20 self-tests passing).</li>
       </ul>
-    </section>
-
-    <section aria-labelledby="v093-heading" class="card" style="margin-bottom: 1.5rem;">
-      <div>
-      <span class="release-badge">Milestone • November 28, 2026</span>
-      <h2 id="v093-heading" style="margin-top: 0.25rem;">v0.9.3 — Suite-Wide Human-Friendly Studio Property UX Across Installer Studio, Dialog Sampler, Showcase, Help, Book &amp; Training Studio</h2>
-      <ul class="feature-list">
-        <li><strong>Pure Human-Friendly Studio Labels Across All 11 Wizard Styles &amp; Personas</strong>: Replaced raw internal schema slugs in <code>DialogSampler.exe</code>, <code>InstallerStudio.exe</code> (all 12 IDE views and all 8 AeroWizards), and <code>rswsfx.exe</code> with clear, descriptive display names (<em>RaggieSoft Glass</em>, <em>Classic Wizard &rsquo;95 (3D Beveled)</em>, <em>Classic Wizard &rsquo;97 (Top-Banner Sheet)</em>, <em>Windows Aero Wizard</em>, <em>Windows 11 Fluent Mica</em>, <em>One-Click Express Splash</em>, <em>Unattended Progress Banner</em>, <em>Full-Screen 1995 Cobalt Backdrop</em>, <em>Full-Screen 1995 Teal Backdrop</em>, <em>16:9 Media &amp; Disc Autorun</em>, and <em>Compact Single-Dialog Setup</em>)—while keeping 100% lossless plain-text <code>.rsip</code> token serialization on disk!</li>
-        <li><strong>Suite-Wide IDE Polish Across Showcase Studio <code>v0.5.2</code>, Help Studio <code>v0.7.1</code>, Training Studio <code>v0.7.1</code> &amp; Book SDK <code>v1.0.1</code></strong>: Audited and upgraded property dropdowns, tree labels, dialog selectors, and form captions across the entire RaggieSoft Studio workstation suite so every visual property control speaks plain, approachable engineering English rather than internal manifest keys.</li>
-      </ul>
-      </div>
-    </section>
-
-    <section aria-labelledby="v092-heading" class="card" style="margin-bottom: 1.5rem;">
-      <div>
-      <span class="release-badge">Milestone • November 28, 2026</span>
-      <h2 id="v092-heading" style="margin-top: 0.25rem;">v0.9.2 — All 11 Wizard Styles Across Every Project Type, Read-Only Verified Add-On Locations &amp; Interactive DialogSampler.exe</h2>
-      <ul class="feature-list">
-        <li><strong>All 11 Wizard Styles Selectable Across Every UI-Bearing Project Type</strong>: Unlocked all 11 <code>[UI] WizardLayout</code> styles (<code>standard</code>, <code>wizard95</code>, <code>wizard97</code>, <code>aerowizard</code>, <code>fluentmica</code>, <code>oneclick</code>, <code>passivetoast</code>, <code>fullscreenblue</code>, <code>fullscreenteal</code>, <code>autorun16x9</code>, and <code>simple</code>) at runtime for <code>PackageKind = addon</code>, <code>PackageKind = sfx</code>, and declarative native setups—and exposed the full 11-style selector across all 4 IDE project-creation AeroWizards plus <code>WizardStyle.Simple</code> in RaggieScript.</li>
-        <li><strong>Strict Read-Only Location Verification on Add-On Installers (<code>PackageKind = addon</code>)</strong>: Add-On / Content Pack installers can now visually match any parent application's wizard chrome while strictly locking <code>AllowChangeFolder = false</code> across the compiler, manifest parser, validator (<code>RSW056</code>), and all 11 runtime styles (<code>ES_READONLY</code> destination &amp; hidden <code>Browse...</code>)—presenting a clear <strong>Verify Host &amp; Content Location</strong> step so users can confirm where books, albums, or plugins will land without breaking host library discovery!</li>
-        <li><strong>Interactive Dialog &amp; Wizard Sampler (<code>DialogSampler.exe</code>)</strong>: New zero-dependency static <code>/MT</code> Win32 C++20 desktop gallery (<code>bin\\&lt;arch&gt;\\DialogSampler.exe</code>, IDE <em>Wizards</em> menu, Start Menu shortcut, and standalone download) for browsing and click-testing all <strong>11 Wizard Styles &times; 7 Project Personas</strong> in 100% safe simulation mode (zero disk/registry changes), complete with WCAG 2.2 AA contrast snapping and one-click <code>[UI]</code> <code>.rsip</code> snippet export (87/87 self-tests passing).</li>
-      </ul>
-      </div>
-    </section>
-
-    <section aria-labelledby="v091-heading" class="card" style="margin-bottom: 1.5rem;">
-      <div>
-      <span class="release-badge">Milestone • November 28, 2026</span>
-      <h2 id="v091-heading" style="margin-top: 0.25rem;">v0.9.1 — RaggieScript MSI Hybrid Engine (RsscMsiCa.dll), All 11 Suite Wizard Styles, Suite Maintenance Mode &amp; Universal Cancel LIFO Rollback</h2>
-      <ul class="feature-list">
-        <li><strong>Mode 3: &ldquo;RaggieScript MSI&rdquo; Hybrid Engine (<code>Engine = raggiescript-msi</code> + Static <code>/MT</code> <code>RsscMsiCa.dll</code>)</strong>: Combines a full <code>ICE18</code>/<code>38</code>/<code>64</code>/<code>80</code>-verified <code>Product.msi</code> (<code>#201</code>) with RaggieScript v1.3 un-elevated <code>wizard { ... }</code> UI (<code>#225 RSWBC2</code> + <code>msi.setSessionProperty</code> + <code>feature.select</code>/<code>deselect</code> property handoff) AND our zero-dependency static <code>/MT</code> C++20 <code>Type 1</code> Custom Action runner (<strong><code>RsscMsiCa.dll</code></strong>, <code>x64</code> &amp; <code>ARM64</code>) embedded straight inside <code>Product.msi</code>'s <code>Binary</code> table—executing <code>[CustomAction.&lt;Id&gt;]</code> Immediate, Deferred, Rollback (<code>.jnl</code> LIFO undo + <code>RollbackFunction</code>), and Commit actions with 100% headless <code>msiexec /i Product.msi /qn</code> GPO &amp; Intune parity!</li>
-        <li><strong>All 11 Wizard Styles on Multi-Step Suites + Formatted MSI <code>ActionData</code> &amp; Hidden Finish <code>Cancel</code></strong>: <code>SuiteSetupWizardApp</code> now supports all 11 <code>[UI] WizardLayout</code> styles (<code>standard</code>, <code>wizard95</code>, <code>wizard97</code>, <code>aerowizard</code>, <code>fluentmica</code>, <code>oneclick</code>, <code>passivetoast</code>, <code>fullscreenblue</code>, <code>fullscreenteal</code>, <code>autorun16x9</code>, <code>simple</code>), formats child MSI <code>INSTALLLOGMODE_ACTIONDATA</code> records cleanly via <code>MsiFormatRecordW</code> so raw <code>[1]</code> placeholders never appear, and both disables and hides <code>Cancel</code> on every Finish dialog across Suite, MSI, Add-On, and RaggieScript wizards.</li>
-        <li><strong>Suite Maintenance Mode (<code>--suite-manage</code> vs. <code>--suite-uninstall</code>) &amp; Universal Cancel 100% LIFO Rollback</strong>: Re-launching an installed Suite or clicking <em>Modify</em> opens <strong>Suite Maintenance Mode</strong> (<em>&amp;Modify</em>, <em>&amp;Repair</em>, <em>&amp;Remove</em>), clicking <em>Uninstall</em> in Windows <em>Settings &rarr; Apps</em> routes directly to <code>--suite-uninstall</code>, and clicking <em>Cancel</em> across MSI, RaggieScript EXE, RaggieScript MSI, Add-On, and Suite runtimes asks <em>&ldquo;Are You Sure? (Yes/No)&rdquo;</em> and unwinds 100% of session changes in LIFO order.</li>
-      </ul>
-      </div>
-    </section>
-
-    <section aria-labelledby="v090-heading" class="card" style="margin-bottom: 1.5rem;">
-      <div>
-        <span class="release-badge">Milestone • November 27, 2026</span>
-        <h2 id="v090-heading" style="margin-top: 0.25rem;">v0.9.0 — First-Class Unified Suites (embedded | side-by-side | web), LIFO Session Rollback &amp; Host-Aware Add-On Installers</h2>
-        <ul class="feature-list">
-          <li><strong>Unified Suite Project Type (<code>PackageKind = suite</code> + <code>.rsis</code> <code>F5</code> Build)</strong>: Supports <code>Delivery = embedded | side-by-side | web</code> (DVD-scale <code>&lt;OutputDir&gt;\\packages\\</code> side-by-side media eliminating the 2 GB Win32 PE resource ceiling, plus live TLS 1.2/1.3 <code>WinHTTP</code> Workload Suites verified via <code>bcrypt.dll</code> <code>Sha256X64</code>/<code>Sha256Arm64</code>), <code>SuiteRollbackPolicy = rollback_new</code> + <code>RollbackBoundary = true</code> LIFO rollback of newly installed session packages without disturbing pre-existing standalone installs, and deferred <code>--elevated-suite-worker</code> single-UAC execution—powering both the <strong>7-Tool RaggieSoft Studio Suite v0.9.0</strong> and a <strong>43-package <code>1.47 GB</code> Collector's Box Set stress test</strong>.</li>
-          <li><strong>Host-Aware Add-On / Content Pack Project Type (<code>PackageKind = addon</code> + <code>[HostApp]</code> — Unlocked Across All 4 Editions)</strong>: Dedicated project type and AeroWizard (<code>IDM_WIZ_ADDON</code>) that discovers installed host applications via MSI <code>UpgradeCode</code>, <code>HKCU</code>/<code>HKLM</code> Registry, or fallback paths, exits cleanly with <code>ERROR_UNKNOWN_PRODUCT</code> (<code>1605</code>) in <code>/s</code> silent mode when the host is missing (never dumping orphaned files), displays an accessible <code>&amp;Get Host App...</code> prompt in GUI mode, pings running hosts via <code>RefreshArgs</code>, and hides content packs from Windows <em>Installed apps</em> by default—upgrading all <strong>70 Ocean View Book &amp; Engine Room Records Album installers</strong> (84/84 self-tests passing).</li>
-        </ul>
-      </div>
-    </section>
-
-    <section aria-labelledby="v080-heading" class="card" style="margin-bottom: 1.5rem;">
-      <div>
-        <span class="release-badge">Milestone • November 27, 2026</span>
-        <h2 id="v080-heading" style="margin-top: 0.25rem;">v0.8.0 — Complete Servicing, Update &amp; Offline .rswlic Licensing System ([Upgrade], --plan-update, RsPatch.exe &amp; DRY RsUpdate.exe)</h2>
-      <ul class="feature-list">
-        <li><strong>Declarative <code>[Upgrade]</code> Servicing &amp; Zero-1638 Minor Upgrades</strong>: Full support for Windows Installer <strong>Major Upgrades</strong> (<code>Schedule = early | late</code> at sequence <code>1525</code> vs. <code>6550</code>, <code>MigrateFeatures</code> <code>Attributes = 257</code>), <strong>Minor Upgrades</strong> (<code>BaselineMsi</code> <code>ProductCode</code> inheritance + automatic <code>REINSTALL=ALL REINSTALLMODE=vomus</code> detection in <code>SetupWizard.exe</code>), <strong>Small Update Hotfixes</strong> (<code>--allow-small-update</code>), and <strong>RaggieScript EXE</strong> (<code>Engine = raggiescript</code>) retired-file pruning with <code>.rswbak</code> rollback.</li>
-        <li><strong><code>instbuild.exe --plan-update</code>, <code>RsPatch.exe</code> (<code>msdelta.dll</code>) &amp; Offline <code>.rswlic</code> Certificates</strong>: Automated Microsoft Component-Rule verifier (<code>RSW080</code>&ndash;<code>RSW086</code>), native <code>CreateDeltaB</code> / <code>ApplyDeltaB</code> binary-delta compiler for <code>.MSP</code> and <strong>RaggieScript EXE</strong> <code>.rswpatch</code> deltas, and zero-telemetry NIST P-256 ECDSA <code>.rswlic</code> offline edition verification via <code>bcrypt.dll</code> (<code>No License File == Community Edition</code>).</li>
-        <li><strong><code>RsUpdate.exe</code> — 100% DRY Static-CDN Updater Shared with RaggieSoft Launcher</strong>: Zero-service white-label Win32 C++20 updater consuming the exact same <code>apps-manifest.json</code> JSON array schema as RaggieSoft Launcher (with <code>instbuild.exe --emit-update-manifest</code>, delta-first auto-selection, SHA-256 verification, <code>--check</code> exit code <code>10</code>, and opt-in user scheduled tasks; 82/82 self-tests passing).</li>
-      </ul>
-      </div>
-    </section>
-
-    <section aria-labelledby="v070-heading" class="card" style="margin-bottom: 1.5rem;">
-      <div>
-        <span class="release-badge">Milestone • November 27, 2026</span>
-        <h2 id="v070-heading" style="margin-top: 0.25rem;">v0.7.0 — Shared Cross-Studio Visual Canvas SDK, Dual Dialog Designers, Turnkey RsDialog &amp; [Environment]/[IniFile]</h2>
-        <ul class="feature-list">
-          <li><strong>Shared Cross-Studio 2D Visual Canvas SDK (<code>RaggieSoftVisualCanvas.hpp</code>)</strong>: Zero-dependency Win32 C++20 authoring engine shared across Installer Studio, Showcase Studio, Launcher Studio, and Document Studio—featuring bi-directional logical-to-screen viewports, 8-grip selection handles, sibling/center smart alignment guides, WCAG 2.2 AA <code>Arrow</code> / <code>Shift+Arrow</code> keyboard nudging, <code>#Tab</code> + <code>Alt+Key</code> badges, and one-click <code>-&gt; .rssc</code> export.</li>
-          <li><strong>Dual Interactive WYSIWYG Dialog Designers + Turnkey <code>RsDialog</code> Suite</strong>: Interactive drag/resize authoring for both <code>SetupWizard.exe</code> (<code>[Dialog.*]</code> / <code>[Control.*]</code>) and <code>370&times;270</code> DLU <code>MSI.DLL</code> SQL forms (<code>[MsiDialog.*]</code> / <code>[MsiControl.*]</code>), paired with 12 turnkey <code>RsWelcome</code>..<code>RsFinishReboot</code> functions, automatic <code>DialogResult.Back</code> step rewinding, <code>RSWBC2</code> SHA-256 bytecode, and <code>raggiescript.exe fmt [--check]</code> (<code>Ctrl+Shift+F</code>).</li>
-          <li><strong>Declarative Non-Clobbering <code>[Environment.*]</code> <code>PATH</code> &amp; <code>[IniFile.*]</code></strong>: Safe segment-only <code>PATH</code> append/prepend and uninstall cleanup across both <code>Engine = msi</code> and <strong>RaggieScript EXE</strong> (<code>Engine = raggiescript</code>), plus <code>RSW066</code>&ndash;<code>RSW069</code> validator gates (78/78 self-tests passing).</li>
-        </ul>
-      </div>
-    </section>
-
-    <section aria-labelledby="v060-heading" class="card" style="margin-bottom: 1.5rem;">
-      <div>
-        <span class="release-badge">Milestone • November 2026</span>
-        <h2 id="v060-heading" style="margin-top: 0.25rem;">v0.6.0 — 4-Edition Engine, RaggieScript (.rssc), Read/Write MSI Prism, rswsfx.exe &amp; Monotonic Dual-Bar Suites</h2>
-        <ul class="feature-list">
-          <li><strong>Official Four-Edition Governance (<code>Community == 100% Architect</code>) &amp; Standalone Tools</strong>: Shipped live <code>Community</code>, <code>Essentials</code>, <code>Developer</code>, and <code>Architect</code> tier rules, standalone 64-bit read/write <strong>RaggieSoft MSI Prism</strong> (<code>msiprism.exe</code>), and standalone <strong>RaggieSoft Self-Extractor</strong> (<code>rswsfx.exe</code> with <code>_ISDEL.EXE</code>-aware <code>%TEMP%</code> cleanup).</li>
-          <li><strong><code>RaggieScript</code> (<code>.rssc</code>), Deferred UAC, Disk Spanning, Loose Media &amp; Suites</strong>: Added <code>Uac.Deferred</code> un-elevated wizard -> elevated commit handoff, multi-volume <code>CAB1..N.cab</code> spanning, <code>msiexec /a</code> loose media, <code>.rswpak</code> on-demand feature packs, True Dark AeroWizards, and byte-weighted monotonic Dual-Bar <code>.rsis</code> Suites.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section aria-labelledby="v051-heading" class="card" style="margin-bottom: 1.5rem;">
-      <div>
-        <span class="release-badge">Milestone • November 2026</span>
-        <h2 id="v051-heading" style="margin-top: 0.25rem;">v0.5.1 — Selectable PE UAC Execution Levels, $(VERSION) Tokens &amp; Active MSI Queue Discovery</h2>
-        <ul class="feature-list">
-          <li>Added <code>[Package] RequestedExecutionLevel</code> (<code>asInvoker</code>, <code>highestAvailable</code>, <code>requireAdministrator</code>), <code>CheckTokenMembership</code> UAC-disabled verification, <code>UpgradeCode</code> single-instance mutexes, <code>_MSIExecute</code> queue waiting, and automatic <code>$(VERSION)</code> manifest expansion.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section aria-labelledby="v050-heading" class="card" style="margin-bottom: 1.5rem;">
-      <div>
-        <span class="release-badge">Signed Public Baseline • November 25, 2026</span>
-        <h2 id="v050-heading" style="margin-top: 0.25rem;">v0.5.0 — 10 Selectable Wizard Styles, Classic &amp; Custom Setup Types, Billboards &amp; WCAG Auto-Contrast</h2>
-      <ul class="feature-list">
-        <li><strong>10 Selectable First-Party Wizard Styles (<code>[UI] WizardLayout</code>)</strong>: Shipped <code>standard</code>, <code>wizard95</code> (<code>#C0C0C0</code> 3D beveled sheet + <code>164px</code> sunken left graphic rail across every page), <code>wizard97</code>, <code>aerowizard</code>, <code>fluentmica</code>, <code>oneclick</code>, <code>passivetoast</code>, <code>fullscreenblue</code>, <code>fullscreenteal</code> (1995 <code>#008080</code> ACME callback), and <code>autorun16x9</code>—all yielding automatically to <code>SPI_GETHIGHCONTRAST</code>.</li>
-        <li><strong>Classic Windows 95 &amp; Author-Defined Setup Types + <code>[Billboard.*]</code></strong>: Added 4-card <code>win95_classic</code> Setup Types (<strong>Typical</strong>, <strong>Compact</strong>, <strong>Complete</strong>, <strong>Custom</strong>), repeatable <code>[SetupType.&lt;Id&gt;]</code> cards, floating 3D <code>[Billboard.&lt;Id&gt;]</code> showcase cards, and expanded <code>MSI.DLL</code> <code>ActionData</code> file/byte progress formatting.</li>
-        <li><strong>Live WCAG 2.2 AA Brand Contrast Enforcer (<code>RswWcagContrast.hpp</code> &amp; <code>RSW055</code>)</strong>: Added W3C relative luminance validation in <code>instbuild.exe --validate</code> plus a one-click <strong>Auto-Fix WCAG</strong> button in <code>InstallerStudio.exe</code>.</li>
-      </ul>
-      </div>
-    </section>
-
-    <section aria-labelledby="v045-heading" class="card" style="margin-bottom: 1.5rem;">
-      <div>
-        <span class="release-badge">Milestone • November 2026</span>
-        <h2 id="v045-heading" style="margin-top: 0.25rem;">v0.4.5 — Microsoft Azure Artifact Signing, ARM64 /dlib Dispatch &amp; Pre-Signed Template Safety</h2>
-        <ul class="feature-list">
-          <li><strong>100% Cryptographically Signed Release via Microsoft Azure Artifact Signing</strong>: Dual-Layer Public Trust Authenticode signing with RFC 3161 SHA-256 timestamps across all inner C++20 executables, <code>x64</code>/<code>ARM64</code> <code>.msi</code> databases, and Universal outer <code>Setup.exe</code> launchers.</li>
-          <li><strong>Architecture-Aware <code>/dlib</code> SignTool Dispatch &amp; Local Temp Resource Stamping</strong>: Automatic PE <code>Machine</code> matching for <code>Azure.CodeSigning.Dlib.dll</code> on Windows 11 ARM64 plus clean <code>ImageRemoveCertificate</code> stripping.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section aria-labelledby="v044-heading" class="card" style="margin-bottom: 1.5rem;">
-      <div>
-        <span class="release-badge">Milestone • November 2026</span>
-        <h2 id="v044-heading" style="margin-top: 0.25rem;">v0.4.4 — Plain-English Feature Inclusion Tiers &amp; Public FAQ</h2>
-        <ul class="feature-list">
-          <li>Replaced raw numeric <code>InstallLevel</code> inputs with human-friendly <strong>Included In</strong> tiers (<code>minimal</code>, <code>typical</code>, <code>complete</code>, <code>hidden</code>) and launched the public <a href="/installer-studio/faq">FAQ</a>.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section aria-labelledby="v043-heading" class="card" style="margin-bottom: 1.5rem;">
-      <div>
-        <span class="release-badge">Milestone • November 2026</span>
-        <h2 id="v043-heading" style="margin-top: 0.25rem;">v0.4.3 — CPU-Aware Smart Web Stub &amp; Combined Offline Universal Single-EXE (x64 + ARM64)</h2>
-        <ul class="feature-list">
-          <li>Added <code>IsWow64Process2</code> Prism-piercing Smart Web Stubs and Combined Offline Universal EXEs with build-stamped <code>SHA-256</code> verification.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section aria-labelledby="v040-v042-heading" class="card" style="margin-bottom: 1.5rem;">
-      <div>
-        <span class="release-badge">Milestones • November 2026</span>
-        <h2 id="v040-v042-heading" style="margin-top: 0.25rem;">v0.4.0 – v0.4.2 — 12-View Tree-First IDE, Dark-Mode Push Buttons &amp; Native C++20 Help</h2>
-        <ul class="feature-list">
-          <li>Shipped 32-bit ARGB vector <code>SysTreeView32</code> hierarchies, dedicated Features &amp; <code>RegEdit</code> Registry trees, sub-16ms live Dark &harr; Light palette hot-swapping, and zero-dependency <code>RaggieSoftHelp.exe</code>.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section aria-labelledby="v010-v030-heading" class="card">
-      <div>
-        <span class="release-badge">Initial Milestones • November 2026</span>
-        <h2 id="v010-v030-heading" style="margin-top: 0.25rem;">v0.1.0 – v0.3.0 — Static /MT C++20 Foundation, Component Rules, LZMS, Pre-MSI Runtimes &amp; .MSM</h2>
-        <ul class="feature-list">
-          <li>Established the static <code>/MT</code> C++20 compiler, deterministic UUIDv5 GUIDs, <code>ICE18/38/64/80</code> validation, Windows <code>LZMS</code> compression, Pre-MSI <code>[Prerequisite.*]</code> broker, 64-bit <code>.MSM</code> merger, and <code>SelectionTree</code>.</li>
-        </ul>
-      </div>
     </section>
   `;
 }
@@ -4173,66 +3971,68 @@ function renderSecurityBody(): string {
 
 /**
  * Renders `/download` — Centralized Suite-Wide Download Center for the entire RaggieSoft Studio
- * product family (`Installer Studio v0.8.0`, `MSI Prism v0.8.0`, `Self-Extractor v0.8.0`,
- * `Accessibility Studio v1.0.1`, `Help Studio v0.7.0`, `Training Studio v0.5.1`,
- * `Showcase Studio v0.5.1`, `RaggieScript v1.3.0 SDK`, and shared DRY `studio-apps-manifest.json`).
+ * product family (`Installer Studio v0.1.0`, `MSI Prism v0.1.0`, `Self-Extractor v0.1.0`,
+ * `Accessibility Studio v0.1.0`, `Help Studio v0.1.0`, `Training Studio v0.1.0`,
+ * `Showcase Studio v0.1.0`, `RaggieScript v0.1.0 SDK`, and shared DRY `studio-apps-manifest.json`).
  */
 function renderDownloadCenterBody(): string {
-  const msiPrismBase = `${APPS_CDN_BASE}/msi-prism/releases/v0.10.0`;
-  const sfxBase = `${APPS_CDN_BASE}/self-extractor/releases/v0.10.0`;
-  const a11yBase = `${APPS_CDN_BASE}/accessibility-studio/releases/v1.0.1`;
-  const helpBase = `${APPS_CDN_BASE}/help-studio/releases/v0.7.1`;
-  const trainBase = `${APPS_CDN_BASE}/training-studio/releases/v0.7.1`;
-  const showcaseBase = `${APPS_CDN_BASE}/showcase-studio/releases/v0.5.2`;
-  const rsscBase = `${APPS_CDN_BASE}/raggiescript/releases`;
+  const msiPrismBase = `${APPS_CDN_BASE}/msi-prism/releases/v0.1.0`;
+  const sfxBase = `${APPS_CDN_BASE}/self-extractor/releases/v0.1.0`;
+  const a11yBase = `${APPS_CDN_BASE}/accessibility-studio/releases/v0.1.0`;
+  const helpBase = `${APPS_CDN_BASE}/help-studio/releases/v0.1.0`;
+  const trainBase = `${APPS_CDN_BASE}/training-studio/releases/v0.1.0`;
+  const showcaseBase = `${APPS_CDN_BASE}/showcase-studio/releases/v0.1.0`;
+  const pubBase = `${APPS_CDN_BASE}/publishing-studio/releases/v0.1.0`;
+  const rsscBase = `${APPS_CDN_BASE}/raggiescript/releases/v0.1.0`;
 
   return `
     <section class="hero" aria-labelledby="dl-hero-title">
-      <span class="eyebrow">Centralized Suite Download Center • Windows 11 Native x64 &amp; ARM64 • SHA-256 Verified</span>
-      <h1 id="dl-hero-title">Download RaggieSoft Studio — Complete Suite Hub</h1>
+      <span class="eyebrow">Centralized Suite Download Center • Unified v0.1.0 Baseline • Windows 11 x64 &amp; ARM64</span>
+      <h1 id="dl-hero-title">Download RaggieSoft Studio — Complete Suite Hub (v0.1.0)</h1>
       <p class="lead">
-        One centralized Download Center for the entire <strong>RaggieSoft Studio</strong> suite—now featuring our multi-step
-        <strong>RaggieSoft Studio Suite <code>v0.10.0</code></strong> alongside <strong>Installer Studio
-        <code>v0.10.0</code></strong> (3-Mode Convertible Commercial UI Shell, 11 multi-DPI Windows 11 <code>.ico</code> assets,
-        interactive <strong><code>DialogSampler.exe</code></strong>, read-only verified <code>PackageKind = addon</code> content packs,
-        <code>RsscMsiCa.dll</code>, <code>RsPatch.exe</code>, DRY <code>RsUpdate.exe</code>, &amp; offline ECDSA <code>.rswlic</code>
-        licensing). Need any earlier build from <code>v0.5.0</code> through <code>v0.9.3</code>? Visit
+        One centralized Download Center for the entire <strong>RaggieSoft Studio</strong> suite—unified at our clean
+        <strong><code>v0.1.0</code></strong> public baseline across <strong>RaggieSoft Studio Suite <code>v0.1.0</code></strong>,
+        <strong>Installer Studio <code>v0.1.0</code></strong> (3-Mode Convertible Commercial UI Shell, 11 multi-DPI Windows 11
+        <code>.ico</code> assets, interactive <strong><code>DialogSampler.exe</code></strong>, read-only verified
+        <code>PackageKind = addon</code> content packs, <code>RsscMsiCa.dll</code>, <code>RsPatch.exe</code>, DRY
+        <code>RsUpdate.exe</code>, &amp; offline ECDSA <code>.rswlic</code> licensing), and all sibling Studio workstations.
+        Inspect direct per-architecture binaries and checksums anytime at
         <a href="/download/previous-versions"><strong><code>/download/previous-versions</code></strong></a>.
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="${SUITE_WEB_SETUP_URL}">RaggieSoft Studio Suite v0.10.0 (Workload Setup)</a>
-        <a class="btn btn-outline" href="${DOWNLOAD_WEB_SETUP_URL}">Installer Studio v0.10.0 Smart Web Setup</a>
-        <a class="btn btn-outline" href="${DOWNLOAD_V091_BASE}/RaggieSoft-DialogSampler-v0.10.0-x64.exe">DialogSampler.exe (x64)</a>
-        <a class="btn btn-outline" href="${DOWNLOAD_V091_BASE}/RaggieSoft-DialogSampler-v0.10.0-arm64.exe">DialogSampler.exe (ARM64)</a>
-        <a class="btn btn-outline" href="/download/previous-versions">Previous Versions Archive (42 Releases) &rarr;</a>
+        <a class="btn btn-primary" href="${SUITE_WEB_SETUP_URL}">RaggieSoft Studio Suite v0.1.0 (Workload Setup)</a>
+        <a class="btn btn-outline" href="${DOWNLOAD_WEB_SETUP_URL}">Installer Studio v0.1.0 Smart Web Setup</a>
+        <a class="btn btn-outline" href="${DOWNLOAD_V091_BASE}/RaggieSoft-DialogSampler-v0.1.0-x64.exe">DialogSampler.exe (x64)</a>
+        <a class="btn btn-outline" href="${DOWNLOAD_V091_BASE}/RaggieSoft-DialogSampler-v0.1.0-arm64.exe">DialogSampler.exe (ARM64)</a>
+        <a class="btn btn-outline" href="/download/previous-versions">Suite Binary Matrix (v0.1.0) &rarr;</a>
         <a class="btn btn-outline" href="${STUDIO_MANIFEST_URL}">DRY studio-apps-manifest.json</a>
       </div>
       ${renderAzureSigningAssuranceNotice()}
     </section>
 
-    <section id="studio-suite" class="calc-panel" aria-labelledby="dl-suite-v0100-heading">
-      <span class="release-badge">Updated in v0.10.0 • Multi-Step Suite Wizard • Convertible UI &amp; Full .ico Suite</span>
-      <h2 id="dl-suite-v0100-heading" style="margin-top: 0.25rem;">RaggieSoft Studio Suite <code>v0.10.0</code> — Unified Workload Installer</h2>
+    <section id="studio-suite" class="calc-panel" aria-labelledby="dl-suite-v010-heading">
+      <span class="release-badge">v0.1.0 Public Baseline • Multi-Step Suite Wizard • Convertible UI &amp; Full .ico Suite</span>
+      <h2 id="dl-suite-v010-heading" style="margin-top: 0.25rem;">RaggieSoft Studio Suite <code>v0.1.0</code> — Unified Workload Installer</h2>
       <p>
-        Choose <em>Typical</em>, <em>Compact</em>, <em>Complete</em>, or <em>Custom</em> across <strong>Installer Studio v0.10.0</strong>,
-        <strong>Accessibility Studio v1.0.1</strong>, <strong>Help Studio v0.7.1</strong>, <strong>Training Studio v0.7.1</strong>,
-        <strong>Showcase Studio v0.5.2</strong>, <strong>Publishing Studio v1.0.0</strong>, <strong>MSI Prism v0.10.0</strong>, and
-        <strong>Self-Extractor v0.10.0</strong>. Streams only selected native <code>x64</code> or <code>ARM64</code> <code>.msi</code>
+        Choose <em>Typical</em>, <em>Compact</em>, <em>Complete</em>, or <em>Custom</em> across <strong>Installer Studio v0.1.0</strong>,
+        <strong>Accessibility Studio v0.1.0</strong>, <strong>Help Studio v0.1.0</strong>, <strong>Training Studio v0.1.0</strong>,
+        <strong>Showcase Studio v0.1.0</strong>, <strong>Publishing Studio v0.1.0</strong>, <strong>MSI Prism v0.1.0</strong>, and
+        <strong>Self-Extractor v0.1.0</strong>. Streams only selected native <code>x64</code> or <code>ARM64</code> <code>.msi</code>
         packages via TLS 1.2/1.3 <code>WinHTTP</code>, verifies <code>SHA-256</code> via <code>bcrypt.dll</code>, provides
         <em>Modify / Repair / Remove</em> Maintenance Mode, and unwinds newly installed session packages on Cancel.
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="${SUITE_WEB_SETUP_URL}">raggiesoft-studio-suite-v0.10.0-setup.exe (Auto-Detects CPU)</a>
+        <a class="btn btn-primary" href="${SUITE_WEB_SETUP_URL}">raggiesoft-studio-suite-v0.1.0-setup.exe (Auto-Detects CPU)</a>
         <a class="btn btn-outline" href="${SUITE_OFFLINE_UNIV_URL}">Universal Launcher EXE (x64 + ARM64)</a>
-        <a class="btn btn-outline" href="${SUITE_V091_BASE}/raggiesoft-studio-suite-v0.10.0-x64-setup.exe">x64 Suite Setup</a>
-        <a class="btn btn-outline" href="${SUITE_V091_BASE}/raggiesoft-studio-suite-v0.10.0-arm64-setup.exe">ARM64 Suite Setup</a>
+        <a class="btn btn-outline" href="${SUITE_V091_BASE}/raggiesoft-studio-suite-v0.1.0-x64-setup.exe">x64 Suite Setup</a>
+        <a class="btn btn-outline" href="${SUITE_V091_BASE}/raggiesoft-studio-suite-v0.1.0-arm64-setup.exe">ARM64 Suite Setup</a>
         <a class="btn btn-outline" href="${SUITE_V091_BASE}/raggiesoft-studio-suite-installer-vpat-2.5.html">HTML5 VPAT 2.5</a>
       </div>
     </section>
 
-    <section id="installer-studio" class="calc-panel" aria-labelledby="dl-is-v0100-heading">
-      <span class="release-badge">Flagship Current Release • v0.10.0 • Convertible UI + 11 .ico Assets • Community == Architect</span>
-      <h2 id="dl-is-v0100-heading" style="margin-top: 0.25rem;">1. RaggieSoft Installer Studio <code>v0.10.0</code> — All Package Formats</h2>
+    <section id="installer-studio" class="calc-panel" aria-labelledby="dl-is-v010-heading">
+      <span class="release-badge">Flagship Current Release • v0.1.0 • Convertible UI + 11 .ico Assets • Community == Architect</span>
+      <h2 id="dl-is-v010-heading" style="margin-top: 0.25rem;">1. RaggieSoft Installer Studio <code>v0.1.0</code> — All Package Formats</h2>
       <p>
         Includes <code>InstallerStudio.exe</code> (12-View IDE + 3-mode Convertible Commercial UI Shell + 11 multi-DPI Windows 11
         <code>.ico</code> assets + offline ECDSA <code>.rswlic</code> verification), <code>DialogSampler.exe</code> (interactive
@@ -4243,7 +4043,7 @@ function renderDownloadCenterBody(): string {
       </p>
       <div class="table-wrap">
         <table>
-          <caption>RaggieSoft Installer Studio v0.10.0 Downloadable Binaries and Compliance Artifacts</caption>
+          <caption>RaggieSoft Installer Studio v0.1.0 Downloadable Binaries and Compliance Artifacts</caption>
           <thead>
             <tr>
               <th scope="col">Package Format</th>
@@ -4255,20 +4055,20 @@ function renderDownloadCenterBody(): string {
             <tr>
               <th scope="row">Smart CPU-Aware Web Setup (<code>.exe</code>)</th>
               <td>Auto-detects true <code>x64</code> vs. <code>ARM64</code> silicon via <code>IsWow64Process2</code> and fetches only your CPU's native installer.</td>
-              <td><a class="btn btn-primary" href="${DOWNLOAD_WEB_SETUP_URL}">raggiesoft-installer-studio-v0.10.0-setup.exe</a></td>
+              <td><a class="btn btn-primary" href="${DOWNLOAD_WEB_SETUP_URL}">raggiesoft-installer-studio-v0.1.0-setup.exe</a></td>
             </tr>
             <tr>
               <th scope="row">Combined Universal Offline Setup (<code>.exe</code>)</th>
               <td>Single air-gapped portable executable bundling both native <code>x64</code> and <code>ARM64</code> installers.</td>
-              <td><a class="btn btn-outline" href="${DOWNLOAD_OFFLINE_UNIV_URL}">raggiesoft-installer-studio-v0.10.0-offline-setup.exe</a></td>
+              <td><a class="btn btn-outline" href="${DOWNLOAD_OFFLINE_UNIV_URL}">raggiesoft-installer-studio-v0.1.0-offline-setup.exe</a></td>
             </tr>
             <tr>
               <th scope="row">Native <code>x64</code> Bootstrapper &amp; Enterprise <code>.MSI</code></th>
               <td>Intel Core / Xeon &amp; AMD Ryzen workstations, Active Directory GPO, Microsoft Intune, and SCCM.</td>
               <td>
                 <div class="btn-row">
-                  <a class="btn btn-outline" href="${DOWNLOAD_V091_BASE}/raggiesoft-installer-studio-v0.10.0-x64-setup.exe">x64 Setup.exe</a>
-                  <a class="btn btn-outline" href="${DOWNLOAD_V091_BASE}/raggiesoft-installer-studio-v0.10.0-x64.msi">x64 .MSI</a>
+                  <a class="btn btn-outline" href="${DOWNLOAD_V091_BASE}/raggiesoft-installer-studio-v0.1.0-x64-setup.exe">x64 Setup.exe</a>
+                  <a class="btn btn-outline" href="${DOWNLOAD_V091_BASE}/raggiesoft-installer-studio-v0.1.0-x64.msi">x64 .MSI</a>
                 </div>
               </td>
             </tr>
@@ -4277,8 +4077,8 @@ function renderDownloadCenterBody(): string {
               <td>Snapdragon X Elite / Plus &amp; Windows 11 on ARM workstations (zero Prism emulation overhead).</td>
               <td>
                 <div class="btn-row">
-                  <a class="btn btn-outline" href="${DOWNLOAD_V091_BASE}/raggiesoft-installer-studio-v0.10.0-arm64-setup.exe">ARM64 Setup.exe</a>
-                  <a class="btn btn-outline" href="${DOWNLOAD_V091_BASE}/raggiesoft-installer-studio-v0.10.0-arm64.msi">ARM64 .MSI</a>
+                  <a class="btn btn-outline" href="${DOWNLOAD_V091_BASE}/raggiesoft-installer-studio-v0.1.0-arm64-setup.exe">ARM64 Setup.exe</a>
+                  <a class="btn btn-outline" href="${DOWNLOAD_V091_BASE}/raggiesoft-installer-studio-v0.1.0-arm64.msi">ARM64 .MSI</a>
                 </div>
               </td>
             </tr>
@@ -4287,8 +4087,8 @@ function renderDownloadCenterBody(): string {
               <td>Zero-install portable Win32 C++20 gallery previewing all 11 Wizard Styles &times; 7 project personas in 100% safe simulation mode.</td>
               <td>
                 <div class="btn-row">
-                  <a class="btn btn-outline" href="${DOWNLOAD_V091_BASE}/RaggieSoft-DialogSampler-v0.10.0-x64.exe">x64 DialogSampler.exe</a>
-                  <a class="btn btn-outline" href="${DOWNLOAD_V091_BASE}/RaggieSoft-DialogSampler-v0.10.0-arm64.exe">ARM64 DialogSampler.exe</a>
+                  <a class="btn btn-outline" href="${DOWNLOAD_V091_BASE}/RaggieSoft-DialogSampler-v0.1.0-x64.exe">x64 DialogSampler.exe</a>
+                  <a class="btn btn-outline" href="${DOWNLOAD_V091_BASE}/RaggieSoft-DialogSampler-v0.1.0-arm64.exe">ARM64 DialogSampler.exe</a>
                 </div>
               </td>
             </tr>
@@ -4305,19 +4105,15 @@ function renderDownloadCenterBody(): string {
           </tbody>
         </table>
       </div>
-      <p style="margin: 0.75rem 0 0; font-size: 0.92rem; color: var(--text-muted);">
-        Need the Microsoft Azure Artifact Signed <code>v0.5.0</code> baseline or <code>v0.5.1</code>&ndash;<code>v0.9.3</code> builds?
-        Visit <a href="/download/previous-versions#installer-studio"><strong>Previous Versions &amp; Release Archive</strong></a>.
-      </p>
     </section>
 
     <section id="studio-tools" aria-labelledby="dl-companions-heading">
-      <span class="eyebrow">Packaged with Installer Studio v0.10.0 • Native x64 &amp; ARM64</span>
-      <h2 id="dl-companions-heading" style="margin-top: 0.25rem;">2. All Active RaggieSoft Studio Workstations &amp; Companion Utilities</h2>
+      <span class="eyebrow">Packaged with Installer Studio v0.1.0 • Native x64 &amp; ARM64</span>
+      <h2 id="dl-companions-heading" style="margin-top: 0.25rem;">2. All Active RaggieSoft Studio Workstations &amp; Companion Utilities (<code>v0.1.0</code>)</h2>
       <div class="card-grid">
         <article id="dialog-sampler" class="card">
           <div>
-            <span class="release-badge">Updated in v0.10.0 • DialogSampler.ico + SW_SHOWMAXIMIZED</span>
+            <span class="release-badge">Portable Utility • v0.1.0 • DialogSampler.ico + SW_SHOWMAXIMIZED</span>
             <h3>RaggieSoft Dialog Sampler (<code>DialogSampler.exe</code>)</h3>
             <p>
               Interactive zero-dependency Win32 C++20 gallery letting you live-test all <strong>11 Wizard Styles</strong> across
@@ -4326,14 +4122,14 @@ function renderDownloadCenterBody(): string {
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="${DOWNLOAD_V091_BASE}/RaggieSoft-DialogSampler-v0.10.0-x64.exe">x64 DialogSampler.exe</a>
-            <a class="btn btn-outline" href="${DOWNLOAD_V091_BASE}/RaggieSoft-DialogSampler-v0.10.0-arm64.exe">ARM64 DialogSampler.exe</a>
+            <a class="btn btn-primary" href="${DOWNLOAD_V091_BASE}/RaggieSoft-DialogSampler-v0.1.0-x64.exe">x64 DialogSampler.exe</a>
+            <a class="btn btn-outline" href="${DOWNLOAD_V091_BASE}/RaggieSoft-DialogSampler-v0.1.0-arm64.exe">ARM64 DialogSampler.exe</a>
           </div>
         </article>
 
         <article id="msi-prism" class="card">
           <div>
-            <span class="release-badge">Standalone Utility • v0.10.0 Convertible UI</span>
+            <span class="release-badge">Standalone Utility • v0.1.0 Convertible UI</span>
             <h3>RaggieSoft MSI Prism (<code>msiprism.exe</code>)</h3>
             <p>
               Standalone 64-bit Dark/Light read/write relational SQL table editor with 3-mode Convertible UI, flush row
@@ -4342,16 +4138,16 @@ function renderDownloadCenterBody(): string {
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="${msiPrismBase}/raggiesoft-msi-prism-v0.10.0-setup.exe">Smart Web Setup</a>
-            <a class="btn btn-outline" href="${msiPrismBase}/raggiesoft-msi-prism-v0.10.0-offline-setup.exe">Universal Offline EXE</a>
-            <a class="btn btn-outline" href="${msiPrismBase}/raggiesoft-msi-prism-v0.10.0-x64.msi">x64 .MSI</a>
-            <a class="btn btn-outline" href="${msiPrismBase}/raggiesoft-msi-prism-v0.10.0-arm64.msi">ARM64 .MSI</a>
+            <a class="btn btn-primary" href="${msiPrismBase}/raggiesoft-msi-prism-v0.1.0-setup.exe">Smart Web Setup</a>
+            <a class="btn btn-outline" href="${msiPrismBase}/raggiesoft-msi-prism-v0.1.0-offline-setup.exe">Universal Offline EXE</a>
+            <a class="btn btn-outline" href="${msiPrismBase}/raggiesoft-msi-prism-v0.1.0-x64.msi">x64 .MSI</a>
+            <a class="btn btn-outline" href="${msiPrismBase}/raggiesoft-msi-prism-v0.1.0-arm64.msi">ARM64 .MSI</a>
           </div>
         </article>
 
         <article id="self-extractor" class="card">
           <div>
-            <span class="release-badge">Standalone Utility • v0.10.0</span>
+            <span class="release-badge">Standalone Utility • v0.1.0</span>
             <h3>RaggieSoft Self-Extractor (<code>rswsfx.exe</code>)</h3>
             <p>
               Standalone Win32 C++20 desktop &amp; <code>--pack</code> CLI builder for <code>LZMS</code> folder/<code>.zip</code>
@@ -4359,16 +4155,16 @@ function renderDownloadCenterBody(): string {
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="${sfxBase}/raggiesoft-self-extractor-v0.10.0-setup.exe">Smart Web Setup</a>
-            <a class="btn btn-outline" href="${sfxBase}/raggiesoft-self-extractor-v0.10.0-offline-setup.exe">Universal Offline EXE</a>
-            <a class="btn btn-outline" href="${sfxBase}/raggiesoft-self-extractor-v0.10.0-x64.msi">x64 .MSI</a>
-            <a class="btn btn-outline" href="${sfxBase}/raggiesoft-self-extractor-v0.10.0-arm64.msi">ARM64 .MSI</a>
+            <a class="btn btn-primary" href="${sfxBase}/raggiesoft-self-extractor-v0.1.0-setup.exe">Smart Web Setup</a>
+            <a class="btn btn-outline" href="${sfxBase}/raggiesoft-self-extractor-v0.1.0-offline-setup.exe">Universal Offline EXE</a>
+            <a class="btn btn-outline" href="${sfxBase}/raggiesoft-self-extractor-v0.1.0-x64.msi">x64 .MSI</a>
+            <a class="btn btn-outline" href="${sfxBase}/raggiesoft-self-extractor-v0.1.0-arm64.msi">ARM64 .MSI</a>
           </div>
         </article>
 
         <article id="accessibility-studio" class="card">
           <div>
-            <span class="release-badge">v1.0.1 + Signed v1.0.0 (.NET 11)</span>
+            <span class="release-badge">v0.1.0 (.NET 11) • WCAG 2.2 &amp; SARIF 2.1.0</span>
             <h3>RaggieSoft Accessibility Studio</h3>
             <p>
               Source-level WCAG 2.2 AA &amp; Revised Section 508 HTML5, WAI-ARIA, CSS contrast, and WebVTT IDE with side-by-side
@@ -4376,16 +4172,16 @@ function renderDownloadCenterBody(): string {
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="${a11yBase}/raggiesoft-accessibility-studio-v1.0.1-setup.exe">v1.0.1 Web Setup</a>
-            <a class="btn btn-outline" href="${a11yBase}/raggiesoft-accessibility-studio-v1.0.1-offline-setup.exe">v1.0.1 Offline EXE</a>
-            <a class="btn btn-outline" href="${A11Y_STUDIO_WEB_SETUP_URL}">Signed v1.0.0</a>
+            <a class="btn btn-primary" href="${a11yBase}/raggiesoft-accessibility-studio-v0.1.0-setup.exe">v0.1.0 Web Setup</a>
+            <a class="btn btn-outline" href="${a11yBase}/raggiesoft-accessibility-studio-v0.1.0-offline-setup.exe">v0.1.0 Offline EXE</a>
+            <a class="btn btn-outline" href="${a11yBase}/raggiesoft-accessibility-studio-v0.1.0-x64.msi">x64 .MSI</a>
             <a class="btn btn-outline" href="${a11yBase}/SHA256SUMS.txt">SHA-256</a>
           </div>
         </article>
 
         <article id="help-studio" class="card">
           <div>
-            <span class="release-badge">Static /MT C++20 • v0.7.1</span>
+            <span class="release-badge">Static /MT C++20 • v0.1.0</span>
             <h3>RaggieSoft Help Studio</h3>
             <p>
               Zero-dependency 9-view <code>HelpStudio.exe</code> IDE, <code>rshbuild.exe</code> (<code>use help;</code> RaggieScript + offline <code>.rswlic</code>),
@@ -4393,16 +4189,16 @@ function renderDownloadCenterBody(): string {
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="${helpBase}/raggiesoft-help-studio-v0.7.1-setup.exe">Smart Web Setup</a>
-            <a class="btn btn-outline" href="${helpBase}/raggiesoft-help-studio-v0.7.1-offline-setup.exe">Universal Offline v0.7.1</a>
-            <a class="btn btn-outline" href="${helpBase}/raggiesoft-help-studio-v0.7.1-x64.msi">x64 .MSI</a>
-            <a class="btn btn-outline" href="${helpBase}/raggiesoft-help-studio-v0.7.1-arm64.msi">ARM64 .MSI</a>
+            <a class="btn btn-primary" href="${helpBase}/raggiesoft-help-studio-v0.1.0-setup.exe">Smart Web Setup</a>
+            <a class="btn btn-outline" href="${helpBase}/raggiesoft-help-studio-v0.1.0-offline-setup.exe">Universal Offline v0.1.0</a>
+            <a class="btn btn-outline" href="${helpBase}/raggiesoft-help-studio-v0.1.0-x64.msi">x64 .MSI</a>
+            <a class="btn btn-outline" href="${helpBase}/raggiesoft-help-studio-v0.1.0-arm64.msi">ARM64 .MSI</a>
           </div>
         </article>
 
         <article id="training-studio" class="card">
           <div>
-            <span class="release-badge">.NET 11 SCORM, xAPI &amp; cmi5 • v0.7.1</span>
+            <span class="release-badge">.NET 11 SCORM, xAPI &amp; cmi5 • v0.1.0</span>
             <h3>RaggieSoft Training Studio</h3>
             <p>
               Visual IDE (<code>TrainingStudio.exe</code>) and <code>rstbuild</code> CLI compiling plain-text <code>.rstp</code> +
@@ -4410,28 +4206,45 @@ function renderDownloadCenterBody(): string {
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="${trainBase}/raggiesoft-training-studio-v0.7.1-setup.exe">Smart Web Setup</a>
-            <a class="btn btn-outline" href="${trainBase}/raggiesoft-training-studio-v0.7.1-offline-setup.exe">Universal Offline v0.7.1</a>
-            <a class="btn btn-outline" href="${trainBase}/raggiesoft-training-studio-v0.7.1-x64.msi">x64 .MSI</a>
-            <a class="btn btn-outline" href="${trainBase}/raggiesoft-training-studio-v0.7.1-arm64.msi">ARM64 .MSI</a>
+            <a class="btn btn-primary" href="${trainBase}/raggiesoft-training-studio-v0.1.0-setup.exe">Smart Web Setup</a>
+            <a class="btn btn-outline" href="${trainBase}/raggiesoft-training-studio-v0.1.0-offline-setup.exe">Universal Offline v0.1.0</a>
+            <a class="btn btn-outline" href="${trainBase}/raggiesoft-training-studio-v0.1.0-x64.msi">x64 .MSI</a>
+            <a class="btn btn-outline" href="${trainBase}/raggiesoft-training-studio-v0.1.0-arm64.msi">ARM64 .MSI</a>
           </div>
         </article>
 
         <article id="showcase-studio" class="card">
           <div>
-            <span class="release-badge">Static /MT C++20 &amp; .NET 11 • v0.5.2 + RaggieScript v1.3</span>
-            <h3>RaggieSoft Showcase Studio &amp; RaggieScript v1.3 SDK</h3>
+            <span class="release-badge">Static /MT C++20 &amp; .NET 11 • v0.1.0 + RaggieScript v0.1.0</span>
+            <h3>RaggieSoft Showcase Studio &amp; RaggieScript v0.1.0 SDK</h3>
             <p>
               Author accessible 1990s <code>.BMP</code> &amp; Windows 11 Fluent Mica collector menus, or grab standalone
-              <code>raggiescript.exe</code> v1.3.0 CLI binaries (<code>StoreScript</code> + <code>test</code> runner), offline
+              <code>raggiescript.exe</code> v0.1.0 CLI binaries (<code>StoreScript</code> + <code>test</code> runner), offline
               <code>RaggieScriptHelp.exe</code>, and the <code>.NET</code> NuGet package.
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="${showcaseBase}/raggiesoft-showcase-studio-v0.5.2-setup.exe">Showcase v0.5.2 Setup</a>
-            <a class="btn btn-outline" href="${showcaseBase}/raggiesoft-showcase-studio-v0.5.2-offline-setup.exe">Offline v0.5.2</a>
-            <a class="btn btn-outline" href="${rsscBase}/v1.3.0/RaggieSoft.RaggieScript.Core.1.3.0.nupkg">RaggieScript.Core 1.3.0 (.nupkg)</a>
-            <a class="btn btn-outline" href="${rsscBase}/v1.3.0/RaggieScriptHelp.exe">RaggieScriptHelp.exe (v1.3)</a>
+            <a class="btn btn-primary" href="${showcaseBase}/raggiesoft-showcase-studio-v0.1.0-setup.exe">Showcase v0.1.0 Setup</a>
+            <a class="btn btn-outline" href="${showcaseBase}/raggiesoft-showcase-studio-v0.1.0-offline-setup.exe">Offline v0.1.0</a>
+            <a class="btn btn-outline" href="${rsscBase}/RaggieSoft.RaggieScript.Core.0.1.0.nupkg">RaggieScript.Core 0.1.0 (.nupkg)</a>
+            <a class="btn btn-outline" href="${rsscBase}/RaggieScriptHelp.exe">RaggieScriptHelp.exe (v0.1.0)</a>
+          </div>
+        </article>
+
+        <article id="publishing-studio" class="card">
+          <div>
+            <span class="release-badge">Free MIT Digital Press • Static /MT C++20 • v0.1.0</span>
+            <h3>RaggieSoft Publishing Studio</h3>
+            <p>
+              100% Free (MIT) static <code>/MT</code> Win32 C++20 8-view Digital Press IDE (<code>PublishingStudio.exe</code>) and
+              <code>rspub.exe</code> CLI with <code>.epub</code>/<code>.docx</code>/Markdown import, Story Crossroads branch graph, and BYO-Authenticode Add-On packaging.
+            </p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="${pubBase}/raggiesoft-publishing-studio-v0.1.0-setup.exe">Smart Web Setup</a>
+            <a class="btn btn-outline" href="${pubBase}/raggiesoft-publishing-studio-v0.1.0-offline-setup.exe">Universal Offline v0.1.0</a>
+            <a class="btn btn-outline" href="${pubBase}/raggiesoft-publishing-studio-v0.1.0-x64.msi">x64 .MSI</a>
+            <a class="btn btn-outline" href="${pubBase}/raggiesoft-publishing-studio-v0.1.0-arm64.msi">ARM64 .MSI</a>
           </div>
         </article>
       </div>
@@ -4452,48 +4265,49 @@ RsUpdate.exe --manifest=${STUDIO_MANIFEST_URL} --app-id=installer-studio --apply
 
 /**
  * Renders `/download/previous-versions` — Centralized Suite-Wide Release Archive indexing
- * every binary produced across all RaggieSoft Studio products (`v0.5.0` through `v0.8.0`).
+ * the clean `v0.1.0` public baseline across all shipped RaggieSoft Studio products.
  */
 function renderPreviousVersionsBody(): string {
   const suiteRel = (ver: string) => `${APPS_CDN_BASE}/raggiesoft-studio-suite/releases/${ver}`;
   const isRel = (ver: string) => `${ASSET_BASE}/releases/${ver}`;
   const msiPrismRel = (ver: string) => `${APPS_CDN_BASE}/msi-prism/releases/${ver}`;
   const sfxRel = (ver: string) => `${APPS_CDN_BASE}/self-extractor/releases/${ver}`;
-  const a11yBase = `${APPS_CDN_BASE}/accessibility-studio`;
   const a11yRel = (ver: string) => `${APPS_CDN_BASE}/accessibility-studio/releases/${ver}`;
   const helpRel = (ver: string) => `${APPS_CDN_BASE}/help-studio/releases/${ver}`;
   const trainRel = (ver: string) => `${APPS_CDN_BASE}/training-studio/releases/${ver}`;
   const showcaseRel = (ver: string) => `${APPS_CDN_BASE}/showcase-studio/releases/${ver}`;
+  const pubRel = (ver: string) => `${APPS_CDN_BASE}/publishing-studio/releases/${ver}`;
   const rsscRel = (ver: string) => `${APPS_CDN_BASE}/raggiescript/releases/${ver}`;
 
   return `
     <section class="hero" aria-labelledby="prev-ver-title">
-      <span class="eyebrow">Centralized Suite Release Archive • Every Produced Binary Preserved</span>
-      <h1 id="prev-ver-title">Previous Versions &amp; Complete Suite Binary Archive</h1>
+      <span class="eyebrow">Centralized Suite Release Archive • Immutable Versioned CDN Directories</span>
+      <h1 id="prev-ver-title">Release Archive &amp; Direct Suite Binary Matrix (v0.1.0)</h1>
       <p class="lead">
-        Every versioned build across the entire <strong>RaggieSoft Studio</strong> suite is published to an immutable CDN directory
-        so historical Smart Web Stubs, CI/CD pipelines, and regression tests never hit a broken link—including our preserved
-        <strong><code>v0.5.0</code></strong> and <strong><code>v1.0.0</code> Microsoft Azure Artifact Signed baselines</strong>.
+        Every public release across the <strong>RaggieSoft Studio</strong> suite is published to an immutable
+        <code>releases/v&lt;X.Y.Z&gt;/</code> directory starting from our unified <strong><code>v0.1.0</code></strong>
+        baseline—so Smart Web Stubs, CI/CD pipelines, and SHA-256 verification checks stay deterministic as future
+        <code>0.1.x</code> point releases ship.
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="/download">&larr; Back to Suite Download Center (Latest v0.10.0)</a>
-        <a class="btn btn-outline" href="/installer-studio/changelog">Read Full Release Notes (v0.1.0&ndash;v0.10.0)</a>
+        <a class="btn btn-primary" href="/download">&larr; Back to Suite Download Center (Latest v0.1.0)</a>
+        <a class="btn btn-outline" href="/installer-studio/changelog">Read Release Notes (v0.1.0)</a>
       </div>
     </section>
 
     <section id="installer-studio" class="calc-panel" aria-labelledby="archive-table-heading" x-data="{ prodFilter: 'all' }">
       <span class="eyebrow">Direct Binary Matrix • Filter by Product Family</span>
-      <h2 id="archive-table-heading" style="margin-top: 0.25rem;">All Produced RaggieSoft Studio &amp; Installer Studio Releases (42 Builds)</h2>
+      <h2 id="archive-table-heading" style="margin-top: 0.25rem;">All Published RaggieSoft Studio <code>v0.1.0</code> Baseline Releases (10 Packages)</h2>
       <div class="btn-row" role="group" aria-label="Filter release archive by product" style="margin-bottom: 1rem;">
-        <button type="button" class="btn" :class="prodFilter === 'all' ? 'btn-primary' : 'btn-outline'" @click="prodFilter = 'all'">All Suite Releases (42)</button>
-        <button type="button" class="btn" :class="prodFilter === 'installer' ? 'btn-primary' : 'btn-outline'" @click="prodFilter = 'installer'">Studio Suite &amp; Installer Studio (v0.5.0&ndash;v0.10.0)</button>
+        <button type="button" class="btn" :class="prodFilter === 'all' ? 'btn-primary' : 'btn-outline'" @click="prodFilter = 'all'">All Suite Releases (10)</button>
+        <button type="button" class="btn" :class="prodFilter === 'installer' ? 'btn-primary' : 'btn-outline'" @click="prodFilter = 'installer'">Studio Suite &amp; Installer Studio (v0.1.0)</button>
         <button type="button" class="btn" :class="prodFilter === 'utilities' ? 'btn-primary' : 'btn-outline'" @click="prodFilter = 'utilities'">Dialog Sampler, MSI Prism, Self-Extractor &amp; RaggieScript</button>
-        <button type="button" class="btn" :class="prodFilter === 'studios' ? 'btn-primary' : 'btn-outline'" @click="prodFilter = 'studios'">Help, Training, Showcase &amp; A11y Studio</button>
+        <button type="button" class="btn" :class="prodFilter === 'studios' ? 'btn-primary' : 'btn-outline'" @click="prodFilter = 'studios'">Help, Training, Showcase, Publishing &amp; A11y Studio</button>
       </div>
 
       <div class="table-wrap" style="margin-bottom: 0;">
         <table>
-          <caption>Complete Historical Binary Download Matrix Across All RaggieSoft Studio Products and Versions</caption>
+          <caption>Complete Direct Binary Download Matrix Across All Shipped RaggieSoft Studio v0.1.0 Products</caption>
           <thead>
             <tr>
               <th scope="col">Product &amp; Version</th>
@@ -4505,855 +4319,189 @@ function renderPreviousVersionsBody(): string {
           </thead>
           <tbody>
             <tr x-show="prodFilter === 'all' || prodFilter === 'installer'">
-              <th scope="row"><strong>RaggieSoft Studio Suite <code>v0.10.0</code></strong><br /><small>Current • Convertible UI Shell, 11 Multi-DPI .ico Assets &amp; 8 Workloads</small></th>
+              <th scope="row"><strong>RaggieSoft Studio Suite <code>v0.1.0</code></strong><br /><small>Public Baseline • Convertible UI Shell, 11 Multi-DPI .ico Assets &amp; 8 Workloads</small></th>
               <td>
-                <a href="${suiteRel('v0.10.0')}/raggiesoft-studio-suite-v0.10.0-setup.exe">Smart Web Setup</a> •
-                <a href="${suiteRel('v0.10.0')}/raggiesoft-studio-suite-v0.10.0-offline-setup.exe">Universal Suite EXE</a>
+                <a href="${suiteRel('v0.1.0')}/raggiesoft-studio-suite-v0.1.0-setup.exe">Smart Web Setup</a> •
+                <a href="${suiteRel('v0.1.0')}/raggiesoft-studio-suite-v0.1.0-offline-setup.exe">Universal Suite EXE</a>
               </td>
+              <td><a href="${suiteRel('v0.1.0')}/raggiesoft-studio-suite-v0.1.0-x64-setup.exe">x64 Suite Setup.exe</a></td>
+              <td><a href="${suiteRel('v0.1.0')}/raggiesoft-studio-suite-v0.1.0-arm64-setup.exe">ARM64 Suite Setup.exe</a></td>
               <td>
-                <a href="${suiteRel('v0.10.0')}/raggiesoft-studio-suite-v0.10.0-x64-setup.exe">x64 Suite Setup.exe</a>
-              </td>
-              <td>
-                <a href="${suiteRel('v0.10.0')}/raggiesoft-studio-suite-v0.10.0-arm64-setup.exe">ARM64 Suite Setup.exe</a>
-              </td>
-              <td>
-                <a href="${suiteRel('v0.10.0')}/raggiesoft-studio-suite-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${suiteRel('v0.10.0')}/SHA256SUMS.txt">SHA256SUMS</a>
+                <a href="${suiteRel('v0.1.0')}/raggiesoft-studio-suite-installer-vpat-2.5.html">VPAT 2.5</a> •
+                <a href="${suiteRel('v0.1.0')}/SHA256SUMS.txt">SHA256SUMS</a>
               </td>
             </tr>
 
             <tr x-show="prodFilter === 'all' || prodFilter === 'installer'">
-              <th scope="row"><strong>Installer Studio <code>v0.10.0</code></strong><br /><small>Current • 3-Mode Convertible Commercial UI, 11 Multi-DPI .ico Assets &amp; Rightmost Help</small></th>
+              <th scope="row"><strong>Installer Studio <code>v0.1.0</code></strong><br /><small>Public Baseline • 3-Mode Convertible Commercial UI, 11 Multi-DPI .ico Assets &amp; Rightmost Help</small></th>
               <td>
-                <a href="${isRel('v0.10.0')}/raggiesoft-installer-studio-v0.10.0-setup.exe">Smart Web Setup</a> •
-                <a href="${isRel('v0.10.0')}/raggiesoft-installer-studio-v0.10.0-offline-setup.exe">Offline Universal EXE</a>
+                <a href="${isRel('v0.1.0')}/raggiesoft-installer-studio-v0.1.0-setup.exe">Smart Web Setup</a> •
+                <a href="${isRel('v0.1.0')}/raggiesoft-installer-studio-v0.1.0-offline-setup.exe">Offline Universal EXE</a>
               </td>
               <td>
-                <a href="${isRel('v0.10.0')}/raggiesoft-installer-studio-v0.10.0-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${isRel('v0.10.0')}/raggiesoft-installer-studio-v0.10.0-x64.msi">x64 .MSI</a> •
-                <a href="${isRel('v0.10.0')}/RaggieSoft-DialogSampler-v0.10.0-x64.exe">x64 Sampler</a>
+                <a href="${isRel('v0.1.0')}/raggiesoft-installer-studio-v0.1.0-x64-setup.exe">x64 Setup.exe</a> •
+                <a href="${isRel('v0.1.0')}/raggiesoft-installer-studio-v0.1.0-x64.msi">x64 .MSI</a> •
+                <a href="${isRel('v0.1.0')}/RaggieSoft-DialogSampler-v0.1.0-x64.exe">x64 Sampler</a>
               </td>
               <td>
-                <a href="${isRel('v0.10.0')}/raggiesoft-installer-studio-v0.10.0-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${isRel('v0.10.0')}/raggiesoft-installer-studio-v0.10.0-arm64.msi">ARM64 .MSI</a> •
-                <a href="${isRel('v0.10.0')}/RaggieSoft-DialogSampler-v0.10.0-arm64.exe">ARM64 Sampler</a>
+                <a href="${isRel('v0.1.0')}/raggiesoft-installer-studio-v0.1.0-arm64-setup.exe">ARM64 Setup.exe</a> •
+                <a href="${isRel('v0.1.0')}/raggiesoft-installer-studio-v0.1.0-arm64.msi">ARM64 .MSI</a> •
+                <a href="${isRel('v0.1.0')}/RaggieSoft-DialogSampler-v0.1.0-arm64.exe">ARM64 Sampler</a>
               </td>
               <td>
-                <a href="${isRel('v0.10.0')}/raggiesoft-installer-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${isRel('v0.10.0')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'installer'">
-              <th scope="row"><strong>RaggieSoft Studio Suite <code>v0.9.3</code></strong><br /><small>Previous Release • Suite-Wide Human-Friendly Studio UX &amp; All 11 Wizard Styles</small></th>
-              <td>
-                <a href="${suiteRel('v0.9.3')}/raggiesoft-studio-suite-v0.9.3-setup.exe">Smart Web Setup</a> •
-                <a href="${suiteRel('v0.9.3')}/raggiesoft-studio-suite-v0.9.3-offline-setup.exe">Universal Suite EXE</a>
-              </td>
-              <td>
-                <a href="${suiteRel('v0.9.3')}/raggiesoft-studio-suite-v0.9.3-x64-setup.exe">x64 Suite Setup.exe</a>
-              </td>
-              <td>
-                <a href="${suiteRel('v0.9.3')}/raggiesoft-studio-suite-v0.9.3-arm64-setup.exe">ARM64 Suite Setup.exe</a>
-              </td>
-              <td>
-                <a href="${suiteRel('v0.9.3')}/raggiesoft-studio-suite-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${suiteRel('v0.9.3')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'installer'">
-              <th scope="row"><strong>Installer Studio <code>v0.9.3</code></strong><br /><small>Previous Release • Pure Friendly Studio Labels Across DialogSampler.exe &amp; All 12 IDE Views</small></th>
-              <td>
-                <a href="${isRel('v0.9.3')}/raggiesoft-installer-studio-v0.9.3-setup.exe">Smart Web Setup</a> •
-                <a href="${isRel('v0.9.3')}/raggiesoft-installer-studio-v0.9.3-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.9.3')}/raggiesoft-installer-studio-v0.9.3-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${isRel('v0.9.3')}/raggiesoft-installer-studio-v0.9.3-x64.msi">x64 .MSI</a> •
-                <a href="${isRel('v0.9.3')}/RaggieSoft-DialogSampler-v0.9.3-x64.exe">x64 Sampler</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.9.3')}/raggiesoft-installer-studio-v0.9.3-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${isRel('v0.9.3')}/raggiesoft-installer-studio-v0.9.3-arm64.msi">ARM64 .MSI</a> •
-                <a href="${isRel('v0.9.3')}/RaggieSoft-DialogSampler-v0.9.3-arm64.exe">ARM64 Sampler</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.9.3')}/raggiesoft-installer-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${isRel('v0.9.3')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'installer'">
-              <th scope="row"><strong>RaggieSoft Studio Suite <code>v0.9.2</code></strong><br /><small>Previous Release • All 11 Wizard Styles, Multi-Step Suite Wizard &amp; Cancel LIFO Rollback</small></th>
-              <td>
-                <a href="${suiteRel('v0.9.2')}/raggiesoft-studio-suite-v0.9.2-setup.exe">Smart Web Setup</a> •
-                <a href="${suiteRel('v0.9.2')}/raggiesoft-studio-suite-v0.9.2-offline-setup.exe">Universal Suite EXE</a>
-              </td>
-              <td>
-                <a href="${suiteRel('v0.9.2')}/raggiesoft-studio-suite-v0.9.2-x64-setup.exe">x64 Suite Setup.exe</a>
-              </td>
-              <td>
-                <a href="${suiteRel('v0.9.2')}/raggiesoft-studio-suite-v0.9.2-arm64-setup.exe">ARM64 Suite Setup.exe</a>
-              </td>
-              <td>
-                <a href="${suiteRel('v0.9.2')}/raggiesoft-studio-suite-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${suiteRel('v0.9.2')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'installer'">
-              <th scope="row"><strong>Installer Studio <code>v0.9.2</code></strong><br /><small>Previous Release • DialogSampler.exe, 11-Style Verified Add-Ons &amp; Selectable Project Wizards</small></th>
-              <td>
-                <a href="${isRel('v0.9.2')}/raggiesoft-installer-studio-v0.9.2-setup.exe">Smart Web Setup</a> •
-                <a href="${isRel('v0.9.2')}/raggiesoft-installer-studio-v0.9.2-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.9.2')}/raggiesoft-installer-studio-v0.9.2-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${isRel('v0.9.2')}/raggiesoft-installer-studio-v0.9.2-x64.msi">x64 .MSI</a> •
-                <a href="${isRel('v0.9.2')}/RaggieSoft-DialogSampler-v0.9.2-x64.exe">x64 Sampler</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.9.2')}/raggiesoft-installer-studio-v0.9.2-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${isRel('v0.9.2')}/raggiesoft-installer-studio-v0.9.2-arm64.msi">ARM64 .MSI</a> •
-                <a href="${isRel('v0.9.2')}/RaggieSoft-DialogSampler-v0.9.2-arm64.exe">ARM64 Sampler</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.9.2')}/raggiesoft-installer-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${isRel('v0.9.2')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'installer'">
-              <th scope="row"><strong>RaggieSoft Studio Suite <code>v0.9.1</code></strong><br /><small>Previous Release • Multi-Step Suite Wizard, Maintenance Mode &amp; Cancel LIFO Rollback</small></th>
-              <td>
-                <a href="${suiteRel('v0.9.1')}/raggiesoft-studio-suite-v0.9.1-setup.exe">Smart Web Setup</a> •
-                <a href="${suiteRel('v0.9.1')}/raggiesoft-studio-suite-v0.9.1-offline-setup.exe">Universal Suite EXE</a>
-              </td>
-              <td>
-                <a href="${suiteRel('v0.9.1')}/raggiesoft-studio-suite-v0.9.1-x64-setup.exe">x64 Suite Setup.exe</a>
-              </td>
-              <td>
-                <a href="${suiteRel('v0.9.1')}/raggiesoft-studio-suite-v0.9.1-arm64-setup.exe">ARM64 Suite Setup.exe</a>
-              </td>
-              <td>
-                <a href="${suiteRel('v0.9.1')}/raggiesoft-studio-suite-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${suiteRel('v0.9.1')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'installer'">
-              <th scope="row"><strong>Installer Studio <code>v0.9.1</code></strong><br /><small>Previous Release • RaggieScript MSI (RsscMsiCa.dll), Multi-Step Suites &amp; WCAG Hardening</small></th>
-              <td>
-                <a href="${isRel('v0.9.1')}/raggiesoft-installer-studio-v0.9.1-setup.exe">Smart Web Setup</a> •
-                <a href="${isRel('v0.9.1')}/raggiesoft-installer-studio-v0.9.1-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.9.1')}/raggiesoft-installer-studio-v0.9.1-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${isRel('v0.9.1')}/raggiesoft-installer-studio-v0.9.1-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.9.1')}/raggiesoft-installer-studio-v0.9.1-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${isRel('v0.9.1')}/raggiesoft-installer-studio-v0.9.1-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.9.1')}/raggiesoft-installer-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${isRel('v0.9.1')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'installer'">
-              <th scope="row"><strong>RaggieSoft Studio Suite <code>v0.9.0</code></strong><br /><small>Previous Release • Unified 7-Tool Workload Chainer (Delivery = web + rollback_new)</small></th>
-              <td>
-                <a href="${suiteRel('v0.9.0')}/raggiesoft-studio-suite-v0.9.0-setup.exe">Smart Web Setup</a> •
-                <a href="${suiteRel('v0.9.0')}/raggiesoft-studio-suite-v0.9.0-offline-setup.exe">Universal Suite EXE</a>
-              </td>
-              <td>
-                <a href="${suiteRel('v0.9.0')}/raggiesoft-studio-suite-v0.9.0-x64-setup.exe">x64 Suite Setup.exe</a>
-              </td>
-              <td>
-                <a href="${suiteRel('v0.9.0')}/raggiesoft-studio-suite-v0.9.0-arm64-setup.exe">ARM64 Suite Setup.exe</a>
-              </td>
-              <td>
-                <a href="${suiteRel('v0.9.0')}/raggiesoft-studio-suite-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${suiteRel('v0.9.0')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'installer'">
-              <th scope="row"><strong>Installer Studio <code>v0.9.0</code></strong><br /><small>Previous Release • Unified Suites (embedded/side-by-side/web) &amp; [HostApp] Add-Ons</small></th>
-              <td>
-                <a href="${isRel('v0.9.0')}/raggiesoft-installer-studio-v0.9.0-setup.exe">Smart Web Setup</a> •
-                <a href="${isRel('v0.9.0')}/raggiesoft-installer-studio-v0.9.0-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.9.0')}/raggiesoft-installer-studio-v0.9.0-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${isRel('v0.9.0')}/raggiesoft-installer-studio-v0.9.0-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.9.0')}/raggiesoft-installer-studio-v0.9.0-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${isRel('v0.9.0')}/raggiesoft-installer-studio-v0.9.0-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.9.0')}/raggiesoft-installer-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${isRel('v0.9.0')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'installer'">
-              <th scope="row"><strong>Installer Studio <code>v0.8.0</code></strong><br /><small>Previous Release • [Upgrade], --plan-update, RsPatch, DRY RsUpdate &amp; .rswlic</small></th>
-              <td>
-                <a href="${isRel('v0.8.0')}/raggiesoft-installer-studio-v0.8.0-setup.exe">Smart Web Setup</a> •
-                <a href="${isRel('v0.8.0')}/raggiesoft-installer-studio-v0.8.0-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.8.0')}/raggiesoft-installer-studio-v0.8.0-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${isRel('v0.8.0')}/raggiesoft-installer-studio-v0.8.0-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.8.0')}/raggiesoft-installer-studio-v0.8.0-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${isRel('v0.8.0')}/raggiesoft-installer-studio-v0.8.0-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.8.0')}/raggiesoft-installer-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${isRel('v0.8.0')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'installer'">
-              <th scope="row"><strong>Installer Studio <code>v0.7.0</code></strong><br /><small>Shared Canvas, Dual Designers &amp; Turnkey RsDialog</small></th>
-              <td>
-                <a href="${isRel('v0.7.0')}/raggiesoft-installer-studio-v0.7.0-setup.exe">Smart Web Setup</a> •
-                <a href="${isRel('v0.7.0')}/raggiesoft-installer-studio-v0.7.0-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.7.0')}/raggiesoft-installer-studio-v0.7.0-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${isRel('v0.7.0')}/raggiesoft-installer-studio-v0.7.0-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.7.0')}/raggiesoft-installer-studio-v0.7.0-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${isRel('v0.7.0')}/raggiesoft-installer-studio-v0.7.0-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.7.0')}/raggiesoft-installer-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${isRel('v0.7.0')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'installer'">
-              <th scope="row"><strong>Installer Studio <code>v0.6.0</code></strong><br /><small>4-Edition Engine, RaggieScript, MSI Prism &amp; Suites</small></th>
-              <td>
-                <a href="${isRel('v0.6.0')}/raggiesoft-installer-studio-v0.6.0-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.6.0')}/raggiesoft-installer-studio-v0.6.0-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${isRel('v0.6.0')}/raggiesoft-installer-studio-v0.6.0-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.6.0')}/raggiesoft-installer-studio-v0.6.0-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${isRel('v0.6.0')}/raggiesoft-installer-studio-v0.6.0-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.6.0')}/raggiesoft-installer-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${isRel('v0.6.0')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'installer'">
-              <th scope="row"><strong>Installer Studio <code>v0.5.1</code></strong><br /><small>Selectable UAC Levels, $(VERSION) &amp; Queue Beacon</small></th>
-              <td>
-                <a href="${isRel('v0.5.1')}/raggiesoft-installer-studio-v0.5.1-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.5.1')}/raggiesoft-installer-studio-v0.5.1-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${isRel('v0.5.1')}/raggiesoft-installer-studio-v0.5.1-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.5.1')}/raggiesoft-installer-studio-v0.5.1-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${isRel('v0.5.1')}/raggiesoft-installer-studio-v0.5.1-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${isRel('v0.5.1')}/raggiesoft-installer-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${isRel('v0.5.1')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'installer'">
-              <th scope="row"><strong>Installer Studio <code>v0.5.0</code></strong><br /><small>Azure Artifact Signed Public Baseline (Preserved)</small></th>
-              <td>
-                <a href="${BASELINE_V050_WEB_SETUP_URL}">Smart Web Setup (Signed)</a> •
-                <a href="${ASSET_BASE}/raggiesoft-installer-studio-offline-setup.exe">Offline Universal EXE (Signed)</a>
-              </td>
-              <td>
-                <a href="${ASSET_BASE}/raggiesoft-installer-studio-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${ASSET_BASE}/raggiesoft-installer-studio-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${ASSET_BASE}/raggiesoft-installer-studio-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${ASSET_BASE}/raggiesoft-installer-studio-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${ASSET_BASE}/raggiesoft-installer-studio-installer-vpat-2.5.html">VPAT 2.5</a>
+                <a href="${isRel('v0.1.0')}/raggiesoft-installer-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
+                <a href="${isRel('v0.1.0')}/SHA256SUMS.txt">SHA256SUMS</a>
               </td>
             </tr>
 
             <tr x-show="prodFilter === 'all' || prodFilter === 'utilities'">
-              <th scope="row"><strong>RaggieSoft MSI Prism <code>v0.10.0</code></strong><br /><small>Current • 3-Mode Convertible UI, Flush Row Bar, Rightmost Help &amp; MsiPrism.ico</small></th>
+              <th scope="row"><strong>RaggieSoft MSI Prism <code>v0.1.0</code></strong><br /><small>Public Baseline • 3-Mode Convertible UI, Flush Row Bar, Rightmost Help &amp; MsiPrism.ico</small></th>
               <td>
-                <a href="${msiPrismRel('v0.10.0')}/raggiesoft-msi-prism-v0.10.0-setup.exe">Smart Web Setup</a> •
-                <a href="${msiPrismRel('v0.10.0')}/raggiesoft-msi-prism-v0.10.0-offline-setup.exe">Offline Universal EXE</a>
+                <a href="${msiPrismRel('v0.1.0')}/raggiesoft-msi-prism-v0.1.0-setup.exe">Smart Web Setup</a> •
+                <a href="${msiPrismRel('v0.1.0')}/raggiesoft-msi-prism-v0.1.0-offline-setup.exe">Offline Universal EXE</a>
               </td>
               <td>
-                <a href="${msiPrismRel('v0.10.0')}/raggiesoft-msi-prism-v0.10.0-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${msiPrismRel('v0.10.0')}/raggiesoft-msi-prism-v0.10.0-x64.msi">x64 .MSI</a>
+                <a href="${msiPrismRel('v0.1.0')}/raggiesoft-msi-prism-v0.1.0-x64-setup.exe">x64 Setup.exe</a> •
+                <a href="${msiPrismRel('v0.1.0')}/raggiesoft-msi-prism-v0.1.0-x64.msi">x64 .MSI</a>
               </td>
               <td>
-                <a href="${msiPrismRel('v0.10.0')}/raggiesoft-msi-prism-v0.10.0-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${msiPrismRel('v0.10.0')}/raggiesoft-msi-prism-v0.10.0-arm64.msi">ARM64 .MSI</a>
+                <a href="${msiPrismRel('v0.1.0')}/raggiesoft-msi-prism-v0.1.0-arm64-setup.exe">ARM64 Setup.exe</a> •
+                <a href="${msiPrismRel('v0.1.0')}/raggiesoft-msi-prism-v0.1.0-arm64.msi">ARM64 .MSI</a>
               </td>
               <td>
-                <a href="${msiPrismRel('v0.10.0')}/raggiesoft-msi-prism-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${msiPrismRel('v0.10.0')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'utilities'">
-              <th scope="row"><strong>RaggieSoft MSI Prism <code>v0.9.3</code></strong><br /><small>Previous Release • Rebuilt with v0.9.3 Engine &amp; Friendly Studio UX</small></th>
-              <td>
-                <a href="${msiPrismRel('v0.9.3')}/raggiesoft-msi-prism-v0.9.3-setup.exe">Smart Web Setup</a> •
-                <a href="${msiPrismRel('v0.9.3')}/raggiesoft-msi-prism-v0.9.3-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${msiPrismRel('v0.9.3')}/raggiesoft-msi-prism-v0.9.3-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${msiPrismRel('v0.9.3')}/raggiesoft-msi-prism-v0.9.3-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${msiPrismRel('v0.9.3')}/raggiesoft-msi-prism-v0.9.3-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${msiPrismRel('v0.9.3')}/raggiesoft-msi-prism-v0.9.3-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${msiPrismRel('v0.9.3')}/raggiesoft-msi-prism-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${msiPrismRel('v0.9.3')}/SHA256SUMS.txt">SHA256SUMS</a>
+                <a href="${msiPrismRel('v0.1.0')}/raggiesoft-msi-prism-installer-vpat-2.5.html">VPAT 2.5</a> •
+                <a href="${msiPrismRel('v0.1.0')}/SHA256SUMS.txt">SHA256SUMS</a>
               </td>
             </tr>
 
             <tr x-show="prodFilter === 'all' || prodFilter === 'utilities'">
-              <th scope="row"><strong>RaggieSoft MSI Prism <code>v0.9.2</code></strong><br /><small>Previous Release • Rebuilt with v0.9.2 Engine &amp; All 11 Wizard Styles</small></th>
+              <th scope="row"><strong>RaggieSoft Self-Extractor <code>v0.1.0</code></strong><br /><small>Public Baseline • LZMS Folder/.ZIP Self-Extractor &amp; %TEMP% Wrapper Builder</small></th>
               <td>
-                <a href="${msiPrismRel('v0.9.2')}/raggiesoft-msi-prism-v0.9.2-setup.exe">Smart Web Setup</a> •
-                <a href="${msiPrismRel('v0.9.2')}/raggiesoft-msi-prism-v0.9.2-offline-setup.exe">Offline Universal EXE</a>
+                <a href="${sfxRel('v0.1.0')}/raggiesoft-self-extractor-v0.1.0-setup.exe">Smart Web Setup</a> •
+                <a href="${sfxRel('v0.1.0')}/raggiesoft-self-extractor-v0.1.0-offline-setup.exe">Offline Universal EXE</a>
               </td>
               <td>
-                <a href="${msiPrismRel('v0.9.2')}/raggiesoft-msi-prism-v0.9.2-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${msiPrismRel('v0.9.2')}/raggiesoft-msi-prism-v0.9.2-x64.msi">x64 .MSI</a>
+                <a href="${sfxRel('v0.1.0')}/raggiesoft-self-extractor-v0.1.0-x64-setup.exe">x64 Setup.exe</a> •
+                <a href="${sfxRel('v0.1.0')}/raggiesoft-self-extractor-v0.1.0-x64.msi">x64 .MSI</a>
               </td>
               <td>
-                <a href="${msiPrismRel('v0.9.2')}/raggiesoft-msi-prism-v0.9.2-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${msiPrismRel('v0.9.2')}/raggiesoft-msi-prism-v0.9.2-arm64.msi">ARM64 .MSI</a>
+                <a href="${sfxRel('v0.1.0')}/raggiesoft-self-extractor-v0.1.0-arm64-setup.exe">ARM64 Setup.exe</a> •
+                <a href="${sfxRel('v0.1.0')}/raggiesoft-self-extractor-v0.1.0-arm64.msi">ARM64 .MSI</a>
               </td>
               <td>
-                <a href="${msiPrismRel('v0.9.2')}/raggiesoft-msi-prism-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${msiPrismRel('v0.9.2')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'utilities'">
-              <th scope="row"><strong>RaggieSoft MSI Prism <code>v0.9.1</code></strong><br /><small>Previous Release • Rebuilt with v0.9.1 Engine, Cancel Confirm &amp; Web Stub</small></th>
-              <td>
-                <a href="${msiPrismRel('v0.9.1')}/raggiesoft-msi-prism-v0.9.1-setup.exe">Smart Web Setup</a> •
-                <a href="${msiPrismRel('v0.9.1')}/raggiesoft-msi-prism-v0.9.1-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${msiPrismRel('v0.9.1')}/raggiesoft-msi-prism-v0.9.1-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${msiPrismRel('v0.9.1')}/raggiesoft-msi-prism-v0.9.1-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${msiPrismRel('v0.9.1')}/raggiesoft-msi-prism-v0.9.1-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${msiPrismRel('v0.9.1')}/raggiesoft-msi-prism-v0.9.1-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${msiPrismRel('v0.9.1')}/raggiesoft-msi-prism-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${msiPrismRel('v0.9.1')}/SHA256SUMS.txt">SHA256SUMS</a>
+                <a href="${sfxRel('v0.1.0')}/raggiesoft-self-extractor-installer-vpat-2.5.html">VPAT 2.5</a> •
+                <a href="${sfxRel('v0.1.0')}/SHA256SUMS.txt">SHA256SUMS</a>
               </td>
             </tr>
 
             <tr x-show="prodFilter === 'all' || prodFilter === 'utilities'">
-              <th scope="row"><strong>RaggieSoft MSI Prism <code>v0.9.0</code></strong><br /><small>Previous Release • Rebuilt with v0.9.0 Engine &amp; Web Stub</small></th>
+              <th scope="row"><strong>RaggieScript CLI &amp; .NET SDK <code>v0.1.0</code></strong><br /><small>Public Baseline • 31 Namespaces, StoreScript, Test CLI, Offline Help &amp; NuGet SDK</small></th>
+              <td><a href="${rsscRel('v0.1.0')}/RaggieSoft.RaggieScript.Core.0.1.0.nupkg">Core 0.1.0 .nupkg</a></td>
+              <td><a href="${rsscRel('v0.1.0')}/raggiescript-v0.1.0-x64.exe">v0.1.0 x64.exe</a></td>
+              <td><a href="${rsscRel('v0.1.0')}/raggiescript-v0.1.0-arm64.exe">v0.1.0 arm64.exe</a></td>
               <td>
-                <a href="${msiPrismRel('v0.9.0')}/raggiesoft-msi-prism-v0.9.0-setup.exe">Smart Web Setup</a> •
-                <a href="${msiPrismRel('v0.9.0')}/raggiesoft-msi-prism-v0.9.0-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${msiPrismRel('v0.9.0')}/raggiesoft-msi-prism-v0.9.0-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${msiPrismRel('v0.9.0')}/raggiesoft-msi-prism-v0.9.0-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${msiPrismRel('v0.9.0')}/raggiesoft-msi-prism-v0.9.0-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${msiPrismRel('v0.9.0')}/raggiesoft-msi-prism-v0.9.0-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${msiPrismRel('v0.9.0')}/raggiesoft-msi-prism-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${msiPrismRel('v0.9.0')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'utilities'">
-              <th scope="row"><strong>RaggieSoft MSI Prism <code>v0.8.0</code></strong><br /><small>Previous Release • v0.8.0 Servicing &amp; Web Stub</small></th>
-              <td>
-                <a href="${msiPrismRel('v0.8.0')}/raggiesoft-msi-prism-v0.8.0-setup.exe">Smart Web Setup</a> •
-                <a href="${msiPrismRel('v0.8.0')}/raggiesoft-msi-prism-v0.8.0-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${msiPrismRel('v0.8.0')}/raggiesoft-msi-prism-v0.8.0-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${msiPrismRel('v0.8.0')}/raggiesoft-msi-prism-v0.8.0-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${msiPrismRel('v0.8.0')}/raggiesoft-msi-prism-v0.8.0-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${msiPrismRel('v0.8.0')}/raggiesoft-msi-prism-v0.8.0-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${msiPrismRel('v0.8.0')}/raggiesoft-msi-prism-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${msiPrismRel('v0.8.0')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'utilities'">
-              <th scope="row"><strong>RaggieSoft MSI Prism <code>v0.6.0</code></strong><br /><small>Previous Release • 64-Bit Read/Write SQL Editor</small></th>
-              <td><a href="${msiPrismRel('v0.6.0')}/raggiesoft-msi-prism-v0.6.0-offline-setup.exe">Offline Universal EXE</a></td>
-              <td>
-                <a href="${msiPrismRel('v0.6.0')}/raggiesoft-msi-prism-v0.6.0-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${msiPrismRel('v0.6.0')}/raggiesoft-msi-prism-v0.6.0-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${msiPrismRel('v0.6.0')}/raggiesoft-msi-prism-v0.6.0-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${msiPrismRel('v0.6.0')}/raggiesoft-msi-prism-v0.6.0-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${msiPrismRel('v0.6.0')}/raggiesoft-msi-prism-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${msiPrismRel('v0.6.0')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'utilities'">
-              <th scope="row"><strong>RaggieSoft Self-Extractor <code>v0.10.0</code></strong><br /><small>Current • SelfExtractor.ico, SW_SHOWMAXIMIZED &amp; v0.10.0 Engine</small></th>
-              <td>
-                <a href="${sfxRel('v0.10.0')}/raggiesoft-self-extractor-v0.10.0-setup.exe">Smart Web Setup</a> •
-                <a href="${sfxRel('v0.10.0')}/raggiesoft-self-extractor-v0.10.0-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.10.0')}/raggiesoft-self-extractor-v0.10.0-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${sfxRel('v0.10.0')}/raggiesoft-self-extractor-v0.10.0-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.10.0')}/raggiesoft-self-extractor-v0.10.0-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${sfxRel('v0.10.0')}/raggiesoft-self-extractor-v0.10.0-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.10.0')}/raggiesoft-self-extractor-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${sfxRel('v0.10.0')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'utilities'">
-              <th scope="row"><strong>RaggieSoft Self-Extractor <code>v0.9.3</code></strong><br /><small>Previous Release • Rebuilt with v0.9.3 Engine &amp; Friendly UAC Selector</small></th>
-              <td>
-                <a href="${sfxRel('v0.9.3')}/raggiesoft-self-extractor-v0.9.3-setup.exe">Smart Web Setup</a> •
-                <a href="${sfxRel('v0.9.3')}/raggiesoft-self-extractor-v0.9.3-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.9.3')}/raggiesoft-self-extractor-v0.9.3-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${sfxRel('v0.9.3')}/raggiesoft-self-extractor-v0.9.3-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.9.3')}/raggiesoft-self-extractor-v0.9.3-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${sfxRel('v0.9.3')}/raggiesoft-self-extractor-v0.9.3-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.9.3')}/raggiesoft-self-extractor-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${sfxRel('v0.9.3')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'utilities'">
-              <th scope="row"><strong>RaggieSoft Self-Extractor <code>v0.9.2</code></strong><br /><small>Previous Release • Rebuilt with v0.9.2 Engine &amp; All 11 Wizard Styles</small></th>
-              <td>
-                <a href="${sfxRel('v0.9.2')}/raggiesoft-self-extractor-v0.9.2-setup.exe">Smart Web Setup</a> •
-                <a href="${sfxRel('v0.9.2')}/raggiesoft-self-extractor-v0.9.2-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.9.2')}/raggiesoft-self-extractor-v0.9.2-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${sfxRel('v0.9.2')}/raggiesoft-self-extractor-v0.9.2-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.9.2')}/raggiesoft-self-extractor-v0.9.2-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${sfxRel('v0.9.2')}/raggiesoft-self-extractor-v0.9.2-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.9.2')}/raggiesoft-self-extractor-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${sfxRel('v0.9.2')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'utilities'">
-              <th scope="row"><strong>RaggieSoft Self-Extractor <code>v0.9.1</code></strong><br /><small>Previous Release • Rebuilt with v0.9.1 Engine, Cancel Confirm &amp; Web Stub</small></th>
-              <td>
-                <a href="${sfxRel('v0.9.1')}/raggiesoft-self-extractor-v0.9.1-setup.exe">Smart Web Setup</a> •
-                <a href="${sfxRel('v0.9.1')}/raggiesoft-self-extractor-v0.9.1-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.9.1')}/raggiesoft-self-extractor-v0.9.1-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${sfxRel('v0.9.1')}/raggiesoft-self-extractor-v0.9.1-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.9.1')}/raggiesoft-self-extractor-v0.9.1-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${sfxRel('v0.9.1')}/raggiesoft-self-extractor-v0.9.1-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.9.1')}/raggiesoft-self-extractor-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${sfxRel('v0.9.1')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'utilities'">
-              <th scope="row"><strong>RaggieSoft Self-Extractor <code>v0.9.0</code></strong><br /><small>Previous Release • Rebuilt with v0.9.0 Engine &amp; Web Stub</small></th>
-              <td>
-                <a href="${sfxRel('v0.9.0')}/raggiesoft-self-extractor-v0.9.0-setup.exe">Smart Web Setup</a> •
-                <a href="${sfxRel('v0.9.0')}/raggiesoft-self-extractor-v0.9.0-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.9.0')}/raggiesoft-self-extractor-v0.9.0-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${sfxRel('v0.9.0')}/raggiesoft-self-extractor-v0.9.0-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.9.0')}/raggiesoft-self-extractor-v0.9.0-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${sfxRel('v0.9.0')}/raggiesoft-self-extractor-v0.9.0-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.9.0')}/raggiesoft-self-extractor-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${sfxRel('v0.9.0')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'utilities'">
-              <th scope="row"><strong>RaggieSoft Self-Extractor <code>v0.8.0</code></strong><br /><small>Previous Release • v0.8.0 Servicing &amp; Web Stub</small></th>
-              <td>
-                <a href="${sfxRel('v0.8.0')}/raggiesoft-self-extractor-v0.8.0-setup.exe">Smart Web Setup</a> •
-                <a href="${sfxRel('v0.8.0')}/raggiesoft-self-extractor-v0.8.0-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.8.0')}/raggiesoft-self-extractor-v0.8.0-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${sfxRel('v0.8.0')}/raggiesoft-self-extractor-v0.8.0-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.8.0')}/raggiesoft-self-extractor-v0.8.0-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${sfxRel('v0.8.0')}/raggiesoft-self-extractor-v0.8.0-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.8.0')}/raggiesoft-self-extractor-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${sfxRel('v0.8.0')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'utilities'">
-              <th scope="row"><strong>RaggieSoft Self-Extractor <code>v0.6.0</code></strong><br /><small>Previous Release • LZMS &amp; %TEMP% Wrapper Builder</small></th>
-              <td><a href="${sfxRel('v0.6.0')}/raggiesoft-self-extractor-v0.6.0-offline-setup.exe">Offline Universal EXE</a></td>
-              <td>
-                <a href="${sfxRel('v0.6.0')}/raggiesoft-self-extractor-v0.6.0-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${sfxRel('v0.6.0')}/raggiesoft-self-extractor-v0.6.0-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.6.0')}/raggiesoft-self-extractor-v0.6.0-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${sfxRel('v0.6.0')}/raggiesoft-self-extractor-v0.6.0-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${sfxRel('v0.6.0')}/raggiesoft-self-extractor-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${sfxRel('v0.6.0')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'utilities'">
-              <th scope="row"><strong>RaggieScript CLI &amp; .NET SDK <code>v1.0.0&ndash;v1.3.0</code></strong><br /><small>31 Namespaces, StoreScript, Test CLI, Offline Help &amp; NuGet SDK</small></th>
-              <td>
-                <a href="${rsscRel('v1.3.0')}/RaggieSoft.RaggieScript.Core.1.3.0.nupkg">Core 1.3.0 .nupkg</a> •
-                <a href="${rsscRel('v1.2.0')}/RaggieSoft.RaggieScript.Core.1.2.0.nupkg">1.2.0 .nupkg</a> •
-                <a href="${rsscRel('v1.1.0')}/RaggieSoft.RaggieScript.Core.1.1.0.nupkg">1.1.0 .nupkg</a>
-              </td>
-              <td>
-                <a href="${rsscRel('v1.3.0')}/raggiescript-v1.3.0-x64.exe">v1.3.0 x64.exe</a> •
-                <a href="${rsscRel('v1.0.0')}/raggiescript-v1.0.0-x64.exe">v1.0.0 x64.exe</a>
-              </td>
-              <td>
-                <a href="${rsscRel('v1.3.0')}/raggiescript-v1.3.0-arm64.exe">v1.3.0 arm64.exe</a> •
-                <a href="${rsscRel('v1.0.0')}/raggiescript-v1.0.0-arm64.exe">v1.0.0 arm64.exe</a>
-              </td>
-              <td>
-                <a href="${rsscRel('v1.3.0')}/RaggieScriptHelp.exe">RaggieScriptHelp.exe (v1.3)</a> •
-                <a href="${rsscRel('v1.3.0')}/SHA256SUMS.txt">SHA256SUMS</a>
+                <a href="${rsscRel('v0.1.0')}/RaggieScriptHelp.exe">RaggieScriptHelp.exe (v0.1.0)</a> •
+                <a href="${rsscRel('v0.1.0')}/SHA256SUMS.txt">SHA256SUMS</a>
               </td>
             </tr>
 
             <tr x-show="prodFilter === 'all' || prodFilter === 'studios'">
-              <th scope="row"><strong>Accessibility Studio <code>v1.0.1</code></strong><br /><small>Current • Rebuilt with v0.8.0 Servicing &amp; Web Stub</small></th>
+              <th scope="row"><strong>Accessibility Studio <code>v0.1.0</code></strong><br /><small>Public Baseline • .NET 11 + Monaco Guided Fix Diffs &amp; SARIF 2.1.0 CLI</small></th>
               <td>
-                <a href="${a11yRel('v1.0.1')}/raggiesoft-accessibility-studio-v1.0.1-setup.exe">Smart Web Setup</a> •
-                <a href="${a11yRel('v1.0.1')}/raggiesoft-accessibility-studio-v1.0.1-offline-setup.exe">Offline Universal EXE</a>
+                <a href="${a11yRel('v0.1.0')}/raggiesoft-accessibility-studio-v0.1.0-setup.exe">Smart Web Setup</a> •
+                <a href="${a11yRel('v0.1.0')}/raggiesoft-accessibility-studio-v0.1.0-offline-setup.exe">Offline Universal EXE</a>
               </td>
               <td>
-                <a href="${a11yRel('v1.0.1')}/raggiesoft-accessibility-studio-v1.0.1-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${a11yRel('v1.0.1')}/raggiesoft-accessibility-studio-v1.0.1-x64.msi">x64 .MSI</a>
+                <a href="${a11yRel('v0.1.0')}/raggiesoft-accessibility-studio-v0.1.0-x64-setup.exe">x64 Setup.exe</a> •
+                <a href="${a11yRel('v0.1.0')}/raggiesoft-accessibility-studio-v0.1.0-x64.msi">x64 .MSI</a>
               </td>
               <td>
-                <a href="${a11yRel('v1.0.1')}/raggiesoft-accessibility-studio-v1.0.1-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${a11yRel('v1.0.1')}/raggiesoft-accessibility-studio-v1.0.1-arm64.msi">ARM64 .MSI</a>
+                <a href="${a11yRel('v0.1.0')}/raggiesoft-accessibility-studio-v0.1.0-arm64-setup.exe">ARM64 Setup.exe</a> •
+                <a href="${a11yRel('v0.1.0')}/raggiesoft-accessibility-studio-v0.1.0-arm64.msi">ARM64 .MSI</a>
               </td>
               <td>
-                <a href="${a11yRel('v1.0.1')}/raggiesoft-accessibility-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${a11yRel('v1.0.1')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'studios'">
-              <th scope="row"><strong>Accessibility Studio <code>v1.0.0</code></strong><br /><small>Azure Artifact Signed Public Baseline (Preserved)</small></th>
-              <td>
-                <a href="${A11Y_STUDIO_WEB_SETUP_URL}">Smart Web Setup (Signed)</a> •
-                <a href="${a11yBase}/raggiesoft-accessibility-studio-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${a11yBase}/raggiesoft-accessibility-studio-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${a11yBase}/raggiesoft-accessibility-studio-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${a11yBase}/raggiesoft-accessibility-studio-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${a11yBase}/raggiesoft-accessibility-studio-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td><a href="${a11yBase}/raggiesoft-accessibility-studio-installer-vpat-2.5.html">VPAT 2.5</a></td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'studios'">
-              <th scope="row"><strong>Help Studio <code>v0.7.1</code></strong><br /><small>Current • Friendly Portal Property Labels, 9-View IDE &amp; Federated Search</small></th>
-              <td>
-                <a href="${helpRel('v0.7.1')}/raggiesoft-help-studio-v0.7.1-setup.exe">Smart Web Setup</a> •
-                <a href="${helpRel('v0.7.1')}/raggiesoft-help-studio-v0.7.1-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${helpRel('v0.7.1')}/raggiesoft-help-studio-v0.7.1-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${helpRel('v0.7.1')}/raggiesoft-help-studio-v0.7.1-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${helpRel('v0.7.1')}/raggiesoft-help-studio-v0.7.1-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${helpRel('v0.7.1')}/raggiesoft-help-studio-v0.7.1-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${helpRel('v0.7.1')}/raggiesoft-help-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${helpRel('v0.7.1')}/SHA256SUMS.txt">SHA256SUMS</a>
+                <a href="${a11yRel('v0.1.0')}/raggiesoft-accessibility-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
+                <a href="${a11yRel('v0.1.0')}/SHA256SUMS.txt">SHA256SUMS</a>
               </td>
             </tr>
 
             <tr x-show="prodFilter === 'all' || prodFilter === 'studios'">
-              <th scope="row"><strong>Help Studio <code>v0.7.0</code></strong><br /><small>Previous Release • 9-View IDE, RaggieScript ('use help;'), .rswlic &amp; Federated Search</small></th>
+              <th scope="row"><strong>Help Studio <code>v0.1.0</code></strong><br /><small>Public Baseline • 9-View C++20 IDE, RaggieScript ('use help;'), .CHM/.HLP Rescue &amp; Federated Search</small></th>
               <td>
-                <a href="${helpRel('v0.7.0')}/raggiesoft-help-studio-v0.7.0-setup.exe">Smart Web Setup</a> •
-                <a href="${helpRel('v0.7.0')}/raggiesoft-help-studio-v0.7.0-offline-setup.exe">Offline Universal EXE</a>
+                <a href="${helpRel('v0.1.0')}/raggiesoft-help-studio-v0.1.0-setup.exe">Smart Web Setup</a> •
+                <a href="${helpRel('v0.1.0')}/raggiesoft-help-studio-v0.1.0-offline-setup.exe">Offline Universal EXE</a>
               </td>
               <td>
-                <a href="${helpRel('v0.7.0')}/raggiesoft-help-studio-v0.7.0-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${helpRel('v0.7.0')}/raggiesoft-help-studio-v0.7.0-x64.msi">x64 .MSI</a>
+                <a href="${helpRel('v0.1.0')}/raggiesoft-help-studio-v0.1.0-x64-setup.exe">x64 Setup.exe</a> •
+                <a href="${helpRel('v0.1.0')}/raggiesoft-help-studio-v0.1.0-x64.msi">x64 .MSI</a>
               </td>
               <td>
-                <a href="${helpRel('v0.7.0')}/raggiesoft-help-studio-v0.7.0-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${helpRel('v0.7.0')}/raggiesoft-help-studio-v0.7.0-arm64.msi">ARM64 .MSI</a>
+                <a href="${helpRel('v0.1.0')}/raggiesoft-help-studio-v0.1.0-arm64-setup.exe">ARM64 Setup.exe</a> •
+                <a href="${helpRel('v0.1.0')}/raggiesoft-help-studio-v0.1.0-arm64.msi">ARM64 .MSI</a>
               </td>
               <td>
-                <a href="${helpRel('v0.7.0')}/raggiesoft-help-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${helpRel('v0.7.0')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'studios'">
-              <th scope="row"><strong>Help Studio <code>v0.6.1</code></strong><br /><small>Previous Release • Rebuilt with Installer Studio v0.8.0 Engine</small></th>
-              <td>
-                <a href="${helpRel('v0.6.1')}/raggiesoft-help-studio-v0.6.1-setup.exe">Smart Web Setup</a> •
-                <a href="${helpRel('v0.6.1')}/raggiesoft-help-studio-v0.6.1-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${helpRel('v0.6.1')}/raggiesoft-help-studio-v0.6.1-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${helpRel('v0.6.1')}/raggiesoft-help-studio-v0.6.1-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${helpRel('v0.6.1')}/raggiesoft-help-studio-v0.6.1-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${helpRel('v0.6.1')}/raggiesoft-help-studio-v0.6.1-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${helpRel('v0.6.1')}/raggiesoft-help-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${helpRel('v0.6.1')}/SHA256SUMS.txt">SHA256SUMS</a>
+                <a href="${helpRel('v0.1.0')}/raggiesoft-help-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
+                <a href="${helpRel('v0.1.0')}/SHA256SUMS.txt">SHA256SUMS</a>
               </td>
             </tr>
 
             <tr x-show="prodFilter === 'all' || prodFilter === 'studios'">
-              <th scope="row"><strong>Help Studio <code>v0.6.0</code></strong><br /><small>Previous Release • Static 3-Column Reference Portal Compiler</small></th>
-              <td><a href="${helpRel('v0.6.0')}/raggiesoft-help-studio-v0.6.0-offline-setup.exe">Offline Universal EXE</a></td>
+              <th scope="row"><strong>Training Studio <code>v0.1.0</code></strong><br /><small>Public Baseline • Proxy-Proof SCORM 1.2/2004, xAPI, cmi5 &amp; .pptx Importer</small></th>
               <td>
-                <a href="${helpRel('v0.6.0')}/raggiesoft-help-studio-v0.6.0-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${helpRel('v0.6.0')}/raggiesoft-help-studio-v0.6.0-x64.msi">x64 .MSI</a>
+                <a href="${trainRel('v0.1.0')}/raggiesoft-training-studio-v0.1.0-setup.exe">Smart Web Setup</a> •
+                <a href="${trainRel('v0.1.0')}/raggiesoft-training-studio-v0.1.0-offline-setup.exe">Offline Universal EXE</a>
               </td>
               <td>
-                <a href="${helpRel('v0.6.0')}/raggiesoft-help-studio-v0.6.0-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${helpRel('v0.6.0')}/raggiesoft-help-studio-v0.6.0-arm64.msi">ARM64 .MSI</a>
+                <a href="${trainRel('v0.1.0')}/raggiesoft-training-studio-v0.1.0-x64-setup.exe">x64 Setup.exe</a> •
+                <a href="${trainRel('v0.1.0')}/raggiesoft-training-studio-v0.1.0-x64.msi">x64 .MSI</a>
               </td>
               <td>
-                <a href="${helpRel('v0.6.0')}/raggiesoft-help-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${helpRel('v0.6.0')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'studios'">
-              <th scope="row"><strong>Help Studio <code>v0.5.0</code></strong><br /><small>Initial Release • .CHM/.HLP Rescue &amp; F1 Viewer</small></th>
-              <td><a href="${helpRel('v0.5.0')}/raggiesoft-help-studio-v0.5.0-offline-setup.exe">Offline Universal EXE</a></td>
-              <td>
-                <a href="${helpRel('v0.5.0')}/raggiesoft-help-studio-v0.5.0-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${helpRel('v0.5.0')}/raggiesoft-help-studio-v0.5.0-x64.msi">x64 .MSI</a>
+                <a href="${trainRel('v0.1.0')}/raggiesoft-training-studio-v0.1.0-arm64-setup.exe">ARM64 Setup.exe</a> •
+                <a href="${trainRel('v0.1.0')}/raggiesoft-training-studio-v0.1.0-arm64.msi">ARM64 .MSI</a>
               </td>
               <td>
-                <a href="${helpRel('v0.5.0')}/raggiesoft-help-studio-v0.5.0-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${helpRel('v0.5.0')}/raggiesoft-help-studio-v0.5.0-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${helpRel('v0.5.0')}/raggiesoft-help-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${helpRel('v0.5.0')}/SHA256SUMS.txt">SHA256SUMS</a>
+                <a href="${trainRel('v0.1.0')}/raggiesoft-training-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
+                <a href="${trainRel('v0.1.0')}/SHA256SUMS.txt">SHA256SUMS</a>
               </td>
             </tr>
 
             <tr x-show="prodFilter === 'all' || prodFilter === 'studios'">
-              <th scope="row"><strong>Training Studio <code>v0.7.1</code></strong><br /><small>Current • Friendly SCORM/xAPI/cmi5 Selectors &amp; .pptx Importer</small></th>
+              <th scope="row"><strong>Showcase Studio <code>v0.1.0</code></strong><br /><small>Public Baseline • 1990s .BMP, Fluent Mica &amp; _support\ Canvas Installers</small></th>
               <td>
-                <a href="${trainRel('v0.7.1')}/raggiesoft-training-studio-v0.7.1-setup.exe">Smart Web Setup</a> •
-                <a href="${trainRel('v0.7.1')}/raggiesoft-training-studio-v0.7.1-offline-setup.exe">Offline Universal EXE</a>
+                <a href="${showcaseRel('v0.1.0')}/raggiesoft-showcase-studio-v0.1.0-setup.exe">Smart Web Setup</a> •
+                <a href="${showcaseRel('v0.1.0')}/raggiesoft-showcase-studio-v0.1.0-offline-setup.exe">Offline Universal EXE</a>
               </td>
               <td>
-                <a href="${trainRel('v0.7.1')}/raggiesoft-training-studio-v0.7.1-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${trainRel('v0.7.1')}/raggiesoft-training-studio-v0.7.1-x64.msi">x64 .MSI</a>
+                <a href="${showcaseRel('v0.1.0')}/raggiesoft-showcase-studio-v0.1.0-x64-setup.exe">x64 Setup.exe</a> •
+                <a href="${showcaseRel('v0.1.0')}/raggiesoft-showcase-studio-v0.1.0-x64.msi">x64 .MSI</a>
               </td>
               <td>
-                <a href="${trainRel('v0.7.1')}/raggiesoft-training-studio-v0.7.1-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${trainRel('v0.7.1')}/raggiesoft-training-studio-v0.7.1-arm64.msi">ARM64 .MSI</a>
+                <a href="${showcaseRel('v0.1.0')}/raggiesoft-showcase-studio-v0.1.0-arm64-setup.exe">ARM64 Setup.exe</a> •
+                <a href="${showcaseRel('v0.1.0')}/raggiesoft-showcase-studio-v0.1.0-arm64.msi">ARM64 .MSI</a>
               </td>
               <td>
-                <a href="${trainRel('v0.7.1')}/raggiesoft-training-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${trainRel('v0.7.1')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'studios'">
-              <th scope="row"><strong>Training Studio <code>v0.7.0</code></strong><br /><small>Previous Release • SCORM 1.2/2004, xAPI, cmi5 &amp; .pptx Importer</small></th>
-              <td>
-                <a href="${trainRel('v0.7.0')}/raggiesoft-training-studio-v0.7.0-setup.exe">Smart Web Setup</a> •
-                <a href="${trainRel('v0.7.0')}/raggiesoft-training-studio-v0.7.0-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${trainRel('v0.7.0')}/raggiesoft-training-studio-v0.7.0-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${trainRel('v0.7.0')}/raggiesoft-training-studio-v0.7.0-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${trainRel('v0.7.0')}/raggiesoft-training-studio-v0.7.0-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${trainRel('v0.7.0')}/raggiesoft-training-studio-v0.7.0-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${trainRel('v0.7.0')}/raggiesoft-training-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${trainRel('v0.7.0')}/SHA256SUMS.txt">SHA256SUMS</a>
+                <a href="${showcaseRel('v0.1.0')}/raggiesoft-showcase-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
+                <a href="${showcaseRel('v0.1.0')}/SHA256SUMS.txt">SHA256SUMS</a>
               </td>
             </tr>
 
             <tr x-show="prodFilter === 'all' || prodFilter === 'studios'">
-              <th scope="row"><strong>Training Studio <code>v0.5.1</code></strong><br /><small>Previous Release • Rebuilt with Installer Studio v0.8.0 Engine</small></th>
+              <th scope="row"><strong>Publishing Studio <code>v0.1.0</code></strong><br /><small>Public Baseline • Free MIT 8-View C++20 Digital Press &amp; BYO-Authenticode Packager</small></th>
               <td>
-                <a href="${trainRel('v0.5.1')}/raggiesoft-training-studio-v0.5.1-setup.exe">Smart Web Setup</a> •
-                <a href="${trainRel('v0.5.1')}/raggiesoft-training-studio-v0.5.1-offline-setup.exe">Offline Universal EXE</a>
+                <a href="${pubRel('v0.1.0')}/raggiesoft-publishing-studio-v0.1.0-setup.exe">Smart Web Setup</a> •
+                <a href="${pubRel('v0.1.0')}/raggiesoft-publishing-studio-v0.1.0-offline-setup.exe">Offline Universal EXE</a>
               </td>
               <td>
-                <a href="${trainRel('v0.5.1')}/raggiesoft-training-studio-v0.5.1-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${trainRel('v0.5.1')}/raggiesoft-training-studio-v0.5.1-x64.msi">x64 .MSI</a>
+                <a href="${pubRel('v0.1.0')}/raggiesoft-publishing-studio-v0.1.0-x64-setup.exe">x64 Setup.exe</a> •
+                <a href="${pubRel('v0.1.0')}/raggiesoft-publishing-studio-v0.1.0-x64.msi">x64 .MSI</a>
               </td>
               <td>
-                <a href="${trainRel('v0.5.1')}/raggiesoft-training-studio-v0.5.1-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${trainRel('v0.5.1')}/raggiesoft-training-studio-v0.5.1-arm64.msi">ARM64 .MSI</a>
+                <a href="${pubRel('v0.1.0')}/raggiesoft-publishing-studio-v0.1.0-arm64-setup.exe">ARM64 Setup.exe</a> •
+                <a href="${pubRel('v0.1.0')}/raggiesoft-publishing-studio-v0.1.0-arm64.msi">ARM64 .MSI</a>
               </td>
               <td>
-                <a href="${trainRel('v0.5.1')}/raggiesoft-training-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${trainRel('v0.5.1')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'studios'">
-              <th scope="row"><strong>Training Studio <code>v0.5.0</code></strong><br /><small>Previous Release • Proxy-Proof SCORM 1.2/2004</small></th>
-              <td><a href="${trainRel('v0.5.0')}/raggiesoft-training-studio-v0.5.0-offline-setup.exe">Offline Universal EXE</a></td>
-              <td>
-                <a href="${trainRel('v0.5.0')}/raggiesoft-training-studio-v0.5.0-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${trainRel('v0.5.0')}/raggiesoft-training-studio-v0.5.0-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${trainRel('v0.5.0')}/raggiesoft-training-studio-v0.5.0-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${trainRel('v0.5.0')}/raggiesoft-training-studio-v0.5.0-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${trainRel('v0.5.0')}/raggiesoft-training-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${trainRel('v0.5.0')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'studios'">
-              <th scope="row"><strong>Showcase Studio <code>v0.5.2</code></strong><br /><small>Current • Friendly Canvas &amp; Dialog Menus, 1990s .BMP &amp; Fluent Mica</small></th>
-              <td>
-                <a href="${showcaseRel('v0.5.2')}/raggiesoft-showcase-studio-v0.5.2-setup.exe">Smart Web Setup</a> •
-                <a href="${showcaseRel('v0.5.2')}/raggiesoft-showcase-studio-v0.5.2-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${showcaseRel('v0.5.2')}/raggiesoft-showcase-studio-v0.5.2-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${showcaseRel('v0.5.2')}/raggiesoft-showcase-studio-v0.5.2-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${showcaseRel('v0.5.2')}/raggiesoft-showcase-studio-v0.5.2-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${showcaseRel('v0.5.2')}/raggiesoft-showcase-studio-v0.5.2-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${showcaseRel('v0.5.2')}/raggiesoft-showcase-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${showcaseRel('v0.5.2')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'studios'">
-              <th scope="row"><strong>Showcase Studio <code>v0.5.1</code></strong><br /><small>Previous Release • Rebuilt with Installer Studio v0.8.0 Engine</small></th>
-              <td>
-                <a href="${showcaseRel('v0.5.1')}/raggiesoft-showcase-studio-v0.5.1-setup.exe">Smart Web Setup</a> •
-                <a href="${showcaseRel('v0.5.1')}/raggiesoft-showcase-studio-v0.5.1-offline-setup.exe">Offline Universal EXE</a>
-              </td>
-              <td>
-                <a href="${showcaseRel('v0.5.1')}/raggiesoft-showcase-studio-v0.5.1-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${showcaseRel('v0.5.1')}/raggiesoft-showcase-studio-v0.5.1-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${showcaseRel('v0.5.1')}/raggiesoft-showcase-studio-v0.5.1-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${showcaseRel('v0.5.1')}/raggiesoft-showcase-studio-v0.5.1-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${showcaseRel('v0.5.1')}/raggiesoft-showcase-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${showcaseRel('v0.5.1')}/SHA256SUMS.txt">SHA256SUMS</a>
-              </td>
-            </tr>
-
-            <tr x-show="prodFilter === 'all' || prodFilter === 'studios'">
-              <th scope="row"><strong>Showcase Studio <code>v0.5.0</code></strong><br /><small>Previous Release • 1990s .BMP, FluentMica &amp; _support\\</small></th>
-              <td><a href="${showcaseRel('v0.5.0')}/raggiesoft-showcase-studio-v0.5.0-offline-setup.exe">Offline Universal EXE</a></td>
-              <td>
-                <a href="${showcaseRel('v0.5.0')}/raggiesoft-showcase-studio-v0.5.0-x64-setup.exe">x64 Setup.exe</a> •
-                <a href="${showcaseRel('v0.5.0')}/raggiesoft-showcase-studio-v0.5.0-x64.msi">x64 .MSI</a>
-              </td>
-              <td>
-                <a href="${showcaseRel('v0.5.0')}/raggiesoft-showcase-studio-v0.5.0-arm64-setup.exe">ARM64 Setup.exe</a> •
-                <a href="${showcaseRel('v0.5.0')}/raggiesoft-showcase-studio-v0.5.0-arm64.msi">ARM64 .MSI</a>
-              </td>
-              <td>
-                <a href="${showcaseRel('v0.5.0')}/raggiesoft-showcase-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
-                <a href="${showcaseRel('v0.5.0')}/SHA256SUMS.txt">SHA256SUMS</a>
+                <a href="${pubRel('v0.1.0')}/raggiesoft-publishing-studio-installer-vpat-2.5.html">VPAT 2.5</a> •
+                <a href="${pubRel('v0.1.0')}/SHA256SUMS.txt">SHA256SUMS</a>
               </td>
             </tr>
           </tbody>
@@ -5374,7 +4522,7 @@ export const STUDIO_ROUTES: readonly StudioRoute[] = [
     navLabel: 'Suite Overview',
     seoTitle: 'RaggieSoft Studio — 8-Tool Packaging, A11y & Publishing',
     seoDescription:
-      'Eight native Windows 11 x64 & ARM64 developer tools: Installer Studio v0.10.0, Convertible UI, Studio Suite, A11y, Training, Help & Showcase.',
+      'Eight native Windows 11 x64 & ARM64 developer tools: Installer Studio v0.1.0, Convertible UI, Studio Suite, A11y, Training, Help & Showcase.',
     renderBody: renderSuiteHomeBody
   },
   {
@@ -5383,15 +4531,15 @@ export const STUDIO_ROUTES: readonly StudioRoute[] = [
     navLabel: 'Downloads',
     seoTitle: 'Suite Download Center — RaggieSoft Studio (x64 & ARM64)',
     seoDescription:
-      'Download RaggieSoft Studio: Studio Suite v0.10.0, Installer Studio v0.10.0 (Convertible UI & .ico Suite), Dialog Sampler, MSI Prism, Help & A11y.',
+      'Download RaggieSoft Studio: Studio Suite v0.1.0, Installer Studio v0.1.0 (Convertible UI & .ico Suite), Dialog Sampler, MSI Prism, Help & A11y.',
     renderBody: renderDownloadCenterBody
   },
   {
     path: '/download/previous-versions',
     navGroup: 'suite',
-    seoTitle: 'Previous Versions & Release Archive | RaggieSoft Studio',
+    seoTitle: 'Release Archive (v0.1.0) | RaggieSoft Studio',
     seoDescription:
-      'Complete archive of all RaggieSoft Studio & Installer Studio releases (v0.10.0 down to v0.5.0) across x64, ARM64, Universal EXE, MSI, and VPAT 2.5.',
+      'Direct binary archive for all RaggieSoft Studio v0.1.0 baseline releases across Windows 11 x64, ARM64, Universal EXE, MSI, and HTML5 VPAT 2.5.',
     renderBody: renderPreviousVersionsBody
   },
   {
@@ -5416,7 +4564,7 @@ export const STUDIO_ROUTES: readonly StudioRoute[] = [
     path: '/installer-studio',
     navGroup: 'installer-studio',
     navLabel: 'Overview',
-    seoTitle: 'RaggieSoft Installer Studio v0.10 — Native C++20 Packager',
+    seoTitle: 'RaggieSoft Installer Studio v0.1.0 — Native C++20 Packager',
     seoDescription:
       'Win32 C++20 MSI, Suite, Add-On & RaggieScript IDE (x64 & ARM64) with 3-Mode Convertible UI, 11 Multi-DPI .ico Assets, RsPatch, and Auto-VPAT 2.5.',
     renderBody: renderInstallerOverviewBody
@@ -5434,9 +4582,9 @@ export const STUDIO_ROUTES: readonly StudioRoute[] = [
     path: '/installer-studio/screenshots',
     navGroup: 'installer-studio',
     navLabel: 'Screenshots',
-    seoTitle: 'v0.10 Convertible UI & Icon Tour | Installer Studio',
+    seoTitle: 'v0.1.0 Convertible UI & Icon Tour | Installer Studio',
     seoDescription:
-      'Full-size Windows 11 tour of RaggieSoft Installer Studio v0.10.0: 3-Mode Convertible UI, 11 Multi-DPI .ico Assets, Dialog Sampler & 11 Wizard Styles.',
+      'Full-size Windows 11 tour of RaggieSoft Installer Studio v0.1.0: 3-Mode Convertible UI, 11 Multi-DPI .ico Assets, Dialog Sampler & 11 Wizard Styles.',
     renderBody: renderScreenshotsBody
   },
   {
@@ -5445,16 +4593,16 @@ export const STUDIO_ROUTES: readonly StudioRoute[] = [
     navLabel: 'Roadmap',
     seoTitle: 'Public Engineering Roadmap | RaggieSoft Installer Studio',
     seoDescription:
-      'Human-readable engineering roadmap for RaggieSoft Installer Studio from v0.5.0 through v1.0 GA across Windows 11 x64 and ARM64.',
+      'Human-readable engineering roadmap for RaggieSoft Installer Studio from v0.1.0 through v1.0 GA across Windows 11 x64 and ARM64.',
     renderBody: renderRoadmapBody
   },
   {
     path: '/installer-studio/docs',
     navGroup: 'installer-studio',
     navLabel: 'Docs & AI Spec',
-    seoTitle: 'Documentation & .rsip v0.9 Spec | Installer Studio',
+    seoTitle: 'Documentation & .rsip Spec | Installer Studio',
     seoDescription:
-      'Searchable .rsip v0.9 project and .rsis suite reference covering [SuitePackage], [HostApp] Add-Ons, [Upgrade], RsPatch, RsUpdate, and /llms.txt.',
+      'Searchable .rsip project and .rsis suite reference covering [SuitePackage], [HostApp] Add-Ons, [Upgrade], RsPatch, RsUpdate, and /llms.txt.',
     renderBody: renderDocsBody
   },
   {
@@ -5470,9 +4618,9 @@ export const STUDIO_ROUTES: readonly StudioRoute[] = [
     path: '/installer-studio/changelog',
     navGroup: 'installer-studio',
     navLabel: 'Changelog',
-    seoTitle: 'Version History & Changelog (v0.10.0) | Installer Studio',
+    seoTitle: 'Version History & Changelog (v0.1.0) | Installer Studio',
     seoDescription:
-      'Release notes and engineering changelog for RaggieSoft Installer Studio from v0.1.0 through v0.10.0 across Windows 11 x64 and ARM64.',
+      'Release notes and engineering changelog for RaggieSoft Installer Studio for RaggieSoft Installer Studio v0.1.0 across Windows 11 x64 and ARM64.',
     renderBody: renderChangelogBody
   },
   {
@@ -5577,14 +4725,14 @@ export function renderStudioPage(routePath: string, customMainInnerHtml?: string
     {
       href: '/installer-studio',
       label: 'Installer Studio',
-      meta: 'v0.10.0 • Convertible UI &amp; .ico Suite',
+      meta: 'v0.1.0 • Convertible UI &amp; .ico Suite',
       isCurrent: routePath === '/installer-studio',
       isSection: inInstallerStudio && routePath !== '/installer-studio'
     },
-    { href: '/accessibility-studio', label: 'Accessibility Studio', meta: 'v1.0.1 • WCAG 2.2 &amp; SARIF', isCurrent: false, isSection: false },
-    { href: '/training-studio', label: 'Training Studio', meta: 'v0.7.1 • SCORM 1.2/2004 &amp; xAPI', isCurrent: routePath === '/training-studio', isSection: false },
-    { href: '/help-studio', label: 'Help Studio', meta: 'v0.8.0 • Offline F1 &amp; .CHM/.HLP', isCurrent: routePath === '/help-studio', isSection: false },
-    { href: '/showcase-studio', label: 'Showcase Studio', meta: 'v0.6.0 • .BMP &amp; FluentMica Menus', isCurrent: routePath === '/showcase-studio', isSection: false },
+    { href: '/accessibility-studio', label: 'Accessibility Studio', meta: 'v0.1.0 • WCAG 2.2 &amp; SARIF', isCurrent: false, isSection: false },
+    { href: '/training-studio', label: 'Training Studio', meta: 'v0.1.0 • SCORM 1.2/2004 &amp; xAPI', isCurrent: routePath === '/training-studio', isSection: false },
+    { href: '/help-studio', label: 'Help Studio', meta: 'v0.1.0 • Offline F1 &amp; .CHM/.HLP', isCurrent: routePath === '/help-studio', isSection: false },
+    { href: '/showcase-studio', label: 'Showcase Studio', meta: 'v0.1.0 • .BMP &amp; FluentMica Menus', isCurrent: routePath === '/showcase-studio', isSection: false },
     { href: '/document-studio', label: 'Document Studio', meta: 'Tagged ISO PDF/UA-1', isCurrent: routePath === '/document-studio', isSection: false },
     { href: '/localization-studio', label: 'Localization Studio', meta: '.RESX, XLIFF &amp; WebVTT', isCurrent: routePath === '/localization-studio', isSection: false },
     { href: '/launcher-studio', label: 'Launcher Studio', meta: 'Desktop App Hubs &amp; Updaters', isCurrent: routePath === '/launcher-studio', isSection: false }
@@ -5641,7 +4789,7 @@ export function renderStudioPage(routePath: string, customMainInnerHtml?: string
     ? `
       <div class="product-subnav">
         <div class="product-subnav-inner">
-          <span class="product-subnav-label">Installer Studio v0.10.0:</span>
+          <span class="product-subnav-label">Installer Studio v0.1.0:</span>
           <nav aria-label="Installer Studio Product Pages">
             <ul class="product-subnav-list">
               ${installerSubRoutes
@@ -5662,7 +4810,7 @@ export function renderStudioPage(routePath: string, customMainInnerHtml?: string
   const mobileSubnavHtml = inInstallerStudio
     ? `
           <div class="mobile-product-subnav">
-            <span class="mobile-product-subnav-title">Installer Studio v0.10.0 Pages</span>
+            <span class="mobile-product-subnav-title">Installer Studio v0.1.0 Pages</span>
             <nav aria-label="Installer Studio Mobile Sub-Pages">
               <ul class="nav-list">
                 ${installerSubRoutes
@@ -5671,7 +4819,7 @@ export function renderStudioPage(routePath: string, customMainInnerHtml?: string
                     return `<li><a class="nav-link" href="${r.path}"${cur}>${r.navLabel}</a></li>`;
                   })
                   .join('\n                ')}
-                <li><a class="nav-link" href="/download#installer-studio">Suite Downloads (v0.10.0)</a></li>
+                <li><a class="nav-link" href="/download#installer-studio">Suite Downloads (v0.1.0)</a></li>
                 <li><a class="nav-link" href="/download/previous-versions#installer-studio">Previous Versions</a></li>
                 <li><a class="nav-link" href="${GITHUB_INSTALLER_URL}">Installer Studio GitHub</a></li>
               </ul>
@@ -5690,16 +4838,16 @@ export function renderStudioPage(routePath: string, customMainInnerHtml?: string
           <p class="lead">The requested RaggieSoft Studio suite or product documentation page could not be found.</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="/">Open RaggieSoft Studio Suite Overview</a>
-            <a class="btn btn-outline" href="/download">Suite Download Center (v0.10.0)</a>
-            <a class="btn btn-outline" href="/download/previous-versions">Previous Versions Archive</a>
+            <a class="btn btn-outline" href="/download">Suite Download Center (v0.1.0)</a>
+            <a class="btn btn-outline" href="/download/previous-versions">Release Archive (v0.1.0)</a>
           </div>
         </section>
       `;
 
   const brandSubtitle = inInstallerStudio
-    ? 'Installer Studio v0.10.0 • Zero-Dependency Win32 C++20 for x64 &amp; ARM64'
+    ? 'Installer Studio v0.1.0 • Zero-Dependency Win32 C++20 for x64 &amp; ARM64'
     : routePath === '/training-studio'
-      ? 'Training Studio v0.7.1 • Bandwidth-Proof WCAG 2.2 AA SCORM, xAPI &amp; cmi5'
+      ? 'Training Studio v0.1.0 • Bandwidth-Proof WCAG 2.2 AA SCORM, xAPI &amp; cmi5'
       : routePath === '/help-studio'
         ? 'Help Studio • Native Offline F1 Help &amp; Legacy .CHM / .HHP Migration'
         : routePath === '/document-studio'
@@ -5763,13 +4911,13 @@ export function renderStudioPage(routePath: string, customMainInnerHtml?: string
       <div class="footer-inner">
         <div class="footer-links">
           <a href="/">Suite Overview (8 Tools)</a>
-          <a href="/download">Suite Download Center (v0.10.0)</a>
-          <a href="/download/previous-versions">Previous Versions Archive</a>
+          <a href="/download">Suite Download Center (v0.1.0)</a>
+          <a href="/download/previous-versions">Release Archive (v0.1.0)</a>
           <a href="/editions">Suite Editions &amp; Bundles</a>
           <a href="/raggiescript">RaggieScript (.rssc)</a>
-          <a href="/installer-studio">Installer Studio (v0.10.0)</a>
-          <a href="/accessibility-studio">Accessibility Studio (v1.0.1)</a>
-          <a href="/training-studio">Training Studio (v0.7.1)</a>
+          <a href="/installer-studio">Installer Studio (v0.1.0)</a>
+          <a href="/accessibility-studio">Accessibility Studio (v0.1.0)</a>
+          <a href="/training-studio">Training Studio (v0.1.0)</a>
           <a href="/help-studio">Help Studio (.CHM / F1)</a>
           <a href="/document-studio">Document Studio (PDF/UA-1)</a>
           <a href="/localization-studio">Localization Studio</a>

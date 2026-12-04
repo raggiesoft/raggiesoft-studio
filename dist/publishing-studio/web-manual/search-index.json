@@ -1,6 +1,6 @@
 {
   "topics": [
-    {"id":"welcome","title":"Welcome to RaggieSoft Publishing Studio (v1.0.0)","category":"Getting Started","summary":"","href":"index.html","text":""},
+    {"id":"welcome","title":"Welcome to RaggieSoft Publishing Studio (v0.1.0)","category":"Getting Started","summary":"","href":"index.html","text":""},
     {"id":"manifest-reference","title":"The .RSPUB Manifest & Comment-Preserving Schema","category":"Authoring Reference","summary":"","href":"manifest-reference.html","text":""},
     {"id":"importers","title":"Importing .EPUB, .DOCX & Markdown Manuscripts","category":"Authoring Reference","summary":"","href":"importers.html","text":""},
     {"id":"story-crossroads","title":"Story Crossroads Branching Canvas & RaggieScript","category":"Interactive Fiction","summary":"","href":"story-crossroads.html","text":""},

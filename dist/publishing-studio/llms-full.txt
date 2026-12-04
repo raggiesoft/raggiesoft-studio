@@ -22,7 +22,7 @@ Read `llms-full.txt` in this folder for the complete `.rspub` manifest schema, d
 - Third-party book authors MUST sign distributable Add-On installers with **their own** Authenticode certificate (`[Signing] Thumbprint`, `PfxPath`, or their own Azure Signing credentials).
 - Never use RaggieSoft's publisher name or signing certificates for third-party books; pass `--unsigned-local-test` only for local testing on the author's own machine.
 
-# RaggieSoft Publishing Studio v1.0.0 (`PublishingStudio.exe`, `rspub.exe`, & `rsbook.exe`)
+# RaggieSoft Publishing Studio v0.1.0 (`PublishingStudio.exe`, `rspub.exe`, & `rsbook.exe`)
 
 > Free MIT-licensed static `/MT` Win32 C++20 Digital Press IDE & CLI (Studio Tool #9 at `https://raggiesoftstudio.com/publishing-studio`) for authoring, importing, typesetting, WCAG-auditing, and packaging illustrated novels and interactive Story Crossroads books for RaggieSoft Book Reader.
 

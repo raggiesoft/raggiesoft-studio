@@ -5,7 +5,7 @@ description: Author, validate WCAG 2.2 AA compliance, and compile zero-dependenc
 
 # RaggieSoft Showcase Studio (`.rssp` + `.rssc`) Authoring Skill
 
-Always read [`llms-full.txt`](llms-full.txt) in this folder for the authoritative `v0.5.0` `.rssp` project grammar, WCAG 2.2 AA diagnostic codes (`RSS001`–`RSS095`), CLI flags, and copy-paste blueprints emitted by `rssbuild.exe`.
+Always read [`llms-full.txt`](llms-full.txt) in this folder for the authoritative `v0.1.0` `.rssp` project grammar, WCAG 2.2 AA diagnostic codes (`RSS001`–`RSS095`), CLI flags, and copy-paste blueprints emitted by `rssbuild.exe`.
 
 ## Mandatory 4-Step Agent Workflow
 

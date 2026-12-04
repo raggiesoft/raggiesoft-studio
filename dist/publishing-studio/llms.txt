@@ -1,4 +1,4 @@
-# RaggieSoft Publishing Studio v1.0.0 (`PublishingStudio.exe`, `rspub.exe`, & `rsbook.exe`)
+# RaggieSoft Publishing Studio v0.1.0 (`PublishingStudio.exe`, `rspub.exe`, & `rsbook.exe`)
 
 > Free MIT-licensed static `/MT` Win32 C++20 Digital Press IDE & CLI (Studio Tool #9 at `https://raggiesoftstudio.com/publishing-studio`) for authoring, importing, typesetting, WCAG-auditing, and packaging illustrated novels and interactive Story Crossroads books for RaggieSoft Book Reader.
 

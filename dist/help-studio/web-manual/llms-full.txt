@@ -1,4 +1,4 @@
-# RaggieSoft Help Studio v0.7.0 — Complete Technical Reference (llms-full.txt)
+# RaggieSoft Help Studio v0.1.0 — Complete Technical Reference (llms-full.txt)
 
 > Native C++20 F1 Help Authoring IDE, RaggieScript ('use help;') Sandbox, Cross-Suite Federated Search, Legacy .CHM & WinHelp .HLP/.CNT Decompiler, and 3-Column Reference Portal Compiler.
 

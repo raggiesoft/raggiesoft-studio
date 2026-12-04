@@ -1,11 +1,11 @@
 ---
 name: raggiesoft-help-studio
-description: Author, validate WCAG 2.2 AA compliance, script conditional topics and search aliases with RaggieScript (use help;), import legacy Microsoft HTML Help (.chm, .hhp, .hhc, .hhk) and WinHelp (.hlp, .cnt, .hpj, Word .rtf) archives, emit C++/C#/VB6/TS F1 Context-ID SDKs, and compile modular .rshm.json packs, standalone C++20 <Product>Help.exe viewers, three-column RaggieSoft Reference Portals, and VPAT 2.5 reports using RaggieSoft Help Studio v0.7.0 (rshbuild.exe, HelpStudio.exe, RaggieSoftHelp.exe).
+description: Author, validate WCAG 2.2 AA compliance, script conditional topics and search aliases with RaggieScript (use help;), import legacy Microsoft HTML Help (.chm, .hhp, .hhc, .hhk) and WinHelp (.hlp, .cnt, .hpj, Word .rtf) archives, emit C++/C#/VB6/TS F1 Context-ID SDKs, and compile modular .rshm.json packs, standalone C++20 <Product>Help.exe viewers, three-column RaggieSoft Reference Portals, and VPAT 2.5 reports using RaggieSoft Help Studio v0.1.0 (rshbuild.exe, HelpStudio.exe, RaggieSoftHelp.exe).
 ---
 
-# RaggieSoft Help Studio v0.7.0 (`.rshp` + `use help;`) Authoring, RaggieSoft Reference Portals & Legacy `.CHM` / `.HLP` Migration Skill
+# RaggieSoft Help Studio v0.1.0 (`.rshp` + `use help;`) Authoring, RaggieSoft Reference Portals & Legacy `.CHM` / `.HLP` Migration Skill
 
-Always read [`llms-full.txt`](llms-full.txt) in this folder for the authoritative `v0.7.0` `.rshp` manifest grammar, CLI flags (`--license-file=`, `--license-status`, `--oem-filter=`), `RaggieScript v1.3.0` `use help;` sandbox hooks, `F1` Named Pipe IPC contract, Cross-Suite Federated Search, **RaggieSoft Reference Portal** export options (`CanonicalSiteUrl`, `CompanionUrl`), and copy-paste blueprints emitted directly by `rshbuild.exe`.
+Always read [`llms-full.txt`](llms-full.txt) in this folder for the authoritative `v0.1.0` `.rshp` manifest grammar, CLI flags (`--license-file=`, `--license-status`, `--oem-filter=`), `RaggieScript v0.1.0` `use help;` sandbox hooks, `F1` Named Pipe IPC contract, Cross-Suite Federated Search, **RaggieSoft Reference Portal** export options (`CanonicalSiteUrl`, `CompanionUrl`), and copy-paste blueprints emitted directly by `rshbuild.exe`.
 
 ## Mandatory 4-Step Agent Workflow
 

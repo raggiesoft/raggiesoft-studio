@@ -1,4 +1,4 @@
-# RaggieSoft Training Studio v0.7.0 — Plain-Text WCAG 2.2 AA SCORM / xAPI / cmi5 Compiler (`rstbuild`)
+# RaggieSoft Training Studio v0.1.0 — Plain-Text WCAG 2.2 AA SCORM / xAPI / cmi5 Compiler (`rstbuild`)
 
 > Product Portal: https://raggiesoftstudio.com/training-studio
 > Developer Hub: https://raggiesoft.dev
