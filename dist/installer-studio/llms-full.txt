@@ -1,25 +1,40 @@
-# RaggieSoft Installer Studio (v0.1.0) — Complete CLI, Manifest & Schema Specification
+# RaggieSoft Installer Studio — Technical CLI, Manifest & Compliance Specification
 
+Part of the 10-Product **RaggieSoft Studio** Ecosystem (https://raggiesoftstudio.com/installer-studio)
 Specification License: CC BY 4.0 International.
-Primary Binary Download (Universal Web Setup): https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-setup.exe (SHA-256: ACC2DDA12619493B2D8DC3B44F5AE34C04DAF1764297B0B4D4038B60296CC129)
-Air-Gapped Universal Offline Setup: https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-offline-setup.exe (SHA-256: E73B0CA762A1208AA3AB0CE87CE42A330C4AE48ED045E114006F55D4DBAE786E)
+Current Status: Open Technical Preview 1 — Available Now
+Software License: Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)
+Target Platforms: Windows 11 x64 (AMD64) & ARM64
 
-## 1. Headless Compiler (`instbuild.exe`) Key Switches
-- `instbuild.exe <project.rsip|.rsis|.rssc> [--arch=x64|arm64] [--universal] [--out-dir=<dir>]`
-- `instbuild.exe <project.rsip> --validate [--diagnostics=json]`
-- `instbuild.exe <project.rsip> --emit-vpat` (emits ITI VPAT 2.5 HTML5 conformance report)
-- `instbuild.exe --license-status [--license-file=<path.rswlic>]`
-- `instbuild.exe --emit-msm <project.rsip> <output.msm> [--arch=x64|arm64]`
-- `instbuild.exe --generate-msp <base.msi> <upgraded.msi> <output.msp>` (Enterprise & CI/CD or qualifying Community)
-- `instbuild.exe --generate-mst <base.msi> <target.msi> <output.mst>` (Enterprise & CI/CD or qualifying Community)
+## Signed Public Evaluation Downloads
+- Universal Web Setup: https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-setup.exe (SHA-256: ACC2DDA12619493B2D8DC3B44F5AE34C04DAF1764297B0B4D4038B60296CC129)
+- Air-Gapped Offline Setup: https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-offline-setup.exe (SHA-256: E73B0CA762A1208AA3AB0CE87CE42A330C4AE48ED045E114006F55D4DBAE786E)
+- Checksums Ledger: https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/SHA256SUMS.txt
 
-## 2. Minimal Deterministic `.rsip` Manifest Template
+## Binaries & Schemas
+- Visual Workstation IDE: `InstallerStudio.exe`
+- Headless CI/CD Compiler: `instbuild.exe`
+- Runtime / Output Engine: `SetupWizard.exe, RsscMsiCa.dll, RsPatch.exe, RsUpdate.exe, DialogSampler.exe`
+- Plain-Text Manifests: `.rsip / .rsis / .rssc`
+- Compliance Output: HTML5 VPAT 2.5 (--emit-vpat) + ICE Validation
+
+## Core Capabilities
+- **Native x64 & ARM64 MSI, MSM, MST, MSP & Universal Setup.exe:** Compiles standard relational Windows Installer databases, Merge Modules, GPO Transforms, binary-delta patches, and smart Universal Web/Offline bootstrappers from human-readable .rsip manifests.
+- **11 Accessible Wizard Styles & Deferred-UAC Screen-Reader Tree:** Runs SetupWizard.exe un-elevated (asInvoker) via MsiSetExternalUIRecord so non-elevated screen readers traverse every step cleanly, syncing live with OS Dark, Light, and High-Contrast themes.
+- **Type-Checked RaggieScript MSI & Atomic LIFO Rollback:** Pairs un-elevated wizard logic with static /MT C++20 Type 1 Custom Actions (RsscMsiCa.dll) and .rsw-rollback.jnl undo journaling while preserving 100% msiexec /qn silent Intune/GPO parity.
+- **Multi-Product Unified Suites (.rsis) & Companion MPL-2.0 Tools:** Chains multi-workload enterprise suites with monotonic dual-bar progress and single Installed Apps governance—and includes open-source RaggieSoft Prism (msiprism.exe) and Capsule (rswsfx.exe).
+
+## Sample CLI & Manifest (`app.rsip`)
+```bash
+instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json
+```
+
 ```ini
 [Package]
-Name           = Enterprise Desktop Service
-Version        = 1.0.0
-Manufacturer   = Example Corporation
-UpgradeCode    = {11111111-2222-4333-8444-555555555555}
+Name           = Contoso Endpoint Telemetry Service
+Version        = 2.4.0
+Manufacturer   = Contoso Corporation
+UpgradeCode    = {8F4C2A10-9B3E-4D71-A211-524147474950}
 Architecture   = $(ARCH)
 Scope          = machine
 
@@ -27,24 +42,12 @@ Scope          = machine
 WizardLayout   = aerowizard
 RespectOsTheme = true
 
-[Feature.Main]
-Title          = Core Application
+[Feature.Core]
+Title          = Core Windows Service & CLI
 Required       = true
-
-[Component.MainBin]
-Feature        = Main
-Guid           = *
-TargetRoot     = ProgramFiles64Folder
-TargetSubdir   = ExampleCorp\Service
-
-[Payload.AppFiles]
-Component      = MainBin
-Source         = .\publish\win-$(ARCH)\*
 ```
 
-## 3. Public Machine-Readable Schemas (`/schemas/v1/*`)
+## Published Schemas
 - https://raggiesoftstudio.com/schemas/v1/rsip.ebnf
 - https://raggiesoftstudio.com/schemas/v1/rsis.ebnf
-- https://raggiesoftstudio.com/schemas/v1/raggiescript-v1.ebnf
 - https://raggiesoftstudio.com/schemas/v1/rsip-ast.schema.json
-- https://raggiesoftstudio.com/schemas/v1/cli-diagnostics.schema.json

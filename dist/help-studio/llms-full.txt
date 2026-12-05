@@ -1,0 +1,42 @@
+# RaggieSoft Help Studio — Technical CLI, Manifest & Compliance Specification
+
+Part of the 10-Product **RaggieSoft Studio** Ecosystem (https://raggiesoftstudio.com/help-studio)
+Specification License: CC BY 4.0 International.
+Current Status: Upcoming Release — In Active Development
+Software License: Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)
+Target Platforms: Windows 11 x64 (AMD64) & ARM64
+
+## Binaries & Schemas
+- Visual Workstation IDE: `HelpStudio.exe`
+- Headless CI/CD Compiler: `rshbuild.exe`
+- Runtime / Output Engine: `RaggieSoftHelp.exe (< 650 KB Native C++20 Offline F1 & CHM/HLP Viewer)`
+- Plain-Text Manifests: `.rshp / .rshm.json`
+- Compliance Output: HTML5 VPAT 2.5 + RSH015–RSH099 WCAG Gates
+
+## Core Capabilities
+- **Pure C++20 .CHM & Classic WinHelp (.HLP/.CNT) Clean-Room Rescue:** Decompiles legacy ITSF/LZX HTML Help (.chm) and 16/32-bit WinHelp (.hlp/.cnt/.hpj) archives natively in C++20, sanitizing legacy HTML for modern Dark Mode and High-Contrast safety.
+- **Sub-5ms Named Pipe F1 IPC & Cross-Suite Federated Search:** Routes WM_HELP numeric and symbolic Context IDs in under 5 milliseconds into RaggieSoftHelp.exe, with instant full-text search across all installed HelpModules.
+- **Multi-Language F1 Context-ID SDK & use help; RaggieScript:** Emits type-safe C/C++, C#, Classic VB6, and TypeScript context-ID headers alongside sandboxed RaggieScript hooks for conditional topics and search aliases.
+- **Three-Column WCAG 2.2 AA Web Portals & AI Spec Generation:** Compiles the exact same .rshp source into standalone LZMS single-EXE viewers, modular .rshm.json packs, and static web reference portals with built-in /llms-full.txt output.
+
+## Sample CLI & Manifest (`workstation-manual.rshp`)
+```bash
+rshbuild.exe workstation-manual.rshp --emit-module --emit-web-portal --emit-vpat
+```
+
+```ini
+[HelpProject]
+ModuleId        = contoso.endpoint.agent
+Title           = Contoso Endpoint Agent Administration Reference
+DefaultTopic    = welcome.md
+EmitHeaderCpp   = .\include\HelpContextIds.h
+
+[Portal]
+Theme           = dual_light_dark
+EmitLlmsFullTxt = true
+```
+
+## Published Schemas
+- https://raggiesoftstudio.com/schemas/v1/rshp.ebnf
+- https://raggiesoftstudio.com/schemas/v1/rshm.schema.json
+- https://raggiesoftstudio.com/schemas/v1/raggiescript-v1.ebnf

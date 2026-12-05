@@ -1,0 +1,42 @@
+# RaggieSoft Audio Studio — Technical CLI, Manifest & Compliance Specification
+
+Part of the 10-Product **RaggieSoft Studio** Ecosystem (https://raggiesoftstudio.com/audio-studio)
+Specification License: CC BY 4.0 International.
+Current Status: Upcoming Release — Free MIT License
+Software License: 100% Free & Open Source (MIT License)
+Target Platforms: Windows 11 x64 (AMD64) & ARM64
+
+## Binaries & Schemas
+- Visual Workstation IDE: `AudioStudio.exe`
+- Headless CI/CD Compiler: `rsaudio.exe`
+- Runtime / Output Engine: `rsaudio.exe (100% Free MIT Waveform Caption, ISRC & Album Compiler)`
+- Plain-Text Manifests: `.rsap / .vtt`
+- Compliance Output: HTML5 VPAT 2.5 + <= 22 CPS Caption & RSA040 Gate
+
+## Core Capabilities
+- **Real-Time WASAPI Waveform Scrubbing & Tap-to-Sync .VTT Studio:** Eliminates AI timestamp drift with 0.5x–1.5x pitch-preserved auditioning, visual waveform transient markers, and tap-to-stamp millisecond WebVTT cue authoring (HUMAN_VERIFIED).
+- **Compile-Time WCAG 2.2 AA Caption & Autoplay Compliance Gate:** Audits every timed lyric and narration track for <= 22 CPS reading speed, <= 2 lines per cue, non-overlapping timestamps, and mandatory autoplay = false player behavior.
+- **ISO 3901 ISRC Catalog Validator & Multi-Tier Audio Mastering:** Validates track numbering, lossless/streaming tier parity, and ISO 3901 ISRC formatting across album manifests while protecting existing catalog ISRCs against accidental overwrite.
+- **Accessible Liner-Notes Booklet & Bring-Your-Own Authenticode (RSA040):** Compiles high-contrast digital liner-notes booklets, static label shelves, and desktop Listening Room add-on installers signed with the artist or label’s own Authenticode certificate.
+
+## Sample CLI & Manifest (`studio-session.rsap`)
+```bash
+rsaudio.exe pack studio-session.rsap --verify-vtt --verify-isrc --emit-vpat
+```
+
+```ini
+[AudioRelease]
+Slug            = harbor-ensemble--autumn-sessions
+Title           = Autumn Chamber Sessions
+Artist          = Harbor Chamber Ensemble
+TracksDir       = .\masters\flac
+LyricsDir       = .\captions\vtt
+MaxCaptionCps   = 22
+
+[Signing]
+RequireArtistAuthenticode = true
+```
+
+## Published Schemas
+- https://raggiesoftstudio.com/schemas/v1/rsw-manifest-core.ebnf
+- https://raggiesoftstudio.com/schemas/v1/cli-diagnostics.schema.json

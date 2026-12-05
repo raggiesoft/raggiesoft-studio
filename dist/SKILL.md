@@ -1,25 +1,25 @@
 ---
-name: raggiesoft-installer-studio
-description: Author, lint, audit VPAT 2.5 accessibility, and compile Windows 11 x64 and ARM64 .msi, .msm, .mst, .msp, and Setup.exe installers using RaggieSoft Installer Studio (instbuild.exe, InstallerStudio.exe, SetupWizard.exe, msiprism.exe, RaggieSoftHelp.exe) and plain-text .rsip projects, .rsis suites, and .rsii includes.
+name: raggiesoft-studio
+description: Author, validate (--validate --diagnostics=json), and compile plain-text manifests across all 10 RaggieSoft Studio Windows x64/ARM64 toolchains (Installer, Launcher, Showcase, Accessibility, Document, Training, Help, Localization, Publishing, and Audio Studio) with automated WCAG 2.2 AA / Section 508 HTML5 VPAT 2.5 reporting.
 ---
 
-# RaggieSoft Installer Studio (`.rsip` / `.rsis`) Authoring Skill
+# RaggieSoft Studio Ecosystem Agent Skill (`CC BY 4.0`)
 
-Always read [`llms-full.txt`](llms-full.txt) in this folder for the authoritative `v0.9` `.rsip` project and `.rsis` suite grammar, AI Pre-Flight Checklist, and copy-paste blueprints emitted directly by `instbuild.exe`. **Versioning Governance (`w.x.y.z` "Valve Time")**: Maintain 4-part `w.x.y.z` (`0.1.0.z` baseline across Studio & Consumer; StoreTrainer lone exception: `1.0.0` untouched, VB6 `1.1.0.z`, C++ `2.0.0.z`). AI may **ONLY** increment `z` (`0.1.0.1`, `0.1.0.2`..., unsigned in `ai-staging/`); **NEVER** modify `w`, `x`, or `y`, invoke Azure Signing, or push releases/tags without Michael's explicit approval (reset `z = 0` on approved release promotion).
+Use this skill whenever working with any of the 10 **RaggieSoft Studio** project manifest formats or headless CLI compilers:
 
-## Mandatory 4-Step Agent Workflow
+- **RaggieSoft Installer Studio** (`.rsip / .rsis / .rssc` via `instbuild.exe`): See https://raggiesoftstudio.com/installer-studio/SKILL.md and https://raggiesoftstudio.com/installer-studio/llms-full.txt
+- **RaggieSoft Launcher Studio** (`.rslp / catalog.json` via `rslpbuild.exe`): See https://raggiesoftstudio.com/launcher-studio/SKILL.md and https://raggiesoftstudio.com/launcher-studio/llms-full.txt
+- **RaggieSoft Showcase Studio** (`.rssp / .rssc` via `rssbuild.exe`): See https://raggiesoftstudio.com/showcase-studio/SKILL.md and https://raggiesoftstudio.com/showcase-studio/llms-full.txt
+- **RaggieSoft Accessibility Studio** (`.a11yproj` via `a11y-studio-cli.exe`): See https://raggiesoftstudio.com/accessibility-studio/SKILL.md and https://raggiesoftstudio.com/accessibility-studio/llms-full.txt
+- **RaggieSoft Document Studio** (`.rsdp` via `rsdbuild.exe`): See https://raggiesoftstudio.com/document-studio/SKILL.md and https://raggiesoftstudio.com/document-studio/llms-full.txt
+- **RaggieSoft Training Studio** (`.rstp` via `rstbuild.exe`): See https://raggiesoftstudio.com/training-studio/SKILL.md and https://raggiesoftstudio.com/training-studio/llms-full.txt
+- **RaggieSoft Help Studio** (`.rshp / .rshm.json` via `rshbuild.exe`): See https://raggiesoftstudio.com/help-studio/SKILL.md and https://raggiesoftstudio.com/help-studio/llms-full.txt
+- **RaggieSoft Localization Studio** (`.rsloc / XLIFF 2.1` via `rsloc.exe`): See https://raggiesoftstudio.com/localization-studio/SKILL.md and https://raggiesoftstudio.com/localization-studio/llms-full.txt
+- **RaggieSoft Publishing Studio** (`.rspub / .rssc` via `rspub.exe`): See https://raggiesoftstudio.com/publishing-studio/SKILL.md and https://raggiesoftstudio.com/publishing-studio/llms-full.txt
+- **RaggieSoft Audio Studio** (`.rsap / .vtt` via `rsaudio.exe`): See https://raggiesoftstudio.com/audio-studio/SKILL.md and https://raggiesoftstudio.com/audio-studio/llms-full.txt
 
-1. **Author Heavily Commented `.rsip` (or `.rsis` Suite) Manifests from Scratch**:
-   - Include clear `;` explanation comments above each section, use a permanent `{GUID}` for `UpgradeCode`, use 3-part `Major.Minor.Build` `Version` values (`<= 255.255.65535`), use `$(ARCH)` in multi-architecture payload paths, and include `&` keyboard mnemonics on custom UI labels (`InstallButtonText`, `FinishLaunchCheckbox`).
-   - Declare `[Prerequisite.<Id>]` for any required `.NET`, `WebView2`, `VC++`, or custom runtimes so `SetupWizard.exe` runs them before `msiexec` and latches `RebootExitCodes`.
-2. **Run Instant JSON Validation Before Compiling**:
-   - Execute `instbuild.exe --validate --diagnostics=json <project.rsip|suite.rsis> --arch=arm64` (and `--arch=x64`) until `"ok": true` (`0` errors).
-3. **Compile & Verify MSI / MSM / MST / MSP & Universal Installers**:
-   - Execute `instbuild.exe <project.rsip|suite.rsis> --arch=arm64` and `--arch=x64` (or set `BuildUniversal = true` / pass `--universal` to emit `<stem>-offline-setup.exe` bundling both architectures in one EXE plus `<stem>-setup.exe` CPU-aware smart web stub, and optionally inspect SQL tables via `msiprism.exe --inspect-summary <out.msi>`).
-4. **Optional Compliance Export**:
-   - Execute `instbuild.exe --emit-vpat <project.rsip> <out-dir>` (or pass `--with-vpat`) when generating WCAG 2.2 AA / Revised Section 508 procurement documentation.
-
-## Permanent Release & Website Screenshot Rule
-
-- **Standing Rule**: Screenshots on `https://raggiesoftstudio.com/screenshots` MUST ALWAYS reflect the most recently released version of RaggieSoft Installer Studio.
-- Whenever shipping a new release of `desktop-apps/installer-studio/`, ALWAYS run `powershell -NoProfile -ExecutionPolicy Bypass -File .\export-all-screenshots.ps1` after compiling so 100% of `SetupWizard.exe`, `InstallerStudio.exe`, `msiprism.exe`, and `RaggieSoftHelp.exe` PNG captures match the newly released version before building and deploying `raggiesoftstudio.com`.
+## Universal Agent Rules Across All 10 Studio Compilers
+1. Keep all Studio manifests in clean UTF-8 plain text; preserve `;` and `#` inline comments.
+2. Validate manifests non-interactively with `--validate --diagnostics=json` before packaging.
+3. Pass `--emit-vpat` to generate an HTML5 ITI VPAT 2.5 accessibility conformance report alongside deliverables.
+4. Import only documented OS, ISO, and open-source formats (`.msi`, `.msm`, `.slnx`, `.vcxproj`, `.vbp`, `.chm`, `.hlp`, `.pptx`, `.docx`, `.epub`, `.xlf`, `.resx`, `.md`).

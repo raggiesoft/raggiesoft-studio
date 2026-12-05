@@ -1,0 +1,42 @@
+# RaggieSoft Training Studio — Technical CLI, Manifest & Compliance Specification
+
+Part of the 10-Product **RaggieSoft Studio** Ecosystem (https://raggiesoftstudio.com/training-studio)
+Specification License: CC BY 4.0 International.
+Current Status: Upcoming Release — In Active Development
+Software License: Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)
+Target Platforms: Windows 11 x64 (AMD64) & ARM64
+
+## Binaries & Schemas
+- Visual Workstation IDE: `TrainingStudio.exe`
+- Headless CI/CD Compiler: `rstbuild.exe`
+- Runtime / Output Engine: `48.75 KB Zero-Dependency Accessible HTML5 SCORM/xAPI/cmi5 Player`
+- Plain-Text Manifests: `.rstp`
+- Compliance Output: HTML5 VPAT 2.5 + RST019 Bandwidth & Caption Gate
+
+## Core Capabilities
+- **Sub-50 KB SCORM 1.2, SCORM 2004 4th Ed., xAPI & cmi5 Engine:** Compiles plain-text .rstp projects and Markdown slides into ultra-compact, zero-framework ES2022 courseware packages engineered for congested enterprise networks and field sites.
+- **Atomic 10s WAL Checkpointing & Hostile LMS Simulator:** Protects learner quiz and bookmark state with write-ahead checkpoint queues and tests packages locally inside an embedded simulator modeling strict corporate LMS proxy timeouts.
+- **WCAG 2.2 AA Course Player & Low-Bandwidth Audio Fallback:** Provides full keyboard control, 0.75x–2.0x pitch-preserved playback, 100%–150% caption scaling, searchable transcripts, and compile-time .vtt and media-bloat gates (RST019).
+- **Clean-Room .PPTX Migration & Legacy SCORM .ZIP Auditor:** Imports standard OpenXML PowerPoint (.pptx) slide decks into Git-diffable .rstp manifests and audits existing third-party SCORM .zip archives via rstbuild audit-scorm.
+
+## Sample CLI & Manifest (`annual-security.rstp`)
+```bash
+rstbuild.exe annual-security.rstp --standard=scorm2004-4th --emit-vpat --diagnostics=json
+```
+
+```ini
+[Course]
+Id              = com.contoso.infosec.annual-2026
+Title           = Annual Information Security & Phishing Readiness
+Standard        = scorm2004_4th
+PassingScore    = 85
+LockScrubber    = forward_only
+
+[Accessibility]
+RequireCaptions = true
+AutoPlayMedia   = false
+```
+
+## Published Schemas
+- https://raggiesoftstudio.com/schemas/v1/rstp.ebnf
+- https://raggiesoftstudio.com/schemas/v1/raggiescript-v1.ebnf

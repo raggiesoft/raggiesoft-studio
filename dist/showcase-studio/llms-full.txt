@@ -1,0 +1,42 @@
+# RaggieSoft Showcase Studio — Technical CLI, Manifest & Compliance Specification
+
+Part of the 10-Product **RaggieSoft Studio** Ecosystem (https://raggiesoftstudio.com/showcase-studio)
+Specification License: CC BY 4.0 International.
+Current Status: Upcoming Release — In Active Development
+Software License: Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)
+Target Platforms: Windows 11 x64 (AMD64) & ARM64
+
+## Binaries & Schemas
+- Visual Workstation IDE: `ShowcaseStudio.exe`
+- Headless CI/CD Compiler: `rssbuild.exe`
+- Runtime / Output Engine: `ShowcaseStub.exe (< 1 MB, < 40ms Cold-Start Win32 Runtime)`
+- Plain-Text Manifests: `.rssp / .rssc`
+- Compliance Output: HTML5 VPAT 2.5 + RSS030 Audio & UIA Gate
+
+## Core Capabilities
+- **Modern Windows 11 FluentMica 16:9 Launchpad & Kiosk Shell:** Renders Per-Monitor V2 DPI Mica launchpads with category rails, live MsiEnumRelatedProductsW Install/Launch state badges, and optional full-screen Kiosk lock for shared terminals.
+- **WCAG-Upgraded Painted Bitmap & Collector Media Mode:** Supports classic painted bitmap autorun layouts backed by genuine Win32 UI Automation button peers, dual-ring focus frames, Alt+Key mnemonics, and High-Contrast theme fallback.
+- **Sub-1 MB, Sub-40ms Zero-Dependency Single-EXE Runtime:** Compiles into a standalone LZMS-compressed executable or offline USB/ISO folder tree with zero .NET, zero VCRUNTIME, and zero embedded browser engine overhead.
+- **Shared 2D WYSIWYG Canvas & Bespoke _support\ Staging:** Uses the cross-suite RaggieSoftVisualCanvas.hpp designer with 8-grip snap guides, keyboard-only arrow nudging, and optional RaggieScript _support\ installer orchestration.
+
+## Sample CLI & Manifest (`field-media.rssp`)
+```bash
+rssbuild.exe field-media.rssp --target=disc-folder --arch=universal --emit-vpat
+```
+
+```ini
+[Showcase]
+Title          = Contoso Field Technician Deployment Media
+Mode           = fluentmica_16x9
+AutoPlayAudio  = false
+RespectOsTheme = true
+
+[Action.InstallSuite]
+Label          = &Install Workstation Suite
+DetectUpgrade  = {3A19C042-8D11-4B70-9E22-524147474910}
+Command        = .\packages\contoso-suite-setup.exe
+```
+
+## Published Schemas
+- https://raggiesoftstudio.com/schemas/v1/rssp.ebnf
+- https://raggiesoftstudio.com/schemas/v1/raggiescript-v1.ebnf

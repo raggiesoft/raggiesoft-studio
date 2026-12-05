@@ -1,0 +1,42 @@
+# RaggieSoft Publishing Studio — Technical CLI, Manifest & Compliance Specification
+
+Part of the 10-Product **RaggieSoft Studio** Ecosystem (https://raggiesoftstudio.com/publishing-studio)
+Specification License: CC BY 4.0 International.
+Current Status: Upcoming Release — Free MIT License
+Software License: 100% Free & Open Source (MIT License)
+Target Platforms: Windows 11 x64 (AMD64) & ARM64
+
+## Binaries & Schemas
+- Visual Workstation IDE: `PublishingStudio.exe`
+- Headless CI/CD Compiler: `rspub.exe`
+- Runtime / Output Engine: `rspub.exe (100% Free MIT Publication & Signed Add-On Compiler)`
+- Plain-Text Manifests: `.rspub / .rssc`
+- Compliance Output: HTML5 VPAT 2.5 + RSP030 Contrast & RSP040 Signing Gate
+
+## Core Capabilities
+- **Zero-Dependency .EPUB, .DOCX & Markdown Clean-Room Importers:** Converts existing OpenXML Word manuscripts (.docx) and EPUB archives into clean, YAML-frontmatter Markdown chapters using Zip-Slip-safe native C++20 parsers.
+- **Visual Story Crossroads Branch-Graph Canvas & Cycle Auditor:** Wires and simulates interactive branching narratives on the shared 2D visual canvas, halting builds on orphaned chapters, unreachable arcs, or unguarded state transitions (RSP020–RSP025).
+- **Live Reader Preview & Per-Chapter WCAG 2.2 AA Theme Validator:** Previews Daylight, Sepia, Night, Warm Night, and OpenDyslexic typography side by side while enforcing >= 4.5:1 text contrast (RSP030) and mandatory illustration alt text (RSP012).
+- **Static Indie Storefront Shelf & Bring-Your-Own Authenticode (RSP040):** Generates static SHA-256 publisher-shelf.json web storefronts and compiles desktop Book Reader add-on installers signed strictly with the author or press’s own Authenticode certificate.
+
+## Sample CLI & Manifest (`quarterly-journal.rspub`)
+```bash
+rspub.exe pack quarterly-journal.rspub --cert-thumbprint=<SHA1> --emit-shelf --emit-vpat
+```
+
+```ini
+[Publication]
+Slug            = harbor-press--quarterly-review
+Title           = Maritime Systems Quarterly Review
+Author          = Harbor Academic Press
+ChaptersDir     = .\manuscript\chapters
+VerifyContrast  = 4.5
+
+[Signing]
+RequireAuthorAuthenticode = true
+```
+
+## Published Schemas
+- https://raggiesoftstudio.com/schemas/v1/rspub.ebnf
+- https://raggiesoftstudio.com/schemas/v1/crossroads.schema.json
+- https://raggiesoftstudio.com/schemas/v1/raggiescript-v1.ebnf

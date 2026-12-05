@@ -1,168 +1,306 @@
 /**
  * ============================================================================
  * FILE: src/pages/home.ts
- * ROUTE: `/` (Homepage — Executive + Evaluator Funnel)
+ * ROUTE: `/` (Homepage — RaggieSoft Studio Ecosystem Overview)
  * PROPERTY: https://raggiesoftstudio.com (RaggieSoft Studio Enterprise Portal)
  * ============================================================================
  * PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS:
- *   What is the business job of the `raggiesoftstudio.com` homepage?
- *     In enterprise software ("Product-Led Enterprise Adoption"), two very
- *     different people visit the homepage before a tool enters CI/CD:
- *       1. The Evaluating Release/Systems Engineer: Wants an immediate,
- *          zero-registration, zero-telemetry download of our shipped flagship
- *          (**RaggieSoft Installer Studio v0.1.0 Open Technical Preview**),
- *          verified SHA-256 hashes, and proof of clean CLI + Git workflows.
- *       2. The VP of IT, Chief Accessibility Officer, InfoSec Lead, or
- *          Procurement Buyer: Wants to know in under 90 seconds what business
- *          risk this eliminates (automated Section 508 / WCAG 2.2 AA VPAT 2.5
- *          reports), whether it phones home (0 outbound calls), whether it
- *          causes vendor lock-in (human-readable plain-text schemas), and how
- *          v1.0 GA commercial licensing will be structured.
- *
- *   Strict Product Honesty Rule:
- *     - 80% of the homepage focuses on **RaggieSoft Installer Studio v0.1.0**
- *       (the ONLY product offering public downloadable binaries today).
- *     - The remaining 7 enterprise tools in the RaggieSoft Studio 3-Pillar
- *       vision are presented transparently lower on the page as **"In Active
- *       Development"** with their 3D retail box art and UI previews—never with
- *       premature download buttons.
+ *   What is the job of the `raggiesoftstudio.com` homepage?
+ *     Just as an office suite website introduces the entire suite ecosystem
+ *     first—rather than pretending its word processor is the company's only
+ *     application—the `raggiesoftstudio.com` homepage introduces **RaggieSoft
+ *     Studio** as a unified 10-product desktop engineering and compliance
+ *     ecosystem:
+ *       1. Umbrella Ecosystem Hero:
+ *          Introduces the RaggieSoft Studio product line as a whole alongside
+ *          the 3D RaggieSoft Studio Suite collector's box and 10-obelisk
+ *          suite emblem, framing our shared engineering charter: zero-telemetry
+ *          native Windows x64/ARM64 workstations, plain-text Git manifests,
+ *          and compile-time WCAG 2.2 AA / Section 508 VPAT 2.5 conformance.
+ *       2. Co-Equal 10-Product Family Showcase:
+ *          Gives every RaggieSoft Studio product (8 commercial enterprise tools
+ *          across 3 pillars + 2 free MIT creator workstations) equal visual
+ *          stature, 3D box art, interactive `<dialog>` previews, CLI/manifest
+ *          badges, transparent release-stage indicators, and dedicated links to
+ *          each product's own `/<slug>-studio` page.
+ *       3. Cross-Suite Interoperability & Shared Architecture:
+ *          Shows CTOs, Chief Accessibility Officers, InfoSec reviewers, and
+ *          systems engineers how all 10 Studio tools share one UI shell, one
+ *          scripting language (`RaggieScript`), one offline licensing standard,
+ *          and seamless file-level interoperability.
+ *       4. Dual-Audience Inspection Tabs & Suite Release Callout:
+ *          Contrasts suite-wide VPAT 2.5 compliance coverage with consistent
+ *          headless CI/CD CLI invocations across Studio compilers, while
+ *          routing binary downloads cleanly to `/download` and `/installer-studio`.
  * ============================================================================
  */
 
 import releaseData from '../data/release.json' with { type: 'json' };
+import {
+  getAllStudioProducts,
+  getShippedStudioProducts,
+  type StudioProductProfile
+} from '../data/studio-catalog.js';
 import { escapeHtml, type PageLayoutOptions } from '../layouts/BaseLayout.js';
 
 /**
- * Builds the complete semantic HTML body and SEO metadata for `/`.
+ * Renders a single co-equal Studio product card + its `<dialog>` lightbox modal
+ * for the homepage product-family showcase.
  */
-export function buildHomePage(): PageLayoutOptions {
-  const f = releaseData.flagship;
+function renderEcosystemProductCard(tool: StudioProductProfile): string {
+  const isShipping = tool.hasPublicDownload;
 
-  // Render the 6 interactive Installer Studio screenshot cards + `<dialog>` modals.
-  const screenshotCardsHtml = f.screenshots
-    .map(
-      (shot) => `
-        <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs flex flex-col">
+  const statusBadge = isShipping
+    ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-700/25 dark:border-emerald-500/30">
+         <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true"></span>
+         <span>${escapeHtml(tool.shortBadge)} &bull; Available</span>
+       </span>`
+    : tool.categoryKind === 'creator-mit'
+      ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-sky-50 dark:bg-slate-800 text-blue-800 dark:text-sky-300 border border-blue-600/25 dark:border-sky-500/30">
+           <span>Upcoming &bull; Free MIT</span>
+         </span>`
+      : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300/80 dark:border-slate-700">
+           <span>Upcoming Release</span>
+         </span>`;
+
+  // Every product gets its own primary `Explore <ShortName>` CTA; shipped tools
+  // additionally surface a clean secondary `Download` button.
+  const actionFooter = `
+    <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+      <a
+        href="${escapeHtml(tool.route)}"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-100 dark:hover:bg-white dark:text-slate-950 transition-colors"
+      >
+        <span>Explore ${escapeHtml(tool.shortName)}</span>
+        <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+      </a>
+      ${
+        isShipping
+          ? `<a
+               href="/download#${escapeHtml(tool.slug)}"
+               class="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold border border-emerald-700/35 dark:border-emerald-500/35 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100/70 dark:hover:bg-emerald-950/70 transition-colors"
+             >
+               <i class="ph-bold ph-download-simple" aria-hidden="true"></i>
+               <span>Download</span>
+             </a>`
+          : `<span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">${escapeHtml(tool.cliBinary)}</span>`
+      }
+    </div>`;
+
+  return `
+    <article class="rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-600/50 dark:hover:border-sky-400/50 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between shadow-xs transition-colors">
+      <div>
+        <div class="flex items-start justify-between gap-3 mb-4">
           <button
             type="button"
-            data-open-dialog="dlg-${escapeHtml(shot.id)}"
-            class="group relative block w-full text-left bg-slate-100 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 cursor-pointer overflow-hidden"
-            aria-label="Inspect full-size screenshot: ${escapeHtml(shot.title)}"
+            data-open-dialog="dlg-box-${escapeHtml(tool.slug)}"
+            class="shrink-0 w-20 h-24 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-1.5 flex items-center justify-center hover:border-blue-600 dark:hover:border-sky-400 transition-colors cursor-pointer"
+            aria-label="Inspect 3D retail box and visual preview for ${escapeHtml(tool.name)}"
           >
-            <img
-              src="${escapeHtml(shot.url)}"
-              alt="${escapeHtml(shot.alt)}"
-              loading="lazy"
-              class="w-full h-48 object-cover object-top group-hover:scale-[1.02] transition-transform"
-            />
-            <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-950/85 text-white">
-              Expand View
-            </span>
+            <img src="${escapeHtml(tool.boxArtUrl)}" alt="3D software box art for ${escapeHtml(tool.name)}" loading="lazy" class="max-w-full max-h-full object-contain" />
           </button>
-          <div class="p-4 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="text-sm font-semibold text-slate-950 dark:text-white">${escapeHtml(shot.title)}</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">${escapeHtml(shot.caption)}</p>
+          <div class="text-right">
+            ${statusBadge}
+            <div class="mt-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              ${escapeHtml(tool.manifestExt)}
             </div>
           </div>
-        </article>
+        </div>
+        <h4 class="text-lg font-bold text-slate-950 dark:text-white">
+          <a href="${escapeHtml(tool.route)}" class="hover:text-blue-700 dark:hover:text-sky-400">${escapeHtml(tool.name)}</a>
+        </h4>
+        <p class="mt-1 text-xs font-semibold text-blue-700 dark:text-sky-400">
+          ${escapeHtml(tool.tagline)}
+        </p>
+        <p class="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          ${escapeHtml(tool.executiveSummary)}
+        </p>
+      </div>
+      ${actionFooter}
+    </article>
 
-        <dialog
-          id="dlg-${escapeHtml(shot.id)}"
-          class="studio-lightbox m-auto max-w-5xl w-[94vw] rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 p-0 shadow-2xl"
-          aria-labelledby="dlg-title-${escapeHtml(shot.id)}"
+    <dialog
+      id="dlg-box-${escapeHtml(tool.slug)}"
+      class="studio-lightbox m-auto max-w-4xl w-[94vw] rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 p-0 shadow-2xl"
+      aria-labelledby="dlg-box-title-${escapeHtml(tool.slug)}"
+    >
+      <div class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-blue-700 dark:text-sky-400">${escapeHtml(tool.status)}</span>
+          <h4 id="dlg-box-title-${escapeHtml(tool.slug)}" class="text-base font-bold text-slate-950 dark:text-white">${escapeHtml(tool.name)}</h4>
+        </div>
+        <button
+          type="button"
+          data-close-dialog
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
         >
-          <div class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
-            <h3 id="dlg-title-${escapeHtml(shot.id)}" class="text-base font-semibold text-slate-950 dark:text-white">
-              ${escapeHtml(shot.title)}
-            </h3>
-            <button
-              type="button"
-              data-close-dialog
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-            >
-              Close (Esc)
-            </button>
+          Close (Esc)
+        </button>
+      </div>
+      <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6 bg-slate-50 dark:bg-slate-950 items-center">
+        <div class="flex justify-center">
+          <img src="${escapeHtml(tool.boxArtUrl)}" alt="3D box art for ${escapeHtml(tool.name)}" class="max-h-64 w-auto object-contain" />
+        </div>
+        <div class="md:col-span-2">
+          <img src="${escapeHtml(tool.previewImgUrl)}" alt="${escapeHtml(tool.previewAlt)}" class="w-full max-h-72 object-contain rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-900" />
+          <p class="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">${escapeHtml(tool.executiveSummary)}</p>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">${escapeHtml(tool.ideBinary)} &bull; ${escapeHtml(tool.cliBinary)}</span>
+            <a href="${escapeHtml(tool.route)}" class="text-xs font-semibold text-blue-700 dark:text-sky-400 hover:underline">Open Full ${escapeHtml(tool.shortName)} Page &rarr;</a>
           </div>
-          <div class="p-5 bg-slate-100 dark:bg-slate-950">
-            <img src="${escapeHtml(shot.url)}" alt="${escapeHtml(shot.alt)}" class="w-full h-auto max-h-[72vh] object-contain mx-auto rounded-lg" />
-          </div>
-          <div class="px-5 py-3.5 text-xs text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800">
-            ${escapeHtml(shot.caption)}
-          </div>
-        </dialog>`
-    )
-    .join('\n');
+        </div>
+      </div>
+    </dialog>`;
+}
 
-  // Render the 3-Pillar 8-Tool Platform Vision section (ONLY Installer Studio has downloads!).
+/**
+ * Builds the complete semantic HTML body and SEO metadata for `/` (Umbrella Ecosystem Homepage).
+ */
+export function buildHomePage(): PageLayoutOptions {
+  const s = releaseData.suite;
+  const allProducts = getAllStudioProducts();
+  const shippedProducts = getShippedStudioProducts();
+  const shippedNames = shippedProducts.map((p) => `${p.name} (${p.shortBadge})`).join(', ');
+
+  // Group the 8 Enterprise products by Pillar, plus the 2 Free MIT Creator Workstations.
   const pillarsHtml = releaseData.pillars
     .map((pillar) => {
-      const toolsHtml = pillar.tools
-        .map((tool) => {
-          const isShipping = tool.hasPublicDownload;
-          const statusBadge = isShipping
-            ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-700/25 dark:border-emerald-500/30">
-                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true"></span>
-                 Available Now (${escapeHtml(f.stage)})
-               </span>`
-            : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300/80 dark:border-slate-700">
-                 In Active Development
-               </span>`;
+      const pillarTools = allProducts.filter((p) => p.pillarId === pillar.id);
+      const cardsHtml = pillarTools.map((t) => renderEcosystemProductCard(t)).join('\n');
 
-          const actionFooter = isShipping
-            ? `<div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-3">
-                 <a href="/download" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors">
-                   <i class="ph-bold ph-download-simple" aria-hidden="true"></i>
-                   <span>Download Open Preview</span>
-                 </a>
-                 <a href="/installer-studio" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                   <span>Product Brief</span>
-                   <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
-                 </a>
-               </div>`
-            : `<div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-                 <span class="text-xs text-slate-500 dark:text-slate-400">In active development &mdash; no download yet</span>
-                 <a
-                   href="${escapeHtml(tool.route)}"
-                   class="text-xs font-semibold text-blue-700 dark:text-sky-400 hover:underline"
-                 >
-                   Product Roadmap &amp; Specs &rarr;
-                 </a>
-               </div>`;
+      return `
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100/60 dark:bg-slate-900/40 p-6 sm:p-8">
+          <div class="max-w-3xl mb-6">
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">${escapeHtml(pillar.number)}</span>
+            <h3 class="mt-1 text-xl sm:text-2xl font-bold text-slate-950 dark:text-white">${escapeHtml(pillar.title)}</h3>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">${escapeHtml(pillar.executiveOutcome)}</p>
+          </div>
+          <div class="grid grid-cols-1 ${pillarTools.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'} gap-6">
+            ${cardsHtml}
+          </div>
+        </div>`;
+    })
+    .join('\n');
 
-          return `
-            <article class="rounded-2xl border ${isShipping ? 'border-blue-600/50 dark:border-sky-500/50 ring-1 ring-blue-600/20 dark:ring-sky-500/20' : 'border-slate-200 dark:border-slate-800'} bg-white dark:bg-slate-900 p-6 flex flex-col justify-between shadow-xs">
-              <div>
-                <div class="flex items-start justify-between gap-4 mb-4">
+  const creatorTools = allProducts.filter((p) => p.categoryKind === 'creator-mit');
+  const creatorCardsHtml = creatorTools.map((t) => renderEcosystemProductCard(t)).join('\n');
+
+  // Suite-wide headless CI/CD CLI example illustrating how every Studio tool follows one consistent grammar.
+  const suiteCliSnippet = `# 1. Audit web templates & caption tracks at source level (SARIF 2.1.0 + VPAT):
+a11y-studio-cli.exe portal.a11yproj --format=sarif --emit-vpat
+
+# 2. Verify localized UI placeholders, Win32 &Key mnemonics & <= 22 CPS captions:
+rsloc.exe suite-strings.rsloc --verify-placeholders --verify-accelerators
+
+# 3. Compile tagged ISO 14289-1 (PDF/UA-1) manuals & offline F1 help modules:
+rsdbuild.exe admin-guide.rsdp --verify-matterhorn --emit-vpat
+rshbuild.exe workstation-help.rshp --emit-module --emit-vpat
+
+# 4. Package native x64 & ARM64 MSI + Universal Setup.exe + VPAT 2.5 report:
+instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json`;
+
+  const bodyHtml = `
+    <section class="relative border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-50 dark:bg-slate-900 text-blue-800 dark:text-sky-300 border border-blue-600/25 dark:border-sky-500/30 mb-6">
+              <i class="ph-duotone ph-squares-four text-sm" aria-hidden="true"></i>
+              <span>The RaggieSoft Studio Ecosystem &bull; 10 Integrated Windows Toolchains</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.12]">
+              One Deterministic Software Delivery, Accessibility &amp; Documentation Ecosystem.
+            </h1>
+
+            <p class="mt-5 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 max-w-2xl">
+              <strong>RaggieSoft Studio</strong> is a cohesive family of ten native Windows <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">x64</code> and <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">ARM64</code> workstations and headless CI/CD compilers&mdash;uniting software packaging, source-level WCAG 2.2 AA auditing, tagged <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">PDF/UA-1</code> documents, <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">SCORM</code> compliance training, offline <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">F1</code> help, local-first localization, and digital publishing.
+            </p>
+
+            <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3.5">
+              <a
+                href="/products"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 shadow-sm transition-colors"
+              >
+                <i class="ph-duotone ph-squares-four text-base" aria-hidden="true"></i>
+                <span>Explore All 10 Products</span>
+              </a>
+              <a
+                href="/download"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                <i class="ph-bold ph-download-simple text-base" aria-hidden="true"></i>
+                <span>Release &amp; Download Center</span>
+              </a>
+              <a
+                href="/why-switch"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                <span>Executive Brief</span>
+                <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+
+            <div class="mt-5 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+              <strong class="text-slate-900 dark:text-slate-200">Ecosystem Rollout Status:</strong> Every RaggieSoft Studio product owns a co-equal place in the architecture below. Today, <a href="/installer-studio" class="underline font-semibold text-blue-700 dark:text-sky-400">${escapeHtml(shippedNames)}</a> and our open-source <code class="font-mono">MPL-2.0</code> utilities are live for immediate sandbox download, while the remaining nine Studio workstations are in active engineering toward their Open Technical Previews.
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6 shadow-sm">
+              <div class="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-slate-200 dark:border-slate-800">
+                <div>
+                  <span class="text-xs font-mono uppercase tracking-wider text-blue-700 dark:text-sky-400">Unified Desktop &amp; CI/CD Ecosystem</span>
+                  <h2 class="text-base font-bold text-slate-950 dark:text-white">${escapeHtml(s.name)}</h2>
+                </div>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                  x64 + ARM64
+                </span>
+              </div>
+
+              <div class="grid grid-cols-12 gap-4 items-center">
+                <div class="col-span-5 flex justify-center">
                   <button
                     type="button"
-                    data-open-dialog="dlg-box-${escapeHtml(tool.slug)}"
-                    class="shrink-0 w-20 h-24 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-1.5 flex items-center justify-center hover:border-blue-600 dark:hover:border-sky-400 transition-colors cursor-pointer"
-                    aria-label="Inspect retail box and preview for ${escapeHtml(tool.name)}"
+                    data-open-dialog="dlg-suite-emblem"
+                    class="group rounded-xl p-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-blue-600 dark:hover:border-sky-400 transition-colors cursor-pointer"
+                    aria-label="Inspect RaggieSoft Studio Suite collector box and 10-tool master keyart"
                   >
-                    <img src="${escapeHtml(tool.boxArtUrl)}" alt="3D software box art for ${escapeHtml(tool.name)}" loading="lazy" class="max-w-full max-h-full object-contain" />
+                    <img
+                      src="${escapeHtml(s.suiteBoxArtUrl)}"
+                      alt="3D retail collector box for the 10-product RaggieSoft Studio Suite"
+                      width="180"
+                      height="220"
+                      class="max-h-48 w-auto object-contain drop-shadow-md group-hover:scale-[1.02] transition-transform"
+                    />
                   </button>
-                  <div class="text-right">
-                    ${statusBadge}
+                </div>
+                <div class="col-span-7 space-y-3 text-xs text-slate-700 dark:text-slate-300">
+                  <div class="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                    <div class="font-semibold text-slate-950 dark:text-white">8 Enterprise B2B Workstations</div>
+                    <p class="mt-0.5 text-slate-600 dark:text-slate-400">Packaging, App Hubs, Launchpads, WCAG Auditing, PDF/UA, SCORM, F1 Help &amp; L10n.</p>
+                  </div>
+                  <div class="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                    <div class="font-semibold text-slate-950 dark:text-white">2 Free MIT Creator IDEs</div>
+                    <p class="mt-0.5 text-slate-600 dark:text-slate-400">Digital Book Publishing &amp; Waveform WebVTT Audio Mastering.</p>
+                  </div>
+                  <div class="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                    <div class="font-semibold text-slate-950 dark:text-white">One Shared C++20 Charter</div>
+                    <p class="mt-0.5 text-slate-600 dark:text-slate-400">Plain-text Git files, zero telemetry, offline ECDSA keys &amp; Auto-VPAT 2.5.</p>
                   </div>
                 </div>
-                <h4 class="text-lg font-bold text-slate-950 dark:text-white">${escapeHtml(tool.name)}</h4>
-                <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  ${escapeHtml(tool.executiveSummary)}
-                </p>
               </div>
-              ${actionFooter}
-            </article>
+            </div>
 
             <dialog
-              id="dlg-box-${escapeHtml(tool.slug)}"
+              id="dlg-suite-emblem"
               class="studio-lightbox m-auto max-w-4xl w-[94vw] rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 p-0 shadow-2xl"
-              aria-labelledby="dlg-box-title-${escapeHtml(tool.slug)}"
+              aria-labelledby="dlg-suite-emblem-title"
             >
               <div class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
                 <div>
-                  <span class="text-xs font-mono uppercase tracking-wider text-blue-700 dark:text-sky-400">${escapeHtml(tool.status)}</span>
-                  <h4 id="dlg-box-title-${escapeHtml(tool.slug)}" class="text-base font-bold text-slate-950 dark:text-white">${escapeHtml(tool.name)}</h4>
+                  <span class="text-xs font-mono uppercase tracking-wider text-blue-700 dark:text-sky-400">10-Product Ecosystem Architecture</span>
+                  <h3 id="dlg-suite-emblem-title" class="text-base font-bold text-slate-950 dark:text-white">${escapeHtml(s.name)}</h3>
                 </div>
                 <button
                   type="button"
@@ -174,296 +312,134 @@ export function buildHomePage(): PageLayoutOptions {
               </div>
               <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6 bg-slate-50 dark:bg-slate-950 items-center">
                 <div class="flex justify-center">
-                  <img src="${escapeHtml(tool.boxArtUrl)}" alt="3D box art for ${escapeHtml(tool.name)}" class="max-h-64 w-auto object-contain" />
+                  <img src="${escapeHtml(s.suiteBoxArtUrl)}" alt="3D collector box for RaggieSoft Studio Suite" class="max-h-64 w-auto object-contain" />
                 </div>
                 <div class="md:col-span-2">
-                  <img src="${escapeHtml(tool.previewImgUrl)}" alt="${escapeHtml(tool.previewAlt)}" class="w-full max-h-72 object-contain rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-900" />
-                  <p class="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">${escapeHtml(tool.executiveSummary)}</p>
+                  <img src="${escapeHtml(s.suiteKeyartUrl)}" alt="RaggieSoft Studio Suite master emblem showing ten jewel-toned crystalline obelisks converging into a central brass armillary sphere" class="w-full max-h-72 object-contain rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-950" />
+                  <p class="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                    Ten specialized desktop workstations and headless CI/CD compilers sharing one static <code class="font-mono text-xs">/MT</code> Win32 C++20 foundation, one 3-mode Switchable UI Shell, and cross-suite <code class="font-mono text-xs">RaggieScript</code> automation.
+                  </p>
                 </div>
               </div>
-            </dialog>`;
-        })
-        .join('\n');
-
-      return `
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100/60 dark:bg-slate-900/40 p-6 sm:p-8">
-          <div class="max-w-3xl mb-6">
-            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">${escapeHtml(pillar.number)}</span>
-            <h3 class="mt-1 text-xl sm:text-2xl font-bold text-slate-950 dark:text-white">${escapeHtml(pillar.title)}</h3>
-            <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">${escapeHtml(pillar.executiveOutcome)}</p>
-          </div>
-          <div class="grid grid-cols-1 ${pillar.tools.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'} gap-6">
-            ${toolsHtml}
-          </div>
-        </div>`;
-    })
-    .join('\n');
-
-  // Render the primary download table rows for Installer Studio v0.1.0.
-  const downloadRowsHtml = f.artifacts
-    .slice(0, 6)
-    .map(
-      (art) => `
-        <tr class="border-t border-slate-200 dark:border-slate-800">
-          <td class="py-3.5 px-4">
-            <div class="font-semibold text-sm text-slate-950 dark:text-white">${escapeHtml(art.role)}</div>
-            <div class="font-mono text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(art.fileName)}</div>
-          </td>
-          <td class="py-3.5 px-4 text-xs font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">${escapeHtml(art.arch)}</td>
-          <td class="py-3.5 px-4 text-xs font-mono text-slate-600 dark:text-slate-400 whitespace-nowrap">${escapeHtml(art.size)}</td>
-          <td class="py-3.5 px-4">
-            <div class="flex items-center gap-2">
-              <code class="text-[11px] font-mono text-slate-600 dark:text-slate-400">${escapeHtml(art.sha256.slice(0, 16))}&hellip;</code>
-              <button
-                type="button"
-                data-copy-text="${escapeHtml(art.sha256)}"
-                class="px-2 py-1 rounded text-[11px] font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-                aria-label="Copy full SHA-256 checksum for ${escapeHtml(art.fileName)}"
-              >
-                <span data-copy-label>Copy SHA-256</span>
-              </button>
-            </div>
-          </td>
-          <td class="py-3.5 px-4 text-right whitespace-nowrap">
-            <a
-              href="${escapeHtml(art.url)}"
-              class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-100 dark:hover:bg-white dark:text-slate-950 transition-colors"
-            >
-              Download
-            </a>
-          </td>
-        </tr>`
-    )
-    .join('\n');
-
-  const sampleCliSnippet = `instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json`;
-
-  const bodyHtml = `
-    <section class="relative border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div class="lg:col-span-7">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-700/25 dark:border-emerald-500/30 mb-6">
-              <span class="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true"></span>
-              <span>${escapeHtml(f.name)} &mdash; ${escapeHtml(f.stage)} Available Now</span>
-            </div>
-
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.12]">
-              Modern Windows Software Packaging &amp; Built-In Accessibility Compliance&mdash;Without Legacy Bloat.
-            </h1>
-
-            <p class="mt-5 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 max-w-2xl">
-              Give your engineers a fast, Git-native <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">x64</code> and <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">ARM64</code> build toolchain today&mdash;and give InfoSec, Legal, and Procurement deterministic, air-gap-ready installers with automated Section 508 &amp; WCAG 2.2 AA VPAT 2.5 reporting.
-            </p>
-
-            <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-3.5">
-              <a
-                href="/download"
-                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 shadow-sm transition-colors"
-              >
-                <i class="ph-bold ph-download-simple text-base" aria-hidden="true"></i>
-                <span>Download ${escapeHtml(f.stage)}</span>
-              </a>
-              <a
-                href="/why-switch"
-                class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-              >
-                <i class="ph-duotone ph-chart-line-up text-base" aria-hidden="true"></i>
-                <span>Executive &amp; Procurement Brief</span>
-                <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
-              </a>
-            </div>
-
-            <div class="mt-5 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
-              <strong class="text-slate-900 dark:text-slate-200">Zero-Friction Engineering Evaluation:</strong> ${escapeHtml(f.platforms)} &bull; Azure Artifact Signed &bull; <a href="${escapeHtml(f.checksumsTxtUrl)}" class="underline hover:text-blue-700 dark:hover:text-sky-400">SHA-256 Verified</a> &bull; No account wall or outbound telemetry. Open Technical Preview builds are feature-active for sandbox evaluation, InfoSec review, and CI/CD prototyping ahead of <a href="/licensing" class="underline hover:text-blue-700 dark:hover:text-sky-400">v1.0 GA commercial licensing</a>.
-            </div>
-          </div>
-
-          <div class="lg:col-span-5">
-            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6 shadow-sm">
-              <div class="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-slate-200 dark:border-slate-800">
-                <div>
-                  <span class="text-xs font-mono uppercase tracking-wider text-blue-700 dark:text-sky-400">Flagship Shipped Build</span>
-                  <h2 class="text-base font-bold text-slate-950 dark:text-white">${escapeHtml(f.name)} &bull; ${escapeHtml(f.stage)}</h2>
-                </div>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
-                  x64 + ARM64
-                </span>
-              </div>
-
-              <div class="grid grid-cols-12 gap-4 items-center">
-                <div class="col-span-5 flex justify-center">
-                  <img
-                    src="${escapeHtml(f.boxArtUrl)}"
-                    alt="3D retail software box for RaggieSoft Installer Studio"
-                    width="180"
-                    height="220"
-                    class="max-h-48 w-auto object-contain drop-shadow-md"
-                  />
-                </div>
-                <div class="col-span-7 space-y-3 text-xs text-slate-700 dark:text-slate-300">
-                  <div class="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                    <div class="font-semibold text-slate-950 dark:text-white">Compile-Time VPAT 2.5</div>
-                    <p class="mt-0.5 text-slate-600 dark:text-slate-400">Emits audit-ready Section 508 &amp; WCAG 2.2 AA HTML5 reports on every build.</p>
-                  </div>
-                  <div class="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                    <div class="font-semibold text-slate-950 dark:text-white">100% Air-Gap Ready</div>
-                    <p class="mt-0.5 text-slate-600 dark:text-slate-400">Static Win32 C++20 binaries. Zero cloud license checks or runtime bloat.</p>
-                  </div>
-                  <div class="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                    <div class="font-semibold text-slate-950 dark:text-white">Zero Lock-In Schemas</div>
-                    <p class="mt-0.5 text-slate-600 dark:text-slate-400">Plain-text Git-diffable manifests with built-in AI coding guardrails.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+            </dialog>
           </div>
         </div>
 
         <dl class="mt-14 pt-10 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 lg:grid-cols-4 gap-6">
           <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Studio Product Line</dt>
+            <dd class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white">10 Tools</dd>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">8 commercial B2B tools + 2 free MIT creator IDEs</p>
+          </div>
+          <div>
             <dt class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Outbound Telemetry</dt>
             <dd class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white">0 Calls</dd>
-            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">100% local workstation &amp; self-hosted CI execution</p>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">100% local workstation &amp; air-gapped CI execution</p>
           </div>
           <div>
-            <dt class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Accessibility Gate</dt>
+            <dt class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Compliance Standard</dt>
             <dd class="mt-1 text-2xl sm:text-3xl font-extrabold text-emerald-700 dark:text-emerald-400">VPAT 2.5</dd>
-            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Automated WCAG 2.2 AA &amp; Revised Section 508 output</p>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Compile-time WCAG 2.2 AA &amp; Revised Section 508 gates</p>
           </div>
           <div>
-            <dt class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Runtime Prerequisites</dt>
-            <dd class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white">Zero</dd>
-            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Pure native Win32 binaries for clean enterprise SBOMs</p>
-          </div>
-          <div>
-            <dt class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Licensing Model</dt>
-            <dd class="mt-1 text-2xl sm:text-3xl font-extrabold text-blue-700 dark:text-sky-400">Offline ECDSA</dd>
-            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Organization-scaled tiers with perpetual fallback</p>
+            <dt class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Project Schemas</dt>
+            <dd class="mt-1 text-2xl sm:text-3xl font-extrabold text-blue-700 dark:text-sky-400">Plain Text</dd>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Git-diffable UTF-8 manifests &amp; CC BY 4.0 grammars</p>
           </div>
         </dl>
       </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20" aria-labelledby="why-evaluate-heading">
-      <div class="max-w-3xl">
-        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">Executive Decision Drivers</span>
-        <h2 id="why-evaluate-heading" class="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
-          Why Organizations Evaluate Modern Packaging Infrastructure
-        </h2>
-        <p class="mt-3 text-base text-slate-600 dark:text-slate-300">
-          Entrenched 1990s&ndash;2010s packaging suites force engineering and procurement teams to accept expensive per-machine dongles, post-release accessibility consulting delays, and brittle CI/CD activation servers. RaggieSoft Studio eliminates all four structural bottlenecks from day one.
-        </p>
+    <section id="product-family" class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24" aria-labelledby="product-family-heading">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+        <div class="max-w-3xl">
+          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">Co-Equal Ecosystem Architecture</span>
+          <h2 id="product-family-heading" class="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
+            Meet the Complete RaggieSoft Studio Line of Products
+          </h2>
+          <p class="mt-3 text-base text-slate-600 dark:text-slate-300">
+            Each product in the RaggieSoft Studio family solves a distinct release, compliance, documentation, or publishing bottleneck on its own&mdash;and snaps together seamlessly when deployed across an entire engineering organization.
+          </p>
+        </div>
+        <a
+          href="/products"
+          class="self-start lg:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0"
+        >
+          <i class="ph-duotone ph-table text-base" aria-hidden="true"></i>
+          <span>Side-by-Side 10-Product Matrix &rarr;</span>
+        </a>
       </div>
 
-      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-xs">
-          <div class="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-600/25 flex items-center justify-center text-emerald-700 dark:text-emerald-400 text-xl mb-4"><i class="ph-duotone ph-shield-check" aria-hidden="true"></i></div>
-          <h3 class="text-lg font-bold text-slate-950 dark:text-white">Eliminate Post-Build VPAT Bottlenecks</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            Stop stalling enterprise procurement cycles or paying external consultants thousands of dollars per release to audit installer UIs after code freeze. Keyboard navigation, screen-reader roles, contrast ratios, and HTML5 VPAT 2.5 reports are enforced and emitted at compile time.
-          </p>
-        </article>
+      <div class="space-y-8">
+        ${pillarsHtml}
 
-        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-xs">
-          <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-slate-800 border border-blue-600/25 flex items-center justify-center text-blue-700 dark:text-sky-400 text-xl mb-4"><i class="ph-duotone ph-lock-key" aria-hidden="true"></i></div>
-          <h3 class="text-lg font-bold text-slate-950 dark:text-white">100% Air-Gapped CI/CD Execution</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            No cloud activation servers, hardware dongles, or outbound phone-home checks breaking locked-down GitHub Actions, Azure DevOps, or air-gapped defense/financial build runners. Commercial <code class="font-mono text-xs">.rswlic</code> keys verify offline in under a millisecond.
-          </p>
-        </article>
-
-        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-xs">
-          <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-slate-800 border border-blue-600/25 flex items-center justify-center text-blue-700 dark:text-sky-400 text-xl mb-4"><i class="ph-duotone ph-cpu" aria-hidden="true"></i></div>
-          <h3 class="text-lg font-bold text-slate-950 dark:text-white">Zero Runtime Bloat &amp; Clean SBOMs</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            Pure native Win32 C++20 executables across <code class="font-mono text-xs">x64</code> and <code class="font-mono text-xs">ARM64</code> with zero bundled third-party runtimes or embedded browser engines in customer setups&mdash;dramatically simplifying InfoSec endpoint reviews and SBOM audits.
-          </p>
-        </article>
-
-        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-xs">
-          <div class="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-600/25 flex items-center justify-center text-emerald-700 dark:text-emerald-400 text-xl mb-4"><i class="ph-duotone ph-file-code" aria-hidden="true"></i></div>
-          <h3 class="text-lg font-bold text-slate-950 dark:text-white">Human-Readable, Zero-Lock-In Schemas</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            Every project file is comment-preserving, Git-diffable plain text owned 100% by your organization forever&mdash;paired with open <code class="font-mono text-xs">llms.txt</code> and <code class="font-mono text-xs">SKILL.md</code> guardrails so internal enterprise AI coding assistants generate valid manifests on the first run.
-          </p>
-        </article>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100/60 dark:bg-slate-900/40 p-6 sm:p-8">
+          <div class="max-w-3xl mb-6">
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Open Creator Ecosystem &bull; 100% Free MIT License</span>
+            <h3 class="mt-1 text-xl sm:text-2xl font-bold text-slate-950 dark:text-white">Digital Book Publishing &amp; Synchronized Audio Workstations</h3>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+              Built on the exact same native C++20 engine, visual canvas, and WCAG 2.2 AA compliance validators&mdash;published free forever under the MIT License for independent presses, technical authors, and audio producers.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            ${creatorCardsHtml}
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="border-y border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50" aria-labelledby="pipeline-heading">
+    <section class="border-y border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50" aria-labelledby="ecosystem-dna-heading">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
         <div class="max-w-3xl">
-          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">Deterministic Architecture</span>
-          <h2 id="pipeline-heading" class="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
-            From Plain-Text Source Control to Audit-Ready Delivery
+          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">Why an Integrated Suite Matters</span>
+          <h2 id="ecosystem-dna-heading" class="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
+            Shared Engineering DNA Across Every RaggieSoft Studio Product
           </h2>
           <p class="mt-3 text-base text-slate-600 dark:text-slate-300">
-            Customer source code, strings, and signing certificates remain 100% inside your network boundary at every stage.
+            Most organizations stitch together five or six incompatible legacy vendors across MSI packaging, manual PDF tag repair, post-build accessibility audits, e-learning exports, help authoring, and cloud translation. RaggieSoft Studio unifies the entire pipeline on four shared architectural guarantees:
           </p>
         </div>
 
-        <ol class="mt-10 grid grid-cols-1 lg:grid-cols-11 gap-4 items-stretch">
-          <li class="lg:col-span-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6 flex flex-col justify-between">
-            <div>
-              <span class="text-xs font-mono font-semibold text-blue-700 dark:text-sky-400">Stage 1 &bull; Source Repository</span>
-              <h3 class="mt-2 text-base font-bold text-slate-950 dark:text-white">Plain-Text Git Manifest</h3>
-              <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                Human-readable <code class="font-mono">.rsip</code>, <code class="font-mono">.rsis</code>, and <code class="font-mono">.rssc</code> definitions reviewed in standard pull requests with zero opaque binary blobs.
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-500 dark:text-slate-400">
-              CC BY 4.0 Schemas &amp; AI Guardrails
-            </div>
-          </li>
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6 sm:p-7">
+            <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-slate-800 border border-blue-600/25 flex items-center justify-center text-blue-700 dark:text-sky-400 text-xl mb-4"><i class="ph-duotone ph-app-window" aria-hidden="true"></i></div>
+            <h3 class="text-lg font-bold text-slate-950 dark:text-white">One Convertible UI Shell &amp; Static C++20 Standard</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Every Studio IDE standardizes on zero-dependency static <code class="font-mono text-xs">/MT</code> Win32 C++20 across <code class="font-mono text-xs">x64</code> and <code class="font-mono text-xs">ARM64</code> and shares our 3-mode Switchable UI Shell (<em>Workstation Classic</em>, <em>Fluent Compact <code class="font-mono text-xs">Ctrl+P</code></em>, and <em>Tabbed Ribbon</em>) with instant cross-suite preference sync.
+            </p>
+          </article>
 
-          <li class="lg:col-span-1 flex items-center justify-center py-1 lg:py-0" aria-hidden="true">
-            <svg class="w-6 h-6 text-slate-400 dark:text-slate-600 rotate-90 lg:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12h14"></path>
-              <path d="m12 5 7 7-7 7"></path>
-            </svg>
-          </li>
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6 sm:p-7">
+            <div class="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-600/25 flex items-center justify-center text-emerald-700 dark:text-emerald-400 text-xl mb-4"><i class="ph-duotone ph-shield-check" aria-hidden="true"></i></div>
+            <h3 class="text-lg font-bold text-slate-950 dark:text-white">Compile-Time WCAG 2.2 AA &amp; Automated VPAT 2.5</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Accessibility is never bolted on after code freeze. Whether compiling a Windows setup wizard, a <code class="font-mono text-xs">PDF/UA-1</code> manual, a <code class="font-mono text-xs">SCORM</code> course, an offline <code class="font-mono text-xs">F1</code> viewer, or localized <code class="font-mono text-xs">.vtt</code> captions, each Studio compiler enforces compliance gates and emits HTML5 VPAT 2.5 reports.
+            </p>
+          </article>
 
-          <li class="lg:col-span-3 rounded-2xl border-2 border-blue-700/40 dark:border-sky-500/40 bg-white dark:bg-slate-950 p-6 flex flex-col justify-between shadow-xs">
-            <div>
-              <span class="text-xs font-mono font-semibold text-blue-700 dark:text-sky-400">Stage 2 &bull; 100% Local / Air-Gapped</span>
-              <h3 class="mt-2 text-base font-bold text-slate-950 dark:text-white">RaggieSoft Build Engine</h3>
-              <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                Visual IDE (<code class="font-mono">InstallerStudio.exe</code>) or headless CLI (<code class="font-mono">instbuild.exe</code>) validates ICE rules, WCAG 2.2 AA contrast, and Authenticode timestamps locally.
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono text-emerald-700 dark:text-emerald-400 font-semibold">
-              Zero Network Calls &bull; Offline ECDSA Key
-            </div>
-          </li>
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6 sm:p-7">
+            <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-slate-800 border border-blue-600/25 flex items-center justify-center text-blue-700 dark:text-sky-400 text-xl mb-4"><i class="ph-duotone ph-git-merge" aria-hidden="true"></i></div>
+            <h3 class="text-lg font-bold text-slate-950 dark:text-white">Native Cross-Tool File Interoperability</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              <strong>Localization Studio</strong> audits <code class="font-mono text-xs">.rsip</code> installer tables and <code class="font-mono text-xs">.rstp</code> training decks; <strong>Help Studio</strong> compiles <code class="font-mono text-xs">.rshm.json</code> F1 manuals bundled by <strong>Installer Studio</strong>; <strong>Showcase Studio</strong> fronts multi-product <code class="font-mono text-xs">.rsis</code> suites; and <strong>RaggieScript</strong> (<code class="font-mono text-xs">.rssc</code>) spans the suite.
+            </p>
+          </article>
 
-          <li class="lg:col-span-1 flex items-center justify-center py-1 lg:py-0" aria-hidden="true">
-            <svg class="w-6 h-6 text-slate-400 dark:text-slate-600 rotate-90 lg:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12h14"></path>
-              <path d="m12 5 7 7-7 7"></path>
-            </svg>
-          </li>
-
-          <li class="lg:col-span-3 rounded-2xl border border-emerald-700/30 dark:border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-950/25 p-6 flex flex-col justify-between">
-            <div>
-              <span class="text-xs font-mono font-semibold text-emerald-800 dark:text-emerald-300">Stage 3 &bull; Dual Verified Artifacts</span>
-              <h3 class="mt-2 text-base font-bold text-slate-950 dark:text-white">Signed Installer + VPAT 2.5</h3>
-              <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                Outputs native <code class="font-mono">x64</code>/<code class="font-mono">ARM64</code> <code class="font-mono">.msi</code> and Universal <code class="font-mono">Setup.exe</code> alongside an audit-ready HTML5 Section 508 / WCAG 2.2 AA VPAT 2.5 report.
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-emerald-700/20 dark:border-emerald-500/20 text-[11px] font-mono text-emerald-800 dark:text-emerald-300">
-              Royalty-Free Runtime Redistribution
-            </div>
-          </li>
-        </ol>
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6 sm:p-7">
+            <div class="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-600/25 flex items-center justify-center text-emerald-700 dark:text-emerald-400 text-xl mb-4"><i class="ph-duotone ph-lock-key" aria-hidden="true"></i></div>
+            <h3 class="text-lg font-bold text-slate-950 dark:text-white">Air-Gapped CI/CD &amp; Zero Vendor Lock-In</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Every project file across all ten tools is human-readable, comment-preserving UTF-8 plain text backed by public <code class="font-mono text-xs">CC BY 4.0</code> grammars and offline NIST P-256 ECDSA (<code class="font-mono text-xs">.rswlic</code>) certificates that verify in under 0.2ms with zero network calls.
+            </p>
+          </article>
+        </div>
 
         <div class="mt-14">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
-            <h3 class="text-lg font-bold text-slate-950 dark:text-white">Interactive Dual-Audience Inspection</h3>
+            <h3 class="text-lg font-bold text-slate-950 dark:text-white">Inspect the Ecosystem from Both Sides</h3>
             <div
               role="tablist"
-              aria-label="Preview compiled compliance report or developer CLI workflow"
+              aria-label="Switch between Executive Compliance Coverage and Cross-Suite Engineering CLI"
               class="inline-flex p-1 rounded-xl bg-slate-200/80 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 self-start"
             >
               <button
@@ -475,7 +451,7 @@ export function buildHomePage(): PageLayoutOptions {
                 tabindex="0"
                 class="px-4 py-2 rounded-lg text-xs font-semibold aria-selected:bg-white dark:aria-selected:bg-slate-950 aria-selected:text-slate-950 dark:aria-selected:text-white aria-selected:shadow-xs text-slate-700 dark:text-slate-300 cursor-pointer transition-colors"
               >
-                Executive &amp; Risk View (VPAT 2.5)
+                Executive &amp; Compliance Coverage
               </button>
               <button
                 type="button"
@@ -486,7 +462,7 @@ export function buildHomePage(): PageLayoutOptions {
                 tabindex="-1"
                 class="px-4 py-2 rounded-lg text-xs font-semibold aria-selected:bg-white dark:aria-selected:bg-slate-950 aria-selected:text-slate-950 dark:aria-selected:text-white aria-selected:shadow-xs text-slate-700 dark:text-slate-300 cursor-pointer transition-colors"
               >
-                Engineering View (CLI &amp; Git Manifest)
+                Cross-Suite Headless CI/CD CLI
               </button>
             </div>
           </div>
@@ -500,48 +476,48 @@ export function buildHomePage(): PageLayoutOptions {
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div class="lg:col-span-7 space-y-3">
                 <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
-                  ITI VPAT 2.5 INT Edition &bull; Revised Section 508 + WCAG 2.2 AA + EN 301 549
+                  ITI VPAT 2.5 INT &bull; Revised Section 508 + WCAG 2.2 AA + ISO 14289-1 (PDF/UA-1)
                 </span>
                 <h4 class="text-xl font-bold text-slate-950 dark:text-white">
-                  Hand Procurement an Audit-Ready Accessibility Conformance Report on Day One
+                  End-to-End Digital Compliance Across Every Artifact Your Team Ships
                 </h4>
                 <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  Passing <code class="font-mono text-xs">--emit-vpat</code> during your build verifies wizard contrast ratios (<code class="font-mono text-xs">&gt;= 4.5:1</code>), keyboard mnemonics, non-elevated screen-reader UI Automation trees, and Windows High-Contrast theme responsiveness&mdash;emitting a standalone, stakeholder-ready HTML5 conformance report alongside your signed installer.
+                  Instead of auditing only your marketing website while leaving desktop installers, PDF manuals, SCORM training decks, and localized captions exposed to procurement holds, RaggieSoft Studio builds deterministic compliance verification into every stage of delivery.
                 </p>
                 <div class="pt-2 flex flex-wrap gap-3">
                   <a
-                    href="${escapeHtml(f.vpatLocalPath)}"
+                    href="${escapeHtml(s.sampleVpatLocalPath)}"
                     class="inline-flex items-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 transition-colors"
                   >
-                    Open Live Sample HTML5 VPAT 2.5 Report &rarr;
+                    Inspect Sample Compiled VPAT 2.5 &rarr;
                   </a>
                   <a
-                    href="/trust"
+                    href="/platform"
                     class="inline-flex items-center px-4 py-2.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                   >
-                    Review InfoSec &amp; Trust Architecture
+                    Explore Shared Suite Architecture
                   </a>
                 </div>
               </div>
               <div class="lg:col-span-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 text-xs space-y-2.5">
                 <div class="font-semibold text-slate-950 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2">
-                  Compiled VPAT 2.5 Conformance Snapshot
+                  Suite-Wide Compile-Time Conformance Matrix
                 </div>
                 <div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800/70">
-                  <span class="text-slate-600 dark:text-slate-400">WCAG 2.2 Level A &amp; AA</span>
-                  <span class="font-semibold text-emerald-700 dark:text-emerald-400">Supports (Compile-Verified)</span>
+                  <span class="text-slate-600 dark:text-slate-400">Installers, Hubs &amp; Launchpads</span>
+                  <span class="font-semibold text-emerald-700 dark:text-emerald-400">UIA + Contrast + VPAT 2.5</span>
                 </div>
                 <div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800/70">
-                  <span class="text-slate-600 dark:text-slate-400">Revised Section 508 (Ch. 5 Software)</span>
-                  <span class="font-semibold text-emerald-700 dark:text-emerald-400">Supports (UIA + Keyboard)</span>
+                  <span class="text-slate-600 dark:text-slate-400">Web Portals &amp; Caption Tracks</span>
+                  <span class="font-semibold text-emerald-700 dark:text-emerald-400">SARIF 2.1.0 + &le; 22 CPS</span>
                 </div>
                 <div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800/70">
-                  <span class="text-slate-600 dark:text-slate-400">OS Dark / Light / Contrast Themes</span>
-                  <span class="font-semibold text-emerald-700 dark:text-emerald-400">Automatic Live Sync</span>
+                  <span class="text-slate-600 dark:text-slate-400">Enterprise Manuals &amp; Forms</span>
+                  <span class="font-semibold text-emerald-700 dark:text-emerald-400">PDF/UA-1 + Matterhorn</span>
                 </div>
                 <div class="flex justify-between py-1">
-                  <span class="text-slate-600 dark:text-slate-400">Audio Auto-Play Risk (1.4.2)</span>
-                  <span class="font-semibold text-emerald-700 dark:text-emerald-400">Blocked by Default</span>
+                  <span class="text-slate-600 dark:text-slate-400">SCORM, F1 Help &amp; Localization</span>
+                  <span class="font-semibold text-emerald-700 dark:text-emerald-400">Keyboard + &amp;Key Mnemonics</span>
                 </div>
               </div>
             </div>
@@ -556,125 +532,51 @@ export function buildHomePage(): PageLayoutOptions {
           >
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-4 border-b border-slate-800">
               <div>
-                <span class="text-xs font-mono text-sky-400">Headless CI/CD &amp; Plain-Text Git Workflow</span>
-                <h4 class="text-base font-bold text-white">Deterministic Command-Line Compilation &amp; Readable Project Schema</h4>
+                <span class="text-xs font-mono text-sky-400">Unified Headless CI/CD Pipeline</span>
+                <h4 class="text-base font-bold text-white">Predictable Flags, Exit Codes &amp; JSON Diagnostics Across Studio Compilers</h4>
               </div>
               <button
                 type="button"
-                data-copy-text="${escapeHtml(sampleCliSnippet)}"
+                data-copy-text="${escapeHtml(suiteCliSnippet)}"
                 class="self-start sm:self-auto px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 cursor-pointer"
               >
-                <span data-copy-label>Copy CLI Command</span>
+                <span data-copy-label>Copy Pipeline Commands</span>
               </button>
             </div>
-            <pre class="font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto text-slate-200"><code># 1. Headless CI/CD build (100% offline; emits x64/ARM64 Universal Setup.exe + HTML5 VPAT 2.5):
-$ ${escapeHtml(sampleCliSnippet)}
-
-# 2. Human-readable, Git-diffable project manifest (app.rsip):
-[Package]
-Name           = Contoso Enterprise Agent
-Version        = 2.4.0
-Manufacturer   = Contoso Corporation
-UpgradeCode    = {8F4C2A10-9B3E-4D71-A211-524147474950}
-Architecture   = $(ARCH)
-Scope          = machine
-
-[UI]
-WizardLayout   = aerowizard
-RespectOsTheme = true</code></pre>
+            <pre class="font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto text-slate-200"><code>${escapeHtml(suiteCliSnippet)}</code></pre>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="download" class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20" aria-labelledby="download-heading">
-      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8">
-        <div class="max-w-3xl">
-          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Direct Evaluation Binaries &bull; No Registration Required</span>
-          <h2 id="download-heading" class="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
-            Download ${escapeHtml(f.name)} (${escapeHtml(f.stage)})
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20" aria-labelledby="evaluate-cta-heading">
+      <div class="rounded-2xl border-2 border-blue-700/35 dark:border-sky-500/35 bg-white dark:bg-slate-900 p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-xs">
+        <div class="lg:col-span-8">
+          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+            Zero-Registration Technical Evaluation &bull; Common Paper SLA v1.1
+          </span>
+          <h2 id="evaluate-cta-heading" class="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
+            Evaluate Shipped Studio Previews Today &amp; Track the Full Suite Rollout
           </h2>
-          <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            Installer Studio is the first public release in the RaggieSoft Studio suite. Every binary below is cryptographically signed via ${escapeHtml(f.signingAuthority)}.
+          <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            Visit the <strong>RaggieSoft Studio Release &amp; Download Center</strong> for Azure Artifact Signed <code class="font-mono text-xs">x64</code> and <code class="font-mono text-xs">ARM64</code> evaluation binaries of currently released Studio tools (starting with <a href="/installer-studio" class="underline font-semibold text-blue-700 dark:text-sky-400">Installer Studio Open Technical Preview 1</a> and our free <code class="font-mono text-xs">MPL-2.0</code> utilities), or explore any sibling Studio workstation’s architecture and manifest specifications.
           </p>
         </div>
-        <div class="flex flex-wrap gap-3">
+        <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
           <a
-            href="${escapeHtml(f.checksumsTxtUrl)}"
-            class="inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            href="/download"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors"
           >
-            SHA256SUMS.txt
+            <i class="ph-bold ph-download-simple" aria-hidden="true"></i>
+            <span>Open Studio Download Center</span>
           </a>
           <a
             href="/licensing"
-            class="inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
-            Preview Terms &amp; v1.0 GA Licensing &rarr;
+            <span>Suite Licensing &amp; v1.0 GA Roadmap</span>
+            <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
           </a>
-        </div>
-      </div>
-
-      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <caption class="sr-only">Signed Windows 11 x64 and ARM64 Open Technical Preview downloads and SHA-256 checksums for RaggieSoft Installer Studio</caption>
-            <thead>
-              <tr class="bg-slate-100/80 dark:bg-slate-950/70 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                <th scope="col" class="py-3 px-4">Distribution Artifact</th>
-                <th scope="col" class="py-3 px-4">Target Silicon</th>
-                <th scope="col" class="py-3 px-4">Size</th>
-                <th scope="col" class="py-3 px-4">SHA-256 Digest</th>
-                <th scope="col" class="py-3 px-4 text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${downloadRowsHtml}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="mt-14">
-        <div class="flex items-center justify-between gap-4 mb-6">
-          <div>
-            <h3 class="text-xl font-bold text-slate-950 dark:text-white">Visual IDE, Runtime Wizard &amp; SQL Inspector Captures</h3>
-            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Select any capture to inspect full-resolution interface details.</p>
-          </div>
-          <a href="/installer-studio" class="text-xs font-semibold text-blue-700 dark:text-sky-400 hover:underline shrink-0">
-            Full Installer Studio Tour &rarr;
-          </a>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          ${screenshotCardsHtml}
-        </div>
-      </div>
-    </section>
-
-    <section id="platform" class="scroll-mt-20 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-16 lg:py-24" aria-labelledby="platform-roadmap-heading">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
-          <div class="lg:col-span-8">
-            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">Unified Delivery &amp; Digital Compliance Ecosystem</span>
-            <h2 id="platform-roadmap-heading" class="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
-              One Cohesive Enterprise Platform Roadmap &mdash; Replacing Fragmented Vendor Sprawl
-            </h2>
-            <p class="mt-3 text-base text-slate-600 dark:text-slate-300">
-              <strong>RaggieSoft Installer Studio (${escapeHtml(f.stage)})</strong> is available for download today. Seven sibling enterprise tools are actively being engineered on the same zero-telemetry, VPAT-emitting architecture so corporate IT teams can consolidate software delivery, PDF/UA document compliance, and workforce training under one predictable vendor relationship.
-            </p>
-          </div>
-          <div class="lg:col-span-4 flex justify-center lg:justify-end">
-            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-4 flex items-center gap-4 max-w-sm">
-              <img src="${escapeHtml(f.suiteBoxArtUrl)}" alt="3D Collector's Box Art for the 8-tool RaggieSoft Studio Enterprise Suite" loading="lazy" class="w-20 h-24 object-contain shrink-0" />
-              <div class="text-xs">
-                <div class="font-bold text-slate-950 dark:text-white">RaggieSoft Studio Suite</div>
-                <p class="mt-1 text-slate-600 dark:text-slate-400">8 enterprise tools organized across 3 operational pillars. <a href="/platform" class="underline font-semibold text-blue-700 dark:text-sky-400">Open full /platform page &rarr;</a></p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="space-y-8">
-          ${pillarsHtml}
         </div>
       </div>
     </section>
@@ -682,12 +584,13 @@ RespectOsTheme = true</code></pre>
 
   return {
     routePath: '/',
-    breadcrumbLabel: 'Platform Overview',
-    seoTitle: 'RaggieSoft Studio | Enterprise Packaging & VPAT Platform',
+    breadcrumbLabel: 'Ecosystem Overview',
+    seoTitle: 'RaggieSoft Studio | 10-Tool Delivery & Compliance Suite',
     seoDescription:
-      'Modern x64/ARM64 Windows software packaging with compile-time WCAG 2.2 AA & Section 508 VPAT 2.5 reporting. Download the Open Technical Preview.',
-    ogImageUrl: f.suiteOgImageUrl,
-    ogImageAlt: 'RaggieSoft Studio — Enterprise Windows Packaging, Accessibility Compliance, and Offline Documentation Suite.',
+      'Explore RaggieSoft Studio: 10 native x64/ARM64 Windows tools for packaging, WCAG 2.2 AA & PDF/UA compliance, SCORM training, F1 help, and localization.',
+    ogImageUrl: s.suiteOgImageUrl,
+    ogImageAlt:
+      'RaggieSoft Studio — 10-Product Enterprise Windows Software Packaging, Accessibility Compliance, and Offline Documentation Ecosystem.',
     includePlatformCatalogJsonLd: true,
     bodyHtml
   };

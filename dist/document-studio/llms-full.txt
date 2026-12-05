@@ -1,0 +1,42 @@
+# RaggieSoft Document Studio — Technical CLI, Manifest & Compliance Specification
+
+Part of the 10-Product **RaggieSoft Studio** Ecosystem (https://raggiesoftstudio.com/document-studio)
+Specification License: CC BY 4.0 International.
+Current Status: Upcoming Release — In Active Development
+Software License: Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)
+Target Platforms: Windows 11 x64 (AMD64) & ARM64
+
+## Binaries & Schemas
+- Visual Workstation IDE: `DocumentStudio.exe`
+- Headless CI/CD Compiler: `rsdbuild.exe`
+- Runtime / Output Engine: `rsdbuild.exe (Deterministic PDF/UA-1 & Matterhorn Verifier)`
+- Plain-Text Manifests: `.rsdp`
+- Compliance Output: ISO 14289-1 PDF/UA-1 + Matterhorn Audit + VPAT 2.5
+
+## Core Capabilities
+- **Deterministic PDF/UA-1 /StructTreeRoot Tag Compilation:** Emits complete ISO 14289-1 tag hierarchies (<Document>, <H1>..<H6>, <P>, <L>, <Table>/<TH Scope>, <Figure Alt>, <Link> /OBJR, /Lang, and embedded Unicode fonts) directly from plain-text source.
+- **Visual Accessible AcroForm Builder (ADA Title II & 508 Ready):** Designs fillable enterprise and government PDF forms (inputs, checkboxes, radio groups, signature blocks) with mandatory /TU screen-reader tooltips and /Tabs /S reading order.
+- **Built-In Matterhorn Protocol Pre-Flight & Byte Verifier:** Audits compiled PDF byte streams against Matterhorn Protocol checkpoints—halting CI builds on skipped headings, untagged artifacts, missing figure alt text, or low text contrast.
+- **Simultaneous Accessible HTML5 Companion & VPAT 2.5 Output:** Generates a responsive WCAG 2.2 AA HTML5 web edition and an HTML5 VPAT 2.5 conformance report from the exact same .rsdp manifest in a single headless build.
+
+## Sample CLI & Manifest (`operations-manual.rsdp`)
+```bash
+rsdbuild.exe operations-manual.rsdp --verify-matterhorn --emit-html --emit-vpat
+```
+
+```ini
+[Document]
+Title           = Enterprise Security & Operations Guide
+Language        = en-US
+Standard        = PDF_UA_1
+DisplayDocTitle = true
+
+[Content]
+Chapters        = .\chapters\*.md
+Forms           = .\forms\onboarding-acroform.rsdf
+VerifyContrast  = 4.5
+```
+
+## Published Schemas
+- https://raggiesoftstudio.com/schemas/v1/rsw-manifest-core.ebnf
+- https://raggiesoftstudio.com/schemas/v1/cli-diagnostics.schema.json

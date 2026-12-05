@@ -1,25 +1,30 @@
-# RaggieSoft Installer Studio (v0.1.0) — Complete CLI, Manifest & Schema Specification
+# RaggieSoft Studio — Complete 10-Product Suite CLI, Manifest & Schema Specification
 
 Specification License: CC BY 4.0 International.
-Primary Binary Download (Universal Web Setup): https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-setup.exe (SHA-256: ACC2DDA12619493B2D8DC3B44F5AE34C04DAF1764297B0B4D4038B60296CC129)
-Air-Gapped Universal Offline Setup: https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-offline-setup.exe (SHA-256: E73B0CA762A1208AA3AB0CE87CE42A330C4AE48ED045E114006F55D4DBAE786E)
+Target Platforms: Windows 11 x64 (AMD64) & ARM64
+Enterprise & Procurement Contact: info@raggiesoftstudio.com
 
-## 1. Headless Compiler (`instbuild.exe`) Key Switches
-- `instbuild.exe <project.rsip|.rsis|.rssc> [--arch=x64|arm64] [--universal] [--out-dir=<dir>]`
-- `instbuild.exe <project.rsip> --validate [--diagnostics=json]`
-- `instbuild.exe <project.rsip> --emit-vpat` (emits ITI VPAT 2.5 HTML5 conformance report)
-- `instbuild.exe --license-status [--license-file=<path.rswlic>]`
-- `instbuild.exe --emit-msm <project.rsip> <output.msm> [--arch=x64|arm64]`
-- `instbuild.exe --generate-msp <base.msi> <upgraded.msi> <output.msp>` (Enterprise & CI/CD or qualifying Community)
-- `instbuild.exe --generate-mst <base.msi> <target.msi> <output.mst>` (Enterprise & CI/CD or qualifying Community)
+## 1. Shared Headless CLI Flags Across Studio Compilers
+- `<compiler>.exe <project-manifest> --validate [--diagnostics=json]`
+- `<compiler>.exe <project-manifest> --emit-vpat` (emits ITI VPAT 2.5 INT HTML5 conformance report)
+- `<compiler>.exe --emit-ai-spec` (emits machine-readable CLI & manifest grammar)
+- `<compiler>.exe --license-status [--license-file=<path.rswlic>]`
 
-## 2. Minimal Deterministic `.rsip` Manifest Template
+## 2. All 10 RaggieSoft Studio Products & Manifest Examples
+### RaggieSoft Installer Studio (`https://raggiesoftstudio.com/installer-studio`)
+- **Status:** Open Technical Preview 1 — Available Now
+- **License:** Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)
+- **IDE / Headless CLI:** `InstallerStudio.exe` / `instbuild.exe`
+- **Manifest Extensions:** `.rsip / .rsis / .rssc`
+- **Sample CLI Invocation:** `instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json`
+- **Primary Signed Download:** https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-setup.exe (SHA-256: `ACC2DDA12619493B2D8DC3B44F5AE34C04DAF1764297B0B4D4038B60296CC129`)
+- **Offline Air-Gapped Download:** https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-offline-setup.exe (SHA-256: `E73B0CA762A1208AA3AB0CE87CE42A330C4AE48ED045E114006F55D4DBAE786E`)
 ```ini
 [Package]
-Name           = Enterprise Desktop Service
-Version        = 1.0.0
-Manufacturer   = Example Corporation
-UpgradeCode    = {11111111-2222-4333-8444-555555555555}
+Name           = Contoso Endpoint Telemetry Service
+Version        = 2.4.0
+Manufacturer   = Contoso Corporation
+UpgradeCode    = {8F4C2A10-9B3E-4D71-A211-524147474950}
 Architecture   = $(ARCH)
 Scope          = machine
 
@@ -27,24 +32,192 @@ Scope          = machine
 WizardLayout   = aerowizard
 RespectOsTheme = true
 
-[Feature.Main]
-Title          = Core Application
+[Feature.Core]
+Title          = Core Windows Service & CLI
 Required       = true
-
-[Component.MainBin]
-Feature        = Main
-Guid           = *
-TargetRoot     = ProgramFiles64Folder
-TargetSubdir   = ExampleCorp\Service
-
-[Payload.AppFiles]
-Component      = MainBin
-Source         = .\publish\win-$(ARCH)\*
 ```
 
-## 3. Public Machine-Readable Schemas (`/schemas/v1/*`)
-- https://raggiesoftstudio.com/schemas/v1/rsip.ebnf
-- https://raggiesoftstudio.com/schemas/v1/rsis.ebnf
-- https://raggiesoftstudio.com/schemas/v1/raggiescript-v1.ebnf
-- https://raggiesoftstudio.com/schemas/v1/rsip-ast.schema.json
-- https://raggiesoftstudio.com/schemas/v1/cli-diagnostics.schema.json
+### RaggieSoft Launcher Studio (`https://raggiesoftstudio.com/launcher-studio`)
+- **Status:** Upcoming Release — In Active Development
+- **License:** Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)
+- **IDE / Headless CLI:** `LauncherStudio.exe` / `rslpbuild.exe`
+- **Manifest Extensions:** `.rslp / catalog.json`
+- **Sample CLI Invocation:** `rslpbuild.exe internal-hub.rslp --arch=x64 --arch=arm64 --emit-catalog --emit-vpat`
+```ini
+[Hub]
+Title            = Contoso Engineering Workstation Shelf
+Publisher        = Contoso IT Infrastructure
+CatalogUrl       = https://downloads.internal.contoso.com/catalog.json
+OfflineFallback  = \\fileserver\software\contoso-shelf
+RequireSignature = true
+
+[Channel.InstallerStudio]
+UpgradeCode      = {6C9D8B12-4F2A-4E19-9A77-524147474901}
+Category         = Build & Release Engineering
+```
+
+### RaggieSoft Showcase Studio (`https://raggiesoftstudio.com/showcase-studio`)
+- **Status:** Upcoming Release — In Active Development
+- **License:** Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)
+- **IDE / Headless CLI:** `ShowcaseStudio.exe` / `rssbuild.exe`
+- **Manifest Extensions:** `.rssp / .rssc`
+- **Sample CLI Invocation:** `rssbuild.exe field-media.rssp --target=disc-folder --arch=universal --emit-vpat`
+```ini
+[Showcase]
+Title          = Contoso Field Technician Deployment Media
+Mode           = fluentmica_16x9
+AutoPlayAudio  = false
+RespectOsTheme = true
+
+[Action.InstallSuite]
+Label          = &Install Workstation Suite
+DetectUpgrade  = {3A19C042-8D11-4B70-9E22-524147474910}
+Command        = .\packages\contoso-suite-setup.exe
+```
+
+### RaggieSoft Accessibility Studio (`https://raggiesoftstudio.com/accessibility-studio`)
+- **Status:** Upcoming Release — In Active Development
+- **License:** Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)
+- **IDE / Headless CLI:** `AccessibilityStudio.exe` / `a11y-studio-cli.exe`
+- **Manifest Extensions:** `.a11yproj`
+- **Sample CLI Invocation:** `a11y-studio-cli.exe portal.a11yproj --format=sarif --out=a11y-results.sarif --emit-vpat`
+```ini
+[AuditProject]
+Name            = Public Portal & Documentation Gate
+Standard        = WCAG22_AA, Section508_2018
+FailOnSeverity  = error
+
+[Targets]
+IncludeHtml     = .\dist\**\*.html
+IncludeCaptions = .\media\captions\**\*.vtt
+MaxCaptionCps   = 22
+```
+
+### RaggieSoft Document Studio (`https://raggiesoftstudio.com/document-studio`)
+- **Status:** Upcoming Release — In Active Development
+- **License:** Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)
+- **IDE / Headless CLI:** `DocumentStudio.exe` / `rsdbuild.exe`
+- **Manifest Extensions:** `.rsdp`
+- **Sample CLI Invocation:** `rsdbuild.exe operations-manual.rsdp --verify-matterhorn --emit-html --emit-vpat`
+```ini
+[Document]
+Title           = Enterprise Security & Operations Guide
+Language        = en-US
+Standard        = PDF_UA_1
+DisplayDocTitle = true
+
+[Content]
+Chapters        = .\chapters\*.md
+Forms           = .\forms\onboarding-acroform.rsdf
+VerifyContrast  = 4.5
+```
+
+### RaggieSoft Training Studio (`https://raggiesoftstudio.com/training-studio`)
+- **Status:** Upcoming Release — In Active Development
+- **License:** Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)
+- **IDE / Headless CLI:** `TrainingStudio.exe` / `rstbuild.exe`
+- **Manifest Extensions:** `.rstp`
+- **Sample CLI Invocation:** `rstbuild.exe annual-security.rstp --standard=scorm2004-4th --emit-vpat --diagnostics=json`
+```ini
+[Course]
+Id              = com.contoso.infosec.annual-2026
+Title           = Annual Information Security & Phishing Readiness
+Standard        = scorm2004_4th
+PassingScore    = 85
+LockScrubber    = forward_only
+
+[Accessibility]
+RequireCaptions = true
+AutoPlayMedia   = false
+```
+
+### RaggieSoft Help Studio (`https://raggiesoftstudio.com/help-studio`)
+- **Status:** Upcoming Release — In Active Development
+- **License:** Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)
+- **IDE / Headless CLI:** `HelpStudio.exe` / `rshbuild.exe`
+- **Manifest Extensions:** `.rshp / .rshm.json`
+- **Sample CLI Invocation:** `rshbuild.exe workstation-manual.rshp --emit-module --emit-web-portal --emit-vpat`
+```ini
+[HelpProject]
+ModuleId        = contoso.endpoint.agent
+Title           = Contoso Endpoint Agent Administration Reference
+DefaultTopic    = welcome.md
+EmitHeaderCpp   = .\include\HelpContextIds.h
+
+[Portal]
+Theme           = dual_light_dark
+EmitLlmsFullTxt = true
+```
+
+### RaggieSoft Localization Studio (`https://raggiesoftstudio.com/localization-studio`)
+- **Status:** Upcoming Release — In Active Development
+- **License:** Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)
+- **IDE / Headless CLI:** `LocalizationStudio.exe` / `rsloc.exe`
+- **Manifest Extensions:** `.rsloc / XLIFF 2.1`
+- **Sample CLI Invocation:** `rsloc.exe suite-strings.rsloc --verify-placeholders --verify-accelerators --emit-vpat`
+```ini
+[LocalizationWorkspace]
+SourceLocale       = en-US
+TargetLocales      = fr-CA, de-DE, es-ES, ja-JP, ar-SA
+AuditWin32Mnemonics = true
+MaxCaptionCps      = 22
+
+[Bundles]
+InstallerStrings   = .\installer\ui-*.rslang
+AppResources       = .\src\Resources\Strings.*.resx
+TrainingCaptions   = .\courses\captions\*.vtt
+```
+
+### RaggieSoft Publishing Studio (`https://raggiesoftstudio.com/publishing-studio`)
+- **Status:** Upcoming Release — Free MIT License
+- **License:** 100% Free & Open Source (MIT License)
+- **IDE / Headless CLI:** `PublishingStudio.exe` / `rspub.exe`
+- **Manifest Extensions:** `.rspub / .rssc`
+- **Sample CLI Invocation:** `rspub.exe pack quarterly-journal.rspub --cert-thumbprint=<SHA1> --emit-shelf --emit-vpat`
+```ini
+[Publication]
+Slug            = harbor-press--quarterly-review
+Title           = Maritime Systems Quarterly Review
+Author          = Harbor Academic Press
+ChaptersDir     = .\manuscript\chapters
+VerifyContrast  = 4.5
+
+[Signing]
+RequireAuthorAuthenticode = true
+```
+
+### RaggieSoft Audio Studio (`https://raggiesoftstudio.com/audio-studio`)
+- **Status:** Upcoming Release — Free MIT License
+- **License:** 100% Free & Open Source (MIT License)
+- **IDE / Headless CLI:** `AudioStudio.exe` / `rsaudio.exe`
+- **Manifest Extensions:** `.rsap / .vtt`
+- **Sample CLI Invocation:** `rsaudio.exe pack studio-session.rsap --verify-vtt --verify-isrc --emit-vpat`
+```ini
+[AudioRelease]
+Slug            = harbor-ensemble--autumn-sessions
+Title           = Autumn Chamber Sessions
+Artist          = Harbor Chamber Ensemble
+TracksDir       = .\masters\flac
+LyricsDir       = .\captions\vtt
+MaxCaptionCps   = 22
+
+[Signing]
+RequireArtistAuthenticode = true
+```
+
+## 3. Published Machine-Readable Schemas (`/schemas/v1/*`)
+- https://raggiesoftstudio.com/schemas/v1/rsw-manifest-core.ebnf — RaggieSoft Studio Suite Core: Shared lossless comment-preserving INI/section manifest grammar across Studio compilers.
+- https://raggiesoftstudio.com/schemas/v1/raggiescript-v1.ebnf — RaggieScript (.rssc) Cross-Suite Engine: Formal language grammar for type-checked RaggieScript v1 (.rssc) and domain sandboxes.
+- https://raggiesoftstudio.com/schemas/v1/cli-spec.schema.json — RaggieSoft Studio Headless CLIs: Machine-readable CLI flag, exit-code, and subcommand introspection schema (--emit-ai-spec).
+- https://raggiesoftstudio.com/schemas/v1/cli-diagnostics.schema.json — RaggieSoft Studio Diagnostics: Structured compiler warning/error output schema for --diagnostics=json CI/CD gates.
+- https://raggiesoftstudio.com/schemas/v1/agents.schema.json — Enterprise AI Coding Guardrails: Autonomous agent tool capability & guardrail manifest schema for internal LLM gateways.
+- https://raggiesoftstudio.com/schemas/v1/rsip.ebnf — Installer Studio (.rsip): Complete 29-section Windows MSI, Add-On, SFX, and RaggieScript project grammar.
+- https://raggiesoftstudio.com/schemas/v1/rsis.ebnf — Installer Studio Suite (.rsis): Multi-project workload suite chainer and coordinated build manifest grammar.
+- https://raggiesoftstudio.com/schemas/v1/rsip-ast.schema.json — Installer Studio AST: Lossless Abstract Syntax Tree JSON representation for .rsip automated refactoring.
+- https://raggiesoftstudio.com/schemas/v1/apps-manifest.schema.json — Launcher Studio & RsUpdate: Static-CDN software release shelf and SHA-256 update feed schema.
+- https://raggiesoftstudio.com/schemas/v1/rssp.ebnf — Showcase Studio (.rssp): Dual-era Windows 11 FluentMica launchpad, kiosk, and accessible autorun menu grammar.
+- https://raggiesoftstudio.com/schemas/v1/rstp.ebnf — Training Studio (.rstp): Bandwidth-resilient SCORM 1.2, SCORM 2004, xAPI, and cmi5 courseware project grammar.
+- https://raggiesoftstudio.com/schemas/v1/rshp.ebnf — Help Studio (.rshp): Offline Windows F1 help project, TOC/index, Context-ID map, and reference portal grammar.
+- https://raggiesoftstudio.com/schemas/v1/rshm.schema.json — Help Studio Module (.rshm.json): Compiled cross-suite federated F1 help module manifest registered on Windows workstations.
+- https://raggiesoftstudio.com/schemas/v1/rspub.ebnf — Publishing Studio (.rspub): Accessible digital book, theme contrast palette, and signed reader add-on grammar.
+- https://raggiesoftstudio.com/schemas/v1/crossroads.schema.json — Publishing Studio (Story Crossroads): Directed branching-narrative state graph schema verified for zero orphan or dead-end nodes.

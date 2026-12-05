@@ -1,0 +1,42 @@
+# RaggieSoft Launcher Studio — Technical CLI, Manifest & Compliance Specification
+
+Part of the 10-Product **RaggieSoft Studio** Ecosystem (https://raggiesoftstudio.com/launcher-studio)
+Specification License: CC BY 4.0 International.
+Current Status: Upcoming Release — In Active Development
+Software License: Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)
+Target Platforms: Windows 11 x64 (AMD64) & ARM64
+
+## Binaries & Schemas
+- Visual Workstation IDE: `LauncherStudio.exe`
+- Headless CI/CD Compiler: `rslpbuild.exe`
+- Runtime / Output Engine: `LauncherRuntime.exe (White-Label Static-CDN Desktop Hub)`
+- Plain-Text Manifests: `.rslp / catalog.json`
+- Compliance Output: HTML5 VPAT 2.5 + SHA-256 / WinVerifyTrust Gate
+
+## Core Capabilities
+- **100% Static Object-Storage & SMB Intranet Distribution:** Publishes branded Windows 11 x64 & ARM64 application shelves backed by a static catalog.json file on S3, Cloudflare R2, DigitalOcean Spaces, GitHub Releases, or an internal SMB share.
+- **Dual SHA-256 & WinVerifyTrust Authenticode Verification:** Verifies cryptographic file hashes and OS Authenticode certificate chains in memory before launching any installer or patch—preventing tampered CDN or share payloads from executing.
+- **Live Windows Installer UpgradeCode State Detection:** Queries MsiEnumRelatedProductsW and registry fingerprints locally in microseconds to switch action buttons cleanly between Install, Update Available, Repair, and Launch.
+- **Air-Gapped Offline Library Mode & Auto-VPAT 2.5:** Operates seamlessly inside disconnected defense, lab, and manufacturing networks using local directory mirrors while compiling an audit-ready Section 508 HTML5 VPAT 2.5 report.
+
+## Sample CLI & Manifest (`internal-hub.rslp`)
+```bash
+rslpbuild.exe internal-hub.rslp --arch=x64 --arch=arm64 --emit-catalog --emit-vpat
+```
+
+```ini
+[Hub]
+Title            = Contoso Engineering Workstation Shelf
+Publisher        = Contoso IT Infrastructure
+CatalogUrl       = https://downloads.internal.contoso.com/catalog.json
+OfflineFallback  = \\fileserver\software\contoso-shelf
+RequireSignature = true
+
+[Channel.InstallerStudio]
+UpgradeCode      = {6C9D8B12-4F2A-4E19-9A77-524147474901}
+Category         = Build & Release Engineering
+```
+
+## Published Schemas
+- https://raggiesoftstudio.com/schemas/v1/apps-manifest.schema.json
+- https://raggiesoftstudio.com/schemas/v1/rsw-manifest-core.ebnf

@@ -1,0 +1,41 @@
+# RaggieSoft Accessibility Studio — Technical CLI, Manifest & Compliance Specification
+
+Part of the 10-Product **RaggieSoft Studio** Ecosystem (https://raggiesoftstudio.com/accessibility-studio)
+Specification License: CC BY 4.0 International.
+Current Status: Upcoming Release — In Active Development
+Software License: Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)
+Target Platforms: Windows 11 x64 (AMD64) & ARM64
+
+## Binaries & Schemas
+- Visual Workstation IDE: `AccessibilityStudio.exe`
+- Headless CI/CD Compiler: `a11y-studio-cli.exe`
+- Runtime / Output Engine: `a11y-studio-cli.exe (Headless CI/CD SARIF 2.1.0 & VPAT Gate)`
+- Plain-Text Manifests: `.a11yproj`
+- Compliance Output: SARIF 2.1.0 + HTML5 VPAT 2.5 Report
+
+## Core Capabilities
+- **1-Based Source-Code HTML5, WAI-ARIA & Contrast Pinpointing:** Audits static templates and rendered DOM trees simultaneously, mapping missing accessible names, broken ARIA references, heading skips, and < 4.5:1 contrast pairs back to exact file lines.
+- **Side-by-Side Guided Remediation Diffs:** Presents deterministic, human-reviewable source-code diffs inside the IDE so engineers inspect and approve every accessibility fix before a single byte is written to disk.
+- **WebVTT Caption Timing, Overlap & Reading-Speed Auditor:** Verifies closed-caption files (.vtt) for cue timestamp monotonicity, <= 2 lines per cue, and <= 22 characters-per-second reading speed across instructional and public media.
+- **SARIF 2.1.0 Pull-Request Gates & Executive VPAT 2.5 Export:** Integrates into GitHub Actions, Azure DevOps, GitLab, and air-gapped CI runners via standardized SARIF 2.1.0 artifacts while compiling stakeholder-ready HTML5 VPAT 2.5 reports.
+
+## Sample CLI & Manifest (`portal.a11yproj`)
+```bash
+a11y-studio-cli.exe portal.a11yproj --format=sarif --out=a11y-results.sarif --emit-vpat
+```
+
+```ini
+[AuditProject]
+Name            = Public Portal & Documentation Gate
+Standard        = WCAG22_AA, Section508_2018
+FailOnSeverity  = error
+
+[Targets]
+IncludeHtml     = .\dist\**\*.html
+IncludeCaptions = .\media\captions\**\*.vtt
+MaxCaptionCps   = 22
+```
+
+## Published Schemas
+- https://raggiesoftstudio.com/schemas/v1/cli-diagnostics.schema.json
+- https://raggiesoftstudio.com/schemas/v1/rsw-manifest-core.ebnf
