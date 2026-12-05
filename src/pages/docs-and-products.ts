@@ -483,7 +483,7 @@ export function buildProductPages(): readonly PageLayoutOptions[] {
                 Evaluating RaggieSoft Studio Today?
               </h2>
               <p class="mt-1 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                <strong>${escapeHtml(prod.name)}</strong> is currently being built and will publish downloadable binaries at <code class="font-mono text-xs">${escapeHtml(releaseData.siteOrigin + prod.route)}</code> once engineering verification is complete. Today, you can evaluate our shipped flagship <strong>${escapeHtml(f.name)} (${escapeHtml(f.version)})</strong> or contact enterprise licensing for roadmap scheduling.
+                <strong>${escapeHtml(prod.name)}</strong> is currently being built and will publish downloadable binaries at <code class="font-mono text-xs">${escapeHtml(releaseData.siteOrigin + prod.route)}</code> once it is ready. Today, you can evaluate our shipped flagship <strong>${escapeHtml(f.name)} (${escapeHtml(f.version)})</strong> or contact enterprise licensing for milestone updates.
               </p>
               <div class="mt-4 flex flex-wrap gap-3">
                 <a href="/installer-studio" class="inline-flex items-center px-4 py-2 rounded-lg text-xs font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors">
