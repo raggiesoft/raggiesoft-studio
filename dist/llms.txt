@@ -5,7 +5,7 @@
 ## Licensing & Commercial Governance (`/licensing`)
 - **Software License:** Proprietary RaggieSoft Studio Software License Terms (NOT MIT). Public schemas (`/schemas/v1/*`), `/llms.txt`, `/llms-full.txt`, and `/SKILL.md` are licensed under **CC BY 4.0**.
 - **Today (v0.1.0 Open Technical Preview):** Free non-production evaluation across workstations, InfoSec sandboxes, and test CI/CD branches for organizations of any size.
-- **Planned v1.0 GA Visual Studio-Style Tiers:**
+- **Planned v1.0 GA Organization-Scaled Tiers:**
   1. **Community Edition ($0):** Individuals, OSI-approved open-source projects, academic/classroom use, 501(c)(3) non-profits, and small organizations (< 5 developers AND < $1M USD annual gross revenue). Not licensed for commercial production inside Enterprise Organizations (>= 250 PCs/users or >= $1M USD revenue).
   2. **Professional Edition (Per Named User / Annual):** Commercial workstation production rights, offline NIST P-256 ECDSA `.rswlic` activation, Automated HTML5 VPAT 2.5 (`--emit-vpat`), RaggieScript, `.MSM` Merge Modules, MSI Prism, and perpetual `Major.Minor` version fallback.
   3. **Enterprise & CI/CD Edition (Organization / Pipeline Annual):** Adds unmetered headless CI/CD build runners, Multi-Product `.rsis` Suites, `.MSP`/`.MST` delta servicing, air-gapped deployment rights, W-9/PO invoicing, and priority engineering support.

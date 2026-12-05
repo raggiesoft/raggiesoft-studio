@@ -4,9 +4,10 @@
   "corporateAttribution": "A RaggieSoft Media Enterprise",
   "location": "Norfolk, Virginia, USA",
   "contacts": {
-    "licensing": "licensing@raggiesoftstudio.com",
-    "security": "security@raggiesoftstudio.com",
-    "support": "support@raggiesoftstudio.com"
+    "primary": "info@raggiesoftstudio.com",
+    "licensing": "info@raggiesoftstudio.com",
+    "security": "info@raggiesoftstudio.com",
+    "support": "info@raggiesoftstudio.com"
   },
   "flagship": {
     "slug": "installer-studio",

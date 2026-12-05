@@ -128,7 +128,7 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
           '@type': 'Offer',
           price: '0.00',
           priceCurrency: 'USD',
-          description: 'Free Open Technical Preview evaluation ahead of v1.0 GA Visual Studio-style licensing.'
+          description: 'Free Open Technical Preview evaluation ahead of v1.0 GA commercial licensing.'
         }
       }
     ]
@@ -337,21 +337,16 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
         </div>
 
         <div>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200 mb-3">Enterprise Contacts</h2>
-          <ul class="space-y-2 text-sm">
-            <li>
-              <span class="block text-xs text-slate-500 dark:text-slate-400">Commercial Licensing &amp; POs:</span>
-              <a href="mailto:${escapeHtml(releaseData.contacts.licensing)}" class="font-mono text-xs text-blue-700 dark:text-sky-400 hover:underline">${escapeHtml(releaseData.contacts.licensing)}</a>
-            </li>
-            <li>
-              <span class="block text-xs text-slate-500 dark:text-slate-400">InfoSec &amp; Vendor Risk:</span>
-              <a href="mailto:${escapeHtml(releaseData.contacts.security)}" class="font-mono text-xs text-blue-700 dark:text-sky-400 hover:underline">${escapeHtml(releaseData.contacts.security)}</a>
-            </li>
-            <li>
-              <span class="block text-xs text-slate-500 dark:text-slate-400">Engineering Evaluation Support:</span>
-              <a href="mailto:${escapeHtml(releaseData.contacts.support)}" class="font-mono text-xs text-blue-700 dark:text-sky-400 hover:underline">${escapeHtml(releaseData.contacts.support)}</a>
-            </li>
-          </ul>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200 mb-3">Enterprise Contact</h2>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-2.5">
+            Commercial licensing, W-9 / PO onboarding, InfoSec &amp; VRM questionnaires, and evaluation support:
+          </p>
+          <a
+            href="mailto:${escapeHtml(releaseData.contacts.licensing)}"
+            class="inline-flex items-center font-mono text-xs font-semibold text-blue-700 dark:text-sky-400 hover:underline"
+          >
+            ${escapeHtml(releaseData.contacts.licensing)}
+          </a>
         </div>
       </div>
 

@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * FILE: src/pages/licensing.ts
- * ROUTE: `/licensing` (Visual Studio-Style Licensing & Path to v1.0 GA)
+ * ROUTE: `/licensing` (Commercial & Community Licensing + Path to v1.0 GA)
  * PROPERTY: https://raggiesoftstudio.com (RaggieSoft Studio Enterprise Portal)
  * ============================================================================
  * PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS:
@@ -11,9 +11,9 @@
  *        download and evaluate **RaggieSoft Installer Studio v0.1.0** in
  *        non-production sandboxes and test CI/CD branches at $0 with zero
  *        registration walls.
- *     2. Phase 2 (Planned at v1.0 GA — Visual Studio-Style 3-Tier Split):
- *        Draws the exact organizational governance boundary familiar to every
- *        Software Asset Manager and corporate legal counsel:
+ *     2. Phase 2 (Planned at v1.0 GA — Organization-Scaled 3-Tier Split):
+ *        Draws a crystal-clear organizational governance boundary for
+ *        Software Asset Managers and corporate legal counsel:
  *          - **Community Edition ($0):** Individuals, OSI open-source,
  *            academic/classroom, 501(c)(3) non-profits, and small teams
  *            (`< 5` total developers AND `< $1M USD` annual gross revenue).
@@ -45,7 +45,7 @@ export function buildLicensingPage(): PageLayoutOptions {
           Commercial Governance &amp; Path to v1.0 GA
         </span>
         <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-tight">
-          Predictable Visual Studio-Style Licensing&mdash;Built for Audits, Air-Gaps, and Open Evaluation
+          Predictable, Organization-Scaled Licensing&mdash;Built for Audits, Air-Gaps, and Open Evaluation
         </h1>
         <p class="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
           Evaluate <strong>${escapeHtml(f.name)} (${escapeHtml(f.version)} ${escapeHtml(f.stage)})</strong> at zero cost today across workstations and sandbox CI/CD branches&mdash;and plan next quarter&rsquo;s <code class="font-mono text-sm">v1.0 GA</code> procurement budget with complete legal clarity and zero surprise &ldquo;true-up&rdquo; penalties.
@@ -84,7 +84,7 @@ export function buildLicensingPage(): PageLayoutOptions {
           Phase 2 &bull; Planned v1.0 GA Commercial Framework
         </span>
         <h2 id="tiers-heading" class="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
-          Three Clear Editions Modeled on Visual Studio Governance
+          Three Clear Editions Scoped by Organizational Governance
         </h2>
         <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
           RaggieSoft Studio is proprietary commercial software (not MIT). Eligibility for the free Community Edition is bounded strictly by organization size so corporate Software Asset Management (SAM) and Legal teams know immediately which SKU belongs on a purchase order.
@@ -188,7 +188,7 @@ export function buildLicensingPage(): PageLayoutOptions {
           <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6">
             <h3 class="text-base font-bold text-slate-950 dark:text-white">Zero End-User Royalties or Watermarks</h3>
             <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              Similar to Visual Studio&rsquo;s <code class="font-mono text-xs">REDIST.TXT</code>, our Software License Terms grant an explicit worldwide, royalty-free right to embed and distribute unmodified runtime stubs (<code class="font-mono text-xs">SetupWizard.exe</code>, <code class="font-mono text-xs">RsscMsiCa.dll</code>, <code class="font-mono text-xs">RsUpdate.exe</code>, <code class="font-mono text-xs">RaggieSoftHelp.exe</code>, <code class="font-mono text-xs">ShowcaseStub.exe</code>) inside your compiled customer deliverables&mdash;with 100% publisher-owned <code class="font-mono text-xs">VERSIONINFO</code> metadata.
+              Under Section 4 of the RaggieSoft Studio Software License Terms (<code class="font-mono text-xs">REDIST.md</code>), licensed users receive an explicit worldwide, royalty-free right to embed and distribute unmodified runtime stubs (<code class="font-mono text-xs">SetupWizard.exe</code>, <code class="font-mono text-xs">RsscMsiCa.dll</code>, <code class="font-mono text-xs">RsUpdate.exe</code>, <code class="font-mono text-xs">RaggieSoftHelp.exe</code>, <code class="font-mono text-xs">ShowcaseStub.exe</code>) inside compiled customer deliverables&mdash;with 100% publisher-owned <code class="font-mono text-xs">VERSIONINFO</code> metadata.
             </p>
           </div>
           <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6">
@@ -249,7 +249,7 @@ export function buildLicensingPage(): PageLayoutOptions {
     routePath: '/licensing',
     seoTitle: 'Licensing & v1.0 GA Commercial Roadmap | RaggieSoft Studio',
     seoDescription:
-      'Visual Studio-style licensing for RaggieSoft Studio: free Preview today, plus Community (<5 devs/<$1M), Professional, and Enterprise CI/CD at v1.0.',
+      'Organization-scaled licensing for RaggieSoft Studio: free Preview today, plus Community (<5 devs/<$1M), Professional, and Enterprise CI/CD at v1.0.',
     bodyHtml
   };
 }

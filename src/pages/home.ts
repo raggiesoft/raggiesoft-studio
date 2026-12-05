@@ -334,7 +334,7 @@ export function buildHomePage(): PageLayoutOptions {
           <div>
             <dt class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Licensing Model</dt>
             <dd class="mt-1 text-2xl sm:text-3xl font-extrabold text-blue-700 dark:text-sky-400">Offline ECDSA</dd>
-            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Visual Studio-style tiers with perpetual version fallback</p>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Organization-scaled tiers with perpetual fallback</p>
           </div>
         </dl>
       </div>
