@@ -22,6 +22,7 @@
  */
 
 import releaseData from '../data/release.json' with { type: 'json' };
+import { renderWithInternalSidebar } from '../components/InternalSidebar.js';
 import { escapeHtml, type PageLayoutOptions } from '../layouts/BaseLayout.js';
 
 /**
@@ -30,11 +31,12 @@ import { escapeHtml, type PageLayoutOptions } from '../layouts/BaseLayout.js';
 export function buildWhySwitchPage(): PageLayoutOptions {
   const f = releaseData.flagship;
 
-  const bodyHtml = `
+  const heroHtml = `
     <section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">
-          Executive &amp; IT Procurement Brief
+        <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">
+          <i class="ph-duotone ph-chart-line-up text-sm" aria-hidden="true"></i>
+          <span>Executive &amp; IT Procurement Brief</span>
         </span>
         <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-tight">
           Why Enterprise Teams Replace Legacy Packaging Suites with a Modern Deterministic Toolchain
@@ -45,22 +47,25 @@ export function buildWhySwitchPage(): PageLayoutOptions {
 
         <div class="mt-8 flex flex-wrap gap-3">
           <a
-            href="/#download"
-            class="inline-flex items-center px-5 py-3 rounded-xl text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors"
+            href="/download"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors"
           >
-            Evaluate ${escapeHtml(f.stage)} Free
+            <i class="ph-bold ph-download-simple" aria-hidden="true"></i>
+            <span>Evaluate ${escapeHtml(f.stage)} Free</span>
           </a>
           <a
             href="/licensing"
-            class="inline-flex items-center px-5 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            class="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
-            Review Planned v1.0 GA Rate Structure &rarr;
+            <span>Review Planned v1.0 GA Rate Structure</span>
+            <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
       </div>
-    </section>
+    </section>`;
 
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" aria-labelledby="matrix-heading">
+  const innerContent = `
+    <section id="comparison-matrix" class="scroll-mt-24" aria-labelledby="matrix-heading">
       <div class="max-w-3xl mb-8">
         <h2 id="matrix-heading" class="text-2xl font-bold text-slate-950 dark:text-white">
           Side-by-Side Architecture &amp; Risk Comparison
@@ -154,8 +159,8 @@ export function buildWhySwitchPage(): PageLayoutOptions {
       </div>
     </section>
 
-    <section class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 py-16" aria-labelledby="continuity-heading">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="zero-lock-in" class="scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-6 sm:p-8" aria-labelledby="continuity-heading">
+      <div>
         <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
           Procurement Due Diligence
         </span>
@@ -214,6 +219,15 @@ export function buildWhySwitchPage(): PageLayoutOptions {
     seoDescription:
       'Executive TCO, compliance, and risk comparison between legacy 1990s-2010s packaging suites and RaggieSoft Studio deterministic Windows tooling.',
     ogImageAlt: 'Executive & Procurement Comparison Brief for RaggieSoft Studio Enterprise Packaging and Accessibility Platform.',
-    bodyHtml
+    bodyHtml:
+      heroHtml +
+      renderWithInternalSidebar({
+        currentRoute: '/why-switch',
+        sectionLinks: [
+          { id: 'comparison-matrix', label: '6-Driver Risk Comparison', icon: 'ph-duotone ph-table' },
+          { id: 'zero-lock-in', label: 'Zero Lock-In & Continuity', icon: 'ph-duotone ph-lock-key-open' }
+        ],
+        contentHtml: innerContent
+      })
   };
 }

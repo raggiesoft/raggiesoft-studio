@@ -80,6 +80,8 @@ export interface PageLayoutOptions {
   readonly ogImageAlt?: string;
   /** Set `true` ONLY on `/404` so search engines do not index the error page. */
   readonly noIndex?: boolean;
+  /** Marks `/about` so Schema.org JSON-LD emits `AboutPage`. */
+  readonly isAboutPage?: boolean;
   /** Include the complete 10-tool Studio `ItemList` catalog in JSON-LD (`true` on `/` & `/download`). */
   readonly includePlatformCatalogJsonLd?: boolean;
   /** Route-specific Studio product entity for `/installer-studio` and sibling product routes. */
@@ -111,11 +113,12 @@ const SAMPLE_PACK_FICTITIOUS_NOTICE =
  * InfoSec reviewers, IT procurement leads, and evaluating developers.
  */
 const TOP_NAV_ITEMS: readonly { readonly href: string; readonly label: string; readonly matchPrefix?: string }[] = [
-  { href: '/#platform', label: 'Platform', matchPrefix: '/installer-studio' },
+  { href: '/platform', label: 'Platform', matchPrefix: '/platform' },
   { href: '/why-switch', label: 'Why Switch', matchPrefix: '/why-switch' },
   { href: '/trust', label: 'Trust & Compliance', matchPrefix: '/trust' },
   { href: '/licensing', label: 'Licensing', matchPrefix: '/licensing' },
-  { href: '/docs', label: 'Docs', matchPrefix: '/docs' }
+  { href: '/docs', label: 'Docs', matchPrefix: '/docs' },
+  { href: '/about', label: 'About', matchPrefix: '/about' }
 ];
 
 /**
@@ -250,6 +253,7 @@ function buildRouteJsonLdGraph(
       sameAs: [
         'https://michaelpragsdale.com',
         'https://raggiesoft.dev',
+        'https://raggiesoft.com',
         'https://github.com/raggiesoft'
       ]
     },
@@ -290,8 +294,15 @@ function buildRouteJsonLdGraph(
     mainEntityRef = { '@id': `${canonicalUrl}#software` };
   }
 
+  const webPageType =
+    opts.faqItems && opts.faqItems.length > 0
+      ? ['WebPage', 'FAQPage']
+      : opts.isAboutPage
+        ? ['WebPage', 'AboutPage']
+        : 'WebPage';
+
   const webPageNode: Record<string, unknown> = {
-    '@type': opts.faqItems && opts.faqItems.length > 0 ? ['WebPage', 'FAQPage'] : 'WebPage',
+    '@type': webPageType,
     '@id': `${canonicalUrl}#webpage`,
     url: canonicalUrl,
     name: opts.seoTitle,
@@ -459,6 +470,7 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
   <meta name="twitter:image" content="${escapeHtml(ogImg)}" />
   <meta name="twitter:image:alt" content="${escapeHtml(ogAlt)}" />
 
+  <link rel="stylesheet" href="https://assets.raggiesoft.com/fonts/phosphor/phosphor.min.css" />
   <link rel="stylesheet" href="/assets/studio.css" />
   <script type="application/ld+json">${jsonLd}</script>
   <script>
@@ -518,9 +530,10 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
           </button>
 
           <a
-            href="/#download"
+            href="/download"
             class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 shadow-xs transition-colors"
           >
+            <i class="ph-bold ph-download-simple text-base" aria-hidden="true"></i>
             <span>Download Open Preview</span>
           </a>
 
@@ -557,10 +570,11 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
         </ul>
         <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
           <a
-            href="/#download"
+            href="/download"
             class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950"
           >
-            Download Installer Studio (${escapeHtml(releaseData.flagship.stage)})
+            <i class="ph-bold ph-download-simple text-base" aria-hidden="true"></i>
+            <span>Download Installer Studio (${escapeHtml(releaseData.flagship.stage)})</span>
           </a>
         </div>
       </nav>
@@ -584,27 +598,45 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
             ${escapeHtml(releaseData.location)}
           </p>
           <p class="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-            ${escapeHtml(releaseData.imprintAttribution)}
+            An Unincorporated Personal Software Brand of <a href="https://michaelpragsdale.com" class="underline hover:text-blue-700 dark:hover:text-sky-400">Michael P. Ragsdale</a>
           </p>
+          <div class="mt-3 flex flex-wrap items-center gap-3 text-xs font-medium">
+            <a href="/about" class="inline-flex items-center gap-1 text-blue-700 dark:text-sky-400 hover:underline">
+              <i class="ph-duotone ph-info" aria-hidden="true"></i>
+              <span>About Studio</span>
+            </a>
+            <a href="https://raggiesoft.dev" class="inline-flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">
+              <i class="ph-duotone ph-code" aria-hidden="true"></i>
+              <span>raggiesoft.dev</span>
+            </a>
+            <a href="https://raggiesoft.com" class="inline-flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">
+              <i class="ph-duotone ph-globe" aria-hidden="true"></i>
+              <span>raggiesoft.com</span>
+            </a>
+          </div>
         </div>
 
         <div>
           <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200 mb-3">Platform &amp; Evaluation</h2>
           <ul class="space-y-2 text-sm">
             <li><a href="/installer-studio" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Installer Studio (${escapeHtml(releaseData.flagship.stage)})</a></li>
-            <li><a href="/#platform" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">8-Tool Platform Roadmap</a></li>
+            <li><a href="/download" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Suite Download Center</a></li>
+            <li><a href="/platform" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">8-Tool Platform Roadmap</a></li>
             <li><a href="/why-switch" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Executive &amp; Procurement Brief</a></li>
             <li><a href="/licensing" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Licensing &amp; Path to v1.0 GA</a></li>
+            <li><a href="/about" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">About &amp; Principal Architect</a></li>
           </ul>
         </div>
 
         <div>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200 mb-3">Governance &amp; AI Specs</h2>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200 mb-3">Governance &amp; Ecosystem</h2>
           <ul class="space-y-2 text-sm">
             <li><a href="/trust" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Trust, InfoSec &amp; Air-Gap Center</a></li>
             <li><a href="${escapeHtml(releaseData.flagship.vpatLocalPath)}" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Sample Compiled VPAT 2.5 Report</a></li>
             <li><a href="/docs" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">CLI, Prism &amp; Schema Documentation</a></li>
             <li><a href="/llms.txt" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Machine-Readable /llms.txt &amp; SKILL.md</a></li>
+            <li><a href="https://raggiesoft.dev" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Open-Source Compilers (raggiesoft.dev)</a></li>
+            <li><a href="https://michaelpragsdale.com" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Architect Portfolio (michaelpragsdale.com)</a></li>
           </ul>
         </div>
 

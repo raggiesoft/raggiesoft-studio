@@ -12,11 +12,14 @@
 - **Royalty-Free Runtime Redistribution (`REDIST`):** Unmodified runtime stubs (`SetupWizard.exe`, `RsscMsiCa.dll`, `RsUpdate.exe`, `RaggieSoftHelp.exe`, `ShowcaseStub.exe`) are redistributable royalty-free with zero watermarks.
 
 ## Core Enterprise Pages
-- [Homepage & Open Technical Preview 1 Download Matrix](https://raggiesoftstudio.com/)
+- [Homepage & Open Technical Preview 1 Overview](https://raggiesoftstudio.com/)
+- [8-Tool Enterprise Platform Architecture](https://raggiesoftstudio.com/platform)
+- [Suite Release Download Center](https://raggiesoftstudio.com/download)
 - [Executive & Procurement Brief (Why Switch)](https://raggiesoftstudio.com/why-switch)
 - [Trust, Security, Air-Gap & SHA-256 Center](https://raggiesoftstudio.com/trust)
 - [Licensing & Path to v1.0 GA](https://raggiesoftstudio.com/licensing)
 - [Developer CLI & Schema Hub](https://raggiesoftstudio.com/docs)
+- [About RaggieSoft Studio, Architect & Ecosystem](https://raggiesoftstudio.com/about)
 - [Sample Compiled HTML5 VPAT 2.5 Report](https://raggiesoftstudio.com/vpat/raggiesoft-installer-studio-vpat-2.5.html)
 
 ## RaggieSoft Studio Product Routes

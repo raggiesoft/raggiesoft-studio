@@ -11,13 +11,15 @@
  *        compiler (`@tailwindcss/node` + `@tailwindcss/oxide` Rust scanner),
  *        producing a minified `dist/assets/studio.css` bundle containing only
  *        the utility classes actually used across `src/`.
- *     2. Loads `src/index.ts` via `jiti` and renders all 17 static HTML5 routes:
+ *     2. Loads `src/index.ts` via `jiti` and renders all 19 static HTML5 routes:
  *          - `/` (Executive + Evaluator Funnel Homepage)
+ *          - `/platform` (8-Tool Enterprise Platform & Creator Architecture)
  *          - `/why-switch` (Shareable Executive & Procurement Brief)
  *          - `/trust` (InfoSec, VRM, Air-Gap & SHA-256 Verification Center)
  *          - `/licensing` (Organization-Scaled Licensing & Path to v1.0 GA)
  *          - `/docs` (Developer CLI, MSI & Open Schema Hub)
  *          - `/download` (Suite Release Distribution Center)
+ *          - `/about` (About RaggieSoft Studio, Architect & Ecosystem Map)
  *          - All 10 Studio Product Slugs (`/installer-studio`,
  *            `/launcher-studio`, `/showcase-studio`, `/accessibility-studio`,
  *            `/document-studio`, `/training-studio`, `/help-studio`,
@@ -205,11 +207,14 @@ function emitAiAndVpatArtifacts(releaseData) {
     '- **Royalty-Free Runtime Redistribution (`REDIST`):** Unmodified runtime stubs (`SetupWizard.exe`, `RsscMsiCa.dll`, `RsUpdate.exe`, `RaggieSoftHelp.exe`, `ShowcaseStub.exe`) are redistributable royalty-free with zero watermarks.',
     '',
     '## Core Enterprise Pages',
-    `- [Homepage & ${f.stage} Download Matrix](${releaseData.siteOrigin}/)`,
+    `- [Homepage & ${f.stage} Overview](${releaseData.siteOrigin}/)`,
+    `- [8-Tool Enterprise Platform Architecture](${releaseData.siteOrigin}/platform)`,
+    `- [Suite Release Download Center](${releaseData.siteOrigin}/download)`,
     `- [Executive & Procurement Brief (Why Switch)](${releaseData.siteOrigin}/why-switch)`,
     `- [Trust, Security, Air-Gap & SHA-256 Center](${releaseData.siteOrigin}/trust)`,
     `- [Licensing & Path to v1.0 GA](${releaseData.siteOrigin}/licensing)`,
     `- [Developer CLI & Schema Hub](${releaseData.siteOrigin}/docs)`,
+    `- [About RaggieSoft Studio, Architect & Ecosystem](${releaseData.siteOrigin}/about)`,
     `- [Sample Compiled HTML5 VPAT 2.5 Report](${releaseData.siteOrigin}${f.vpatLocalPath})`,
     '',
     '## RaggieSoft Studio Product Routes',

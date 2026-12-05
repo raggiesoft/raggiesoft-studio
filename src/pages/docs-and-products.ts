@@ -40,6 +40,7 @@
  */
 
 import releaseData from '../data/release.json' with { type: 'json' };
+import { renderWithInternalSidebar } from '../components/InternalSidebar.js';
 import { escapeHtml, type PageLayoutOptions } from '../layouts/BaseLayout.js';
 
 interface StudioProductItem {
@@ -95,11 +96,12 @@ instbuild.exe --license-status
 msiprism.exe Product.msi --export-table-json Component components.json
 msiprism.exe --build-msp Baseline.msi Upgraded.msi Patch.msp`;
 
-  const bodyHtml = `
+  const heroHtml = `
     <section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">
-          Engineering &amp; AI Agent Documentation Hub
+        <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">
+          <i class="ph-duotone ph-terminal-window text-sm" aria-hidden="true"></i>
+          <span>Engineering &amp; AI Agent Documentation Hub</span>
         </span>
         <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-tight">
           Technical Architecture, Headless CLI Reference &amp; Open Schemas
@@ -109,23 +111,32 @@ msiprism.exe --build-msp Baseline.msi Upgraded.msi Patch.msp`;
         </p>
 
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="/llms.txt" class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors">
-            /llms.txt
+          <a href="/llms.txt" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors">
+            <i class="ph-bold ph-file-code" aria-hidden="true"></i>
+            <span>/llms.txt</span>
           </a>
-          <a href="/llms-full.txt" class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            /llms-full.txt
+          <a href="/llms-full.txt" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <i class="ph-bold ph-file-text" aria-hidden="true"></i>
+            <span>/llms-full.txt</span>
           </a>
-          <a href="/SKILL.md" class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            /SKILL.md
+          <a href="/SKILL.md" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <i class="ph-bold ph-robot" aria-hidden="true"></i>
+            <span>/SKILL.md</span>
           </a>
-          <a href="https://raggiescript.raggiesoft.dev" class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            RaggieScript (.rssc) Reference Portal &rarr;
+          <a href="https://raggiescript.raggiesoft.dev" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <span>RaggieScript (.rssc) Portal</span>
+            <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+          </a>
+          <a href="https://raggiesoft.dev" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <span>raggiesoft.dev</span>
+            <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
           </a>
         </div>
       </div>
-    </section>
+    </section>`;
 
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" aria-labelledby="toolchain-binaries-heading">
+  const innerDocsContent = `
+    <section id="core-binaries" class="scroll-mt-24" aria-labelledby="toolchain-binaries-heading">
       <h2 id="toolchain-binaries-heading" class="text-2xl font-bold text-slate-950 dark:text-white mb-6">
         Core Binaries &amp; Win32 C++20 Architecture (${escapeHtml(f.name)} &mdash; ${escapeHtml(f.stage)})
       </h2>
@@ -180,7 +191,7 @@ msiprism.exe --build-msp Baseline.msi Upgraded.msi Patch.msp`;
         </article>
       </div>
 
-      <div class="mt-12 rounded-2xl border border-slate-800 bg-slate-950 text-slate-100 p-6 sm:p-8">
+      <div id="cli-workflows" class="scroll-mt-24 mt-12 rounded-2xl border border-slate-800 bg-slate-950 text-slate-100 p-6 sm:p-8">
         <div class="flex items-center justify-between gap-4 pb-4 mb-4 border-b border-slate-800">
           <h3 class="text-base font-bold text-white">Common CI/CD Command-Line Workflows</h3>
           <button
@@ -195,8 +206,8 @@ msiprism.exe --build-msp Baseline.msi Upgraded.msi Patch.msp`;
       </div>
     </section>
 
-    <section class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 py-16" aria-labelledby="schemas-heading">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="open-schemas" class="scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-6 sm:p-8" aria-labelledby="schemas-heading">
+      <div>
         <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
           CC BY 4.0 Public Grammar Specifications
         </span>
@@ -241,7 +252,17 @@ msiprism.exe --build-msp Baseline.msi Upgraded.msi Patch.msp`;
     seoDescription:
       'Technical documentation for RaggieSoft Installer Studio: instbuild.exe CLI flags, .rsip/.rssc schemas, RaggieSoft Prism, llms.txt, and SKILL.md.',
     ogImageAlt: 'RaggieSoft Studio Developer CLI, MSI SQL, and Open CC BY 4.0 Schema Documentation Hub.',
-    bodyHtml
+    bodyHtml:
+      heroHtml +
+      renderWithInternalSidebar({
+        currentRoute: '/docs',
+        sectionLinks: [
+          { id: 'core-binaries', label: 'Core Win32 C++20 Binaries', icon: 'ph-duotone ph-cpu' },
+          { id: 'cli-workflows', label: 'Headless CI/CD CLI Workflows', icon: 'ph-duotone ph-terminal-window' },
+          { id: 'open-schemas', label: 'CC BY 4.0 EBNF & JSON Schemas', icon: 'ph-duotone ph-brackets-curly' }
+        ],
+        contentHtml: innerDocsContent
+      })
   };
 }
 
@@ -304,19 +325,25 @@ export function buildDownloadCenterPage(): PageLayoutOptions {
     )
     .join('\n');
 
-  const bodyHtml = `
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-      <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-        RaggieSoft Studio Release Distribution Center
-      </span>
-      <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-950 dark:text-white">
-        Download ${escapeHtml(f.name)} (${escapeHtml(f.stage)})
-      </h1>
-      <p class="mt-3 text-base text-slate-600 dark:text-slate-300 max-w-3xl">
-        <strong>${escapeHtml(f.name)}</strong> is currently the sole product with public evaluation binaries. All sibling RaggieSoft Studio products are in active engineering and will publish signed installers to their respective product URLs upon reaching Technical Preview.
-      </p>
+  const dlHero = `
+    <section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
+        <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+          <i class="ph-duotone ph-download-simple text-sm" aria-hidden="true"></i>
+          <span>RaggieSoft Studio Release Distribution Center</span>
+        </span>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-950 dark:text-white">
+          Download ${escapeHtml(f.name)} (${escapeHtml(f.stage)})
+        </h1>
+        <p class="mt-3 text-base text-slate-600 dark:text-slate-300 max-w-3xl">
+          <strong>${escapeHtml(f.name)}</strong> is currently the sole product with public evaluation binaries. All sibling RaggieSoft Studio products are in active engineering and will publish signed installers to their respective product URLs upon reaching Technical Preview.
+        </p>
+      </div>
+    </section>`;
 
-      <div class="mt-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
+  const dlContent = `
+    <section id="preview-binaries" class="scroll-mt-24">
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <caption class="sr-only">Signed Windows 11 x64 and ARM64 Open Technical Preview downloads for RaggieSoft Installer Studio</caption>
@@ -334,14 +361,14 @@ export function buildDownloadCenterPage(): PageLayoutOptions {
           </table>
         </div>
       </div>
+    </section>
 
-      <div class="mt-14">
-        <h2 class="text-xl font-bold text-slate-950 dark:text-white mb-4">
-          Reserved Product Distribution Channels (In Active Development)
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          ${upcomingSlots}
-        </div>
+    <section id="reserved-channels" class="scroll-mt-24">
+      <h2 class="text-xl font-bold text-slate-950 dark:text-white mb-4">
+        Reserved Product Distribution Channels (In Active Development)
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        ${upcomingSlots}
       </div>
     </section>
   `;
@@ -355,7 +382,16 @@ export function buildDownloadCenterPage(): PageLayoutOptions {
     ogImageUrl: f.ogImageUrl,
     ogImageAlt: '3D retail software box and signed Windows 11 x64/ARM64 downloads for RaggieSoft Installer Studio (Open Technical Preview 1).',
     includePlatformCatalogJsonLd: true,
-    bodyHtml
+    bodyHtml:
+      dlHero +
+      renderWithInternalSidebar({
+        currentRoute: '/download',
+        sectionLinks: [
+          { id: 'preview-binaries', label: 'Signed Preview 1 Binaries', icon: 'ph-duotone ph-package' },
+          { id: 'reserved-channels', label: 'Upcoming Studio Channels', icon: 'ph-duotone ph-squares-four' }
+        ],
+        contentHtml: dlContent
+      })
   };
 }
 
@@ -385,12 +421,72 @@ export function buildProductPages(): readonly PageLayoutOptions[] {
         )
         .join('\n');
 
+      const sidebarContentHtml = `
+        <section id="gallery" class="scroll-mt-28">
+          <h2 class="text-2xl font-bold text-slate-950 dark:text-white mb-6 flex items-center gap-2.5">
+            <i class="ph-duotone ph-images text-blue-700 dark:text-sky-400" aria-hidden="true"></i>
+            <span>Workstation IDE &amp; Runtime Accessibility Gallery</span>
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${shotsHtml}
+          </div>
+        </section>
+
+        <section id="capabilities" class="scroll-mt-28 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-xs">
+          <h2 class="text-xl font-bold text-slate-950 dark:text-white mb-4 flex items-center gap-2.5">
+            <i class="ph-duotone ph-cpu text-blue-700 dark:text-sky-400" aria-hidden="true"></i>
+            <span>Shipped Open Technical Preview 1 Toolchain</span>
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+              <div class="font-bold text-slate-950 dark:text-white flex items-center gap-2">
+                <i class="ph-duotone ph-terminal-window text-blue-700 dark:text-sky-400" aria-hidden="true"></i>
+                <span>instbuild.exe &amp; InstallerStudio.exe</span>
+              </div>
+              <p class="mt-1.5 leading-relaxed">Plain-text <code class="font-mono">.rsip</code> &amp; <code class="font-mono">.rsis</code> compiler targeting Windows 11 x64 &amp; ARM64 MSI, MSM, MST, MSP, and Universal Web/Offline Setup.exe.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+              <div class="font-bold text-slate-950 dark:text-white flex items-center gap-2">
+                <i class="ph-duotone ph-shield-check text-emerald-700 dark:text-emerald-400" aria-hidden="true"></i>
+                <span>Automated HTML5 VPAT 2.5 (--emit-vpat)</span>
+              </div>
+              <p class="mt-1.5 leading-relaxed">Compile-time WCAG 2.2 AA, Revised Section 508, and EN 301 549 audit emitting procurement-ready HTML5 VPAT 2.5 reports.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+              <div class="font-bold text-slate-950 dark:text-white flex items-center gap-2">
+                <i class="ph-duotone ph-cube text-blue-700 dark:text-sky-400" aria-hidden="true"></i>
+                <span>RaggieSoft Prism &amp; Capsule (MPL-2.0)</span>
+              </div>
+              <p class="mt-1.5 leading-relaxed">Open-source MSI table &amp; ICE validation workbench (<code class="font-mono">msiprism.exe</code>) and LZMS self-extracting archiver (<code class="font-mono">rswsfx.exe</code>).</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+              <div class="font-bold text-slate-950 dark:text-white flex items-center gap-2">
+                <i class="ph-duotone ph-book-open-text text-blue-700 dark:text-sky-400" aria-hidden="true"></i>
+                <span>Offline F1 Help Viewer (RaggieSoftHelp.exe)</span>
+              </div>
+              <p class="mt-1.5 leading-relaxed">20-chapter offline documentation bundle wired to F1 across the IDE, Prism, Capsule, and Dialog Sampler with zero telemetry.</p>
+            </div>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="/docs" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200">
+              <i class="ph-duotone ph-code" aria-hidden="true"></i>
+              <span>Explore CLI &amp; Schema Docs</span>
+            </a>
+            <a href="${escapeHtml(f.vpatLocalPath)}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200">
+              <i class="ph-duotone ph-file-html" aria-hidden="true"></i>
+              <span>Inspect Sample HTML5 VPAT 2.5</span>
+            </a>
+          </div>
+        </section>
+      `;
+
       const bodyHtml = `
-        <section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+        <section id="overview" class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-8">
               <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-700/25 mb-4">
-                Flagship Release &bull; ${escapeHtml(f.stage)}
+                <i class="ph-fill ph-check-circle" aria-hidden="true"></i>
+                <span>Flagship Release &bull; ${escapeHtml(f.stage)}</span>
               </span>
               <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-950 dark:text-white leading-tight">
                 ${escapeHtml(prod.name)} &mdash; Deterministic Windows Packaging &amp; Automated VPAT 2.5 Conformance
@@ -399,14 +495,17 @@ export function buildProductPages(): readonly PageLayoutOptions[] {
                 ${escapeHtml(prod.executiveSummary)}
               </p>
               <div class="mt-8 flex flex-wrap gap-3">
-                <a href="${escapeHtml(f.primaryDownload.url)}" class="inline-flex items-center px-5 py-3 rounded-xl text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors">
-                  Download Universal Web Setup (${escapeHtml(f.primaryDownload.size)})
+                <a href="${escapeHtml(f.primaryDownload.url)}" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors">
+                  <i class="ph-bold ph-download-simple" aria-hidden="true"></i>
+                  <span>Download Universal Web Setup (${escapeHtml(f.primaryDownload.size)})</span>
                 </a>
-                <a href="${escapeHtml(f.offlineUniversalDownload.url)}" class="inline-flex items-center px-5 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                  Air-Gapped Offline Setup (${escapeHtml(f.offlineUniversalDownload.size)})
+                <a href="${escapeHtml(f.offlineUniversalDownload.url)}" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                  <i class="ph-duotone ph-hard-drives" aria-hidden="true"></i>
+                  <span>Air-Gapped Offline Setup (${escapeHtml(f.offlineUniversalDownload.size)})</span>
                 </a>
-                <a href="/download" class="inline-flex items-center px-5 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                  All MSI &amp; ARM64 Artifacts &rarr;
+                <a href="/download" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                  <span>All MSI &amp; ARM64 Artifacts</span>
+                  <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
                 </a>
               </div>
             </div>
@@ -416,12 +515,15 @@ export function buildProductPages(): readonly PageLayoutOptions[] {
           </div>
         </section>
 
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <h2 class="text-2xl font-bold text-slate-950 dark:text-white mb-6">Workstation IDE &amp; Runtime Accessibility Gallery</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            ${shotsHtml}
-          </div>
-        </section>
+        ${renderWithInternalSidebar({
+          currentRoute: prod.route,
+          sectionLinks: [
+            { id: 'overview', label: 'Release & Download', icon: 'ph-duotone ph-package' },
+            { id: 'gallery', label: 'IDE & Runtime Gallery', icon: 'ph-duotone ph-images' },
+            { id: 'capabilities', label: 'Included Toolchain', icon: 'ph-duotone ph-cpu' }
+          ],
+          contentHtml: sidebarContentHtml
+        })}
       `;
 
       return {
@@ -465,11 +567,78 @@ export function buildProductPages(): readonly PageLayoutOptions[] {
       )
       .join('\n            ');
 
+    const siblingSidebarLinks = allProducts.map((s) => ({
+      href: s.route,
+      label: s.name.replace(/^RaggieSoft\s+/, ''),
+      icon: s.hasPublicDownload ? 'ph-duotone ph-package' : 'ph-duotone ph-cube',
+      badge: s.hasPublicDownload ? 'Preview 1' : undefined
+    }));
+
+    const siblingContentHtml = `
+      <section id="architecture" class="scroll-mt-28 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-xs">
+        <h2 class="text-xl font-bold text-slate-950 dark:text-white mb-4 flex items-center gap-2.5">
+          <i class="ph-duotone ph-sliders text-blue-700 dark:text-sky-400" aria-hidden="true"></i>
+          <span>Planned CLI, Manifest &amp; Compliance Architecture</span>
+        </h2>
+        <dl class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-xs">
+          <div>
+            <dt class="text-slate-500 dark:text-slate-400">Planned Headless CLI</dt>
+            <dd class="mt-1 font-mono font-semibold text-slate-950 dark:text-white">${escapeHtml(prod.cliBinary)}</dd>
+          </div>
+          <div>
+            <dt class="text-slate-500 dark:text-slate-400">Plain-Text Schema</dt>
+            <dd class="mt-1 font-mono font-semibold text-slate-950 dark:text-white">${escapeHtml(prod.manifestExt)}</dd>
+          </div>
+          <div>
+            <dt class="text-slate-500 dark:text-slate-400">Compliance Output</dt>
+            <dd class="mt-1 font-semibold text-emerald-700 dark:text-emerald-400">HTML5 VPAT 2.5</dd>
+          </div>
+        </dl>
+        <div class="mt-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4">
+          <img src="${escapeHtml(prod.previewImgUrl)}" alt="${escapeHtml(prod.previewAlt)}" loading="lazy" class="w-full max-h-72 object-cover rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-950" />
+        </div>
+      </section>
+
+      <section id="evaluate-today" class="scroll-mt-28 p-6 sm:p-8 rounded-2xl border border-blue-600/30 dark:border-sky-500/30 bg-blue-50/40 dark:bg-slate-900">
+        <h2 class="text-lg font-bold text-slate-950 dark:text-white flex items-center gap-2">
+          <i class="ph-duotone ph-rocket-launch text-blue-700 dark:text-sky-400" aria-hidden="true"></i>
+          <span>Evaluating RaggieSoft Studio Today?</span>
+        </h2>
+        <p class="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          <strong>${escapeHtml(prod.name)}</strong> is currently being built on our shared static <code class="font-mono text-xs">/MT</code> Win32 C++20 engine and will publish downloadable binaries at <code class="font-mono text-xs">${escapeHtml(releaseData.siteOrigin + prod.route)}</code> once it reaches Open Technical Preview. Today, you can evaluate our shipped flagship <strong>${escapeHtml(f.name)} (${escapeHtml(f.stage)})</strong> or contact enterprise licensing for milestone briefings.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href="/installer-studio" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors">
+            <i class="ph-duotone ph-package" aria-hidden="true"></i>
+            <span>Evaluate Installer Studio (${escapeHtml(f.stage)})</span>
+          </a>
+          <a href="/platform" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <i class="ph-duotone ph-squares-four" aria-hidden="true"></i>
+            <span>Full 8-Tool Platform Roadmap</span>
+          </a>
+          <a href="mailto:${escapeHtml(releaseData.contacts.licensing)}?subject=${encodeURIComponent(prod.name + ' Roadmap Inquiry')}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i>
+            <span>Request Roadmap Briefing</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="sibling-modules" class="scroll-mt-28">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+          Explore Other RaggieSoft Studio Platform Modules
+        </h2>
+        <div class="flex flex-wrap gap-2.5">
+          ${siblingLinksHtml}
+        </div>
+      </section>
+    `;
+
     const bodyHtml = `
-      <section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+      <section id="overview" class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-7">
+          <div class="lg:col-span-8">
             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-900 dark:text-amber-300 border border-amber-600/30 mb-5">
+              <i class="ph-duotone ph-clock-countdown" aria-hidden="true"></i>
               <span>Status: In Active Development &bull; Public Binaries Not Yet Released</span>
             </div>
             <div class="text-xs font-mono uppercase tracking-wider text-blue-700 dark:text-sky-400 mb-1.5">
@@ -481,57 +650,24 @@ export function buildProductPages(): readonly PageLayoutOptions[] {
             <p class="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
               ${escapeHtml(prod.executiveSummary)}
             </p>
-
-            <dl class="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-4 p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-xs">
-              <div>
-                <dt class="text-slate-500 dark:text-slate-400">Planned Headless CLI</dt>
-                <dd class="mt-1 font-mono font-semibold text-slate-950 dark:text-white">${escapeHtml(prod.cliBinary)}</dd>
-              </div>
-              <div>
-                <dt class="text-slate-500 dark:text-slate-400">Plain-Text Schema</dt>
-                <dd class="mt-1 font-mono font-semibold text-slate-950 dark:text-white">${escapeHtml(prod.manifestExt)}</dd>
-              </div>
-              <div>
-                <dt class="text-slate-500 dark:text-slate-400">Compliance Output</dt>
-                <dd class="mt-1 font-semibold text-emerald-700 dark:text-emerald-400">HTML5 VPAT 2.5</dd>
-              </div>
-            </dl>
-
-            <div class="mt-8 p-5 rounded-2xl border border-blue-600/30 dark:border-sky-500/30 bg-blue-50/40 dark:bg-slate-900">
-              <h2 class="text-sm font-bold text-slate-950 dark:text-white">
-                Evaluating RaggieSoft Studio Today?
-              </h2>
-              <p class="mt-1 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                <strong>${escapeHtml(prod.name)}</strong> is currently being built and will publish downloadable binaries at <code class="font-mono text-xs">${escapeHtml(releaseData.siteOrigin + prod.route)}</code> once it is ready. Today, you can evaluate our shipped flagship <strong>${escapeHtml(f.name)} (${escapeHtml(f.stage)})</strong> or contact enterprise licensing for milestone updates.
-              </p>
-              <div class="mt-4 flex flex-wrap gap-3">
-                <a href="/installer-studio" class="inline-flex items-center px-4 py-2 rounded-lg text-xs font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors">
-                  Evaluate Installer Studio (${escapeHtml(f.stage)})
-                </a>
-                <a href="mailto:${escapeHtml(releaseData.contacts.licensing)}?subject=${encodeURIComponent(prod.name + ' Roadmap Inquiry')}" class="inline-flex items-center px-4 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                  Request Roadmap Briefing
-                </a>
-              </div>
-            </div>
           </div>
-
-          <div class="lg:col-span-5 space-y-5">
-            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6 flex flex-col items-center">
-              <img src="${escapeHtml(prod.boxArtUrl)}" alt="3D software box art for ${escapeHtml(prod.name)}" class="max-h-60 w-auto object-contain drop-shadow-md" />
-              <img src="${escapeHtml(prod.previewImgUrl)}" alt="${escapeHtml(prod.previewAlt)}" loading="lazy" class="mt-5 w-full max-h-56 object-cover rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-950" />
-            </div>
+          <div class="lg:col-span-4 flex justify-center">
+            <img src="${escapeHtml(prod.boxArtUrl)}" alt="3D software box art for ${escapeHtml(prod.name)}" class="max-h-60 w-auto object-contain drop-shadow-md" />
           </div>
         </div>
       </section>
 
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
-          Explore Other RaggieSoft Studio Platform Modules
-        </h2>
-        <div class="flex flex-wrap gap-2.5">
-          ${siblingLinksHtml}
-        </div>
-      </section>
+      ${renderWithInternalSidebar({
+        currentRoute: prod.route,
+        sectionLinks: [
+          { id: 'overview', label: 'Module Summary', icon: 'ph-duotone ph-cube' },
+          { id: 'architecture', label: 'CLI & Schema Spec', icon: 'ph-duotone ph-sliders' },
+          { id: 'evaluate-today', label: 'Evaluate Today', icon: 'ph-duotone ph-rocket-launch' },
+          { id: 'sibling-modules', label: 'Sibling Modules', icon: 'ph-duotone ph-squares-four' }
+        ],
+        relatedLinks: siblingSidebarLinks,
+        contentHtml: siblingContentHtml
+      })}
     `;
 
     return {

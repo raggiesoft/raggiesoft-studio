@@ -111,11 +111,13 @@ export function buildHomePage(): PageLayoutOptions {
 
           const actionFooter = isShipping
             ? `<div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-3">
-                 <a href="#download" class="inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors">
-                   Download Open Preview
+                 <a href="/download" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors">
+                   <i class="ph-bold ph-download-simple" aria-hidden="true"></i>
+                   <span>Download Open Preview</span>
                  </a>
-                 <a href="/installer-studio" class="inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                   Product Brief &rarr;
+                 <a href="/installer-studio" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                   <span>Product Brief</span>
+                   <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
                  </a>
                </div>`
             : `<div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
@@ -256,16 +258,19 @@ export function buildHomePage(): PageLayoutOptions {
 
             <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-3.5">
               <a
-                href="#download"
+                href="/download"
                 class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 shadow-sm transition-colors"
               >
+                <i class="ph-bold ph-download-simple text-base" aria-hidden="true"></i>
                 <span>Download ${escapeHtml(f.stage)}</span>
               </a>
               <a
                 href="/why-switch"
                 class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               >
-                <span>Read the Executive &amp; Procurement Brief &rarr;</span>
+                <i class="ph-duotone ph-chart-line-up text-base" aria-hidden="true"></i>
+                <span>Executive &amp; Procurement Brief</span>
+                <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
               </a>
             </div>
 
@@ -353,7 +358,7 @@ export function buildHomePage(): PageLayoutOptions {
 
       <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
         <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-xs">
-          <div class="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-600/25 flex items-center justify-center text-emerald-700 dark:text-emerald-400 font-mono font-bold text-sm mb-4">01</div>
+          <div class="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-600/25 flex items-center justify-center text-emerald-700 dark:text-emerald-400 text-xl mb-4"><i class="ph-duotone ph-shield-check" aria-hidden="true"></i></div>
           <h3 class="text-lg font-bold text-slate-950 dark:text-white">Eliminate Post-Build VPAT Bottlenecks</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             Stop stalling enterprise procurement cycles or paying external consultants thousands of dollars per release to audit installer UIs after code freeze. Keyboard navigation, screen-reader roles, contrast ratios, and HTML5 VPAT 2.5 reports are enforced and emitted at compile time.
@@ -361,7 +366,7 @@ export function buildHomePage(): PageLayoutOptions {
         </article>
 
         <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-xs">
-          <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-slate-800 border border-blue-600/25 flex items-center justify-center text-blue-700 dark:text-sky-400 font-mono font-bold text-sm mb-4">02</div>
+          <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-slate-800 border border-blue-600/25 flex items-center justify-center text-blue-700 dark:text-sky-400 text-xl mb-4"><i class="ph-duotone ph-lock-key" aria-hidden="true"></i></div>
           <h3 class="text-lg font-bold text-slate-950 dark:text-white">100% Air-Gapped CI/CD Execution</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             No cloud activation servers, hardware dongles, or outbound phone-home checks breaking locked-down GitHub Actions, Azure DevOps, or air-gapped defense/financial build runners. Commercial <code class="font-mono text-xs">.rswlic</code> keys verify offline in under a millisecond.
@@ -369,7 +374,7 @@ export function buildHomePage(): PageLayoutOptions {
         </article>
 
         <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-xs">
-          <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-slate-800 border border-blue-600/25 flex items-center justify-center text-blue-700 dark:text-sky-400 font-mono font-bold text-sm mb-4">03</div>
+          <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-slate-800 border border-blue-600/25 flex items-center justify-center text-blue-700 dark:text-sky-400 text-xl mb-4"><i class="ph-duotone ph-cpu" aria-hidden="true"></i></div>
           <h3 class="text-lg font-bold text-slate-950 dark:text-white">Zero Runtime Bloat &amp; Clean SBOMs</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             Pure native Win32 C++20 executables across <code class="font-mono text-xs">x64</code> and <code class="font-mono text-xs">ARM64</code> with zero bundled third-party runtimes or embedded browser engines in customer setups&mdash;dramatically simplifying InfoSec endpoint reviews and SBOM audits.
@@ -377,7 +382,7 @@ export function buildHomePage(): PageLayoutOptions {
         </article>
 
         <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-xs">
-          <div class="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-600/25 flex items-center justify-center text-emerald-700 dark:text-emerald-400 font-mono font-bold text-sm mb-4">04</div>
+          <div class="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-600/25 flex items-center justify-center text-emerald-700 dark:text-emerald-400 text-xl mb-4"><i class="ph-duotone ph-file-code" aria-hidden="true"></i></div>
           <h3 class="text-lg font-bold text-slate-950 dark:text-white">Human-Readable, Zero-Lock-In Schemas</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             Every project file is comment-preserving, Git-diffable plain text owned 100% by your organization forever&mdash;paired with open <code class="font-mono text-xs">llms.txt</code> and <code class="font-mono text-xs">SKILL.md</code> guardrails so internal enterprise AI coding assistants generate valid manifests on the first run.
@@ -662,7 +667,7 @@ RespectOsTheme = true</code></pre>
               <img src="${escapeHtml(f.suiteBoxArtUrl)}" alt="3D Collector's Box Art for the 8-tool RaggieSoft Studio Enterprise Suite" loading="lazy" class="w-20 h-24 object-contain shrink-0" />
               <div class="text-xs">
                 <div class="font-bold text-slate-950 dark:text-white">RaggieSoft Studio Suite</div>
-                <p class="mt-1 text-slate-600 dark:text-slate-400">8 enterprise tools organized across 3 operational pillars. Only shipped tools display download links.</p>
+                <p class="mt-1 text-slate-600 dark:text-slate-400">8 enterprise tools organized across 3 operational pillars. <a href="/platform" class="underline font-semibold text-blue-700 dark:text-sky-400">Open full /platform page &rarr;</a></p>
               </div>
             </div>
           </div>

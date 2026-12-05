@@ -15,6 +15,7 @@
 
 import { renderBaseLayout, type PageLayoutOptions } from './layouts/BaseLayout.js';
 import { buildHomePage } from './pages/home.js';
+import { buildAboutPage, buildPlatformPage } from './pages/about-and-platform.js';
 import { buildWhySwitchPage } from './pages/why-switch.js';
 import { buildTrustPage } from './pages/trust.js';
 import { buildLicensingPage } from './pages/licensing.js';
@@ -37,16 +38,18 @@ export interface RenderedRouteArtifact {
 
 /**
  * Collects and renders every static HTML5 route on `raggiesoftstudio.com`,
- * including all 5 core procurement funnel pages, `/download`, all 10 Studio
- * product URL slugs (`/installer-studio` + 9 upcoming product slugs), and `/404`.
+ * including `/`, `/platform`, `/why-switch`, `/trust`, `/licensing`, `/docs`,
+ * `/about`, `/download`, all 10 Studio product URL slugs, and `/404`.
  */
 export function renderAllStudioRoutes(): readonly RenderedRouteArtifact[] {
   const specs: readonly PageLayoutOptions[] = [
     buildHomePage(),
+    buildPlatformPage(),
     buildWhySwitchPage(),
     buildTrustPage(),
     buildLicensingPage(),
     buildDocsPage(),
+    buildAboutPage(),
     buildDownloadCenterPage(),
     ...buildProductPages(),
     buildNotFoundPage()

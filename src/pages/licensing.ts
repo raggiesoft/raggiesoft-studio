@@ -30,6 +30,7 @@
  */
 
 import releaseData from '../data/release.json' with { type: 'json' };
+import { renderWithInternalSidebar } from '../components/InternalSidebar.js';
 import { escapeHtml, type PageLayoutOptions, type StructuredFaqItem } from '../layouts/BaseLayout.js';
 
 /**
@@ -67,11 +68,12 @@ export function buildLicensingPage(): PageLayoutOptions {
     }
   ];
 
-  const bodyHtml = `
+  const heroHtml = `
     <section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">
-          Commercial Governance &amp; Path to v1.0 GA
+        <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">
+          <i class="ph-duotone ph-scales text-sm" aria-hidden="true"></i>
+          <span>Commercial Governance &amp; Path to v1.0 GA</span>
         </span>
         <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-tight">
           Predictable, Organization-Scaled Licensing&mdash;Built for Audits, Air-Gaps, and Open Evaluation
@@ -80,9 +82,10 @@ export function buildLicensingPage(): PageLayoutOptions {
           Evaluate <strong>${escapeHtml(f.name)} (${escapeHtml(f.stage)})</strong> at zero cost today under the industry-standard <strong>Common Paper Software License Agreement v1.1</strong>&mdash;with full upfront clarity on how commercial licensing will work when <code class="font-mono text-sm">v1.0 GA</code> is ready, plus free <strong>MPL-2.0</strong> companion utilities (<strong>RaggieSoft Prism</strong> &amp; <strong>RaggieSoft Capsule</strong>).
         </p>
       </div>
-    </section>
+    </section>`;
 
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14" aria-labelledby="preview-grant-heading">
+  const innerContent = `
+    <section id="preview-grant" class="scroll-mt-24" aria-labelledby="preview-grant-heading">
       <div class="rounded-2xl border-2 border-emerald-700/35 dark:border-emerald-500/35 bg-emerald-50/50 dark:bg-emerald-950/25 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
         <div class="max-w-3xl">
           <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold bg-emerald-700 text-white dark:bg-emerald-400 dark:text-slate-950 mb-3">
@@ -97,17 +100,18 @@ export function buildLicensingPage(): PageLayoutOptions {
         </div>
         <div class="shrink-0 flex flex-col gap-2.5">
           <a
-            href="/#download"
-            class="inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 transition-colors"
+            href="/download"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 transition-colors"
           >
-            Download ${escapeHtml(f.stage)}
+            <i class="ph-bold ph-download-simple" aria-hidden="true"></i>
+            <span>Download ${escapeHtml(f.stage)}</span>
           </a>
           <span class="text-[11px] text-center text-slate-600 dark:text-slate-400">No account or sales call required</span>
         </div>
       </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16" aria-labelledby="tiers-heading">
+    <section id="v1-editions" class="scroll-mt-24" aria-labelledby="tiers-heading">
       <div class="max-w-3xl mb-10">
         <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">
           Phase 2 &bull; Planned v1.0 GA Commercial Framework
@@ -142,7 +146,7 @@ export function buildLicensingPage(): PageLayoutOptions {
             </p>
           </div>
           <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
-            <a href="/#download" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <a href="/download" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
               Included in ${escapeHtml(f.stage)}
             </a>
           </div>
@@ -205,8 +209,8 @@ export function buildLicensingPage(): PageLayoutOptions {
       </div>
     </section>
 
-    <section class="border-y border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 py-16" aria-labelledby="redist-heading">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="redist-mpl" class="scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-6 sm:p-8" aria-labelledby="redist-heading">
+      <div>
         <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
           Customer Distribution Clarity
         </span>
@@ -236,7 +240,7 @@ export function buildLicensingPage(): PageLayoutOptions {
       </div>
     </section>
 
-    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16" aria-labelledby="faq-heading">
+    <section id="faq" class="scroll-mt-24" aria-labelledby="faq-heading">
       <h2 id="faq-heading" class="text-2xl font-bold text-slate-950 dark:text-white mb-8">
         Enterprise Procurement &amp; Legal FAQ
       </h2>
@@ -297,6 +301,17 @@ export function buildLicensingPage(): PageLayoutOptions {
       'Common Paper SLA v1.1 licensing for RaggieSoft Studio: free Open Technical Preview today, MPL-2.0 Prism & Capsule, and 3-tier v1.0 GA governance.',
     ogImageAlt: 'RaggieSoft Studio Enterprise Licensing — Common Paper SLA v1.1, Open Technical Preview, and v1.0 GA Editions.',
     faqItems,
-    bodyHtml
+    bodyHtml:
+      heroHtml +
+      renderWithInternalSidebar({
+        currentRoute: '/licensing',
+        sectionLinks: [
+          { id: 'preview-grant', label: 'Phase 1: Free Open Preview', icon: 'ph-duotone ph-check-circle' },
+          { id: 'v1-editions', label: 'Phase 2: 3-Tier v1.0 GA Model', icon: 'ph-duotone ph-scales' },
+          { id: 'redist-mpl', label: 'REDIST, MPL-2.0 & CC BY 4.0', icon: 'ph-duotone ph-certificate' },
+          { id: 'faq', label: 'Procurement & Legal FAQ', icon: 'ph-duotone ph-question' }
+        ],
+        contentHtml: innerContent
+      })
   };
 }

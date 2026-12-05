@@ -20,6 +20,7 @@
  */
 
 import releaseData from '../data/release.json' with { type: 'json' };
+import { renderWithInternalSidebar } from '../components/InternalSidebar.js';
 import { escapeHtml, type PageLayoutOptions } from '../layouts/BaseLayout.js';
 
 /**
@@ -58,11 +59,12 @@ export function buildTrustPage(): PageLayoutOptions {
   const verifyPsSnippet = `Get-AuthenticodeSignature .\\raggiesoft-installer-studio-v0.1.0-setup.exe | Format-List Status, SignerCertificate
 Get-FileHash .\\raggiesoft-installer-studio-v0.1.0-setup.exe -Algorithm SHA256`;
 
-  const bodyHtml = `
+  const heroHtml = `
     <section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-          Vendor Risk Management (VRM) &amp; InfoSec Center
+        <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+          <i class="ph-duotone ph-shield-check text-sm" aria-hidden="true"></i>
+          <span>Vendor Risk Management (VRM) &amp; InfoSec Center</span>
         </span>
         <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-tight">
           Zero Telemetry. Air-Gapped Cryptography. Compile-Time VPAT 2.5 Conformance.
@@ -74,27 +76,31 @@ Get-FileHash .\\raggiesoft-installer-studio-v0.1.0-setup.exe -Algorithm SHA256`;
         <div class="mt-8 flex flex-wrap gap-3">
           <a
             href="${escapeHtml(f.vpatLocalPath)}"
-            class="inline-flex items-center px-5 py-3 rounded-xl text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 transition-colors"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 transition-colors"
           >
-            Download Sample HTML5 VPAT 2.5 Report
+            <i class="ph-bold ph-file-text" aria-hidden="true"></i>
+            <span>Sample HTML5 VPAT 2.5 Report</span>
           </a>
           <a
             href="${escapeHtml(f.checksumsTxtUrl)}"
-            class="inline-flex items-center px-5 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
-            View Raw SHA256SUMS.txt
+            <i class="ph-bold ph-hash" aria-hidden="true"></i>
+            <span>Raw SHA256SUMS.txt</span>
           </a>
           <a
             href="mailto:${escapeHtml(releaseData.contacts.security)}?subject=RaggieSoft%20Studio%20InfoSec%20%26%20VRM%20Inquiry"
-            class="inline-flex items-center px-5 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
-            Contact ${escapeHtml(releaseData.contacts.security)}
+            <i class="ph-bold ph-envelope-simple" aria-hidden="true"></i>
+            <span>${escapeHtml(releaseData.contacts.security)}</span>
           </a>
         </div>
       </div>
-    </section>
+    </section>`;
 
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" aria-labelledby="security-pillars-heading">
+  const innerContent = `
+    <section id="security-pillars" class="scroll-mt-24" aria-labelledby="security-pillars-heading">
       <h2 id="security-pillars-heading" class="text-2xl font-bold text-slate-950 dark:text-white mb-8">
         Four Pillars of Enterprise Supply-Chain Trust
       </h2>
@@ -134,8 +140,8 @@ Get-FileHash .\\raggiesoft-installer-studio-v0.1.0-setup.exe -Algorithm SHA256`;
       </div>
     </section>
 
-    <section class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 py-16" aria-labelledby="ai-governance-heading">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <section id="ai-governance" class="scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-6 sm:p-8" aria-labelledby="ai-governance-heading">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7">
           <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">
             Enterprise AI Coding Assistant Governance
@@ -164,7 +170,7 @@ Get-FileHash .\\raggiesoft-installer-studio-v0.1.0-setup.exe -Algorithm SHA256`;
       </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" aria-labelledby="checksums-heading">
+    <section id="checksums" class="scroll-mt-24" aria-labelledby="checksums-heading">
       <div class="max-w-3xl mb-6">
         <span class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
           Cryptographic Verification Ledger &bull; ${escapeHtml(f.name)} (${escapeHtml(f.stage)})
@@ -215,6 +221,16 @@ Get-FileHash .\\raggiesoft-installer-studio-v0.1.0-setup.exe -Algorithm SHA256`;
     seoDescription:
       'InfoSec and Vendor Risk Center: zero telemetry, offline ECDSA P-256 licensing, SHA-256 verification ledger, and downloadable HTML5 VPAT 2.5 reports.',
     ogImageAlt: 'RaggieSoft Studio Trust & InfoSec Center — Zero Telemetry, Offline ECDSA Keys, and VPAT 2.5 Compliance.',
-    bodyHtml
+    bodyHtml:
+      heroHtml +
+      renderWithInternalSidebar({
+        currentRoute: '/trust',
+        sectionLinks: [
+          { id: 'security-pillars', label: '4 Supply-Chain Trust Pillars', icon: 'ph-duotone ph-shield-check' },
+          { id: 'ai-governance', label: 'Enterprise AI Guardrails', icon: 'ph-duotone ph-file-code' },
+          { id: 'checksums', label: 'SHA-256 Verification Ledger', icon: 'ph-duotone ph-fingerprint' }
+        ],
+        contentHtml: innerContent
+      })
   };
 }
