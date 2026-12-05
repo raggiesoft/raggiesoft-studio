@@ -11,33 +11,51 @@
  *     compiler (`@tailwindcss/node`), which scans our TypeScript page templates
  *     and emits only the exact CSS classes used on the site.
  *
- *   How do Light Mode and Dark Mode work?
- *     1. By default, our `<head>` script checks if the visitor previously chose
- *        a theme or if their operating system prefers Dark Mode
- *        (`prefers-color-scheme: dark`), toggling the `.dark` class on `<html>`.
- *     2. `@custom-variant dark (&:where(.dark, .dark *));` tells Tailwind v4
- *        that every `dark:*` utility class activates whenever `.dark` is on
- *        `<html>`—giving visitors both automatic OS sync AND an instant manual
- *        Light/Dark toggle button!
+ *   How do Auto (OS `prefers-color-scheme`), Light Mode, and Dark Mode work?
+ *     1. Every HTML document starts in `data-theme="auto"` by default.
+ *     2. Our `@custom-variant dark` rule below teaches Tailwind v4's `dark:*`
+ *        utilities to activate in two situations:
+ *          - Explicit Dark Mode: `<html data-theme="dark">` is set.
+ *          - Automatic OS Sync (`auto` default): The visitor's operating system
+ *            reports `@media (prefers-color-scheme: dark)` AND the visitor has
+ *            NOT manually pinned Light Mode (`:not([data-theme="light"])`).
+ *        Because this logic lives directly in CSS media queries as well as our
+ *        3-state (`Auto` -> `Light` -> `Dark`) switcher, the website honors
+ *        `prefers-color-scheme` automatically even before JavaScript runs (or
+ *        if JavaScript is completely disabled!).
  *
- *   How do we enforce WCAG 2.2 Level AA & Section 508 Accessibility?
+ *   How do we enforce `prefers-reduced-motion` & WCAG 2.2 Level AA?
  *     - Every foreground/background pair maintains >= 4.5:1 contrast (and >= 7:1
  *       AAA contrast on primary body copy, badges, and executive callouts).
  *     - `:focus-visible` draws an unmistakable 2px high-contrast keyboard focus
  *       ring with a 2px offset on every link, button, tab, and disclosure.
- *     - `@media (prefers-reduced-motion: reduce)` disables smooth scrolling and
- *       non-essential transitions for users with vestibular sensitivities.
- *     - On viewports `< 768px`, the top `<header>` stays a compact single row
- *       (`< 60px` tall) with a `>= 44x44px` `.rs-mobile-header-toggle` button
- *       controlling `#header-navigation-panel`.
+ *     - `@media (prefers-reduced-motion: reduce)` disables smooth scrolling,
+ *       hover scale transforms, and non-essential transitions/animations for
+ *       visitors with vestibular motion sensitivities (WCAG 2.3.3).
+ *     - Below `1024px`, the top `<header>` stays a compact single row (`< 60px`
+ *       tall) with the theme switcher tucked inside `#header-navigation-panel`.
  * ============================================================================
  */
 
 /* Load Tailwind CSS v4 preflight reset, theme variables, and utility classes. */
 @import "tailwindcss";
 
-/* Bind Tailwind's `dark:` variant to the `.dark` class on the root `<html>` element. */
-@custom-variant dark (&:where(.dark, .dark *));
+/*
+ * Bind Tailwind's `dark:` variant to BOTH:
+ *   1. Explicit `data-theme="dark"` on `<html>`, AND
+ *   2. Operating-system `@media (prefers-color-scheme: dark)` whenever `<html>`
+ *      is in `auto` mode (`:not([data-theme="light"])`).
+ */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:not([data-theme="light"], [data-theme="light"] *)) {
+      @slot;
+    }
+  }
+}
 
 /* Define clean geometric sans and crisp technical monospace font stacks. */
 @theme {
@@ -45,7 +63,7 @@
   --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 }
 
-/* Base document typography, smooth anchor scrolling, and color-scheme hint. */
+/* Base document typography, smooth anchor scrolling, and native OS `color-scheme` sync. */
 @layer base {
   html {
     font-family: var(--font-sans);
@@ -55,9 +73,16 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Inform native browser scrollbars and form controls when Dark Mode is active. */
-  html.dark {
+  /* Inform native browser scrollbars and form controls when Dark Mode is pinned. */
+  html[data-theme="dark"] {
     color-scheme: dark;
+  }
+
+  /* Inform native browser scrollbars and form controls in Auto mode when OS prefers dark. */
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+      color-scheme: dark;
+    }
   }
 
   /* Guarantee clear, high-contrast keyboard focus rings across all interactive elements (WCAG 2.4.7 & 2.4.11). */
@@ -72,14 +97,48 @@
     border-radius: 0.375rem;
   }
 
-  html.dark a:focus-visible,
-  html.dark button:focus-visible,
-  html.dark summary:focus-visible,
-  html.dark [role="tab"]:focus-visible,
-  html.dark input:focus-visible,
-  html.dark select:focus-visible {
+  html[data-theme="dark"] a:focus-visible,
+  html[data-theme="dark"] button:focus-visible,
+  html[data-theme="dark"] summary:focus-visible,
+  html[data-theme="dark"] [role="tab"]:focus-visible,
+  html[data-theme="dark"] input:focus-visible,
+  html[data-theme="dark"] select:focus-visible {
     outline-color: #60a5fa;
   }
+
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) a:focus-visible,
+    html:not([data-theme="light"]) button:focus-visible,
+    html:not([data-theme="light"]) summary:focus-visible,
+    html:not([data-theme="light"]) [role="tab"]:focus-visible,
+    html:not([data-theme="light"]) input:focus-visible,
+    html:not([data-theme="light"]) select:focus-visible {
+      outline-color: #60a5fa;
+    }
+  }
+}
+
+/*
+ * 3-State Theme Button Icon Visibility (`auto` default | `light` | `dark`):
+ * Shows only the icon matching `<html data-theme="...">` even before JS runs!
+ */
+[data-theme-toggle] .rs-theme-icon-auto,
+[data-theme-toggle] .rs-theme-icon-light,
+[data-theme-toggle] .rs-theme-icon-dark {
+  display: none;
+}
+
+html[data-theme="auto"] [data-theme-toggle] .rs-theme-icon-auto,
+html:not([data-theme]) [data-theme-toggle] .rs-theme-icon-auto {
+  display: inline-block;
+}
+
+html[data-theme="light"] [data-theme-toggle] .rs-theme-icon-light {
+  display: inline-block;
+}
+
+html[data-theme="dark"] [data-theme-toggle] .rs-theme-icon-dark {
+  display: inline-block;
 }
 
 /* Skip-to-main-content link: visually tucked off-screen until focused via `Tab` key (WCAG 2.4.1). */
@@ -186,7 +245,11 @@ dialog.studio-lightbox::backdrop {
   backdrop-filter: blur(4px);
 }
 
-/* Respect operating-system `prefers-reduced-motion: reduce` accessibility preference (WCAG 2.3.3). */
+/*
+ * Respect operating-system `prefers-reduced-motion: reduce` accessibility
+ * preference (WCAG 2.3.3): disables smooth scrolling, hover zoom/scale
+ * transforms, and non-essential CSS animations/transitions.
+ */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -198,5 +261,9 @@ dialog.studio-lightbox::backdrop {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .group:hover img {
+    transform: none !important;
   }
 }

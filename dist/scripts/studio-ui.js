@@ -9,24 +9,31 @@
  *     Enterprise procurement and InfoSec reviewers prefer zero-bloat websites
  *     that work instantly without downloading heavy JavaScript frameworks or
  *     external tracking beacons. Every page on `raggiesoftstudio.com` renders
- *     complete, readable HTML even with JavaScript disabled; this lightweight
+ *     complete, readable HTML and honors CSS `prefers-color-scheme` and
+ *     `prefers-reduced-motion` even with JavaScript disabled; this lightweight
  *     script progressively enhances five accessible UI controls:
  *
- *       1. Light / Dark Mode Theme Switcher (`[data-theme-toggle]`):
- *          Toggles `.dark` on `<html>`, saves the user's explicit choice in
- *          browser `localStorage` (`rs-studio-theme`), and updates `aria-pressed`
- *          so screen readers announce the current state accurately.
+ *       1. 3-State Color Theme Switcher (`[data-theme-toggle]`):
+ *          Cycles deterministically in the order:
+ *            `auto` (default — follows OS `prefers-color-scheme` live)
+ *              -> `light` (manual Light Mode override)
+ *              -> `dark`  (manual Dark Mode override)
+ *              -> `auto`
+ *          Updates `<html data-theme="...">`, persists explicit `'light'` or
+ *          `'dark'` choices in `localStorage` (`rs-studio-theme`, clearing
+ *          storage when returning to `'auto'`), updates both the desktop header
+ *          button and the mobile hamburger-menu button, and announces changes
+ *          through `#studio-live-announcer`.
  *
  *       2. Single-Hamburger Mobile Header (`[data-rs-mobile-toggle]`):
- *          Opens and closes `#header-navigation-panel` on phones (`< 768px`),
+ *          Opens and closes `#header-navigation-panel` on viewports `< 1024px`,
  *          closes automatically when `Escape` is pressed (returning keyboard
  *          focus to the toggle button!) or when the user taps outside.
  *
  *       3. WAI-ARIA Dual-Audience Tabs (`[role="tablist"]`):
  *          Implements full W3C WAI-ARIA Authoring Practices for switching
- *          between the Executive VPAT 2.5 Preview and the Engineering CLI /
- *          Manifest Preview—supporting `ArrowLeft`, `ArrowRight`, `Home`, and
- *          `End` keys!
+ *          between Executive Compliance and Engineering CLI views—supporting
+ *          `ArrowLeft`, `ArrowRight`, `Home`, and `End` keys!
  *
  *       4. Copy-to-Clipboard Controls (`[data-copy-text]`):
  *          Copies SHA-256 checksums or CLI commands to the system clipboard
@@ -41,63 +48,120 @@
 (function initRaggieSoftStudioUi() {
   'use strict';
 
+  const liveStatus = document.getElementById('studio-live-announcer');
+
   // --------------------------------------------------------------------------
-  // 1. LIGHT / DARK THEME TOGGLE (`prefers-color-scheme` + manual override)
+  // 1. 3-STATE THEME TOGGLE (`auto` [default] -> `light` -> `dark` -> `auto`)
   // --------------------------------------------------------------------------
   const STORAGE_KEY = 'rs-studio-theme';
+  const THEME_ORDER = ['auto', 'light', 'dark'];
   const rootEl = document.documentElement;
   const themeButtons = document.querySelectorAll('[data-theme-toggle]');
 
   /**
-   * Synchronizes `aria-pressed` and accessible labels on all theme toggle buttons
-   * to match whether `<html>` currently carries the `.dark` class.
+   * Reads the visitor's saved theme preference from `localStorage`.
+   * Returns `'auto'` whenever no explicit override is saved (default behavior).
+   *
+   * @returns {'auto' | 'light' | 'dark'}
    */
-  function syncThemeButtonLabels() {
-    const isDark = rootEl.classList.contains('dark');
-    themeButtons.forEach((btn) => {
-      btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-      btn.setAttribute(
-        'aria-label',
-        isDark ? 'Switch to light color theme' : 'Switch to dark color theme'
-      );
-    });
+  function readSavedThemeMode() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === 'light' || saved === 'dark') {
+        return saved;
+      }
+    } catch (_err) {
+      // Ignore storage errors in locked-down enterprise private-browsing policies.
+    }
+    return 'auto';
   }
 
+  /**
+   * Computes the next mode in the 3-state cycle: `auto -> light -> dark -> auto`.
+   *
+   * @param {'auto' | 'light' | 'dark'} current
+   * @returns {'auto' | 'light' | 'dark'}
+   */
+  function getNextThemeMode(current) {
+    const idx = THEME_ORDER.indexOf(current);
+    return THEME_ORDER[(idx + 1) % THEME_ORDER.length];
+  }
+
+  /**
+   * Applies `mode` (`'auto'`, `'light'`, or `'dark'`) onto `<html data-theme="...">`,
+   * synchronizes visible text and accessible `aria-label` descriptions on both
+   * the desktop header button and the mobile hamburger-menu button, and
+   * optionally announces the new state to screen readers.
+   *
+   * @param {'auto' | 'light' | 'dark'} mode
+   * @param {boolean} announce
+   */
+  function applyThemeMode(mode, announce) {
+    rootEl.setAttribute('data-theme', mode);
+
+    const desktopTitleMap = {
+      auto: 'Auto',
+      light: 'Light',
+      dark: 'Dark'
+    };
+    const mobileTitleMap = {
+      auto: 'Theme: Auto (System)',
+      light: 'Theme: Light',
+      dark: 'Theme: Dark'
+    };
+    const ariaMap = {
+      auto: 'Color theme: Auto (follows system). Activate to switch to Light mode.',
+      light: 'Color theme: Light. Activate to switch to Dark mode.',
+      dark: 'Color theme: Dark. Activate to switch to Auto system mode.'
+    };
+    const liveAnnouncementMap = {
+      auto: 'Color theme set to Auto (follows system preference).',
+      light: 'Color theme set to Light mode.',
+      dark: 'Color theme set to Dark mode.'
+    };
+
+    themeButtons.forEach((btn) => {
+      const isMobileBtn = btn.getAttribute('data-theme-mobile') === 'true';
+      const labelSpan = btn.querySelector('[data-theme-label]');
+      if (labelSpan) {
+        labelSpan.textContent = isMobileBtn ? mobileTitleMap[mode] : desktopTitleMap[mode];
+      }
+      btn.setAttribute('aria-label', ariaMap[mode]);
+      btn.setAttribute('data-theme-state', mode);
+    });
+
+    if (announce && liveStatus) {
+      liveStatus.textContent = liveAnnouncementMap[mode];
+    }
+  }
+
+  // Initialize from saved preference (defaulting cleanly to `'auto'`).
+  applyThemeMode(readSavedThemeMode(), false);
+
+  // Cycle `auto -> light -> dark -> auto` whenever any theme button is activated.
   themeButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const nextDark = !rootEl.classList.contains('dark');
-      rootEl.classList.toggle('dark', nextDark);
+      const currentAttr = rootEl.getAttribute('data-theme');
+      const currentMode =
+        currentAttr === 'light' || currentAttr === 'dark' ? currentAttr : 'auto';
+      const nextMode = getNextThemeMode(currentMode);
+
       try {
-        localStorage.setItem(STORAGE_KEY, nextDark ? 'dark' : 'light');
+        if (nextMode === 'auto') {
+          localStorage.removeItem(STORAGE_KEY);
+        } else {
+          localStorage.setItem(STORAGE_KEY, nextMode);
+        }
       } catch (_err) {
         // Ignore storage errors in locked-down enterprise private-browsing policies.
       }
-      syncThemeButtonLabels();
+
+      applyThemeMode(nextMode, true);
     });
   });
 
-  // Listen for live OS theme switches if the visitor hasn't pinned a manual override.
-  if (window.matchMedia) {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    if (typeof mediaQuery.addEventListener === 'function') {
-      mediaQuery.addEventListener('change', (ev) => {
-        let saved = null;
-        try {
-          saved = localStorage.getItem(STORAGE_KEY);
-        } catch (_err) {
-          saved = null;
-        }
-        if (saved !== 'dark' && saved !== 'light') {
-          rootEl.classList.toggle('dark', ev.matches);
-          syncThemeButtonLabels();
-        }
-      });
-    }
-  }
-  syncThemeButtonLabels();
-
   // --------------------------------------------------------------------------
-  // 2. SINGLE-HAMBURGER MOBILE HEADER DRAWER (`< 768px` WCAG 2.2 AA Standard)
+  // 2. SINGLE-HAMBURGER MOBILE HEADER DRAWER (`< 1024px` WCAG 2.2 AA Standard)
   // --------------------------------------------------------------------------
   const mobileToggle = document.querySelector('[data-rs-mobile-toggle]');
   const mobilePanel = document.getElementById('header-navigation-panel');
@@ -128,7 +192,9 @@
       setMobileMenuOpen(!currentlyOpen, false);
     });
 
-    // Close the mobile menu automatically when tapping any link inside it.
+    // Close the mobile menu automatically when tapping any navigation link inside it
+    // (note: tapping the `<button data-theme-toggle>` inside the menu intentionally
+    // keeps the drawer open so visitors can cycle Auto -> Light -> Dark comfortably!).
     mobilePanel.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => setMobileMenuOpen(false, false));
     });
@@ -205,8 +271,6 @@
   // --------------------------------------------------------------------------
   // 4. COPY-TO-CLIPBOARD BUTTONS (`[data-copy-text]` + Polite Live Region)
   // --------------------------------------------------------------------------
-  const liveStatus = document.getElementById('studio-live-announcer');
-
   document.querySelectorAll('[data-copy-text]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const value = btn.getAttribute('data-copy-text') || '';
