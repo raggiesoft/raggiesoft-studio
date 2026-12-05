@@ -22,7 +22,6 @@
  */
 
 import releaseData from '../data/release.json' with { type: 'json' };
-import { renderWithInternalSidebar } from '../components/InternalSidebar.js';
 import { escapeHtml, type PageLayoutOptions } from '../layouts/BaseLayout.js';
 
 /**
@@ -32,8 +31,8 @@ export function buildWhySwitchPage(): PageLayoutOptions {
   const f = releaseData.flagship;
 
   const heroHtml = `
-    <section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <section id="overview" class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16">
         <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">
           <i class="ph-duotone ph-chart-line-up text-sm" aria-hidden="true"></i>
           <span>Executive &amp; IT Procurement Brief</span>
@@ -219,15 +218,13 @@ export function buildWhySwitchPage(): PageLayoutOptions {
     seoDescription:
       'Executive TCO, compliance, and risk comparison between legacy 1990s-2010s packaging suites and RaggieSoft Studio deterministic Windows tooling.',
     ogImageAlt: 'Executive & Procurement Comparison Brief for RaggieSoft Studio Enterprise Packaging and Accessibility Platform.',
-    bodyHtml:
-      heroHtml +
-      renderWithInternalSidebar({
-        currentRoute: '/why-switch',
-        sectionLinks: [
-          { id: 'comparison-matrix', label: '6-Driver Risk Comparison', icon: 'ph-duotone ph-table' },
-          { id: 'zero-lock-in', label: 'Zero Lock-In & Continuity', icon: 'ph-duotone ph-lock-key-open' }
-        ],
-        contentHtml: innerContent
-      })
+    sidebar: {
+      sectionLinks: [
+        { id: 'overview', label: 'Executive Summary', icon: 'ph-duotone ph-chart-line-up' },
+        { id: 'comparison-matrix', label: '6-Driver Risk Comparison', icon: 'ph-duotone ph-table' },
+        { id: 'zero-lock-in', label: 'Zero Lock-In & Continuity', icon: 'ph-duotone ph-lock-key-open' }
+      ]
+    },
+    bodyHtml: `${heroHtml}<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14 space-y-12">${innerContent}</div>`
   };
 }

@@ -26,7 +26,6 @@
  */
 
 import releaseData from '../data/release.json' with { type: 'json' };
-import { renderWithInternalSidebar } from '../components/InternalSidebar.js';
 import { escapeHtml, type PageLayoutOptions } from '../layouts/BaseLayout.js';
 
 /**
@@ -134,8 +133,8 @@ export function buildPlatformPage(): PageLayoutOptions {
     .join('\n');
 
   const topHero = `
-    <section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <section id="overview" class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-8">
           <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">
             <i class="ph-duotone ph-squares-four text-sm" aria-hidden="true"></i>
@@ -185,18 +184,16 @@ export function buildPlatformPage(): PageLayoutOptions {
     ogImageUrl: f.suiteOgImageUrl,
     ogImageAlt: 'RaggieSoft Studio 8-Tool Enterprise Software Packaging and Accessibility Platform.',
     includePlatformCatalogJsonLd: true,
-    bodyHtml:
-      topHero +
-      renderWithInternalSidebar({
-        currentRoute: '/platform',
-        sectionLinks: [
-          { id: 'pillar-delivery', label: 'Pillar 01: Packaging & Delivery', icon: 'ph-duotone ph-package' },
-          { id: 'pillar-compliance', label: 'Pillar 02: WCAG & PDF/UA', icon: 'ph-duotone ph-shield-check' },
-          { id: 'pillar-enablement', label: 'Pillar 03: Training, Help & L10n', icon: 'ph-duotone ph-graduation-cap' },
-          { id: 'creator-tools', label: 'Free MIT Creator IDEs', icon: 'ph-duotone ph-book-open-text' }
-        ],
-        contentHtml: innerContent
-      })
+    sidebar: {
+      sectionLinks: [
+        { id: 'overview', label: 'Platform Overview', icon: 'ph-duotone ph-squares-four' },
+        { id: 'pillar-delivery', label: 'Pillar 01: Packaging & Delivery', icon: 'ph-duotone ph-package' },
+        { id: 'pillar-compliance', label: 'Pillar 02: WCAG & PDF/UA', icon: 'ph-duotone ph-shield-check' },
+        { id: 'pillar-enablement', label: 'Pillar 03: Training, Help & L10n', icon: 'ph-duotone ph-graduation-cap' },
+        { id: 'creator-tools', label: 'Free MIT Creator IDEs', icon: 'ph-duotone ph-book-open-text' }
+      ]
+    },
+    bodyHtml: `${topHero}<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14 space-y-12">${innerContent}</div>`
   };
 }
 
@@ -209,8 +206,8 @@ export function buildAboutPage(): PageLayoutOptions {
   const f = releaseData.flagship;
 
   const topHero = `
-    <section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <section id="overview" class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16">
         <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">
           <i class="ph-duotone ph-buildings text-sm" aria-hidden="true"></i>
           <span>About RaggieSoft Studio &bull; Norfolk, Virginia, USA</span>
@@ -375,17 +372,15 @@ export function buildAboutPage(): PageLayoutOptions {
       'Meet Michael P. Ragsdale (Norfolk, VA), Architect of RaggieSoft Studio, and explore how raggiesoftstudio.com, raggiesoft.dev, and raggiesoft.com connect.',
     ogImageUrl: f.suiteOgImageUrl,
     ogImageAlt: 'About RaggieSoft Studio — Founded and Architected by Michael P. Ragsdale in Norfolk, Virginia.',
-    bodyHtml:
-      topHero +
-      renderWithInternalSidebar({
-        currentRoute: '/about',
-        sectionLinks: [
-          { id: 'mission', label: 'Why RaggieSoft Studio Exists', icon: 'ph-duotone ph-compass' },
-          { id: 'architect', label: 'Principal Architect (Norfolk, VA)', icon: 'ph-duotone ph-user-focus' },
-          { id: 'ecosystem', label: '3-Domain Ecosystem Map', icon: 'ph-duotone ph-globe-hemisphere-west' },
-          { id: 'contact', label: 'Direct Enterprise Contact', icon: 'ph-duotone ph-envelope-simple' }
-        ],
-        contentHtml: innerContent
-      })
+    sidebar: {
+      sectionLinks: [
+        { id: 'overview', label: 'Overview', icon: 'ph-duotone ph-buildings' },
+        { id: 'mission', label: 'Why RaggieSoft Studio Exists', icon: 'ph-duotone ph-compass' },
+        { id: 'architect', label: 'Principal Architect (Norfolk, VA)', icon: 'ph-duotone ph-user-focus' },
+        { id: 'ecosystem', label: '3-Domain Ecosystem Map', icon: 'ph-duotone ph-globe-hemisphere-west' },
+        { id: 'contact', label: 'Direct Enterprise Contact', icon: 'ph-duotone ph-envelope-simple' }
+      ]
+    },
+    bodyHtml: `${topHero}<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14 space-y-12">${innerContent}</div>`
   };
 }

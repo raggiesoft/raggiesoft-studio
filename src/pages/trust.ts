@@ -20,7 +20,6 @@
  */
 
 import releaseData from '../data/release.json' with { type: 'json' };
-import { renderWithInternalSidebar } from '../components/InternalSidebar.js';
 import { escapeHtml, type PageLayoutOptions } from '../layouts/BaseLayout.js';
 
 /**
@@ -221,16 +220,13 @@ Get-FileHash .\\raggiesoft-installer-studio-v0.1.0-setup.exe -Algorithm SHA256`;
     seoDescription:
       'InfoSec and Vendor Risk Center: zero telemetry, offline ECDSA P-256 licensing, SHA-256 verification ledger, and downloadable HTML5 VPAT 2.5 reports.',
     ogImageAlt: 'RaggieSoft Studio Trust & InfoSec Center — Zero Telemetry, Offline ECDSA Keys, and VPAT 2.5 Compliance.',
-    bodyHtml:
-      heroHtml +
-      renderWithInternalSidebar({
-        currentRoute: '/trust',
-        sectionLinks: [
-          { id: 'security-pillars', label: '4 Supply-Chain Trust Pillars', icon: 'ph-duotone ph-shield-check' },
-          { id: 'ai-governance', label: 'Enterprise AI Guardrails', icon: 'ph-duotone ph-file-code' },
-          { id: 'checksums', label: 'SHA-256 Verification Ledger', icon: 'ph-duotone ph-fingerprint' }
-        ],
-        contentHtml: innerContent
-      })
+    sidebar: {
+      sectionLinks: [
+        { id: 'security-pillars', label: '4 Supply-Chain Trust Pillars', icon: 'ph-duotone ph-shield-check' },
+        { id: 'ai-governance', label: 'Enterprise AI Guardrails', icon: 'ph-duotone ph-file-code' },
+        { id: 'checksums', label: 'SHA-256 Verification Ledger', icon: 'ph-duotone ph-fingerprint' }
+      ]
+    },
+    bodyHtml: `${heroHtml}<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14 space-y-12">${innerContent}</div>`
   };
 }

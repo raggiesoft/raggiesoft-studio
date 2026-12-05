@@ -37,6 +37,7 @@
  * ============================================================================
  */
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -313,6 +314,15 @@ async function buildSite() {
   // 2. Compile Tailwind CSS v4 (`src/styles/global.css` -> `dist/assets/studio.css`).
   await buildTailwindCss();
 
+  // Compute deterministic 10-char SHA-256 cache-busting query hashes so browsers
+  // and CDN edges NEVER mix newly deployed HTML with an older cached stylesheet!
+  const cssBytes = fs.readFileSync(path.join(distDir, 'assets', 'studio.css'));
+  const cssHash = crypto.createHash('sha256').update(cssBytes).digest('hex').slice(0, 10);
+  const jsPath = path.join(distDir, 'scripts', 'studio-ui.js');
+  const jsHash = fs.existsSync(jsPath)
+    ? crypto.createHash('sha256').update(fs.readFileSync(jsPath)).digest('hex').slice(0, 10)
+    : cssHash;
+
   // 3. Load typed page generators via `jiti` and render every static HTML5 route.
   const jiti = createJiti(import.meta.url);
   const { renderAllStudioRoutes } = await jiti.import('../src/index.ts');
@@ -323,7 +333,11 @@ async function buildSite() {
   const renderedRoutes = renderAllStudioRoutes();
   const indexableUrls = [];
 
-  for (const route of renderedRoutes) {
+  for (const rawRoute of renderedRoutes) {
+    const versionedHtml = rawRoute.html
+      .replace('href="/assets/studio.css"', `href="/assets/studio.css?v=${cssHash}"`)
+      .replace('src="/scripts/studio-ui.js"', `src="/scripts/studio-ui.js?v=${jsHash}"`);
+    const route = { ...rawRoute, html: versionedHtml };
     verifyRenderedPageQa(route);
 
     if (route.routePath === '/404') {

@@ -40,7 +40,6 @@
  */
 
 import releaseData from '../data/release.json' with { type: 'json' };
-import { renderWithInternalSidebar } from '../components/InternalSidebar.js';
 import { escapeHtml, type PageLayoutOptions } from '../layouts/BaseLayout.js';
 
 interface StudioProductItem {
@@ -252,17 +251,14 @@ msiprism.exe --build-msp Baseline.msi Upgraded.msi Patch.msp`;
     seoDescription:
       'Technical documentation for RaggieSoft Installer Studio: instbuild.exe CLI flags, .rsip/.rssc schemas, RaggieSoft Prism, llms.txt, and SKILL.md.',
     ogImageAlt: 'RaggieSoft Studio Developer CLI, MSI SQL, and Open CC BY 4.0 Schema Documentation Hub.',
-    bodyHtml:
-      heroHtml +
-      renderWithInternalSidebar({
-        currentRoute: '/docs',
-        sectionLinks: [
-          { id: 'core-binaries', label: 'Core Win32 C++20 Binaries', icon: 'ph-duotone ph-cpu' },
-          { id: 'cli-workflows', label: 'Headless CI/CD CLI Workflows', icon: 'ph-duotone ph-terminal-window' },
-          { id: 'open-schemas', label: 'CC BY 4.0 EBNF & JSON Schemas', icon: 'ph-duotone ph-brackets-curly' }
-        ],
-        contentHtml: innerDocsContent
-      })
+    sidebar: {
+      sectionLinks: [
+        { id: 'core-binaries', label: 'Core Win32 C++20 Binaries', icon: 'ph-duotone ph-cpu' },
+        { id: 'cli-workflows', label: 'Headless CI/CD CLI Workflows', icon: 'ph-duotone ph-terminal-window' },
+        { id: 'open-schemas', label: 'CC BY 4.0 EBNF & JSON Schemas', icon: 'ph-duotone ph-brackets-curly' }
+      ]
+    },
+    bodyHtml: `${heroHtml}<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14 space-y-12">${innerDocsContent}</div>`
   };
 }
 
@@ -382,16 +378,13 @@ export function buildDownloadCenterPage(): PageLayoutOptions {
     ogImageUrl: f.ogImageUrl,
     ogImageAlt: '3D retail software box and signed Windows 11 x64/ARM64 downloads for RaggieSoft Installer Studio (Open Technical Preview 1).',
     includePlatformCatalogJsonLd: true,
-    bodyHtml:
-      dlHero +
-      renderWithInternalSidebar({
-        currentRoute: '/download',
-        sectionLinks: [
-          { id: 'preview-binaries', label: 'Signed Preview 1 Binaries', icon: 'ph-duotone ph-package' },
-          { id: 'reserved-channels', label: 'Upcoming Studio Channels', icon: 'ph-duotone ph-squares-four' }
-        ],
-        contentHtml: dlContent
-      })
+    sidebar: {
+      sectionLinks: [
+        { id: 'preview-binaries', label: 'Signed Preview 1 Binaries', icon: 'ph-duotone ph-package' },
+        { id: 'reserved-channels', label: 'Upcoming Studio Channels', icon: 'ph-duotone ph-squares-four' }
+      ]
+    },
+    bodyHtml: `${dlHero}<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14 space-y-12">${dlContent}</div>`
   };
 }
 
@@ -515,15 +508,9 @@ export function buildProductPages(): readonly PageLayoutOptions[] {
           </div>
         </section>
 
-        ${renderWithInternalSidebar({
-          currentRoute: prod.route,
-          sectionLinks: [
-            { id: 'overview', label: 'Release & Download', icon: 'ph-duotone ph-package' },
-            { id: 'gallery', label: 'IDE & Runtime Gallery', icon: 'ph-duotone ph-images' },
-            { id: 'capabilities', label: 'Included Toolchain', icon: 'ph-duotone ph-cpu' }
-          ],
-          contentHtml: sidebarContentHtml
-        })}
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14 space-y-12">
+          ${sidebarContentHtml}
+        </div>
       `;
 
       return {
@@ -544,6 +531,13 @@ export function buildProductPages(): readonly PageLayoutOptions[] {
           cliBinary: prod.cliBinary,
           manifestExt: prod.manifestExt,
           executiveSummary: prod.executiveSummary
+        },
+        sidebar: {
+          sectionLinks: [
+            { id: 'overview', label: 'Release & Download', icon: 'ph-duotone ph-package' },
+            { id: 'gallery', label: 'IDE & Runtime Gallery', icon: 'ph-duotone ph-images' },
+            { id: 'capabilities', label: 'Included Toolchain', icon: 'ph-duotone ph-cpu' }
+          ]
         },
         bodyHtml
       };
@@ -657,17 +651,9 @@ export function buildProductPages(): readonly PageLayoutOptions[] {
         </div>
       </section>
 
-      ${renderWithInternalSidebar({
-        currentRoute: prod.route,
-        sectionLinks: [
-          { id: 'overview', label: 'Module Summary', icon: 'ph-duotone ph-cube' },
-          { id: 'architecture', label: 'CLI & Schema Spec', icon: 'ph-duotone ph-sliders' },
-          { id: 'evaluate-today', label: 'Evaluate Today', icon: 'ph-duotone ph-rocket-launch' },
-          { id: 'sibling-modules', label: 'Sibling Modules', icon: 'ph-duotone ph-squares-four' }
-        ],
-        relatedLinks: siblingSidebarLinks,
-        contentHtml: siblingContentHtml
-      })}
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14 space-y-12">
+        ${siblingContentHtml}
+      </div>
     `;
 
     return {
@@ -688,6 +674,15 @@ export function buildProductPages(): readonly PageLayoutOptions[] {
         manifestExt: prod.manifestExt,
         executiveSummary: prod.executiveSummary,
         isFreeMitCreatorTool: Boolean(prod.pillarLabel?.includes('MIT'))
+      },
+      sidebar: {
+        sectionLinks: [
+          { id: 'overview', label: 'Module Summary', icon: 'ph-duotone ph-cube' },
+          { id: 'architecture', label: 'CLI & Schema Spec', icon: 'ph-duotone ph-sliders' },
+          { id: 'evaluate-today', label: 'Evaluate Today', icon: 'ph-duotone ph-rocket-launch' },
+          { id: 'sibling-modules', label: 'Sibling Modules', icon: 'ph-duotone ph-squares-four' }
+        ],
+        relatedLinks: siblingSidebarLinks
       },
       bodyHtml
     };

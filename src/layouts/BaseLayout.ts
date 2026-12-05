@@ -36,6 +36,11 @@
  */
 
 import releaseData from '../data/release.json' with { type: 'json' };
+import {
+  type InternalSidebarConfig,
+  renderDesktopFlushSidebar,
+  renderMobileDrawerSidebarSections
+} from '../components/InternalSidebar.js';
 
 /**
  * Structured Q&A entry used to generate Schema.org `FAQPage` JSON-LD on `/licensing`.
@@ -88,6 +93,8 @@ export interface PageLayoutOptions {
   readonly productEntity?: RouteSoftwareEntity;
   /** Optional FAQ items rendered as Schema.org `FAQPage` structured data. */
   readonly faqItems?: readonly StructuredFaqItem[];
+  /** Optional flush-left desktop sidebar + mobile hamburger drawer sections (`< 1024px`). */
+  readonly sidebar?: InternalSidebarConfig;
   /** Inner semantic HTML markup placed inside `<main id="main-content">`. */
   readonly bodyHtml: string;
 }
@@ -112,13 +119,18 @@ const SAMPLE_PACK_FICTITIOUS_NOTICE =
  * Primary top-level B2B navigation links tailored to engineering managers,
  * InfoSec reviewers, IT procurement leads, and evaluating developers.
  */
-const TOP_NAV_ITEMS: readonly { readonly href: string; readonly label: string; readonly matchPrefix?: string }[] = [
-  { href: '/platform', label: 'Platform', matchPrefix: '/platform' },
-  { href: '/why-switch', label: 'Why Switch', matchPrefix: '/why-switch' },
-  { href: '/trust', label: 'Trust & Compliance', matchPrefix: '/trust' },
-  { href: '/licensing', label: 'Licensing', matchPrefix: '/licensing' },
-  { href: '/docs', label: 'Docs', matchPrefix: '/docs' },
-  { href: '/about', label: 'About', matchPrefix: '/about' }
+const TOP_NAV_ITEMS: readonly {
+  readonly href: string;
+  readonly label: string;
+  readonly icon: string;
+  readonly matchPrefix?: string;
+}[] = [
+  { href: '/platform', label: 'Platform', icon: 'ph-duotone ph-squares-four', matchPrefix: '/platform' },
+  { href: '/why-switch', label: 'Why Switch', icon: 'ph-duotone ph-chart-line-up', matchPrefix: '/why-switch' },
+  { href: '/trust', label: 'Trust & Compliance', icon: 'ph-duotone ph-shield-check', matchPrefix: '/trust' },
+  { href: '/licensing', label: 'Licensing', icon: 'ph-duotone ph-scales', matchPrefix: '/licensing' },
+  { href: '/docs', label: 'Docs', icon: 'ph-duotone ph-terminal-window', matchPrefix: '/docs' },
+  { href: '/about', label: 'About', icon: 'ph-duotone ph-info', matchPrefix: '/about' }
 ];
 
 /**
@@ -406,7 +418,7 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
 
   const jsonLd = buildRouteJsonLdGraph(opts, canonicalUrl, ogImg);
 
-  // Render desktop & mobile navigation items with `aria-current="page"` on active routes.
+  // Render desktop & mobile navigation items with Phosphor icons and `aria-current="page"` on active routes.
   const desktopNavHtml = TOP_NAV_ITEMS.map((item) => {
     const isCurrent =
       opts.routePath !== '/' &&
@@ -414,9 +426,9 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
       opts.routePath.startsWith(item.matchPrefix);
     const ariaCurrent = isCurrent ? ' aria-current="page"' : '';
     const activeClasses = isCurrent
-      ? 'text-blue-700 dark:text-sky-400 font-semibold'
-      : 'text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white font-medium';
-    return `<li><a href="${item.href}"${ariaCurrent} class="px-3 py-2 rounded-md text-sm transition-colors ${activeClasses}">${escapeHtml(item.label)}</a></li>`;
+      ? 'bg-blue-50/90 dark:bg-slate-800/90 text-blue-700 dark:text-sky-400 font-semibold'
+      : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-slate-950 dark:hover:text-white font-medium';
+    return `<li><a href="${item.href}"${ariaCurrent} class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm transition-colors ${activeClasses}"><i class="${item.icon} text-base text-blue-700 dark:text-sky-400 shrink-0" aria-hidden="true"></i><span>${escapeHtml(item.label)}</span></a></li>`;
   }).join('\n              ');
 
   const mobileNavHtml = TOP_NAV_ITEMS.map((item) => {
@@ -428,8 +440,19 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
     const activeClasses = isCurrent
       ? 'bg-blue-50 dark:bg-slate-800/90 text-blue-700 dark:text-sky-400 font-semibold'
       : 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/60 font-medium';
-    return `<li><a href="${item.href}"${ariaCurrent} class="block px-3.5 py-2.5 rounded-lg text-base ${activeClasses}">${escapeHtml(item.label)}</a></li>`;
+    return `<li><a href="${item.href}"${ariaCurrent} class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-sm ${activeClasses}"><i class="${item.icon} text-lg text-blue-700 dark:text-sky-400 shrink-0" aria-hidden="true"></i><span>${escapeHtml(item.label)}</span></a></li>`;
   }).join('\n            ');
+
+  const hasSidebar = Boolean(opts.sidebar);
+  const desktopSidebarHtml = opts.sidebar
+    ? renderDesktopFlushSidebar(opts.routePath, opts.sidebar)
+    : '';
+  const mobileSidebarDrawerHtml = opts.sidebar
+    ? renderMobileDrawerSidebarSections(opts.routePath, opts.sidebar)
+    : '';
+  const headerContainerClass = hasSidebar
+    ? 'w-full px-4 sm:px-6 lg:px-6'
+    : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
 
   return `<!DOCTYPE html>
 <html lang="en" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
@@ -491,8 +514,8 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
   <div id="studio-live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <header class="sticky top-0 z-40 border-b border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-slate-950/95 backdrop-blur">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="h-14 md:h-16 flex items-center justify-between gap-3">
+    <div class="${headerContainerClass}">
+      <div class="h-14 lg:h-16 flex items-center justify-between gap-3">
         <a href="/" class="inline-flex items-center gap-2.5 shrink-0 group">
           <img
             src="${escapeHtml(releaseData.flagship.logoSvgUrl)}"
@@ -506,8 +529,8 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
           </span>
         </a>
 
-        <nav aria-label="Primary Enterprise Navigation" class="hidden md:block">
-          <ul class="flex items-center gap-1">
+        <nav aria-label="Primary Enterprise Navigation" class="hidden lg:block">
+          <ul class="flex items-center gap-0.5">
             ${desktopNavHtml}
           </ul>
         </nav>
@@ -520,13 +543,8 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
             aria-label="Switch color theme"
             class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-slate-800 transition-colors cursor-pointer"
           >
-            <svg class="w-5 h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-            </svg>
-            <svg class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
+            <i class="ph-duotone ph-moon-stars text-lg block dark:hidden" aria-hidden="true"></i>
+            <i class="ph-duotone ph-sun-dim text-lg hidden dark:block" aria-hidden="true"></i>
           </button>
 
           <a
@@ -539,7 +557,7 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
 
           <button
             type="button"
-            class="rs-mobile-header-toggle md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            class="rs-mobile-header-toggle lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer"
             data-rs-mobile-toggle
             aria-expanded="false"
             aria-controls="header-navigation-panel"
@@ -562,12 +580,13 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
     <div
       id="header-navigation-panel"
       data-rs-collapsible="true"
-      class="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-3 pb-5 shadow-lg"
+      class="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-3 pb-5 shadow-lg"
     >
       <nav aria-label="Mobile Enterprise Navigation">
-        <ul class="space-y-1">
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1">
           ${mobileNavHtml}
         </ul>
+        ${mobileSidebarDrawerHtml}
         <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
           <a
             href="/download"
@@ -581,11 +600,14 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
     </div>
   </header>
 
-  <main id="main-content" tabindex="-1" class="flex-1">
-    ${opts.bodyHtml}
-  </main>
+  <div class="${hasSidebar ? 'studio-shell-layout' : 'flex-1 flex flex-col'}">
+    ${desktopSidebarHtml}
+    <div class="${hasSidebar ? 'studio-shell-main' : 'flex-1 flex flex-col'}">
+      <main id="main-content" tabindex="-1" class="flex-1">
+        ${opts.bodyHtml}
+      </main>
 
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 mt-20">
+      <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 mt-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-200 dark:border-slate-800">
         <div>
@@ -673,6 +695,8 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
       </p>
     </div>
   </footer>
+    </div>
+  </div>
 
   <script src="/scripts/studio-ui.js" defer></script>
 </body>

@@ -104,7 +104,7 @@
   outline-offset: 2px;
 }
 
-/* Single-hamburger mobile navigation drawer rules (`< 768px` compact header standard). */
+/* Single-hamburger mobile/tablet navigation drawer rules (`< 1024px` compact header standard). */
 .rs-mobile-header-toggle .rs-icon-close {
   display: none;
 }
@@ -117,13 +117,66 @@
   display: block;
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 1023.98px) {
   #header-navigation-panel[data-rs-collapsible="true"] {
     display: none;
+    max-height: calc(100vh - 3.75rem);
+    overflow-y: auto;
   }
 
   #header-navigation-panel[data-rs-collapsible="true"].is-open {
     display: block;
+  }
+}
+
+/* ============================================================================
+ * FLUSH-LEFT DESKTOP SIDEBAR SHELL (`>= 1024px`)
+ * Hardened in explicit CSS so internal pages NEVER depend on cached grid-span
+ * utilities:
+ *   - Below `1024px`, `.studio-left-sidebar` is hidden (`display: none`) and
+ *     accessible via the header hamburger menu (`#header-navigation-panel`).
+ *   - At `>= 1024px`, `.studio-shell-layout` becomes a horizontal flex container
+ *     with `.studio-left-sidebar` pinned flush against the left viewport edge
+ *     (`width: 17.5rem`, `sticky` below the `4rem` top header) and
+ *     `.studio-shell-main` expanding across the remaining viewport (`flex: 1`).
+ * ============================================================================ */
+.studio-shell-layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.studio-left-sidebar {
+  display: none;
+}
+
+.studio-shell-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0%;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .studio-shell-layout {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .studio-left-sidebar {
+    display: block;
+    width: 17.5rem;
+    min-width: 17.5rem;
+    max-width: 17.5rem;
+    flex-shrink: 0;
+    position: sticky;
+    top: 4rem;
+    align-self: flex-start;
+    height: calc(100vh - 4rem);
+    overflow-y: auto;
   }
 }
 

@@ -30,7 +30,6 @@
  */
 
 import releaseData from '../data/release.json' with { type: 'json' };
-import { renderWithInternalSidebar } from '../components/InternalSidebar.js';
 import { escapeHtml, type PageLayoutOptions, type StructuredFaqItem } from '../layouts/BaseLayout.js';
 
 /**
@@ -301,17 +300,14 @@ export function buildLicensingPage(): PageLayoutOptions {
       'Common Paper SLA v1.1 licensing for RaggieSoft Studio: free Open Technical Preview today, MPL-2.0 Prism & Capsule, and 3-tier v1.0 GA governance.',
     ogImageAlt: 'RaggieSoft Studio Enterprise Licensing — Common Paper SLA v1.1, Open Technical Preview, and v1.0 GA Editions.',
     faqItems,
-    bodyHtml:
-      heroHtml +
-      renderWithInternalSidebar({
-        currentRoute: '/licensing',
-        sectionLinks: [
-          { id: 'preview-grant', label: 'Phase 1: Free Open Preview', icon: 'ph-duotone ph-check-circle' },
-          { id: 'v1-editions', label: 'Phase 2: 3-Tier v1.0 GA Model', icon: 'ph-duotone ph-scales' },
-          { id: 'redist-mpl', label: 'REDIST, MPL-2.0 & CC BY 4.0', icon: 'ph-duotone ph-certificate' },
-          { id: 'faq', label: 'Procurement & Legal FAQ', icon: 'ph-duotone ph-question' }
-        ],
-        contentHtml: innerContent
-      })
+    sidebar: {
+      sectionLinks: [
+        { id: 'preview-grant', label: 'Phase 1: Free Open Preview', icon: 'ph-duotone ph-check-circle' },
+        { id: 'v1-editions', label: 'Phase 2: 3-Tier v1.0 GA Model', icon: 'ph-duotone ph-scales' },
+        { id: 'redist-mpl', label: 'REDIST, MPL-2.0 & CC BY 4.0', icon: 'ph-duotone ph-certificate' },
+        { id: 'faq', label: 'Procurement & Legal FAQ', icon: 'ph-duotone ph-question' }
+      ]
+    },
+    bodyHtml: `${heroHtml}<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14 space-y-12">${innerContent}</div>`
   };
 }
