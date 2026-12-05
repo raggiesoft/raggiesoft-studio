@@ -29,6 +29,8 @@ export interface RenderedRouteArtifact {
   readonly routePath: string;
   readonly seoTitle: string;
   readonly seoDescription: string;
+  readonly ogImageUrl: string;
+  readonly ogImageAlt: string;
   readonly noIndex: boolean;
   readonly html: string;
 }
@@ -54,6 +56,12 @@ export function renderAllStudioRoutes(): readonly RenderedRouteArtifact[] {
     routePath: spec.routePath,
     seoTitle: spec.seoTitle,
     seoDescription: spec.seoDescription,
+    ogImageUrl:
+      spec.ogImageUrl ??
+      'https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-raggiesoft-studio-suite.jpg',
+    ogImageAlt:
+      spec.ogImageAlt ??
+      'RaggieSoft Studio — Enterprise Windows Software Packaging, Accessibility Compliance, and Offline Documentation Platform.',
     noIndex: Boolean(spec.noIndex),
     html: renderBaseLayout(spec)
   }));

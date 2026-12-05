@@ -1,0 +1,16 @@
+{
+  "name": "RaggieSoft Studio — Enterprise Packaging & Accessibility Platform",
+  "short_name": "RaggieSoft Studio",
+  "description": "Deterministic Windows x64/ARM64 software packaging, compile-time WCAG 2.2 AA & Section 508 VPAT 2.5 conformance, and air-gapped developer tooling.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "https://assets.raggiesoft.com/raggiesoft-studio/logo/raggiesoft-studio-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+/* TEAM */
+Author & Systems Architect: Michael P. Ragsdale
+Brand: RaggieSoft Studio (Unincorporated Personal Software Brand)
+Contact: info@raggiesoftstudio.com
+Location: Norfolk, Virginia, USA
+
+/* PLATFORM */
+Flagship: RaggieSoft Installer Studio (Open Technical Preview 1)
+Standards: WCAG 2.2 Level AA, Revised Section 508, EN 301 549, ITI VPAT 2.5 INT, Schema.org JSON-LD, OpenGraph, llms.txt

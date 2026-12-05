@@ -147,6 +147,29 @@ function verifyRenderedPageQa(route) {
       `[BRAND / ENTITY QA FAIL] Route "${route.routePath}" contains consumer network bar or forbidden DBA/entity claim!`
     );
   }
+
+  // Verify complete OpenGraph, Twitter Card, and valid Schema.org JSON-LD on every route!
+  for (const requiredMeta of [
+    'property="og:title"',
+    'property="og:description"',
+    'property="og:image"',
+    'property="og:image:alt"',
+    'name="twitter:card"',
+    'name="twitter:image"',
+    'rel="canonical"'
+  ]) {
+    if (!route.html.includes(requiredMeta)) {
+      throw new Error(`[SEO / OG QA FAIL] Route "${route.routePath}" is missing ${requiredMeta}!`);
+    }
+  }
+  const ldMatch = route.html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  if (!ldMatch) {
+    throw new Error(`[JSON-LD QA FAIL] Route "${route.routePath}" is missing application/ld+json!`);
+  }
+  const parsedLd = JSON.parse(ldMatch[1]);
+  if (!parsedLd['@graph'] || !Array.isArray(parsedLd['@graph']) || parsedLd['@graph'].length < 4) {
+    throw new Error(`[JSON-LD QA FAIL] Route "${route.routePath}" has an incomplete @graph!`);
+  }
 }
 
 /**
@@ -170,11 +193,11 @@ function emitAiAndVpatArtifacts(releaseData) {
   const llmsTxt = [
     `# ${releaseData.brandName} — Enterprise Software Delivery & Accessibility Platform (${releaseData.siteOrigin})`,
     '',
-    `> Standalone B2B enterprise portal for RaggieSoft Studio (${releaseData.location}). Flagship **${f.name} (${f.version} ${f.stage})** is available for immediate Windows 11 x64 & ARM64 evaluation; 7 sibling enterprise tools and 2 creator tools have pre-provisioned product routes in active development.`,
+    `> Standalone B2B enterprise portal for RaggieSoft Studio (${releaseData.location}). Flagship **${f.name} (${f.stage})** is available for immediate Windows 11 x64 & ARM64 evaluation; 7 sibling enterprise tools and 2 creator tools have pre-provisioned product routes in active development.`,
     '',
     '## Licensing & Commercial Governance (`/licensing`)',
-    '- **Software License:** Proprietary RaggieSoft Studio Software License Terms (NOT MIT). Public schemas (`/schemas/v1/*`), `/llms.txt`, `/llms-full.txt`, and `/SKILL.md` are licensed under **CC BY 4.0**.',
-    `- **Today (${f.version} ${f.stage}):** Free non-production evaluation across workstations, InfoSec sandboxes, and test CI/CD branches for organizations of any size.`,
+    '- **Software License:** Common Paper Software License Agreement Version 1.1 (Cover Page + Standard Terms; proprietary, NOT MIT). Companion utilities **RaggieSoft Prism** (`msiprism.exe`) and **RaggieSoft Capsule** (`rswsfx.exe`) are free & open-source under **MPL-2.0**. Public schemas (`/schemas/v1/*`), `/llms.txt`, `/llms-full.txt`, and `/SKILL.md` are licensed under **CC BY 4.0**.',
+    `- **Today (${f.stage}):** Free non-production evaluation across workstations, InfoSec sandboxes, and test CI/CD branches for organizations of any size.`,
     '- **Planned v1.0 GA Organization-Scaled Tiers:**',
     '  1. **Community Edition ($0):** Individuals, OSI-approved open-source projects, academic/classroom use, 501(c)(3) non-profits, and small organizations (< 5 developers AND < $1M USD annual gross revenue). Not licensed for commercial production inside Enterprise Organizations (>= 250 PCs/users or >= $1M USD revenue).',
     '  2. **Professional Edition (Per Named User / Annual):** Commercial workstation production rights, offline NIST P-256 ECDSA `.rswlic` activation, Automated HTML5 VPAT 2.5 (`--emit-vpat`), RaggieScript, `.MSM` Merge Modules, MSI Prism, and perpetual `Major.Minor` version fallback.',
@@ -182,7 +205,7 @@ function emitAiAndVpatArtifacts(releaseData) {
     '- **Royalty-Free Runtime Redistribution (`REDIST`):** Unmodified runtime stubs (`SetupWizard.exe`, `RsscMsiCa.dll`, `RsUpdate.exe`, `RaggieSoftHelp.exe`, `ShowcaseStub.exe`) are redistributable royalty-free with zero watermarks.',
     '',
     '## Core Enterprise Pages',
-    `- [Homepage & ${f.version} Download Matrix](${releaseData.siteOrigin}/)`,
+    `- [Homepage & ${f.stage} Download Matrix](${releaseData.siteOrigin}/)`,
     `- [Executive & Procurement Brief (Why Switch)](${releaseData.siteOrigin}/why-switch)`,
     `- [Trust, Security, Air-Gap & SHA-256 Center](${releaseData.siteOrigin}/trust)`,
     `- [Licensing & Path to v1.0 GA](${releaseData.siteOrigin}/licensing)`,
@@ -190,7 +213,7 @@ function emitAiAndVpatArtifacts(releaseData) {
     `- [Sample Compiled HTML5 VPAT 2.5 Report](${releaseData.siteOrigin}${f.vpatLocalPath})`,
     '',
     '## RaggieSoft Studio Product Routes',
-    `- [${f.name} (${f.version} ${f.stage} — Available Now)](${releaseData.siteOrigin}/installer-studio)`,
+    `- [${f.name} (${f.stage} — Available Now)](${releaseData.siteOrigin}/installer-studio)`,
     ...releaseData.pillars
       .flatMap((p) => p.tools)
       .filter((t) => !t.hasPublicDownload)
@@ -311,24 +334,35 @@ async function buildSite() {
     fs.writeFileSync(outFile, route.html, 'utf8');
 
     if (!route.noIndex) {
-      indexableUrls.push(
-        route.routePath === '/'
-          ? `${releaseData.siteOrigin}/`
-          : `${releaseData.siteOrigin}${route.routePath}`
-      );
+      indexableUrls.push({
+        loc:
+          route.routePath === '/'
+            ? `${releaseData.siteOrigin}/`
+            : `${releaseData.siteOrigin}${route.routePath}`,
+        img: route.ogImageUrl,
+        title: route.seoTitle
+      });
     }
   }
 
   // 4. Emit VPAT 2.5 HTML5, `/llms.txt`, `/llms-full.txt`, and `/SKILL.md`.
   emitAiAndVpatArtifacts(releaseData);
 
-  // 5. Emit `sitemap.xml`, `robots.txt`, and IndexNow verification file.
+  // 5. Emit image-enriched `sitemap.xml`, `robots.txt`, `site.webmanifest`, `humans.txt`, and IndexNow verification file.
+  const escapeXml = (s) =>
+    String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
   const lastmod = releaseData.flagship.releaseDate;
   const sitemapXml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
     ...indexableUrls.map(
-      (url) => `  <url><loc>${url}</loc><lastmod>${lastmod}</lastmod></url>`
+      (u) =>
+        `  <url>\n    <loc>${escapeXml(u.loc)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <image:image>\n      <image:loc>${escapeXml(u.img)}</image:loc>\n      <image:title>${escapeXml(u.title)}</image:title>\n    </image:image>\n  </url>`
     ),
     '</urlset>',
     ''
@@ -338,10 +372,52 @@ async function buildSite() {
   const robotsTxt = [
     'User-agent: *',
     'Allow: /',
+    '',
+    '# AI Search & Coding Agent Discovery:',
+    `# LLMs Summary: ${releaseData.siteOrigin}/llms.txt`,
+    `# Complete Spec: ${releaseData.siteOrigin}/llms-full.txt`,
+    `# Agent Skill:   ${releaseData.siteOrigin}/SKILL.md`,
     `Sitemap: ${releaseData.siteOrigin}/sitemap.xml`,
     ''
   ].join('\n');
   fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
+
+  const webManifest = JSON.stringify(
+    {
+      name: 'RaggieSoft Studio — Enterprise Packaging & Accessibility Platform',
+      short_name: 'RaggieSoft Studio',
+      description:
+        'Deterministic Windows x64/ARM64 software packaging, compile-time WCAG 2.2 AA & Section 508 VPAT 2.5 conformance, and air-gapped developer tooling.',
+      start_url: '/',
+      display: 'standalone',
+      background_color: '#020617',
+      theme_color: '#1d4ed8',
+      icons: [
+        {
+          src: releaseData.flagship.logoSvgUrl,
+          sizes: 'any',
+          type: 'image/svg+xml'
+        }
+      ]
+    },
+    null,
+    2
+  );
+  fs.writeFileSync(path.join(distDir, 'site.webmanifest'), webManifest + '\n', 'utf8');
+
+  const humansTxt = [
+    '/* TEAM */',
+    'Author & Systems Architect: Michael P. Ragsdale',
+    'Brand: RaggieSoft Studio (Unincorporated Personal Software Brand)',
+    'Contact: info@raggiesoftstudio.com',
+    'Location: Norfolk, Virginia, USA',
+    '',
+    '/* PLATFORM */',
+    `Flagship: ${releaseData.flagship.name} (${releaseData.flagship.stage})`,
+    'Standards: WCAG 2.2 Level AA, Revised Section 508, EN 301 549, ITI VPAT 2.5 INT, Schema.org JSON-LD, OpenGraph, llms.txt',
+    ''
+  ].join('\n');
+  fs.writeFileSync(path.join(distDir, 'humans.txt'), humansTxt, 'utf8');
   fs.writeFileSync(path.join(distDir, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY, 'utf8');
 
   const elapsedMs = Date.now() - startedAt;

@@ -91,8 +91,9 @@ instbuild.exe project.rsip --arch=x64 --universal --emit-vpat
 # Check active offline cryptographic license status (.rswlic or Community Edition):
 instbuild.exe --license-status
 
-# Inspect or query a compiled MSI database from the command line via MSI Prism:
-msiprism.exe Product.msi --export-table-json Component`;
+# Inspect or diff compiled MSI databases from the command line via RaggieSoft Prism (MPL-2.0):
+msiprism.exe Product.msi --export-table-json Component components.json
+msiprism.exe --build-msp Baseline.msi Upgraded.msi Patch.msp`;
 
   const bodyHtml = `
     <section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
@@ -104,7 +105,7 @@ msiprism.exe Product.msi --export-table-json Component`;
           Technical Architecture, Headless CLI Reference &amp; Open Schemas
         </h1>
         <p class="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-          Deep systems documentation for release engineers, DevOps architects, and internal enterprise AI coding assistants evaluating <strong>${escapeHtml(f.name)} (${escapeHtml(f.version)})</strong>.
+          Deep systems documentation for release engineers, DevOps architects, and internal enterprise AI coding assistants evaluating <strong>${escapeHtml(f.name)} (${escapeHtml(f.stage)})</strong>.
         </p>
 
         <div class="mt-8 flex flex-wrap gap-3">
@@ -126,7 +127,7 @@ msiprism.exe Product.msi --export-table-json Component`;
 
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" aria-labelledby="toolchain-binaries-heading">
       <h2 id="toolchain-binaries-heading" class="text-2xl font-bold text-slate-950 dark:text-white mb-6">
-        Core Binaries &amp; Win32 C++20 Architecture (${escapeHtml(f.name)} ${escapeHtml(f.version)})
+        Core Binaries &amp; Win32 C++20 Architecture (${escapeHtml(f.name)} &mdash; ${escapeHtml(f.stage)})
       </h2>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -163,18 +164,18 @@ msiprism.exe Product.msi --export-table-json Component`;
         </article>
 
         <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
-          <code class="text-xs font-mono font-bold text-blue-700 dark:text-sky-400">msiprism.exe</code>
-          <h3 class="mt-2 text-base font-bold text-slate-950 dark:text-white">64-Bit MSI Relational SQL Inspector</h3>
+          <code class="text-xs font-mono font-bold text-blue-700 dark:text-sky-400">msiprism.exe &amp; rswsfx.exe (MPL-2.0)</code>
+          <h3 class="mt-2 text-base font-bold text-slate-950 dark:text-white">RaggieSoft Prism &amp; Capsule (Open Source)</h3>
           <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-            Interactive and headless read/write Windows Installer SQL table editor supporting <code class="font-mono">.msi</code>, <code class="font-mono">.msm</code>, <code class="font-mono">.mst</code>, and <code class="font-mono">.msp</code> inspection and JSON table export.
+            Free <code class="font-mono">MPL-2.0</code> 64-bit MSI/MSM/MST/MSP relational SQL editor &amp; tool-agnostic Two-MSI &rarr; <code class="font-mono">.MSP</code> Patch Builder alongside our <code class="font-mono">LZMS</code> self-extractor &amp; <code class="font-mono">%TEMP%</code> setup wrapper.
           </p>
         </article>
 
         <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
           <code class="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">RaggieSoftHelp.exe (REDIST)</code>
-          <h3 class="mt-2 text-base font-bold text-slate-950 dark:text-white">Offline F1 Documentation Viewer</h3>
+          <h3 class="mt-2 text-base font-bold text-slate-950 dark:text-white">20-Chapter Offline F1 Documentation Viewer</h3>
           <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-            Compact sub-650 KB native C++20 viewer with Named Pipe <code class="font-mono">F1</code> context routing and cross-suite federated keyword search for restricted environments.
+            Compact sub-650 KB native C++20 viewer with Named Pipe <code class="font-mono">F1</code> context routing, 20 offline chapters, 32 indexed jump anchors, and full-text search for air-gapped workstations.
           </p>
         </article>
       </div>
@@ -235,9 +236,11 @@ msiprism.exe Product.msi --export-table-json Component`;
 
   return {
     routePath: '/docs',
-    seoTitle: 'Developer CLI, MSI & AI Schema Docs | RaggieSoft Studio',
+    breadcrumbLabel: 'Developer CLI & Schema Docs',
+    seoTitle: 'Developer CLI, Prism & AI Schema Docs | RaggieSoft Studio',
     seoDescription:
-      'Technical documentation for RaggieSoft Installer Studio: instbuild.exe CLI flags, plain-text .rsip/.rssc schemas, MSI Prism, llms.txt, and SKILL.md.',
+      'Technical documentation for RaggieSoft Installer Studio: instbuild.exe CLI flags, .rsip/.rssc schemas, RaggieSoft Prism, llms.txt, and SKILL.md.',
+    ogImageAlt: 'RaggieSoft Studio Developer CLI, MSI SQL, and Open CC BY 4.0 Schema Documentation Hub.',
     bodyHtml
   };
 }
@@ -307,7 +310,7 @@ export function buildDownloadCenterPage(): PageLayoutOptions {
         RaggieSoft Studio Release Distribution Center
       </span>
       <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-950 dark:text-white">
-        Download ${escapeHtml(f.name)} (${escapeHtml(f.version)} ${escapeHtml(f.stage)})
+        Download ${escapeHtml(f.name)} (${escapeHtml(f.stage)})
       </h1>
       <p class="mt-3 text-base text-slate-600 dark:text-slate-300 max-w-3xl">
         <strong>${escapeHtml(f.name)}</strong> is currently the sole product with public evaluation binaries. All sibling RaggieSoft Studio products are in active engineering and will publish signed installers to their respective product URLs upon reaching Technical Preview.
@@ -345,10 +348,13 @@ export function buildDownloadCenterPage(): PageLayoutOptions {
 
   return {
     routePath: '/download',
-    seoTitle: 'Download Installer Studio v0.1.0 | RaggieSoft Studio',
+    breadcrumbLabel: 'Download Center',
+    seoTitle: 'Download Installer Studio Preview | RaggieSoft Studio',
     seoDescription:
-      'Download signed Windows 11 x64 and ARM64 Open Technical Preview installers, MSI packages, and VPAT 2.5 reports for RaggieSoft Installer Studio v0.1.0.',
+      'Download signed Windows 11 x64 and ARM64 Open Technical Preview installers, MSI packages, and VPAT 2.5 reports for RaggieSoft Installer Studio.',
     ogImageUrl: f.ogImageUrl,
+    ogImageAlt: '3D retail software box and signed Windows 11 x64/ARM64 downloads for RaggieSoft Installer Studio (Open Technical Preview 1).',
+    includePlatformCatalogJsonLd: true,
     bodyHtml
   };
 }
@@ -384,7 +390,7 @@ export function buildProductPages(): readonly PageLayoutOptions[] {
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-8">
               <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-700/25 mb-4">
-                Flagship Release &bull; ${escapeHtml(f.version)} ${escapeHtml(f.stage)}
+                Flagship Release &bull; ${escapeHtml(f.stage)}
               </span>
               <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-950 dark:text-white leading-tight">
                 ${escapeHtml(prod.name)} &mdash; Deterministic Windows Packaging &amp; Automated VPAT 2.5 Conformance
@@ -420,10 +426,23 @@ export function buildProductPages(): readonly PageLayoutOptions[] {
 
       return {
         routePath: prod.route,
-        seoTitle: 'RaggieSoft Installer Studio v0.1.0 | Windows MSI & VPAT',
+        breadcrumbLabel: prod.name,
+        seoTitle: 'RaggieSoft Installer Studio | Open Technical Preview',
         seoDescription:
-          'Download RaggieSoft Installer Studio v0.1.0 Open Technical Preview: native x64/ARM64 MSI & Setup.exe compiler with automated Section 508 VPAT 2.5 output.',
+          'Download RaggieSoft Installer Studio (Open Technical Preview): native x64/ARM64 MSI & Setup.exe compiler with automated Section 508 VPAT 2.5.',
         ogImageUrl: prod.ogImageUrl,
+        ogImageAlt: `${prod.name} (${f.stage}) — Native Windows 11 x64 & ARM64 MSI Packaging and VPAT 2.5 Compliance Toolchain.`,
+        productEntity: {
+          slug: prod.slug,
+          name: prod.name,
+          status: prod.status,
+          hasPublicDownload: true,
+          boxArtUrl: prod.boxArtUrl,
+          previewImgUrl: prod.previewImgUrl,
+          cliBinary: prod.cliBinary,
+          manifestExt: prod.manifestExt,
+          executiveSummary: prod.executiveSummary
+        },
         bodyHtml
       };
     }
@@ -432,7 +451,7 @@ export function buildProductPages(): readonly PageLayoutOptions[] {
     const shortName = prod.name.replace(/^RaggieSoft\s+/, '');
     const seoTitle = `${shortName} (Roadmap) | RaggieSoft Studio`.slice(0, 60);
     const seoDescription =
-      `${prod.name} architecture preview on RaggieSoft Studio. Currently in active engineering; evaluate Installer Studio ${f.version} today.`.slice(
+      `${prod.name} architecture preview on RaggieSoft Studio. Currently in active engineering; evaluate Installer Studio Open Preview today.`.slice(
         0,
         155
       );
@@ -483,11 +502,11 @@ export function buildProductPages(): readonly PageLayoutOptions[] {
                 Evaluating RaggieSoft Studio Today?
               </h2>
               <p class="mt-1 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                <strong>${escapeHtml(prod.name)}</strong> is currently being built and will publish downloadable binaries at <code class="font-mono text-xs">${escapeHtml(releaseData.siteOrigin + prod.route)}</code> once it is ready. Today, you can evaluate our shipped flagship <strong>${escapeHtml(f.name)} (${escapeHtml(f.version)})</strong> or contact enterprise licensing for milestone updates.
+                <strong>${escapeHtml(prod.name)}</strong> is currently being built and will publish downloadable binaries at <code class="font-mono text-xs">${escapeHtml(releaseData.siteOrigin + prod.route)}</code> once it is ready. Today, you can evaluate our shipped flagship <strong>${escapeHtml(f.name)} (${escapeHtml(f.stage)})</strong> or contact enterprise licensing for milestone updates.
               </p>
               <div class="mt-4 flex flex-wrap gap-3">
                 <a href="/installer-studio" class="inline-flex items-center px-4 py-2 rounded-lg text-xs font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors">
-                  Evaluate Installer Studio ${escapeHtml(f.version)} Now
+                  Evaluate Installer Studio (${escapeHtml(f.stage)})
                 </a>
                 <a href="mailto:${escapeHtml(releaseData.contacts.licensing)}?subject=${encodeURIComponent(prod.name + ' Roadmap Inquiry')}" class="inline-flex items-center px-4 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                   Request Roadmap Briefing
@@ -517,9 +536,23 @@ export function buildProductPages(): readonly PageLayoutOptions[] {
 
     return {
       routePath: prod.route,
+      breadcrumbLabel: prod.name,
       seoTitle,
       seoDescription,
       ogImageUrl: prod.ogImageUrl,
+      ogImageAlt: `${prod.name} — Architecture Roadmap Preview on RaggieSoft Studio (${prod.cliBinary}, ${prod.manifestExt}).`,
+      productEntity: {
+        slug: prod.slug,
+        name: prod.name,
+        status: prod.status,
+        hasPublicDownload: false,
+        boxArtUrl: prod.boxArtUrl,
+        previewImgUrl: prod.previewImgUrl,
+        cliBinary: prod.cliBinary,
+        manifestExt: prod.manifestExt,
+        executiveSummary: prod.executiveSummary,
+        isFreeMitCreatorTool: Boolean(prod.pillarLabel?.includes('MIT'))
+      },
       bodyHtml
     };
   });

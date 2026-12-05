@@ -30,13 +30,42 @@
  */
 
 import releaseData from '../data/release.json' with { type: 'json' };
-import { escapeHtml, type PageLayoutOptions } from '../layouts/BaseLayout.js';
+import { escapeHtml, type PageLayoutOptions, type StructuredFaqItem } from '../layouts/BaseLayout.js';
 
 /**
  * Builds the complete semantic HTML body and SEO metadata for `/licensing`.
  */
 export function buildLicensingPage(): PageLayoutOptions {
   const f = releaseData.flagship;
+
+  const faqItems: readonly StructuredFaqItem[] = [
+    {
+      question:
+        'Can our engineering team evaluate the Open Technical Preview inside a Fortune 500 company today?',
+      answer:
+        'Yes. Under our Common Paper Software License Agreement v1.1 Cover Page, organizations of any size may download and evaluate pre-1.0 Open Technical Preview builds across developer workstations, InfoSec sandboxes, and non-production CI/CD branches at $0.00 USD ahead of v1.0 GA.'
+    },
+    {
+      question: 'Which components are proprietary vs. open-source (MPL-2.0) or CC BY 4.0?',
+      answer:
+        'The 8 B2B RaggieSoft Studio IDEs and CLI compilers are proprietary commercial software governed by the Common Paper Software License Agreement v1.1. Standalone companion utilities RaggieSoft Prism (msiprism.exe) and RaggieSoft Capsule (rswsfx.exe) are free and open-source under Mozilla Public License 2.0 (MPL-2.0); runtime stubs carry a royalty-free REDIST grant; and schemas/llms.txt specs are CC BY 4.0.'
+    },
+    {
+      question: 'How do you define an Enterprise Organization at v1.0 GA?',
+      answer:
+        'An Enterprise Organization is any organization (together with its affiliates) with 250 or more PCs/active users OR $1,000,000 USD or more in annual gross revenue. At v1.0 GA, Enterprise Organizations license Professional or Enterprise & CI/CD Edition for internal and commercial production.'
+    },
+    {
+      question: 'Do self-hosted CI/CD build servers ever phone home to verify a license?',
+      answer:
+        'Never. Commercial .rswlic certificates are human-readable text files signed with an offline NIST P-256 ECDSA key and verified locally via Windows System32\\bcrypt.dll with zero outbound network calls.'
+    },
+    {
+      question: 'How do we request v1.0 GA enterprise evaluation terms, W-9 forms, or EULA review?',
+      answer:
+        'Email info@raggiesoftstudio.com directly to receive our Common Paper Software License Agreement v1.1 packet, sample VPAT 2.5 report, and planned v1.0 GA commercial licensing overview.'
+    }
+  ];
 
   const bodyHtml = `
     <section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
@@ -48,7 +77,7 @@ export function buildLicensingPage(): PageLayoutOptions {
           Predictable, Organization-Scaled Licensing&mdash;Built for Audits, Air-Gaps, and Open Evaluation
         </h1>
         <p class="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-          Evaluate <strong>${escapeHtml(f.name)} (${escapeHtml(f.version)} ${escapeHtml(f.stage)})</strong> at zero cost today across workstations and sandbox CI/CD branches&mdash;with full upfront clarity on how commercial licensing will work when <code class="font-mono text-sm">v1.0 GA</code> is ready, and zero surprise &ldquo;true-up&rdquo; penalties.
+          Evaluate <strong>${escapeHtml(f.name)} (${escapeHtml(f.stage)})</strong> at zero cost today under the industry-standard <strong>Common Paper Software License Agreement v1.1</strong>&mdash;with full upfront clarity on how commercial licensing will work when <code class="font-mono text-sm">v1.0 GA</code> is ready, plus free <strong>MPL-2.0</strong> companion utilities (<strong>RaggieSoft Prism</strong> &amp; <strong>RaggieSoft Capsule</strong>).
         </p>
       </div>
     </section>
@@ -57,7 +86,7 @@ export function buildLicensingPage(): PageLayoutOptions {
       <div class="rounded-2xl border-2 border-emerald-700/35 dark:border-emerald-500/35 bg-emerald-50/50 dark:bg-emerald-950/25 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
         <div class="max-w-3xl">
           <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold bg-emerald-700 text-white dark:bg-emerald-400 dark:text-slate-950 mb-3">
-            Phase 1 &bull; Active Today (${escapeHtml(f.version)} ${escapeHtml(f.stage)})
+            Phase 1 &bull; Active Today (${escapeHtml(f.stage)})
           </span>
           <h2 id="preview-grant-heading" class="text-xl sm:text-2xl font-bold text-slate-950 dark:text-white">
             Free Non-Production Evaluation Across Organizations of Any Size
@@ -71,7 +100,7 @@ export function buildLicensingPage(): PageLayoutOptions {
             href="/#download"
             class="inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 transition-colors"
           >
-            Download ${escapeHtml(f.version)} Preview
+            Download ${escapeHtml(f.stage)}
           </a>
           <span class="text-[11px] text-center text-slate-600 dark:text-slate-400">No account or sales call required</span>
         </div>
@@ -87,7 +116,7 @@ export function buildLicensingPage(): PageLayoutOptions {
           Three Clear Editions Scoped by Organizational Governance
         </h2>
         <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-          RaggieSoft Studio is proprietary commercial software (not MIT). Eligibility for the free Community Edition is bounded strictly by organization size so corporate Software Asset Management (SAM) and Legal teams know immediately which SKU belongs on a purchase order.
+          The 8 B2B RaggieSoft Studio products are proprietary commercial software governed by the <strong>Common Paper Software License Agreement v1.1</strong> (Cover Page + verbatim Standard Terms; Virginia law). Eligibility for the free Community Edition is bounded strictly by organization size so corporate Software Asset Management (SAM) and Legal teams know immediately which SKU belongs on a purchase order.
         </p>
       </div>
 
@@ -114,7 +143,7 @@ export function buildLicensingPage(): PageLayoutOptions {
           </div>
           <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
             <a href="/#download" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-              Included in ${escapeHtml(f.version)} Preview
+              Included in ${escapeHtml(f.stage)}
             </a>
           </div>
         </article>
@@ -132,7 +161,7 @@ export function buildLicensingPage(): PageLayoutOptions {
               <li>&bull; Full commercial production usage rights</li>
               <li>&bull; Offline NIST P-256 ECDSA <code class="font-mono text-xs">.rswlic</code> workstation activation</li>
               <li>&bull; Automated HTML5 VPAT 2.5 conformance report emission (<code class="font-mono text-xs">--emit-vpat</code>)</li>
-              <li>&bull; <code class="font-mono text-xs">RaggieScript</code>, <code class="font-mono text-xs">.MSM</code> Merge Modules, Custom Dialogs &amp; <code class="font-mono text-xs">MSI Prism</code></li>
+              <li>&bull; <code class="font-mono text-xs">RaggieScript</code>, <code class="font-mono text-xs">.MSM</code> Merge Modules &amp; Custom Dialog Designers</li>
               <li>&bull; Royalty-free runtime redistribution (<code class="font-mono text-xs">SetupWizard.exe</code>, <code class="font-mono text-xs">RsUpdate.exe</code>)</li>
               <li>&bull; Standard commercial EULA &amp; perpetual version fallback</li>
             </ul>
@@ -182,19 +211,25 @@ export function buildLicensingPage(): PageLayoutOptions {
           Customer Distribution Clarity
         </span>
         <h2 id="redist-heading" class="mt-1.5 text-2xl font-bold text-slate-950 dark:text-white">
-          Royalty-Free Runtime Redistribution Grant (REDIST) &amp; Open Schemas
+          Royalty-Free Runtime REDIST, MPL-2.0 Companion Tools &amp; Open Schemas
         </h2>
-        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
           <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6">
-            <h3 class="text-base font-bold text-slate-950 dark:text-white">Zero End-User Royalties or Watermarks</h3>
+            <h3 class="text-base font-bold text-slate-950 dark:text-white">Zero End-User Royalties (REDIST.md)</h3>
             <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              Under Section 4 of the RaggieSoft Studio Software License Terms (<code class="font-mono text-xs">REDIST.md</code>), licensed users receive an explicit worldwide, royalty-free right to embed and distribute unmodified runtime stubs (<code class="font-mono text-xs">SetupWizard.exe</code>, <code class="font-mono text-xs">RsscMsiCa.dll</code>, <code class="font-mono text-xs">RsUpdate.exe</code>, <code class="font-mono text-xs">RaggieSoftHelp.exe</code>, <code class="font-mono text-xs">ShowcaseStub.exe</code>) inside compiled customer deliverables&mdash;with 100% publisher-owned <code class="font-mono text-xs">VERSIONINFO</code> metadata.
+              Licensed users receive an explicit worldwide, royalty-free right to embed and distribute unmodified runtime stubs (<code class="font-mono text-xs">SetupWizard.exe</code>, <code class="font-mono text-xs">RsscMsiCa.dll</code>, <code class="font-mono text-xs">RsUpdate.exe</code>, <code class="font-mono text-xs">RaggieSoftHelp.exe</code>, <code class="font-mono text-xs">ShowcaseStub.exe</code>) inside compiled customer deliverables with zero watermarks.
             </p>
           </div>
           <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6">
-            <h3 class="text-base font-bold text-slate-950 dark:text-white">100% Customer-Owned Manifests (CC BY 4.0 Specs)</h3>
+            <h3 class="text-base font-bold text-slate-950 dark:text-white">MPL-2.0 Prism &amp; Capsule Utilities</h3>
             <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              While the RaggieSoft Studio IDEs and compilers are proprietary commercial software, every project manifest you author (<code class="font-mono text-xs">.rsip</code>, <code class="font-mono text-xs">.rsis</code>, <code class="font-mono text-xs">.rssc</code>) remains 100% your intellectual property in plain text, and our grammar schemas (<code class="font-mono text-xs">/schemas/v1/*</code>) and AI specs are published under CC BY 4.0.
+              Companion utilities <strong>RaggieSoft Prism</strong> (<code class="font-mono text-xs">msiprism.exe</code> SQL editor &amp; Two-MSI &rarr; <code class="font-mono text-xs">.MSP</code> Patch Builder) and <strong>RaggieSoft Capsule</strong> (<code class="font-mono text-xs">rswsfx.exe</code> LZMS self-extractor) are free and open source under <strong>MPL-2.0</strong> for commercial and personal use.
+            </p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6">
+            <h3 class="text-base font-bold text-slate-950 dark:text-white">100% Customer-Owned Manifests (CC BY 4.0)</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Every project manifest you author (<code class="font-mono text-xs">.rsip</code>, <code class="font-mono text-xs">.rsis</code>, <code class="font-mono text-xs">.rssc</code>) remains 100% your intellectual property in plain text, and our grammar schemas (<code class="font-mono text-xs">/schemas/v1/*</code>) and AI specs are published under CC BY 4.0.
             </p>
           </div>
         </div>
@@ -256,9 +291,12 @@ export function buildLicensingPage(): PageLayoutOptions {
 
   return {
     routePath: '/licensing',
+    breadcrumbLabel: 'Licensing & Governance',
     seoTitle: 'Licensing & v1.0 GA Commercial Roadmap | RaggieSoft Studio',
     seoDescription:
-      'Organization-scaled licensing for RaggieSoft Studio: free Preview today, plus Community (<5 devs/<$1M), Professional, and Enterprise CI/CD at v1.0.',
+      'Common Paper SLA v1.1 licensing for RaggieSoft Studio: free Open Technical Preview today, MPL-2.0 Prism & Capsule, and 3-tier v1.0 GA governance.',
+    ogImageAlt: 'RaggieSoft Studio Enterprise Licensing — Common Paper SLA v1.1, Open Technical Preview, and v1.0 GA Editions.',
+    faqItems,
     bodyHtml
   };
 }

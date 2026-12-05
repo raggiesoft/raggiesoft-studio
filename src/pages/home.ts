@@ -103,7 +103,7 @@ export function buildHomePage(): PageLayoutOptions {
           const statusBadge = isShipping
             ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-700/25 dark:border-emerald-500/30">
                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true"></span>
-                 Available Now (${escapeHtml(f.version)} Preview)
+                 Available Now (${escapeHtml(f.stage)})
                </span>`
             : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300/80 dark:border-slate-700">
                  In Active Development
@@ -112,7 +112,7 @@ export function buildHomePage(): PageLayoutOptions {
           const actionFooter = isShipping
             ? `<div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-3">
                  <a href="#download" class="inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors">
-                   Download ${escapeHtml(f.version)} Binaries
+                   Download Open Preview
                  </a>
                  <a href="/installer-studio" class="inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                    Product Brief &rarr;
@@ -243,7 +243,7 @@ export function buildHomePage(): PageLayoutOptions {
           <div class="lg:col-span-7">
             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-700/25 dark:border-emerald-500/30 mb-6">
               <span class="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true"></span>
-              <span>${escapeHtml(f.name)} ${escapeHtml(f.version)} &mdash; ${escapeHtml(f.stage)} Available Now</span>
+              <span>${escapeHtml(f.name)} &mdash; ${escapeHtml(f.stage)} Available Now</span>
             </div>
 
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.12]">
@@ -259,7 +259,7 @@ export function buildHomePage(): PageLayoutOptions {
                 href="#download"
                 class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 shadow-sm transition-colors"
               >
-                <span>Download Open Technical Preview (${escapeHtml(f.version)})</span>
+                <span>Download ${escapeHtml(f.stage)}</span>
               </a>
               <a
                 href="/why-switch"
@@ -279,7 +279,7 @@ export function buildHomePage(): PageLayoutOptions {
               <div class="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-slate-200 dark:border-slate-800">
                 <div>
                   <span class="text-xs font-mono uppercase tracking-wider text-blue-700 dark:text-sky-400">Flagship Shipped Build</span>
-                  <h2 class="text-base font-bold text-slate-950 dark:text-white">${escapeHtml(f.name)} ${escapeHtml(f.version)}</h2>
+                  <h2 class="text-base font-bold text-slate-950 dark:text-white">${escapeHtml(f.name)} &bull; ${escapeHtml(f.stage)}</h2>
                 </div>
                 <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
                   x64 + ARM64
@@ -587,7 +587,7 @@ RespectOsTheme = true</code></pre>
         <div class="max-w-3xl">
           <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Direct Evaluation Binaries &bull; No Registration Required</span>
           <h2 id="download-heading" class="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
-            Download ${escapeHtml(f.name)} (${escapeHtml(f.version)} ${escapeHtml(f.stage)})
+            Download ${escapeHtml(f.name)} (${escapeHtml(f.stage)})
           </h2>
           <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
             Installer Studio is the first public release in the RaggieSoft Studio suite. Every binary below is cryptographically signed via ${escapeHtml(f.signingAuthority)}.
@@ -654,7 +654,7 @@ RespectOsTheme = true</code></pre>
               One Cohesive Enterprise Platform Roadmap &mdash; Replacing Fragmented Vendor Sprawl
             </h2>
             <p class="mt-3 text-base text-slate-600 dark:text-slate-300">
-              <strong>RaggieSoft Installer Studio (${escapeHtml(f.version)})</strong> is available for download today. Seven sibling enterprise tools are actively being engineered on the same zero-telemetry, VPAT-emitting architecture so corporate IT teams can consolidate software delivery, PDF/UA document compliance, and workforce training under one predictable vendor relationship.
+              <strong>RaggieSoft Installer Studio (${escapeHtml(f.stage)})</strong> is available for download today. Seven sibling enterprise tools are actively being engineered on the same zero-telemetry, VPAT-emitting architecture so corporate IT teams can consolidate software delivery, PDF/UA document compliance, and workforce training under one predictable vendor relationship.
             </p>
           </div>
           <div class="lg:col-span-4 flex justify-center lg:justify-end">
@@ -677,11 +677,13 @@ RespectOsTheme = true</code></pre>
 
   return {
     routePath: '/',
-    seoTitle: 'RaggieSoft Studio | Enterprise Packaging & VPAT Compliance',
+    breadcrumbLabel: 'Platform Overview',
+    seoTitle: 'RaggieSoft Studio | Enterprise Packaging & VPAT Platform',
     seoDescription:
-      'Modern x64/ARM64 Windows software packaging with compile-time WCAG 2.2 AA & Section 508 VPAT 2.5 reporting. Download Installer Studio v0.1.0 Preview.',
+      'Modern x64/ARM64 Windows software packaging with compile-time WCAG 2.2 AA & Section 508 VPAT 2.5 reporting. Download the Open Technical Preview.',
     ogImageUrl: f.suiteOgImageUrl,
     ogImageAlt: 'RaggieSoft Studio — Enterprise Windows Packaging, Accessibility Compliance, and Offline Documentation Suite.',
+    includePlatformCatalogJsonLd: true,
     bodyHtml
   };
 }

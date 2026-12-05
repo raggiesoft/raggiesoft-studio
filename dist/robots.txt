@@ -1,3 +1,8 @@
 User-agent: *
 Allow: /
+
+# AI Search & Coding Agent Discovery:
+# LLMs Summary: https://raggiesoftstudio.com/llms.txt
+# Complete Spec: https://raggiesoftstudio.com/llms-full.txt
+# Agent Skill:   https://raggiesoftstudio.com/SKILL.md
 Sitemap: https://raggiesoftstudio.com/sitemap.xml

@@ -6,13 +6,17 @@
  * ============================================================================
  * PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS:
  *   What does `renderBaseLayout` produce?
- *     Every page on `raggiesoftstudio.com` shares one rock-solid, accessible
- *     HTML5 document frame:
- *       1. `<head>` Metadata & Zero-FOUC Theme Script:
+ *     Every page on `raggiesoftstudio.com` shares one accessible, search-engine
+ *     and AI-discoverable HTML5 document frame:
+ *       1. `<head>` SEO, OpenGraph, Twitter Card & Rich Schema.org JSON-LD:
  *          Emits validated `<= 60` char `<title>` and `<= 155` char `<meta>`
- *          descriptions, canonical URLs, OpenGraph & Twitter cards, Schema.org
- *          JSON-LD structured data, and a tiny 6-line script that applies
- *          `.dark` before first paint so visitors never see a white flash.
+ *          descriptions, canonical URLs, Light/Dark `theme-color` hints,
+ *          machine-readable `/llms.txt` & `/llms-full.txt` alternate links,
+ *          complete OpenGraph (`og:*`) + Twitter (`twitter:*`) cards pointing to
+ *          our existing `1200x630` 3D retail box-art OG cards on CDN, and a
+ *          route-aware Schema.org `@graph` (`WebSite`, `Brand`, `Person`,
+ *          `BreadcrumbList`, `WebPage`, `SoftwareApplication` platform catalog,
+ *          and `FAQPage` where applicable).
  *       2. 100% B2B Brand-Isolated `<header>`:
  *          Intentionally omits any consumer fiction, music, or personal links.
  *          Provides crisp enterprise navigation (`Platform`, `Why Switch`,
@@ -34,11 +38,38 @@
 import releaseData from '../data/release.json' with { type: 'json' };
 
 /**
+ * Structured Q&A entry used to generate Schema.org `FAQPage` JSON-LD on `/licensing`.
+ */
+export interface StructuredFaqItem {
+  readonly question: string;
+  readonly answer: string;
+}
+
+/**
+ * Optional route-specific product metadata so individual `/<slug>-studio` routes
+ * emit a dedicated primary `SoftwareApplication` JSON-LD entity.
+ */
+export interface RouteSoftwareEntity {
+  readonly slug: string;
+  readonly name: string;
+  readonly status: string;
+  readonly hasPublicDownload: boolean;
+  readonly boxArtUrl: string;
+  readonly previewImgUrl: string;
+  readonly cliBinary: string;
+  readonly manifestExt: string;
+  readonly executiveSummary: string;
+  readonly isFreeMitCreatorTool?: boolean;
+}
+
+/**
  * Strongly typed options passed by each page module into `renderBaseLayout`.
  */
 export interface PageLayoutOptions {
   /** Clean route path starting with `/` (e.g. `'/'`, `'/why-switch'`, `'/404'`). */
   readonly routePath: string;
+  /** Short breadcrumb label for Schema.org `BreadcrumbList` (defaults to `seoTitle`). */
+  readonly breadcrumbLabel?: string;
   /** Strictly `<= 60` characters (enforced at build time in `scripts/build.mjs`). */
   readonly seoTitle: string;
   /** Strictly `<= 155` characters (enforced at build time in `scripts/build.mjs`). */
@@ -49,6 +80,12 @@ export interface PageLayoutOptions {
   readonly ogImageAlt?: string;
   /** Set `true` ONLY on `/404` so search engines do not index the error page. */
   readonly noIndex?: boolean;
+  /** Include the complete 10-tool Studio `ItemList` catalog in JSON-LD (`true` on `/` & `/download`). */
+  readonly includePlatformCatalogJsonLd?: boolean;
+  /** Route-specific Studio product entity for `/installer-studio` and sibling product routes. */
+  readonly productEntity?: RouteSoftwareEntity;
+  /** Optional FAQ items rendered as Schema.org `FAQPage` structured data. */
+  readonly faqItems?: readonly StructuredFaqItem[];
   /** Inner semantic HTML markup placed inside `<main id="main-content">`. */
   readonly bodyHtml: string;
 }
@@ -82,6 +119,264 @@ const TOP_NAV_ITEMS: readonly { readonly href: string; readonly label: string; r
 ];
 
 /**
+ * Builds the Schema.org `application/ld+json` `@graph` for any route on
+ * `raggiesoftstudio.com`—giving Google, Bing, and AI search engines crystal-clear
+ * structured data about our shipped Open Technical Preview, our MPL-2.0 utilities,
+ * and our 10-tool Studio roadmap while strictly honoring individual-author attribution.
+ */
+function buildRouteJsonLdGraph(
+  opts: PageLayoutOptions,
+  canonicalUrl: string,
+  ogImg: string
+): string {
+  const origin = releaseData.siteOrigin;
+  const f = releaseData.flagship;
+
+  // Core Flagship SoftwareApplication node (RaggieSoft Installer Studio — Open Technical Preview 1).
+  const flagshipAppNode = {
+    '@type': 'SoftwareApplication',
+    '@id': `${origin}/installer-studio#software`,
+    name: f.name,
+    alternateName: `${f.name} — ${f.stage}`,
+    applicationCategory: 'DeveloperApplication',
+    applicationSubCategory: 'Windows Software Packaging, MSI & Accessibility Compliance Toolchain',
+    operatingSystem: f.platforms,
+    processorRequirements: 'x64 (AMD64) or ARM64',
+    softwareVersion: f.numericVersion,
+    releaseNotes: `${f.stage} (${f.releaseDate}) — Native x64 & ARM64 Win32 C++20 IDE, headless CLI, 11 accessible Wizard Styles, automated HTML5 VPAT 2.5 output, RaggieSoft Prism (MPL-2.0), and RaggieSoft Capsule (MPL-2.0).`,
+    datePublished: f.releaseDate,
+    dateModified: f.releaseDate,
+    url: `${origin}/installer-studio`,
+    downloadUrl: f.primaryDownload.url,
+    fileSize: f.primaryDownload.size,
+    image: f.boxArtUrl,
+    screenshot: f.screenshots.map((s) => s.url),
+    license: `${origin}/licensing`,
+    featureList: [
+      'Zero-dependency static /MT Win32 C++20 native x64 and ARM64 executables',
+      'Plain-text Git-diffable .rsip, .rsis, and .rssc manifests with lossless comment preservation',
+      'Compile-time WCAG 2.2 Level AA & Revised Section 508 HTML5 VPAT 2.5 conformance generation (--emit-vpat)',
+      'Live-switchable Workstation Classic, Fluent Compact (Ctrl+P), and Tabbed Ribbon UI modes',
+      '11 accessible customer Wizard Styles with OS Dark Mode, Light Mode, and High-Contrast theme sync',
+      'Multi-Product Unified Suites (.rsis), Verified Host-Aware Add-On Packs, and Type 1 RaggieScript MSI Custom Actions',
+      'Bundled MPL-2.0 open-source RaggieSoft Prism 64-bit MSI SQL editor / Two-MSI .MSP Patch Builder and RaggieSoft Capsule LZMS self-extractor',
+      'Zero outbound telemetry and offline NIST P-256 ECDSA (.rswlic) license verification'
+    ],
+    author: { '@id': `${origin}/#author` },
+    publisher: { '@id': `${origin}/#author` },
+    brand: { '@id': `${origin}/#brand` },
+    offers: {
+      '@type': 'Offer',
+      name: `${f.stage} Non-Production Evaluation`,
+      price: '0.00',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url: `${origin}/download`,
+      description:
+        'Free Open Technical Preview evaluation under Common Paper Software License Agreement v1.1 across developer workstations, InfoSec sandboxes, and non-production CI/CD branches.'
+    }
+  };
+
+  // MPL-2.0 open-source companion utility nodes (RaggieSoft Prism & RaggieSoft Capsule).
+  const prismNode = {
+    '@type': 'SoftwareApplication',
+    '@id': `${origin}/installer-studio#prism`,
+    name: 'RaggieSoft Prism',
+    applicationCategory: 'DeveloperApplication',
+    applicationSubCategory: '64-Bit Windows Installer SQL Editor & Two-MSI .MSP Patch Builder',
+    operatingSystem: f.platforms,
+    softwareVersion: f.numericVersion,
+    isAccessibleForFree: true,
+    license: 'https://www.mozilla.org/en-US/MPL/2.0/',
+    url: `${origin}/docs`,
+    author: { '@id': `${origin}/#author` },
+    brand: { '@id': `${origin}/#brand` }
+  };
+
+  const capsuleNode = {
+    '@type': 'SoftwareApplication',
+    '@id': `${origin}/installer-studio#capsule`,
+    name: 'RaggieSoft Capsule',
+    applicationCategory: 'DeveloperApplication',
+    applicationSubCategory: 'LZMS Self-Extracting Archive Builder & %TEMP% Setup Wrapper',
+    operatingSystem: f.platforms,
+    softwareVersion: f.numericVersion,
+    isAccessibleForFree: true,
+    license: 'https://www.mozilla.org/en-US/MPL/2.0/',
+    url: `${origin}/docs`,
+    author: { '@id': `${origin}/#author` },
+    brand: { '@id': `${origin}/#brand` }
+  };
+
+  const breadcrumbItems =
+    opts.routePath === '/'
+      ? [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'RaggieSoft Studio',
+            item: `${origin}/`
+          }
+        ]
+      : [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'RaggieSoft Studio',
+            item: `${origin}/`
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: opts.breadcrumbLabel ?? opts.seoTitle.split('|')[0].trim(),
+            item: canonicalUrl
+          }
+        ];
+
+  const graph: Record<string, unknown>[] = [
+    {
+      '@type': 'Person',
+      '@id': `${origin}/#author`,
+      name: 'Michael P. Ragsdale',
+      url: 'https://michaelpragsdale.com',
+      email: releaseData.contacts.licensing,
+      jobTitle: 'Systems & Accessibility Software Engineer',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Norfolk',
+        addressRegion: 'VA',
+        addressCountry: 'US'
+      },
+      sameAs: [
+        'https://michaelpragsdale.com',
+        'https://raggiesoft.dev',
+        'https://github.com/raggiesoft'
+      ]
+    },
+    {
+      '@type': 'Brand',
+      '@id': `${origin}/#brand`,
+      name: releaseData.brandName,
+      url: `${origin}/`,
+      logo: f.logoSvgUrl,
+      image: f.suiteOgImageUrl,
+      slogan: 'Install Without Limits — Deterministic Windows Packaging & Compile-Time Accessibility Compliance',
+      description:
+        'Unincorporated enterprise software engineering brand of Michael P. Ragsdale building zero-telemetry, air-gap-ready Windows packaging, WCAG 2.2 AA / Section 508 VPAT 2.5 compliance, PDF/UA-1 document, SCORM/xAPI training, offline F1 help, and localization tools.'
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${origin}/#website`,
+      url: `${origin}/`,
+      name: releaseData.brandName,
+      inLanguage: 'en-US',
+      description:
+        'Enterprise Windows software packaging, compile-time WCAG 2.2 AA & Section 508 VPAT 2.5 accessibility compliance, and air-gapped developer tooling.',
+      publisher: { '@id': `${origin}/#author` },
+      brand: { '@id': `${origin}/#brand` }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: breadcrumbItems
+    }
+  ];
+
+  // Determine the primary entity of the current WebPage.
+  let mainEntityRef: Record<string, string> | undefined;
+  if (opts.routePath === '/' || opts.routePath === '/download' || opts.routePath === '/installer-studio') {
+    mainEntityRef = { '@id': `${origin}/installer-studio#software` };
+  } else if (opts.productEntity && !opts.productEntity.hasPublicDownload) {
+    mainEntityRef = { '@id': `${canonicalUrl}#software` };
+  }
+
+  const webPageNode: Record<string, unknown> = {
+    '@type': opts.faqItems && opts.faqItems.length > 0 ? ['WebPage', 'FAQPage'] : 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: opts.seoTitle,
+    description: opts.seoDescription,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': `${origin}/#website` },
+    about: { '@id': `${origin}/#brand` },
+    breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: ogImg,
+      width: 1200,
+      height: 630
+    }
+  };
+  if (mainEntityRef) {
+    webPageNode.mainEntity = mainEntityRef;
+  }
+  if (opts.faqItems && opts.faqItems.length > 0) {
+    webPageNode.mainEntity = opts.faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer
+      }
+    }));
+  }
+  graph.push(webPageNode);
+
+  // Include flagship Installer Studio + MPL-2.0 companion tools on core pages.
+  if (!opts.noIndex) {
+    graph.push(flagshipAppNode, prismNode, capsuleNode);
+  }
+
+  // On sibling product pages (`/accessibility-studio`, `/help-studio`, etc.), emit a dedicated SoftwareApplication node.
+  if (opts.productEntity && !opts.productEntity.hasPublicDownload) {
+    const p = opts.productEntity;
+    graph.push({
+      '@type': 'SoftwareApplication',
+      '@id': `${canonicalUrl}#software`,
+      name: p.name,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: f.platforms,
+      url: canonicalUrl,
+      image: p.boxArtUrl,
+      screenshot: p.previewImgUrl,
+      description: p.executiveSummary,
+      releaseNotes: `${p.status} — Planned headless CLI: ${p.cliBinary} (${p.manifestExt}).`,
+      license: p.isFreeMitCreatorTool ? 'https://opensource.org/licenses/MIT' : `${origin}/licensing`,
+      author: { '@id': `${origin}/#author` },
+      brand: { '@id': `${origin}/#brand` }
+    });
+  }
+
+  // On `/` and `/download`, emit the complete 10-tool Studio platform ItemList so search engines understand the full suite roadmap!
+  if (opts.includePlatformCatalogJsonLd) {
+    const allTools = [
+      ...releaseData.pillars.flatMap((pillar) => pillar.tools),
+      ...releaseData.creatorReservedProducts
+    ];
+    graph.push({
+      '@type': 'ItemList',
+      '@id': `${origin}/#platform-catalog`,
+      name: 'RaggieSoft Studio Enterprise & Creator Tool Suite',
+      description:
+        'Complete 10-tool RaggieSoft Studio product line: 8 enterprise delivery, accessibility compliance, documentation, training, and localization tools plus 2 free MIT digital publishing tools.',
+      numberOfItems: allTools.length,
+      itemListElement: allTools.map((tool, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: `${origin}${tool.route}`,
+        name: tool.name,
+        description: `${tool.status}: ${tool.executiveSummary}`
+      }))
+    });
+  }
+
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': graph
+  });
+}
+
+/**
  * Wraps page-level semantic HTML inside the standalone B2B `raggiesoftstudio.com` shell.
  */
 export function renderBaseLayout(opts: PageLayoutOptions): string {
@@ -90,51 +385,15 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
       ? `${releaseData.siteOrigin}/`
       : `${releaseData.siteOrigin}${opts.routePath}`;
   const ogImg = opts.ogImageUrl ?? releaseData.flagship.suiteOgImageUrl;
+  const ogImgMime = ogImg.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
   const ogAlt =
     opts.ogImageAlt ??
     'RaggieSoft Studio — Enterprise Windows Software Packaging, Accessibility Compliance, and Offline Documentation Platform.';
-  const robotsContent = opts.noIndex ? 'noindex,follow' : 'index,follow,max-image-preview:large';
+  const robotsContent = opts.noIndex
+    ? 'noindex,follow'
+    : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1';
 
-  // Build Schema.org JSON-LD (strictly comment-free JSON!) describing RaggieSoft Studio & Installer Studio.
-  const jsonLd = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Person',
-        '@id': `${releaseData.siteOrigin}/#author`,
-        name: 'Michael P. Ragsdale',
-        url: releaseData.siteOrigin,
-        email: releaseData.contacts.licensing,
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'Norfolk',
-          addressRegion: 'VA',
-          addressCountry: 'US'
-        }
-      },
-      {
-        '@type': 'SoftwareApplication',
-        name: releaseData.flagship.name,
-        applicationCategory: 'DeveloperApplication',
-        operatingSystem: releaseData.flagship.platforms,
-        softwareVersion: releaseData.flagship.numericVersion,
-        releaseNotes: `${releaseData.flagship.stage} (${releaseData.flagship.version})`,
-        downloadUrl: releaseData.flagship.primaryDownload.url,
-        author: {
-          '@id': `${releaseData.siteOrigin}/#author`
-        },
-        publisher: {
-          '@id': `${releaseData.siteOrigin}/#author`
-        },
-        offers: {
-          '@type': 'Offer',
-          price: '0.00',
-          priceCurrency: 'USD',
-          description: 'Free Open Technical Preview evaluation ahead of v1.0 GA commercial licensing.'
-        }
-      }
-    ]
-  });
+  const jsonLd = buildRouteJsonLdGraph(opts, canonicalUrl, ogImg);
 
   // Render desktop & mobile navigation items with `aria-current="page"` on active routes.
   const desktopNavHtml = TOP_NAV_ITEMS.map((item) => {
@@ -168,21 +427,33 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escapeHtml(opts.seoTitle)}</title>
   <meta name="description" content="${escapeHtml(opts.seoDescription)}" />
+  <meta name="author" content="Michael P. Ragsdale" />
+  <meta name="application-name" content="${escapeHtml(releaseData.brandName)}" />
   <meta name="robots" content="${robotsContent}" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#020617" />
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
   <link rel="icon" type="image/svg+xml" href="${escapeHtml(releaseData.flagship.logoSvgUrl)}" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="text/plain" title="RaggieSoft Studio Platform Summary (llms.txt)" href="${escapeHtml(releaseData.siteOrigin)}/llms.txt" />
+  <link rel="alternate" type="text/plain" title="RaggieSoft Installer Studio Complete AI Spec (llms-full.txt)" href="${escapeHtml(releaseData.siteOrigin)}/llms-full.txt" />
 
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="${escapeHtml(releaseData.brandName)}" />
   <meta property="og:title" content="${escapeHtml(opts.seoTitle)}" />
   <meta property="og:description" content="${escapeHtml(opts.seoDescription)}" />
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
   <meta property="og:image" content="${escapeHtml(ogImg)}" />
+  <meta property="og:image:secure_url" content="${escapeHtml(ogImg)}" />
+  <meta property="og:image:type" content="${ogImgMime}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="${escapeHtml(ogAlt)}" />
 
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:domain" content="raggiesoftstudio.com" />
+  <meta name="twitter:url" content="${escapeHtml(canonicalUrl)}" />
   <meta name="twitter:title" content="${escapeHtml(opts.seoTitle)}" />
   <meta name="twitter:description" content="${escapeHtml(opts.seoDescription)}" />
   <meta name="twitter:image" content="${escapeHtml(ogImg)}" />
@@ -250,8 +521,7 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
             href="/#download"
             class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 shadow-xs transition-colors"
           >
-            <span>Download Preview</span>
-            <span class="text-xs font-mono opacity-90">(${escapeHtml(releaseData.flagship.version)})</span>
+            <span>Download Open Preview</span>
           </a>
 
           <button
@@ -290,7 +560,7 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
             href="/#download"
             class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950"
           >
-            Download Installer Studio ${escapeHtml(releaseData.flagship.version)} Preview
+            Download Installer Studio (${escapeHtml(releaseData.flagship.stage)})
           </a>
         </div>
       </nav>
@@ -321,7 +591,7 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
         <div>
           <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200 mb-3">Platform &amp; Evaluation</h2>
           <ul class="space-y-2 text-sm">
-            <li><a href="/installer-studio" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Installer Studio (${escapeHtml(releaseData.flagship.version)} Preview)</a></li>
+            <li><a href="/installer-studio" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Installer Studio (${escapeHtml(releaseData.flagship.stage)})</a></li>
             <li><a href="/#platform" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">8-Tool Platform Roadmap</a></li>
             <li><a href="/why-switch" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Executive &amp; Procurement Brief</a></li>
             <li><a href="/licensing" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Licensing &amp; Path to v1.0 GA</a></li>
@@ -333,7 +603,7 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
           <ul class="space-y-2 text-sm">
             <li><a href="/trust" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Trust, InfoSec &amp; Air-Gap Center</a></li>
             <li><a href="${escapeHtml(releaseData.flagship.vpatLocalPath)}" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Sample Compiled VPAT 2.5 Report</a></li>
-            <li><a href="/docs" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">CLI, MSI &amp; Schema Documentation</a></li>
+            <li><a href="/docs" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">CLI, Prism &amp; Schema Documentation</a></li>
             <li><a href="/llms.txt" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Machine-Readable /llms.txt &amp; SKILL.md</a></li>
           </ul>
         </div>
@@ -354,7 +624,7 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
 
       <div class="pt-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <p class="text-xs text-slate-600 dark:text-slate-400">
-          Copyright &copy; 2026 Michael P. Ragsdale. All rights reserved. RaggieSoft, RaggieSoft Studio, and RaggieSoft Media are personal brand names of Michael P. Ragsdale. Governed by the <a href="/licensing" class="underline hover:text-blue-700 dark:hover:text-sky-400">RaggieSoft Studio Software License Terms</a>.
+          Copyright &copy; 2026 Michael P. Ragsdale. All rights reserved. RaggieSoft, RaggieSoft Studio, and RaggieSoft Media are personal brand names of Michael P. Ragsdale. Governed by the <a href="/licensing" class="underline hover:text-blue-700 dark:hover:text-sky-400">Common Paper Software License Agreement v1.1</a> (with <code class="font-mono">MPL-2.0</code> companion tools &amp; <code class="font-mono">CC BY 4.0</code> schemas).
         </p>
 
         <a

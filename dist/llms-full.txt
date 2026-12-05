@@ -1,8 +1,8 @@
 # RaggieSoft Installer Studio (v0.1.0) — Complete CLI, Manifest & Schema Specification
 
 Specification License: CC BY 4.0 International.
-Primary Binary Download (Universal Web Setup): https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-setup.exe (SHA-256: C24A999063C56B2DCBF3376A17A2CBA2F89E5EFFB63DB7E81B9C704659ADE323)
-Air-Gapped Universal Offline Setup: https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-offline-setup.exe (SHA-256: 5930366E8BCDD43E9A4B6A80D1CCF07577582E1174EE4B278EFB0A979F3C5B54)
+Primary Binary Download (Universal Web Setup): https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-setup.exe (SHA-256: ACC2DDA12619493B2D8DC3B44F5AE34C04DAF1764297B0B4D4038B60296CC129)
+Air-Gapped Universal Offline Setup: https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-offline-setup.exe (SHA-256: E73B0CA762A1208AA3AB0CE87CE42A330C4AE48ED045E114006F55D4DBAE786E)
 
 ## 1. Headless Compiler (`instbuild.exe`) Key Switches
 - `instbuild.exe <project.rsip|.rsis|.rssc> [--arch=x64|arm64] [--universal] [--out-dir=<dir>]`

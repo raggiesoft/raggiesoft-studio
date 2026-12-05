@@ -167,7 +167,7 @@ Get-FileHash .\\raggiesoft-installer-studio-v0.1.0-setup.exe -Algorithm SHA256`;
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" aria-labelledby="checksums-heading">
       <div class="max-w-3xl mb-6">
         <span class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Cryptographic Verification Ledger &bull; ${escapeHtml(f.name)} ${escapeHtml(f.version)}
+          Cryptographic Verification Ledger &bull; ${escapeHtml(f.name)} (${escapeHtml(f.stage)})
         </span>
         <h2 id="checksums-heading" class="mt-1 text-2xl font-bold text-slate-950 dark:text-white">
           Authenticode &amp; SHA-256 Binary Verification Table
@@ -191,7 +191,7 @@ Get-FileHash .\\raggiesoft-installer-studio-v0.1.0-setup.exe -Algorithm SHA256`;
       <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
-            <caption class="sr-only">Complete SHA-256 verification ledger for RaggieSoft Installer Studio ${escapeHtml(f.version)}</caption>
+            <caption class="sr-only">Complete SHA-256 verification ledger for RaggieSoft Installer Studio (${escapeHtml(f.stage)})</caption>
             <thead>
               <tr class="bg-slate-100/90 dark:bg-slate-950/80 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                 <th scope="col" class="py-3 px-4">Artifact Filename &amp; Role</th>
@@ -210,9 +210,11 @@ Get-FileHash .\\raggiesoft-installer-studio-v0.1.0-setup.exe -Algorithm SHA256`;
 
   return {
     routePath: '/trust',
+    breadcrumbLabel: 'Trust, Security & VPAT 2.5',
     seoTitle: 'Trust, Security & VPAT 2.5 Center | RaggieSoft Studio',
     seoDescription:
       'InfoSec and Vendor Risk Center: zero telemetry, offline ECDSA P-256 licensing, SHA-256 verification ledger, and downloadable HTML5 VPAT 2.5 reports.',
+    ogImageAlt: 'RaggieSoft Studio Trust & InfoSec Center — Zero Telemetry, Offline ECDSA Keys, and VPAT 2.5 Compliance.',
     bodyHtml
   };
 }

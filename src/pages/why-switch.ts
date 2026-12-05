@@ -48,7 +48,7 @@ export function buildWhySwitchPage(): PageLayoutOptions {
             href="/#download"
             class="inline-flex items-center px-5 py-3 rounded-xl text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors"
           >
-            Evaluate Installer Studio ${escapeHtml(f.version)} Free
+            Evaluate ${escapeHtml(f.stage)} Free
           </a>
           <a
             href="/licensing"
@@ -209,9 +209,11 @@ export function buildWhySwitchPage(): PageLayoutOptions {
 
   return {
     routePath: '/why-switch',
+    breadcrumbLabel: 'Why Switch (Executive Brief)',
     seoTitle: 'Why Switch | Executive & Procurement Brief | RaggieSoft',
     seoDescription:
       'Executive TCO, compliance, and risk comparison between legacy 1990s-2010s packaging suites and RaggieSoft Studio deterministic Windows tooling.',
+    ogImageAlt: 'Executive & Procurement Comparison Brief for RaggieSoft Studio Enterprise Packaging and Accessibility Platform.',
     bodyHtml
   };
 }

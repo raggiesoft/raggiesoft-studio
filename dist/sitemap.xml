@@ -1,19 +1,131 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://raggiesoftstudio.com/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://raggiesoftstudio.com/why-switch</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://raggiesoftstudio.com/trust</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://raggiesoftstudio.com/licensing</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://raggiesoftstudio.com/docs</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://raggiesoftstudio.com/download</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://raggiesoftstudio.com/installer-studio</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://raggiesoftstudio.com/launcher-studio</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://raggiesoftstudio.com/showcase-studio</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://raggiesoftstudio.com/accessibility-studio</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://raggiesoftstudio.com/document-studio</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://raggiesoftstudio.com/training-studio</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://raggiesoftstudio.com/help-studio</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://raggiesoftstudio.com/localization-studio</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://raggiesoftstudio.com/publishing-studio</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://raggiesoftstudio.com/audio-studio</loc><lastmod>2026-12-03</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://raggiesoftstudio.com/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image>
+      <image:loc>https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-raggiesoft-studio-suite.jpg</image:loc>
+      <image:title>RaggieSoft Studio | Enterprise Packaging &amp; VPAT Platform</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://raggiesoftstudio.com/why-switch</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image>
+      <image:loc>https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-raggiesoft-studio-suite.jpg</image:loc>
+      <image:title>Why Switch | Executive &amp; Procurement Brief | RaggieSoft</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://raggiesoftstudio.com/trust</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image>
+      <image:loc>https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-raggiesoft-studio-suite.jpg</image:loc>
+      <image:title>Trust, Security &amp; VPAT 2.5 Center | RaggieSoft Studio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://raggiesoftstudio.com/licensing</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image>
+      <image:loc>https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-raggiesoft-studio-suite.jpg</image:loc>
+      <image:title>Licensing &amp; v1.0 GA Commercial Roadmap | RaggieSoft Studio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://raggiesoftstudio.com/docs</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image>
+      <image:loc>https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-raggiesoft-studio-suite.jpg</image:loc>
+      <image:title>Developer CLI, Prism &amp; AI Schema Docs | RaggieSoft Studio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://raggiesoftstudio.com/download</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image>
+      <image:loc>https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-installer-studio.jpg</image:loc>
+      <image:title>Download Installer Studio Preview | RaggieSoft Studio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://raggiesoftstudio.com/installer-studio</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image>
+      <image:loc>https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-installer-studio.jpg</image:loc>
+      <image:title>RaggieSoft Installer Studio | Open Technical Preview</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://raggiesoftstudio.com/launcher-studio</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image>
+      <image:loc>https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-launcher-studio.jpg</image:loc>
+      <image:title>Launcher Studio (Roadmap) | RaggieSoft Studio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://raggiesoftstudio.com/showcase-studio</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image>
+      <image:loc>https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-showcase-studio.jpg</image:loc>
+      <image:title>Showcase Studio (Roadmap) | RaggieSoft Studio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://raggiesoftstudio.com/accessibility-studio</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image>
+      <image:loc>https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-accessibility-studio.jpg</image:loc>
+      <image:title>Accessibility Studio (Roadmap) | RaggieSoft Studio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://raggiesoftstudio.com/document-studio</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image>
+      <image:loc>https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-document-studio.jpg</image:loc>
+      <image:title>Document Studio (Roadmap) | RaggieSoft Studio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://raggiesoftstudio.com/training-studio</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image>
+      <image:loc>https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-training-studio.jpg</image:loc>
+      <image:title>Training Studio (Roadmap) | RaggieSoft Studio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://raggiesoftstudio.com/help-studio</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image>
+      <image:loc>https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-help-studio.jpg</image:loc>
+      <image:title>Help Studio (Roadmap) | RaggieSoft Studio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://raggiesoftstudio.com/localization-studio</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image>
+      <image:loc>https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-localization-studio.jpg</image:loc>
+      <image:title>Localization Studio (Roadmap) | RaggieSoft Studio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://raggiesoftstudio.com/publishing-studio</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image>
+      <image:loc>https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-publishing-studio.jpg</image:loc>
+      <image:title>Publishing Studio (Roadmap) | RaggieSoft Studio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://raggiesoftstudio.com/audio-studio</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image>
+      <image:loc>https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-audio-studio.jpg</image:loc>
+      <image:title>Audio Studio (Roadmap) | RaggieSoft Studio</image:title>
+    </image:image>
+  </url>
 </urlset>
