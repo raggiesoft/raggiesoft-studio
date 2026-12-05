@@ -1,0 +1,332 @@
+{
+  "siteOrigin": "https://raggiesoftstudio.com",
+  "brandName": "RaggieSoft Studio",
+  "corporateAttribution": "A RaggieSoft Media Enterprise",
+  "location": "Norfolk, Virginia, USA",
+  "contacts": {
+    "licensing": "licensing@raggiesoftstudio.com",
+    "security": "security@raggiesoftstudio.com",
+    "support": "support@raggiesoftstudio.com"
+  },
+  "flagship": {
+    "slug": "installer-studio",
+    "name": "RaggieSoft Installer Studio",
+    "tagline": "Install Without Limits",
+    "stage": "Open Technical Preview",
+    "version": "v0.1.0",
+    "numericVersion": "0.1.0",
+    "win32FileVersion": "0.1.0.0",
+    "releaseDate": "2026-12-03",
+    "platforms": "Windows 11 x64 (AMD64) & ARM64",
+    "signingAuthority": "Microsoft Azure Artifact Signing (Authenticode + RFC 3161 SHA-256 Timestamp)",
+    "boxArtUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/box-installer-studio.png",
+    "ogImageUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-installer-studio.jpg",
+    "suiteBoxArtUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/box-raggiesoft-studio-suite.png",
+    "suiteOgImageUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-raggiesoft-studio-suite.jpg",
+    "logoSvgUrl": "https://assets.raggiesoft.com/raggiesoft-studio/logo/raggiesoft-studio-logo.svg",
+    "checksumsTxtUrl": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/SHA256SUMS.txt",
+    "vpatLocalPath": "/vpat/raggiesoft-installer-studio-vpat-2.5.html",
+    "vpatCdnUrl": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-installer-vpat-2.5.html",
+    "vpatSha256": "F9037FCF4916C21AB61C81287318F790E70A5266007C53FEA07D7CFC1151737A",
+    "primaryDownload": {
+      "label": "Smart Universal Web Setup (x64 & ARM64)",
+      "fileName": "raggiesoft-installer-studio-v0.1.0-setup.exe",
+      "size": "2.17 MB",
+      "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-setup.exe",
+      "sha256": "C24A999063C56B2DCBF3376A17A2CBA2F89E5EFFB63DB7E81B9C704659ADE323"
+    },
+    "offlineUniversalDownload": {
+      "label": "Air-Gapped Universal Offline Setup (x64 + ARM64 Bundled)",
+      "fileName": "raggiesoft-installer-studio-v0.1.0-offline-setup.exe",
+      "size": "19.66 MB",
+      "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-offline-setup.exe",
+      "sha256": "5930366E8BCDD43E9A4B6A80D1CCF07577582E1174EE4B278EFB0A979F3C5B54"
+    },
+    "artifacts": [
+      {
+        "role": "Recommended Workstation Bootstrapper (Auto-Detects x64 / ARM64)",
+        "fileName": "raggiesoft-installer-studio-v0.1.0-setup.exe",
+        "arch": "Universal (Web)",
+        "size": "2.17 MB",
+        "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-setup.exe",
+        "sha256": "C24A999063C56B2DCBF3376A17A2CBA2F89E5EFFB63DB7E81B9C704659ADE323"
+      },
+      {
+        "role": "Air-Gapped / Restricted Network Bundle (Zero Internet Required)",
+        "fileName": "raggiesoft-installer-studio-v0.1.0-offline-setup.exe",
+        "arch": "Universal (Offline)",
+        "size": "19.66 MB",
+        "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-offline-setup.exe",
+        "sha256": "5930366E8BCDD43E9A4B6A80D1CCF07577582E1174EE4B278EFB0A979F3C5B54"
+      },
+      {
+        "role": "Native x64 Standalone Setup Bootstrapper",
+        "fileName": "raggiesoft-installer-studio-v0.1.0-x64-setup.exe",
+        "arch": "Windows 11 x64",
+        "size": "9.96 MB",
+        "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-x64-setup.exe",
+        "sha256": "F1443CD9FFC4711049A0CBD3116B31895DEB9F1D5E7D18AF1DE4167E26C717CE"
+      },
+      {
+        "role": "Native ARM64 Standalone Setup Bootstrapper",
+        "fileName": "raggiesoft-installer-studio-v0.1.0-arm64-setup.exe",
+        "arch": "Windows 11 ARM64",
+        "size": "10.24 MB",
+        "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-arm64-setup.exe",
+        "sha256": "9531D1A0017D5A3481A128B051BEBAB5BFCE4F4A9EA39D9AFA7C985FA6E50C5F"
+      },
+      {
+        "role": "Enterprise Group Policy / Intune Silent Deployment Database",
+        "fileName": "raggiesoft-installer-studio-v0.1.0-x64.msi",
+        "arch": "Windows 11 x64 MSI",
+        "size": "8.35 MB",
+        "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-x64.msi",
+        "sha256": "54D145E573FC44246468917EE0D1CFA6BBDA9D57C94D1215BD5893C7A4D0B90B"
+      },
+      {
+        "role": "Enterprise Group Policy / Intune Silent Deployment Database",
+        "fileName": "raggiesoft-installer-studio-v0.1.0-arm64.msi",
+        "arch": "Windows 11 ARM64 MSI",
+        "size": "8.63 MB",
+        "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-arm64.msi",
+        "sha256": "27220F233EE98A4C50751B8CD4C2151AEBE44C58EDACE0FB4A9D836BCE59A53A"
+      },
+      {
+        "role": "Portable 11-Style Accessibility & Contrast Wizard Gallery",
+        "fileName": "RaggieSoft-DialogSampler-v0.1.0-x64.exe",
+        "arch": "Windows 11 x64",
+        "size": "2.07 MB",
+        "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/RaggieSoft-DialogSampler-v0.1.0-x64.exe",
+        "sha256": "B00F988E51FBC2F0D7BBC0DEDEEBB4CC48B3971FC19FD4F5E42CB0F2AE1EC23A"
+      },
+      {
+        "role": "Portable 11-Style Accessibility & Contrast Wizard Gallery",
+        "fileName": "RaggieSoft-DialogSampler-v0.1.0-arm64.exe",
+        "arch": "Windows 11 ARM64",
+        "size": "2.14 MB",
+        "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/RaggieSoft-DialogSampler-v0.1.0-arm64.exe",
+        "sha256": "89EB9E2C3E1779ED81C96E0AE0D7B1E030F5486A03A7CB47437D16CAFF0BE7CE"
+      },
+      {
+        "role": "Compiler-Emitted Section 508 / WCAG 2.2 AA VPAT 2.5 Report",
+        "fileName": "raggiesoft-installer-studio-installer-vpat-2.5.html",
+        "arch": "HTML5 Conformance",
+        "size": "7.2 KB",
+        "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-installer-vpat-2.5.html",
+        "sha256": "F9037FCF4916C21AB61C81287318F790E70A5266007C53FEA07D7CFC1151737A"
+      }
+    ],
+    "screenshots": [
+      {
+        "id": "shot-ide-classic",
+        "title": "Workstation Classic IDE Layout",
+        "caption": "12-view tree-first Win32 C++20 IDE with multi-DPI vector toolbar, plain-text .rsip sync, and zero runtime prerequisites.",
+        "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/screenshots/v0100-ide-classic-ui.png",
+        "alt": "RaggieSoft Installer Studio v0.1.0 running in Workstation Classic UI mode showing the feature tree, destination mapping, and clean vector toolbar."
+      },
+      {
+        "id": "shot-ide-ribbon",
+        "title": "Convertible Tabbed Ribbon & Fluent Compact Modes",
+        "caption": "Engineers and release managers switch live between Classic Menus, Fluent Compact (Ctrl+P), and Tabbed Ribbon without restarting.",
+        "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/screenshots/v0100-ide-ribbon-ui.png",
+        "alt": "RaggieSoft Installer Studio v0.1.0 running in Tabbed Ribbon mode with grouped packaging, dialog design, and compliance actions."
+      },
+      {
+        "id": "shot-wizard-dark",
+        "title": "WCAG 2.2 AA Runtime Wizard (OS Dark & Light Sync)",
+        "caption": "End-user SetupWizard.exe adapts automatically to Windows 11 Dark Mode, Light Mode, and High-Contrast themes with full screen-reader semantics.",
+        "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/screenshots/setupwizard-setup-type.png",
+        "alt": "Compiled RaggieSoft SetupWizard.exe displaying Express and Custom installation cards in high-contrast Windows 11 Dark Mode."
+      },
+      {
+        "id": "shot-dialog-designer",
+        "title": "Visual 2D Dialog Canvas & 11-Style Sampler",
+        "caption": "Keyboard-operable WYSIWYG dialog designer paired with DialogSampler.exe to verify contrast and tab order across 11 visual styles before building.",
+        "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/screenshots/ide-wizard-designer.png",
+        "alt": "Visual Wizard Dialog Designer inside RaggieSoft Installer Studio showing snap guides, control properties, and live tab-order inspection."
+      },
+      {
+        "id": "shot-suite-progress",
+        "title": "Monotonic Dual-Bar Multi-Product Suite Chainer",
+        "caption": "Enterprise workload suites display weighted 0-100% overall progress alongside active package progress and LIFO rollback safety.",
+        "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/screenshots/setupwizard-suite-dual-progress.png",
+        "alt": "Multi-product Suite Setup Wizard showing monotonic Overall Suite Progress and Current Component progress bars."
+      },
+      {
+        "id": "shot-msi-prism",
+        "title": "MSI Prism 64-Bit Relational SQL Inspector",
+        "caption": "Inspect, diff, and audit compiled .msi, .msm, .mst, and .msp databases directly or headlessly in CI security pipelines.",
+        "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/screenshots/msiprism-sql-inspector-light.png",
+        "alt": "RaggieSoft MSI Prism displaying relational Windows Installer SQL tables, rows, and query bar in Light Mode."
+      }
+    ]
+  },
+  "pillars": [
+    {
+      "id": "delivery",
+      "number": "Pillar 01",
+      "title": "Software Packaging & Zero-Infrastructure Delivery",
+      "executiveOutcome": "Eliminate expensive legacy per-seat packager renewals and internal update-server maintenance while cutting endpoint attack surface to zero.",
+      "tools": [
+        {
+          "slug": "installer-studio",
+          "name": "RaggieSoft Installer Studio",
+          "status": "v0.1.0 Open Technical Preview — Available Now",
+          "hasPublicDownload": true,
+          "route": "/installer-studio",
+          "ogImageUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-installer-studio.jpg",
+          "boxArtUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/box-installer-studio.png",
+          "previewImgUrl": "https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/screenshots/v0100-ide-classic-ui.png",
+          "previewAlt": "RaggieSoft Installer Studio v0.1.0 visual packaging IDE on Windows 11.",
+          "cliBinary": "instbuild.exe",
+          "manifestExt": ".rsip / .rsis / .rssc",
+          "executiveSummary": "Package deterministic native x64 and ARM64 Windows MSI, RaggieScript, Add-On, Self-Extractor, and Multi-Product Suite installers from plain-text Git manifests—automatically emitting audit-ready Section 508 / WCAG 2.2 AA VPAT 2.5 conformance reports."
+        },
+        {
+          "slug": "launcher-studio",
+          "name": "RaggieSoft Launcher Studio",
+          "status": "In Active Development",
+          "hasPublicDownload": false,
+          "route": "/launcher-studio",
+          "ogImageUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-launcher-studio.jpg",
+          "boxArtUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/box-launcher-studio.png",
+          "previewImgUrl": "https://assets.raggiesoft.com/raggiesoft-studio/mockups/mockup-launcher-studio-ide.png",
+          "previewAlt": "Architecture preview of RaggieSoft Launcher Studio desktop app hub designer.",
+          "cliBinary": "rslpbuild.exe",
+          "manifestExt": ".rslp",
+          "executiveSummary": "Distribute cryptographically verified internal enterprise software updates directly from existing intranet shares or static object storage—zero backend databases to patch, zero user accounts, and zero server attack surface."
+        },
+        {
+          "slug": "showcase-studio",
+          "name": "RaggieSoft Showcase Studio",
+          "status": "In Active Development",
+          "hasPublicDownload": false,
+          "route": "/showcase-studio",
+          "ogImageUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-showcase-studio.jpg",
+          "boxArtUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/box-showcase-studio.png",
+          "previewImgUrl": "https://assets.raggiesoft.com/raggiesoft-studio/mockups/mockup-showcase-modern-fluent.png",
+          "previewAlt": "Preview of RaggieSoft Showcase Studio modern Windows 11 Fluent deployment launchpad.",
+          "cliBinary": "rssbuild.exe",
+          "manifestExt": ".rssp",
+          "executiveSummary": "Compile custom-branded offline deployment media, field-technician USB/ISO launchpads, and locked-down air-gapped facility kiosk menus with full keyboard and screen-reader conformance."
+        }
+      ]
+    },
+    {
+      "id": "compliance",
+      "number": "Pillar 02",
+      "title": "Compile-Time Accessibility & Document Compliance",
+      "executiveOutcome": "Replace manual post-release PDF tag-tree remediation labor and external VPAT consulting bottlenecks with deterministic CI/CD compliance gates.",
+      "tools": [
+        {
+          "slug": "accessibility-studio",
+          "name": "RaggieSoft Accessibility Studio",
+          "status": "In Active Development",
+          "hasPublicDownload": false,
+          "route": "/accessibility-studio",
+          "ogImageUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-accessibility-studio.jpg",
+          "boxArtUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/box-accessibility-studio.png",
+          "previewImgUrl": "https://assets.raggiesoft.com/raggiesoft-studio/keyart/keyart-accessibility-studio.jpg",
+          "previewAlt": "RaggieSoft Accessibility Studio key artwork illustrating optical contrast and structural WCAG verification.",
+          "cliBinary": "a11y-studio-cli.exe",
+          "manifestExt": ".a11yproj",
+          "executiveSummary": "Audit web portals, templates, and caption tracks at the source-code level with side-by-side guided remediation diffs and standardized SARIF 2.1.0 CI/CD gates—blocking ADA Title II and Section 508 regressions before production."
+        },
+        {
+          "slug": "document-studio",
+          "name": "RaggieSoft Document Studio",
+          "status": "In Active Development",
+          "hasPublicDownload": false,
+          "route": "/document-studio",
+          "ogImageUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-document-studio.jpg",
+          "boxArtUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/box-document-studio.png",
+          "previewImgUrl": "https://assets.raggiesoft.com/raggiesoft-studio/keyart/keyart-document-studio.jpg",
+          "previewAlt": "RaggieSoft Document Studio key artwork representing structured ISO 14289-1 PDF/UA compilation.",
+          "cliBinary": "rsdbuild.exe",
+          "manifestExt": ".rsdp",
+          "executiveSummary": "Eliminate manual PDF tag-tree repair seats by compiling compliant ISO 14289-1 (PDF/UA-1) manuals and accessible government/enterprise fillable forms directly from structured plain-text source."
+        }
+      ]
+    },
+    {
+      "id": "enablement",
+      "number": "Pillar 03",
+      "title": "Enterprise Enablement, Documentation & Localization",
+      "executiveOutcome": "Deliver bandwidth-resilient workforce compliance training, instant offline product manuals, and localized UI strings without exposing pre-release IP to SaaS clouds.",
+      "tools": [
+        {
+          "slug": "training-studio",
+          "name": "RaggieSoft Training Studio",
+          "status": "In Active Development",
+          "hasPublicDownload": false,
+          "route": "/training-studio",
+          "ogImageUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-training-studio.jpg",
+          "boxArtUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/box-training-studio.png",
+          "previewImgUrl": "https://assets.raggiesoft.com/raggiesoft-studio/keyart/keyart-training-studio.jpg",
+          "previewAlt": "RaggieSoft Training Studio key artwork representing accessible enterprise courseware compilation.",
+          "cliBinary": "rstbuild.exe",
+          "manifestExt": ".rstp",
+          "executiveSummary": "Compile lightweight, WCAG 2.2 AA SCORM 1.2, SCORM 2004, xAPI, and cmi5 compliance training modules engineered to survive congested branch-office WANs and strict corporate LMS proxies."
+        },
+        {
+          "slug": "help-studio",
+          "name": "RaggieSoft Help Studio",
+          "status": "In Active Development",
+          "hasPublicDownload": false,
+          "route": "/help-studio",
+          "ogImageUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-help-studio.jpg",
+          "boxArtUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/box-help-studio.png",
+          "previewImgUrl": "https://assets.raggiesoft.com/raggiesoft-studio/previews/helpstudio-ide-topics.png",
+          "previewAlt": "Preview of RaggieSoft Help Studio authoring workspace and offline documentation compiler.",
+          "cliBinary": "rshbuild.exe",
+          "manifestExt": ".rshp",
+          "executiveSummary": "Rescue legacy .CHM and WinHelp archives and compile sub-millisecond offline Windows F1 documentation viewers and static web reference portals for restricted and air-gapped networks."
+        },
+        {
+          "slug": "localization-studio",
+          "name": "RaggieSoft Localization Studio",
+          "status": "In Active Development",
+          "hasPublicDownload": false,
+          "route": "/localization-studio",
+          "ogImageUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-localization-studio.jpg",
+          "boxArtUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/box-localization-studio.png",
+          "previewImgUrl": "https://assets.raggiesoft.com/raggiesoft-studio/keyart/keyart-localization-studio.jpg",
+          "previewAlt": "RaggieSoft Localization Studio key artwork representing multilingual string and caption validation.",
+          "cliBinary": "rsloc.exe",
+          "manifestExt": ".rsloc",
+          "executiveSummary": "Manage global UI string tables and multilingual closed-caption tracks 100% locally—enforcing format-placeholder safety, keyboard accelerator uniqueness, and caption reading-speed compliance at compile time."
+        }
+      ]
+    }
+  ],
+  "creatorReservedProducts": [
+    {
+      "slug": "publishing-studio",
+      "name": "RaggieSoft Publishing Studio",
+      "status": "In Active Development",
+      "hasPublicDownload": false,
+      "route": "/publishing-studio",
+      "ogImageUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-publishing-studio.jpg",
+      "boxArtUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/box-publishing-studio.png",
+      "previewImgUrl": "https://assets.raggiesoft.com/raggiesoft-studio/keyart/keyart-publishing-studio.jpg",
+      "previewAlt": "RaggieSoft Publishing Studio key artwork for accessible digital publication compilation.",
+      "cliBinary": "rspub.exe",
+      "manifestExt": ".rspub",
+      "executiveSummary": "Compile accessible offline digital publications, structured reading packages, and publisher-signed desktop add-on bundles from plain-text Markdown and EPUB/DOCX sources with built-in WCAG 2.2 AA theme contrast validation."
+    },
+    {
+      "slug": "audio-studio",
+      "name": "RaggieSoft Audio Studio",
+      "status": "In Active Development",
+      "hasPublicDownload": false,
+      "route": "/audio-studio",
+      "ogImageUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-audio-studio.jpg",
+      "boxArtUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/box-audio-studio.png",
+      "previewImgUrl": "https://assets.raggiesoft.com/raggiesoft-studio/keyart/keyart-audio-studio.jpg",
+      "previewAlt": "RaggieSoft Audio Studio key artwork for synchronized caption and audio package verification.",
+      "cliBinary": "rsaudio.exe",
+      "manifestExt": ".rsap",
+      "executiveSummary": "Author millisecond-verified WebVTT timed captions, audit <= 22 CPS accessibility reading-speed compliance, validate ISO 3901 ISRC metadata, and compile signed offline audio packages."
+    }
+  ]
+}

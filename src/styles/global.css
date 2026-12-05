@@ -1,0 +1,149 @@
+/**
+ * ============================================================================
+ * FILE: src/styles/global.css
+ * PROPERTY: https://raggiesoftstudio.com (RaggieSoft Studio Enterprise Portal)
+ * STACK: Tailwind CSS v4 + Semantic WCAG 2.2 Level AA Enterprise Design Tokens
+ * ============================================================================
+ * PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS:
+ *   What is this file?
+ *     This stylesheet defines the visual foundation for `raggiesoftstudio.com`.
+ *     First, `@import "tailwindcss";` activates Tailwind CSS v4's utility-class
+ *     compiler (`@tailwindcss/node`), which scans our TypeScript page templates
+ *     and emits only the exact CSS classes used on the site.
+ *
+ *   How do Light Mode and Dark Mode work?
+ *     1. By default, our `<head>` script checks if the visitor previously chose
+ *        a theme or if their operating system prefers Dark Mode
+ *        (`prefers-color-scheme: dark`), toggling the `.dark` class on `<html>`.
+ *     2. `@custom-variant dark (&:where(.dark, .dark *));` tells Tailwind v4
+ *        that every `dark:*` utility class activates whenever `.dark` is on
+ *        `<html>`—giving visitors both automatic OS sync AND an instant manual
+ *        Light/Dark toggle button!
+ *
+ *   How do we enforce WCAG 2.2 Level AA & Section 508 Accessibility?
+ *     - Every foreground/background pair maintains >= 4.5:1 contrast (and >= 7:1
+ *       AAA contrast on primary body copy, badges, and executive callouts).
+ *     - `:focus-visible` draws an unmistakable 2px high-contrast keyboard focus
+ *       ring with a 2px offset on every link, button, tab, and disclosure.
+ *     - `@media (prefers-reduced-motion: reduce)` disables smooth scrolling and
+ *       non-essential transitions for users with vestibular sensitivities.
+ *     - On viewports `< 768px`, the top `<header>` stays a compact single row
+ *       (`< 60px` tall) with a `>= 44x44px` `.rs-mobile-header-toggle` button
+ *       controlling `#header-navigation-panel`.
+ * ============================================================================
+ */
+
+/* Load Tailwind CSS v4 preflight reset, theme variables, and utility classes. */
+@import "tailwindcss";
+
+/* Bind Tailwind's `dark:` variant to the `.dark` class on the root `<html>` element. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Define clean geometric sans and crisp technical monospace font stacks. */
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+/* Base document typography, smooth anchor scrolling, and color-scheme hint. */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Inform native browser scrollbars and form controls when Dark Mode is active. */
+  html.dark {
+    color-scheme: dark;
+  }
+
+  /* Guarantee clear, high-contrast keyboard focus rings across all interactive elements (WCAG 2.4.7 & 2.4.11). */
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  [role="tab"]:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+    border-radius: 0.375rem;
+  }
+
+  html.dark a:focus-visible,
+  html.dark button:focus-visible,
+  html.dark summary:focus-visible,
+  html.dark [role="tab"]:focus-visible,
+  html.dark input:focus-visible,
+  html.dark select:focus-visible {
+    outline-color: #60a5fa;
+  }
+}
+
+/* Skip-to-main-content link: visually tucked off-screen until focused via `Tab` key (WCAG 2.4.1). */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  background-color: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+  transition: top 0.15s ease-in-out;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+/* Single-hamburger mobile navigation drawer rules (`< 768px` compact header standard). */
+.rs-mobile-header-toggle .rs-icon-close {
+  display: none;
+}
+
+.rs-mobile-header-toggle[aria-expanded="true"] .rs-icon-bars {
+  display: none;
+}
+
+.rs-mobile-header-toggle[aria-expanded="true"] .rs-icon-close {
+  display: block;
+}
+
+@media (max-width: 767.98px) {
+  #header-navigation-panel[data-rs-collapsible="true"] {
+    display: none;
+  }
+
+  #header-navigation-panel[data-rs-collapsible="true"].is-open {
+    display: block;
+  }
+}
+
+/* Native HTML5 `<dialog>` modal backdrop styling for inspecting 3D box art and IDE screenshots. */
+dialog.studio-lightbox::backdrop {
+  background-color: rgba(2, 6, 23, 0.82);
+  backdrop-filter: blur(4px);
+}
+
+/* Respect operating-system `prefers-reduced-motion: reduce` accessibility preference (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,603 +1,298 @@
-<!doctype html>
-<!--
-  ============================================================================
-  FILE: index.html
-  PROPERTY: https://raggiesoftstudio.com (installwithoutlimits.com 301s -> /installer-studio)
-  STACK: Alpine.js 3 + TypeScript + Vite Static SSG
-  LICENSE: MIT License (Copyright (c) 2026 Michael P. Ragsdale / RaggieSoft)
-  ============================================================================
-  PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS:
-    This HTML5 document is the master shell for `raggiesoftstudio.com`
-    (RaggieSoft Studio: Eight-Tool Developer, Packaging & Compliance Suite —
-    Home of Installer Studio, Accessibility Studio, Training Studio, Help Studio,
-    Document Studio, Localization Studio, Launcher Studio, and Showcase Studio;
-    `installwithoutlimits.com` 301s to `/installer-studio` and
-    `a11y.raggiesoft.com` 301s to `/accessibility-studio`).
-      1. Loads the shared `raggiesoft-network.css` and `raggiesoft-network.js`
-         ecosystem layer so desktop visitors get the top RaggieSoft Network
-         omnibar and mobile visitors (`< 768px`) get a unified single-hamburger
-         navigation & property switcher drawer (`#header-navigation-panel`).
-      2. During `npm run build`, `scripts/prerender.mjs` replaces the two
-         placeholder markers below with pre-rendered route SEO/OpenGraph tags
-         and semantic HTML5 page content (and mounts the IBM Carbon Design System
-         Accessibility Studio sub-portal under `/accessibility-studio`) so every
-         visitor, screen reader, and search engine receives complete HTML on the
-         very first network packet!
-  ============================================================================
--->
-<html lang="en">
-  <head>
-    <!-- Google Analytics 4 (GA4) Telemetry Integration (G-P9RG9JVYB6) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9RG9JVYB6"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-P9RG9JVYB6');
-    </script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
-    <title>RaggieSoft Showcase Studio — Accessible Collector Menus</title>
-    <meta name="description" content="Author classic 1990s .BMP CD-ROM menus with WCAG 2.2 AA safeguards and modern Windows 11 FluentMica launchpads in zero-dependency Win32 C++20." />
-    <meta name="robots" content="index,follow" />
-    <link rel="canonical" href="https://raggiesoftstudio.com/showcase-studio" />
-    <link rel="icon" type="image/svg+xml" href="https://assets.raggiesoft.com/raggiesoft-studio/logo/raggiesoft-studio-logo.svg" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="RaggieSoft Studio" />
-    <meta property="og:title" content="RaggieSoft Showcase Studio — Accessible Collector Menus" />
-    <meta property="og:description" content="Author classic 1990s .BMP CD-ROM menus with WCAG 2.2 AA safeguards and modern Windows 11 FluentMica launchpads in zero-dependency Win32 C++20." />
-    <meta property="og:url" content="https://raggiesoftstudio.com/showcase-studio" />
-    <meta property="og:image" content="https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-showcase-studio.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="3D boxed software showcase of RaggieSoft Showcase Studio — 1990s Painted .BMP CD-ROM Menus with WCAG 2.2 AA Safeguards and Modern Windows 11 FluentMica Launchpads." />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="RaggieSoft Showcase Studio — Accessible Collector Menus" />
-    <meta name="twitter:description" content="Author classic 1990s .BMP CD-ROM menus with WCAG 2.2 AA safeguards and modern Windows 11 FluentMica launchpads in zero-dependency Win32 C++20." />
-    <meta name="twitter:image" content="https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-showcase-studio.jpg" />
-    <meta name="twitter:image:alt" content="3D boxed software showcase of RaggieSoft Showcase Studio — 1990s Painted .BMP CD-ROM Menus with WCAG 2.2 AA Safeguards and Modern Windows 11 FluentMica Launchpads." />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://raggiesoftstudio.com/installer-studio#software","name":"RaggieSoft Installer Studio","alternateName":"Install Without Limits","url":"https://raggiesoftstudio.com/installer-studio","image":"https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-installer-studio.jpg","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 11 (x64, ARM64)","softwareVersion":"0.1.0","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Michael P. Ragsdale","url":"https://michaelpragsdale.com"},"offers":{"@type":"Offer","name":"Community Edition (Free — 100% Architect Parity)","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","@id":"https://raggiesoftstudio.com/accessibility-studio#software","name":"RaggieSoft Accessibility Studio","url":"https://raggiesoftstudio.com/accessibility-studio","image":"https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-accessibility-studio.jpg","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 11 (x64, ARM64)","softwareVersion":"0.1.0","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Michael P. Ragsdale","url":"https://michaelpragsdale.com"}},{"@type":"WebSite","@id":"https://raggiesoftstudio.com/#website","url":"https://raggiesoftstudio.com/","name":"RaggieSoft Studio"},{"@type":"WebPage","@id":"https://raggiesoftstudio.com/showcase-studio#webpage","url":"https://raggiesoftstudio.com/showcase-studio","name":"RaggieSoft Showcase Studio — Accessible Collector Menus","description":"Author classic 1990s .BMP CD-ROM menus with WCAG 2.2 AA safeguards and modern Windows 11 FluentMica launchpads in zero-dependency Win32 C++20.","isPartOf":{"@id":"https://raggiesoftstudio.com/#website"},"about":{"@id":"https://raggiesoftstudio.com/installer-studio#software"}}]}</script>
-    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261202a" />
-    <script type="module" crossorigin src="/assets/index-BIm42Pwq.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CThk8y26.css">
-  </head>
-  <body>
-    <!-- Skip-to-main-content link (WCAG 2.4.1 Bypass Blocks) for keyboard & screen-reader users -->
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+<!DOCTYPE html>
+<html lang="en" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Showcase Studio (Roadmap) | RaggieSoft Studio</title>
+  <meta name="description" content="RaggieSoft Showcase Studio architecture preview on RaggieSoft Studio. Currently in active engineering; evaluate Installer Studio v0.1.0 today." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="https://raggiesoftstudio.com/showcase-studio" />
+  <link rel="icon" type="image/svg+xml" href="https://assets.raggiesoft.com/raggiesoft-studio/logo/raggiesoft-studio-logo.svg" />
 
-    <!-- Shared RaggieSoft Ecosystem Network Bar (auto-hidden on < 768px in favor of single mobile hamburger) -->
-    <nav class="rs-network-bar" aria-label="RaggieSoft Ecosystem Network">
-      <div class="rs-network-bar-inner">
-        <span class="rs-network-label">✦ RaggieSoft Network:</span>
-        <ul class="rs-network-links">
-          <li><a href="https://raggiesoft.com">🌐 Hub</a></li>
-          <li><a href="https://launcher.raggiesoft.com">🚀 Launcher</a></li>
-          <li><a href="https://raggiesoftstudio.com" aria-current="page" class="is-active">🧰 RaggieSoft Studio</a></li>
-          <li><a href="https://raggiesoft.dev">💻 Developer Hub</a></li>
-          <li><a href="https://waystation.raggiesoft.com">🔮 Directory</a></li>
-          <li><a href="https://michaelpragsdale.com">👔 Portfolio</a></li>
-        </ul>
-      </div>
-    </nav>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RaggieSoft Studio" />
+  <meta property="og:title" content="Showcase Studio (Roadmap) | RaggieSoft Studio" />
+  <meta property="og:description" content="RaggieSoft Showcase Studio architecture preview on RaggieSoft Studio. Currently in active engineering; evaluate Installer Studio v0.1.0 today." />
+  <meta property="og:url" content="https://raggiesoftstudio.com/showcase-studio" />
+  <meta property="og:image" content="https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-showcase-studio.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="RaggieSoft Studio — Enterprise Windows Software Packaging, Accessibility Compliance, and Offline Documentation Platform." />
 
-    <div id="app">
-    <header class="site-header" data-theme="dark">
-      <div class="header-inner">
-        <a class="brand-link" href="/" title="Showcase Studio • Accessible 1990s .BMP, FluentMica &amp; _support\ Installers">
-          <img class="brand-mark" src="https://assets.raggiesoft.com/raggiesoft-studio/logo/raggiesoft-studio-logo.svg" width="28" height="28" alt="" aria-hidden="true" />
-          <span class="brand-title">RaggieSoft Studio</span>
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Showcase Studio (Roadmap) | RaggieSoft Studio" />
+  <meta name="twitter:description" content="RaggieSoft Showcase Studio architecture preview on RaggieSoft Studio. Currently in active engineering; evaluate Installer Studio v0.1.0 today." />
+  <meta name="twitter:image" content="https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-showcase-studio.jpg" />
+  <meta name="twitter:image:alt" content="RaggieSoft Studio — Enterprise Windows Software Packaging, Accessibility Compliance, and Offline Documentation Platform." />
+
+  <link rel="stylesheet" href="/assets/studio.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://raggiesoftstudio.com/#organization","name":"RaggieSoft Studio","url":"https://raggiesoftstudio.com","logo":"https://assets.raggiesoft.com/raggiesoft-studio/logo/raggiesoft-studio-logo.svg","email":"licensing@raggiesoftstudio.com","address":{"@type":"PostalAddress","addressLocality":"Norfolk","addressRegion":"VA","addressCountry":"US"}},{"@type":"SoftwareApplication","name":"RaggieSoft Installer Studio","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 11 x64 (AMD64) & ARM64","softwareVersion":"0.1.0","releaseNotes":"Open Technical Preview (v0.1.0)","downloadUrl":"https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-setup.exe","publisher":{"@id":"https://raggiesoftstudio.com/#organization"},"offers":{"@type":"Offer","price":"0.00","priceCurrency":"USD","description":"Free Open Technical Preview evaluation ahead of v1.0 GA Visual Studio-style licensing."}}]}</script>
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('rs-studio-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_e) {}
+    })();
+  </script>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 selection:bg-blue-700 selection:text-white dark:selection:bg-sky-400 dark:selection:text-slate-950">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div id="studio-live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="sticky top-0 z-40 border-b border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-slate-950/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-14 md:h-16 flex items-center justify-between gap-3">
+        <a href="/" class="inline-flex items-center gap-2.5 shrink-0 group">
+          <img
+            src="https://assets.raggiesoft.com/raggiesoft-studio/logo/raggiesoft-studio-logo.svg"
+            alt=""
+            width="28"
+            height="28"
+            class="w-7 h-7 shrink-0"
+          />
+          <span class="text-base sm:text-lg font-bold tracking-tight text-slate-950 dark:text-white">
+            RaggieSoft <span class="text-blue-700 dark:text-sky-400">Studio</span>
+          </span>
         </a>
 
-        <button
-          type="button"
-          class="rs-mobile-header-toggle studio-mobile-toggle"
-          data-rs-mobile-toggle
-          data-open-label="Open RaggieSoft Studio and RaggieSoft network menu"
-          data-close-label="Close RaggieSoft Studio and RaggieSoft network menu"
-          aria-expanded="false"
-          aria-controls="header-navigation-panel"
-          aria-label="Open RaggieSoft Studio and RaggieSoft network menu"
-        >
-          <svg class="rs-icon-bars" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-          <svg class="rs-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+        <nav aria-label="Primary Enterprise Navigation" class="hidden md:block">
+          <ul class="flex items-center gap-1">
+            <li><a href="/#platform" class="px-3 py-2 rounded-md text-sm transition-colors text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white font-medium">Platform</a></li>
+              <li><a href="/why-switch" class="px-3 py-2 rounded-md text-sm transition-colors text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white font-medium">Why Switch</a></li>
+              <li><a href="/trust" class="px-3 py-2 rounded-md text-sm transition-colors text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white font-medium">Trust &amp; Compliance</a></li>
+              <li><a href="/licensing" class="px-3 py-2 rounded-md text-sm transition-colors text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white font-medium">Licensing</a></li>
+              <li><a href="/docs" class="px-3 py-2 rounded-md text-sm transition-colors text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white font-medium">Docs</a></li>
+          </ul>
+        </nav>
 
-        <div id="header-navigation-panel" class="header-nav-panel" data-rs-collapsible="true">
-          <nav aria-label="RaggieSoft Studio Suite Navigation">
-            <ul class="nav-list">
-              <li><a class="nav-link" href="/">Suite</a></li>
-              <li class="studio-nav-dropdown" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @click.outside="open = false" @keydown.escape.window="open = false">
-                <button type="button" class="nav-link studio-dropdown-btn is-section-active" :aria-expanded="open.toString()" aria-controls="studio-products-menu" @click="open = !open">
-                  <span>Products</span>
-                  <span class="studio-caret" aria-hidden="true">&#9662;</span>
-                </button>
-                <ul id="studio-products-menu" class="studio-dropdown-menu" :class="open ? 'is-open' : ''" aria-label="RaggieSoft Studio Tools">
-                  <li><a class="studio-dropdown-link" href="/installer-studio"><strong>Installer Studio</strong><span>v0.1.0 • Convertible UI &amp; .ico Suite</span></a></li>
-                  <li><a class="studio-dropdown-link" href="/accessibility-studio"><strong>Accessibility Studio</strong><span>v0.1.0 • WCAG 2.2 &amp; SARIF</span></a></li>
-                  <li><a class="studio-dropdown-link" href="/training-studio"><strong>Training Studio</strong><span>v0.1.0 • SCORM 1.2/2004 &amp; xAPI</span></a></li>
-                  <li><a class="studio-dropdown-link" href="/help-studio"><strong>Help Studio</strong><span>v0.1.0 • Offline F1 &amp; .CHM/.HLP</span></a></li>
-                  <li><a class="studio-dropdown-link" href="/showcase-studio" aria-current="page"><strong>Showcase Studio</strong><span>v0.1.0 • .BMP &amp; FluentMica Menus</span></a></li>
-                  <li><a class="studio-dropdown-link" href="/document-studio"><strong>Document Studio</strong><span>Tagged ISO PDF/UA-1</span></a></li>
-                  <li><a class="studio-dropdown-link" href="/localization-studio"><strong>Localization Studio</strong><span>.RESX, XLIFF &amp; WebVTT</span></a></li>
-                  <li><a class="studio-dropdown-link" href="/launcher-studio"><strong>Launcher Studio</strong><span>Desktop App Hubs &amp; Updaters</span></a></li>
-                  <li><a class="studio-dropdown-link" href="/publishing-studio"><strong>Publishing Studio</strong><span>Free MIT • Books &amp; Story Crossroads</span></a></li>
-                  <li><a class="studio-dropdown-link" href="/audio-studio"><strong>Audio Studio</strong><span>Free MIT • Timed Lyrics &amp; Albums</span></a></li>
-                </ul>
-              </li>
-              <li class="mobile-only-nav-item"><a class="nav-link" href="/installer-studio">Installer Studio</a></li>
-              <li class="mobile-only-nav-item"><a class="nav-link" href="/accessibility-studio">Accessibility Studio</a></li>
-              <li class="mobile-only-nav-item"><a class="nav-link" href="/training-studio">Training Studio</a></li>
-              <li class="mobile-only-nav-item"><a class="nav-link" href="/help-studio">Help Studio</a></li>
-              <li class="mobile-only-nav-item"><a class="nav-link" href="/showcase-studio" aria-current="page">Showcase Studio</a></li>
-              <li class="mobile-only-nav-item"><a class="nav-link" href="/document-studio">Document Studio</a></li>
-              <li class="mobile-only-nav-item"><a class="nav-link" href="/localization-studio">Localization Studio</a></li>
-              <li class="mobile-only-nav-item"><a class="nav-link" href="/launcher-studio">Launcher Studio</a></li>
-              <li class="mobile-only-nav-item"><a class="nav-link" href="/publishing-studio">Publishing Studio</a></li>
-              <li class="mobile-only-nav-item"><a class="nav-link" href="/audio-studio">Audio Studio</a></li>
-              <li><a class="nav-link" href="/editions">Editions</a></li>
-              <li><a class="nav-link" href="/raggiescript">RaggieScript</a></li>
-              <li><a class="nav-link nav-link-cta" href="/download">Download</a></li>
-            </ul>
-          </nav>
-        </div>
-      </div>
-    </header>
-
-    <main id="main-content" class="container" tabindex="-1">
-      
-    <section class="hero" aria-labelledby="showcase-studio-title" x-data="{ eraTab: 'bmp90s' }">
-      <div class="hero-split">
-        <div>
-          <span class="eyebrow">RaggieSoft Studio • Accessible Interactive Launchpads &amp; Collector Menus</span>
-          <h1 id="showcase-studio-title">RaggieSoft Showcase Studio — 1990s CD-ROM Magic, Rebuilt with WCAG 2.2 AA Safeguards.</h1>
-          <p class="lead">
-            Remember opening a boxed PC release in 1996 and greeting an illustrated multimedia launchpad with custom artwork,
-            liner notes, bonus tracks, and one-click install actions? <strong>RaggieSoft Showcase Studio</strong> revives that art
-            form for <strong>commemorative USB box sets, downloadable ISO collector editions, multi-package installer suites,
-            offline press kits, and accessible classroom kiosks</strong>—compiling plain-text <code>.rssp</code> projects into
-            zero-dependency static <code>/MT</code> Win32 C++20 executables for <code>x64</code> and <code>ARM64</code>.
-          </p>
-        </div>
-        <figure class="hero-box-showcase">
-          <img
-            src="https://assets.raggiesoft.com/raggiesoft-studio/boxes/box-showcase-studio.png"
-            width="1200"
-            height="960"
-            alt="3D boxed software render of RaggieSoft Showcase Studio — 1990s Painted .BMP CD-ROM Menus with WCAG 2.2 AA Safeguards and Windows 11 FluentMica."
-          />
-        </figure>
-      </div>
-
-      <div style="margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1.35rem;">
-        <span class="eyebrow">Interactive Era &amp; Workstation Switcher (Click Any Tab, Then Click Image for 1:1 Zoom)</span>
-        <div class="btn-row" role="tablist" aria-label="Showcase Studio Visual Modes" style="margin-top: 0.45rem;">
+        <div class="flex items-center gap-2">
           <button
             type="button"
-            class="btn"
-            :class="eraTab === 'bmp90s' ? 'btn-primary' : 'btn-outline'"
-            role="tab"
-            :aria-selected="String(eraTab === 'bmp90s')"
-            @click="eraTab = 'bmp90s'"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="Switch color theme"
+            class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-slate-800 transition-colors cursor-pointer"
           >
-            1. 1990s Painted .BMP + WCAG Safeguards
+            <svg class="w-5 h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <svg class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
           </button>
+
+          <a
+            href="/#download"
+            class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 shadow-xs transition-colors"
+          >
+            <span>Download Preview</span>
+            <span class="text-xs font-mono opacity-90">(v0.1.0)</span>
+          </a>
+
           <button
             type="button"
-            class="btn"
-            :class="eraTab === 'fluent' ? 'btn-primary' : 'btn-outline'"
-            role="tab"
-            :aria-selected="String(eraTab === 'fluent')"
-            @click="eraTab = 'fluent'"
+            class="rs-mobile-header-toggle md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            data-rs-mobile-toggle
+            aria-expanded="false"
+            aria-controls="header-navigation-panel"
+            aria-label="Open main navigation menu"
           >
-            2. Modern Windows 11 FluentMica (16:9)
+            <svg class="rs-icon-bars w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <svg class="rs-icon-close w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
           </button>
-          <button
-            type="button"
-            class="btn"
-            :class="eraTab === 'ide' ? 'btn-primary' : 'btn-outline'"
-            role="tab"
-            :aria-selected="String(eraTab === 'ide')"
-            @click="eraTab = 'ide'"
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="header-navigation-panel"
+      data-rs-collapsible="true"
+      class="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-3 pb-5 shadow-lg"
+    >
+      <nav aria-label="Mobile Enterprise Navigation">
+        <ul class="space-y-1">
+          <li><a href="/#platform" class="block px-3.5 py-2.5 rounded-lg text-base text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/60 font-medium">Platform</a></li>
+            <li><a href="/why-switch" class="block px-3.5 py-2.5 rounded-lg text-base text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/60 font-medium">Why Switch</a></li>
+            <li><a href="/trust" class="block px-3.5 py-2.5 rounded-lg text-base text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/60 font-medium">Trust &amp; Compliance</a></li>
+            <li><a href="/licensing" class="block px-3.5 py-2.5 rounded-lg text-base text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/60 font-medium">Licensing</a></li>
+            <li><a href="/docs" class="block px-3.5 py-2.5 rounded-lg text-base text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/60 font-medium">Docs</a></li>
+        </ul>
+        <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+          <a
+            href="/#download"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950"
           >
-            3. ShowcaseStudio.exe Canvas IDE
-          </button>
+            Download Installer Studio v0.1.0 Preview
+          </a>
         </div>
+      </nav>
+    </div>
+  </header>
 
-        <div x-show="eraTab === 'bmp90s'" style="margin-top: 1.15rem;">
-          <p style="margin-top: 0;">
-            <strong>Classic 1990s Painted <code>.BMP</code> Aesthetic — Fixed for Every User:</strong> Keep authentic
-            <code>#008080</code> / <code>#000080</code> desktop washes, beveled <code>#C0C0C0</code> frames, and custom pixel
-            art while automatically adding dual-ring keyboard focus indicators, <code>Alt+Key</code> accelerators, real Win32
-            UI Automation screen-reader peers, and live Windows Contrast Theme fallback.
-          </p>
-        </div>
-        <div x-show="eraTab === 'fluent'" style="margin-top: 1.15rem; display: none;">
-          <p style="margin-top: 0;">
-            <strong>Modern Windows 11 <code>FluentMica</code> Widescreen Mode:</strong> Render a crisp Per-Monitor V2 DPI
-            <code>16:9</code> collector launchpad with category rails, accessible Dark/Light action cards, captioned audio
-            previews, and direct handoff to signed <code>Setup.exe</code> / <code>.msi</code> installers.
-          </p>
-        </div>
-        <div x-show="eraTab === 'ide'" style="margin-top: 1.15rem; display: none;">
-          <p style="margin-top: 0;">
-            <strong>Visual Page, Hotspot, 4-Way Focus &amp; Shared DRY Dialog Designer:</strong> Map pages, rectangular &amp; polygon
-            hotspots, directional <code>Up/Down/Left/Right</code> arrow routing, and custom <code>440&times;240</code> installer
-            dialogs (powered by the exact same <code>RaggieSoftVisualCanvas.hpp</code> DRY C++20 designer engine as Installer Studio)
-            inside a zero-dependency static <code>/MT</code> Win32 C++20 IDE.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="showcase-gallery-heading">
-      <span class="eyebrow">All Three High-DPI Concept Captures • Click Any Card to Open Full-Size 1280&times;800 Modal</span>
-      <h2 id="showcase-gallery-heading" style="margin-top: 0.25rem;">Inspect 1990s .BMP Mode, Modern FluentMica Mode &amp; the Canvas IDE</h2>
-      <div class="shot-grid">
-        
-    <figure class="shot-card">
-      <button
-        type="button"
-        class="shot-preview-btn"
-        data-open-dialog="dlg-mockup-showcase-90s"
-        aria-haspopup="dialog"
-        aria-label="Open full-size view: 1990s Painted .BMP CD-ROM Showcase — Upgraded with Modern Accessibility"
-      >
-        <img src="https://assets.raggiesoft.com/raggiesoft-studio/mockups/mockup-showcase-1990s-bmp-a11y.png" alt="RaggieSoft Showcase Studio 1990s painted bitmap CD-ROM collector menu displaying classic 3D beveled artwork over a teal wash alongside a high-contrast dual-ring keyboard focus indicator, Alt+Key mnemonics, UI Automation screen-reader readout, and Windows High-Contrast override status bar." loading="lazy" />
-        <span class="shot-zoom-pill">Full-Size View</span>
-      </button>
-      <figcaption>
-        <span class="eyebrow" style="margin-bottom: 0;">Showcase Studio Runtime • 1990s .BMP Mode + WCAG 2.2 AA Safeguards</span>
-        <strong>1990s Painted .BMP CD-ROM Showcase — Upgraded with Modern Accessibility</strong>
-        <span>Preserves the beloved <code>640&times;480</code> / <code>800&times;600</code> painted <code>.BMP</code> CD-ROM look on a classic <code>#008080</code> desktop wash while backing every painted hotspot with an invisible Win32 <code>BUTTON</code> UI Automation proxy, dual-ring <code>Tab</code> / 4-way arrow focus, muted-by-default captioned audio, and instant <code>SPI_GETHIGHCONTRAST</code> override.</span>
-      </figcaption>
-    </figure>
-
-    <dialog id="dlg-mockup-showcase-90s" class="shot-lightbox" aria-labelledby="dlg-mockup-showcase-90s-title">
-      <div class="shot-lightbox-panel">
-        <div class="shot-lightbox-header">
-          <div>
-            <span class="eyebrow" style="color: #fde68a; margin-bottom: 0.15rem;">Showcase Studio Runtime • 1990s .BMP Mode + WCAG 2.2 AA Safeguards</span>
-            <h3 id="dlg-mockup-showcase-90s-title" class="shot-lightbox-title">1990s Painted .BMP CD-ROM Showcase — Upgraded with Modern Accessibility</h3>
-          </div>
-          <button type="button" class="shot-lightbox-close" data-close-dialog aria-label="Close full-size screenshot dialog">
-            Close (Esc)
-          </button>
-        </div>
-        <div class="shot-lightbox-stage">
-          <img src="https://assets.raggiesoft.com/raggiesoft-studio/mockups/mockup-showcase-1990s-bmp-a11y.png" alt="RaggieSoft Showcase Studio 1990s painted bitmap CD-ROM collector menu displaying classic 3D beveled artwork over a teal wash alongside a high-contrast dual-ring keyboard focus indicator, Alt+Key mnemonics, UI Automation screen-reader readout, and Windows High-Contrast override status bar." loading="lazy" />
-        </div>
-        <div class="shot-lightbox-caption">
-          In the 1990s, painted bitmap menus were completely inaccessible to blind, low-vision, and keyboard-only users because buttons were just flat pixels on a single background image. Showcase Studio solves this cleanly in Win32 C++20: authors place rectangular or polygon hotspots over any retro <code>.BMP</code>/<code>.PNG</code> canvas, and the runtime creates real windowless/child UI Automation <code>Button</code> peers with <code>Alt+Key</code> mnemonics, dual black/gold high-contrast focus frames, and automatic OS Contrast Theme fallback.
-        </div>
-      </div>
-    </dialog>
-  
-        
-    <figure class="shot-card">
-      <button
-        type="button"
-        class="shot-preview-btn"
-        data-open-dialog="dlg-mockup-showcase-modern"
-        aria-haspopup="dialog"
-        aria-label="Open full-size view: Modern Windows 11 Fluent Mica 16:9 Collector’s Edition Launchpad"
-      >
-        <img src="https://assets.raggiesoft.com/raggiesoft-studio/mockups/mockup-showcase-modern-fluent.png" alt="RaggieSoft Showcase Studio modern widescreen 16:9 Windows 11 FluentMica collector launchpad showing left category navigation, cosmic hero banner, accessible action cards for installing desktop apps, opening offline books, and playing captioned bonus tracks." loading="lazy" />
-        <span class="shot-zoom-pill">Full-Size View</span>
-      </button>
-      <figcaption>
-        <span class="eyebrow" style="margin-bottom: 0;">Showcase Studio Runtime • Windows 11 Fluent Mica 16:9 Mode</span>
-        <strong>Modern Windows 11 Fluent Mica 16:9 Collector’s Edition Launchpad</strong>
-        <span>Compiles the exact same <code>.rssp</code> project structure into a crisp Per-Monitor V2 DPI Windows 11 <code>DWMSBT_MAINWINDOW</code> Mica launchpad with rounded <code>8px</code> action cards, live Light &harr; Dark palette switching, and one-click handoff to signed <code>Setup.exe</code> packages.</span>
-      </figcaption>
-    </figure>
-
-    <dialog id="dlg-mockup-showcase-modern" class="shot-lightbox" aria-labelledby="dlg-mockup-showcase-modern-title">
-      <div class="shot-lightbox-panel">
-        <div class="shot-lightbox-header">
-          <div>
-            <span class="eyebrow" style="color: #fde68a; margin-bottom: 0.15rem;">Showcase Studio Runtime • Windows 11 Fluent Mica 16:9 Mode</span>
-            <h3 id="dlg-mockup-showcase-modern-title" class="shot-lightbox-title">Modern Windows 11 Fluent Mica 16:9 Collector’s Edition Launchpad</h3>
-          </div>
-          <button type="button" class="shot-lightbox-close" data-close-dialog aria-label="Close full-size screenshot dialog">
-            Close (Esc)
-          </button>
-        </div>
-        <div class="shot-lightbox-stage">
-          <img src="https://assets.raggiesoft.com/raggiesoft-studio/mockups/mockup-showcase-modern-fluent.png" alt="RaggieSoft Showcase Studio modern widescreen 16:9 Windows 11 FluentMica collector launchpad showing left category navigation, cosmic hero banner, accessible action cards for installing desktop apps, opening offline books, and playing captioned bonus tracks." loading="lazy" />
-        </div>
-        <div class="shot-lightbox-caption">
-          Designed for USB box sets, downloadable ISO collector editions, multi-package suite front-ends, offline press kits, and museum or classroom kiosks—booting in under 40ms from static <code>/MT</code> C++20 on <code>x64</code> and <code>ARM64</code> with zero browser engine bloat.
-        </div>
-      </div>
-    </dialog>
-  
-        
-    <figure class="shot-card">
-      <button
-        type="button"
-        class="shot-preview-btn"
-        data-open-dialog="dlg-mockup-showcase-ide"
-        aria-haspopup="dialog"
-        aria-label="Open full-size view: ShowcaseStudio.exe — Visual Canvas, 4-Way Focus Graph & WCAG Inspector"
-      >
-        <img src="https://assets.raggiesoft.com/raggiesoft-studio/mockups/mockup-showcase-studio-ide.png" alt="RaggieSoft Showcase Studio Win32 C++20 IDE mockup showing the Pages and Assets tree on the left, central interactive hotspot canvas with directional Up/Down/Left/Right focus arrows, and right-hand Inspector with UI Automation labels and High-Contrast preview." loading="lazy" />
-        <span class="shot-zoom-pill">Full-Size View</span>
-      </button>
-      <figcaption>
-        <span class="eyebrow" style="margin-bottom: 0;">ShowcaseStudio.exe • Visual Page, Hotspot & Focus-Matrix IDE</span>
-        <strong>ShowcaseStudio.exe — Visual Canvas, 4-Way Focus Graph & WCAG Inspector</strong>
-        <span>Author multi-page interactive menus visually with a hierarchical <code>Pages &amp; Assets</code> tree, visual 4-way arrow/D-pad focus-routing overlays, live WCAG 2.2 AA accessibility lint gates, and a 100% comment-preserving plain-text <code>.rssp</code> manifest.</span>
-      </figcaption>
-    </figure>
-
-    <dialog id="dlg-mockup-showcase-ide" class="shot-lightbox" aria-labelledby="dlg-mockup-showcase-ide-title">
-      <div class="shot-lightbox-panel">
-        <div class="shot-lightbox-header">
-          <div>
-            <span class="eyebrow" style="color: #fde68a; margin-bottom: 0.15rem;">ShowcaseStudio.exe • Visual Page, Hotspot & Focus-Matrix IDE</span>
-            <h3 id="dlg-mockup-showcase-ide-title" class="shot-lightbox-title">ShowcaseStudio.exe — Visual Canvas, 4-Way Focus Graph & WCAG Inspector</h3>
-          </div>
-          <button type="button" class="shot-lightbox-close" data-close-dialog aria-label="Close full-size screenshot dialog">
-            Close (Esc)
-          </button>
-        </div>
-        <div class="shot-lightbox-stage">
-          <img src="https://assets.raggiesoft.com/raggiesoft-studio/mockups/mockup-showcase-studio-ide.png" alt="RaggieSoft Showcase Studio Win32 C++20 IDE mockup showing the Pages and Assets tree on the left, central interactive hotspot canvas with directional Up/Down/Left/Right focus arrows, and right-hand Inspector with UI Automation labels and High-Contrast preview." loading="lazy" />
-        </div>
-        <div class="shot-lightbox-caption">
-          Borrowing the best ideas from classic card-based multimedia builders and set-top disc authoring tools, the central canvas draws explicit directional focus links (<code>FocusUp</code>, <code>FocusDown</code>, <code>FocusLeft</code>, <code>FocusRight</code>) and refuses to compile unlabeled hotspots unless every interactive region exposes a human-readable UI Automation name.
-        </div>
-      </div>
-    </dialog>
-  
-      </div>
-    </section>
-
-    <section aria-labelledby="a11y-rescue-heading">
-      <span class="eyebrow">Accessibility Engineering Deep Dive</span>
-      <h2 id="a11y-rescue-heading" style="margin-top: 0.25rem;">How Showcase Studio Solves Six Classic 1990s Multimedia Accessibility Failures</h2>
-      <div class="table-wrap">
-        <table role="table" class="rs-mobile-cards">
-          <caption>1990s Bitmap Menu Limitations vs. RaggieSoft Showcase Studio Win32 C++20 Safeguards</caption>
-          <thead role="rowgroup">
-            <tr role="row">
-              <th scope="col" role="columnheader">1990s CD-ROM Menu Failure</th>
-              <th scope="col" role="columnheader">Showcase Studio Runtime Safeguard</th>
-              <th scope="col" role="columnheader">Standard Met</th>
-            </tr>
-          </thead>
-          <tbody role="rowgroup">
-            <tr role="row">
-              <th scope="row" role="rowheader">Flat painted pixels invisible to screen readers</th>
-              <td role="cell" data-label="Showcase Studio Runtime Safeguard">Every canvas hotspot spawns a synchronized Win32 child <code>BUTTON</code> / <code>IAccessible</code> UI Automation proxy exposing <code>Name</code>, <code>Description</code>, <code>Role</code>, and <code>Shortcut</code> to Narrator, NVDA, and JAWS</td>
-              <td role="cell" data-label="Standard Met">WCAG 2.2 SC 4.1.2 &amp; Section 508 502.3</td>
-            </tr>
-            <tr role="row">
-              <th scope="row" role="rowheader">Mouse-only hover regions with zero keyboard access</th>
-              <td role="cell" data-label="Showcase Studio Runtime Safeguard">Deterministic <code>Tab</code> order plus explicit 4-way <code>FocusUp / Down / Left / Right</code> arrow &amp; Xbox/D-pad focus matrix rendered with a high-contrast dual black/gold outer/inner focus frame</td>
-              <td role="cell" data-label="Standard Met">WCAG 2.2 SC 2.1.1 &amp; SC 2.4.11</td>
-            </tr>
-            <tr role="row">
-              <th scope="row" role="rowheader">Hardcoded bitmaps illegible in High Contrast</th>
-              <td role="cell" data-label="Showcase Studio Runtime Safeguard">Listens for <code>SPI_GETHIGHCONTRAST</code> and <code>WM_SYSCOLORCHANGE</code>, automatically replacing decorative bitmaps with crisp <code>COLOR_WINDOW</code>, <code>COLOR_WINDOWTEXT</code>, and <code>2px</code> <code>COLOR_HIGHLIGHT</code> semantic cards</td>
-              <td role="cell" data-label="Standard Met">WCAG 2.2 SC 1.4.11 &amp; Section 508 502.2</td>
-            </tr>
-            <tr role="row">
-              <th scope="row" role="rowheader">Tiny fixed <code>640&times;480</code> postage stamp on 4K displays</th>
-              <td role="cell" data-label="Showcase Studio Runtime Safeguard">Per-Monitor V2 DPI scaling with selectable integer nearest-neighbor pixel-art upscaling (preserving razor-sharp retro pixels!) or vector layout reflow</td>
-              <td role="cell" data-label="Standard Met">WCAG 2.2 SC 1.4.4 &amp; SC 1.4.10</td>
-            </tr>
-            <tr role="row">
-              <th scope="row" role="rowheader">Unstoppable loud startup music loops</th>
-              <td role="cell" data-label="Showcase Studio Runtime Safeguard">Audio is muted or opt-in by default (<code>AutoPlayAudio = false</code>), provides a persistent <code>Alt+M</code> Mute toggle, and supports synchronized <code>.vtt</code> caption overlays for spoken commentary</td>
-              <td role="cell" data-label="Standard Met">WCAG 2.2 SC 1.4.2 &amp; SC 1.2.2</td>
-            </tr>
-            <tr role="row">
-              <th scope="row" role="rowheader">Flashing transitions &amp; forced animations</th>
-              <td role="cell" data-label="Showcase Studio Runtime Safeguard">Queries OS animation preferences (<code>SPI_GETCLIENTAREAANIMATION</code>) to disable wipes/particles automatically when reduced motion is enabled</td>
-              <td role="cell" data-label="Standard Met">WCAG 2.2 SC 2.3.3</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section aria-labelledby="rssp-sample-heading">
-      <span class="eyebrow">Plain-Text Authoring • Compiles to Zero-Dependency x64 &amp; ARM64</span>
-      <h2 id="rssp-sample-heading" style="margin-top: 0.25rem;">Draft Plain-Text <code>.rssp</code> Showcase Project Grammar</h2>
-      <pre aria-label="Draft .rssp RaggieSoft Showcase Project Manifest">; Sample .rssp manifest — supports both 1990s .BMP retro art &amp; modern FluentMica!
-[Showcase]
-Title             = RaggieSoft Collector's Box Set
-Version           = 1.0.0
-PresentationStyle = retro_bmp95          ; retro_bmp95 | fluentmica_16x9 | kiosk_fullscreen
-CanvasSize        = 800x600
-IntegerPixelScale = true
-BackdropWash      = #008080
-AutoPlayAudio     = false                ; Enforced false by default for WCAG 1.4.2
-
-[Page.MainMenu]
-BackgroundBitmap  = .artoxset-main-800x600.bmp
-HighContrastTitle = Collector's Box Set — Main Menu
-
-[Hotspot.InstallApps]
-Page              = MainMenu
-Bounds            = 48, 132, 312, 64
-Label             = &amp;Install Desktop Applications
-Description       = Launches the signed x64 and ARM64 application suite installer.
-Action            = run_installer
-Target            = .packagesaggiesoft-apps-setup.exe
-FocusDown         = BrowseBooks
-FocusRight        = PlaySoundtrack
-
-[Hotspot.BrowseBooks]
-Page              = MainMenu
-Bounds            = 48, 212, 312, 64
-Label             = Open Offline &amp;Book Library
-Description       = Opens the illustrated Ocean View Archives offline reader.
-Action            = goto_page
-TargetPage        = BooksShelf
-FocusUp           = InstallApps</pre>
-    </section>
-
-    <section class="calc-panel" aria-labelledby="showcase-bespoke-installer-heading">
-      <span class="eyebrow">Community &amp; Architect Editions • Bespoke Full-Canvas Self-Extracting Installers</span>
-      <h2 id="showcase-bespoke-installer-heading" style="margin-top: 0.25rem;">Build Heavily Themed Custom Installers with <code>_support\</code> Staging, Registry, Shortcuts &amp; UAC</h2>
-      <p>
-        Ever wished you could build a richly illustrated, non-rectangular or full-canvas installation experience that standard
-        wizard templates simply cannot express—without losing clean rollback or Windows <em>Installed apps</em> registration?
-        In <strong>Community</strong> and <strong>Architect</strong> editions, <strong>Showcase Studio</strong> unlocks the
-        <code>installer.*</code> <a href="/raggiescript"><code>RaggieScript</code></a> namespace directly inside your
-        <code>.rssp</code> project:
-      </p>
-      <div class="grid-2x2" style="margin-bottom: 0;">
-        <article class="card card-highlight">
-          <h3>1. Self-Extracting <code>_support\</code> Payload Directory</h3>
-          <p style="margin-bottom: 0;">
-            Designate any files or folders to travel inside an embedded <code>_support\</code> staging archive inside your single
-            <code>.exe</code>, then unpack or <code>fs.copy()</code> / <code>fs.extract()</code> them onto the PC with live canvas
-            progress bars and automatic temp cleanup.
-          </p>
-        </article>
-        <article class="card card-highlight">
-          <h3>2. Selectable UAC Manifests (<code>asInvoker</code> | <code>highestAvailable</code> | <code>requireAdministrator</code>)</h3>
-          <p style="margin-bottom: 0;">
-            Stamp your exact Win32 execution level onto the compiled Showcase <code>.exe</code>—or browse lore/music un-elevated as
-            <code>asInvoker</code> and trigger single-UAC split-worker elevation only when the user clicks <strong>Install</strong>!
-          </p>
-        </article>
-        <article class="card">
-          <h3>3. Full Registry, Start Menu / Desktop Shortcuts &amp; File Copy APIs</h3>
-          <p style="margin-bottom: 0;">
-            Call <code>reg.writeString</code> / <code>reg.writeDword</code>, <code>shortcut.create</code>, and <code>fs.copyTree</code>
-            directly from hotspot events—with every mutating call automatically journaled to <code>.rsw-rollback.jnl</code> for
-            clean cancellation rollback and native <code>Uninstall.exe</code> generation!
-          </p>
-        </article>
-        <article class="card">
-          <h3>4. Official Front-Door of the 8-Tool RaggieSoft Studio Suite</h3>
-          <p style="margin-bottom: 0;">
-            Powers the interactive Suite Showcase front-end of RaggieSoft Studio itself—detecting already-installed tools via
-            <code>msi.isInstalled</code> and handing off seamlessly to our monotonic Dual-Bar Suite engine.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="lms-sandbox" aria-labelledby="showcase-live-sim-heading" x-data="{ skin: 'bmp95', uacMode: 'asInvoker', uiaAnnouncement: 'Button 1 of 3: Install Collector Suite (Alt+I). Launches transactional _support extraction.', scriptTrace: '[READY] ShowcaseStub.exe booted in 19ms (AutoPlayAudio=false, UIA Peers=3).' }">
-      <span class="eyebrow">Interactive Runtime Canvas Simulator • UI Automation + RaggieScript Trace</span>
-      <h2 id="showcase-live-sim-heading" style="margin-top: 0.25rem;">Test a Live Showcase Canvas Across 1990s <code>.BMP</code>, <code>FluentMica</code> &amp; High Contrast</h2>
-      <div class="btn-row" role="group" aria-label="Switch Live Showcase Canvas Skin" style="margin-bottom: 1rem;">
-        <button type="button" class="btn" :class="skin === 'bmp95' ? 'btn-primary' : 'btn-outline'" @click="skin = 'bmp95'; scriptTrace = '[THEME] Switched to 1990s #008080 .BMP + #C0C0C0 3D bevels (IntegerPixelScale=true).'">1990s #008080 .BMP Skin</button>
-        <button type="button" class="btn" :class="skin === 'mica11' ? 'btn-primary' : 'btn-outline'" @click="skin = 'mica11'; scriptTrace = '[THEME] Switched to Windows 11 DWMSBT_MAINWINDOW FluentMica 16:9 layout.'">Windows 11 FluentMica</button>
-        <button type="button" class="btn" :class="skin === 'hc' ? 'btn-primary' : 'btn-outline'" @click="skin = 'hc'; scriptTrace = '[A11Y] SPI_GETHIGHCONTRAST active: decorative bitmaps replaced with OS semantic colors.'">OS High-Contrast Theme</button>
-      </div>
-
-      <div class="lms-sim-card" :style="skin === 'bmp95' ? 'background:#008080; color:#0f172a; border:3px outset #e2e8f0;' : (skin === 'hc' ? 'background:#000000; color:#ffffff; border:2px solid #ffff00;' : '')">
-        <div :style="skin === 'bmp95' ? 'background:#c0c0c0; padding:1rem; border:2px outset #ffffff;' : ''">
-          <p style="margin-top: 0; font-weight: 700;">Collector's Box Set — Interactive Canvas Hotspots (Click or Tab + Enter):</p>
-          <div class="btn-row" style="margin-top: 0.5rem;">
-            <button type="button" class="btn btn-primary" @click="uiaAnnouncement = 'Installing from _support\\CoreApp to Program Files (Overall Progress: 100%, Rollback Journal Verified).'; scriptTrace = '[RSSC] installer.runTransaction -> fs.copyTree(sys.supportDir / &quot;CoreApp&quot;, destDir) + reg.writeString + shortcut.create [OK]'">1. &amp;Install App from _support</button>
-            <button type="button" class="btn btn-outline" :style="skin === 'bmp95' ? 'background:#e2e8f0; color:#0f172a; border:2px outset #ffffff;' : (skin === 'hc' ? 'color:#ffff00; border-color:#ffff00;' : '')" @click="uiaAnnouncement = 'Copied bonus PDF/UA-1 liner notes to Documents folder.'; scriptTrace = '[RSSC] fs.copy(sys.supportDir / &quot;LinerNotes-PDFUA.pdf&quot;, sys.documentsDir) [OK]'">2. Copy Bonus &amp;Liner Notes</button>
-            <button type="button" class="btn btn-outline" :style="skin === 'bmp95' ? 'background:#e2e8f0; color:#0f172a; border:2px outset #ffffff;' : (skin === 'hc' ? 'color:#ffff00; border-color:#ffff00;' : '')" @click="uiaAnnouncement = 'Playing commentary track with synchronized WebVTT captions enabled.'; scriptTrace = '[RSSC] audio.play(&quot;commentary.opus&quot;, captions: &quot;commentary.vtt&quot;, autoPlay: false) [OK]'">3. Play Captioned &amp;Audio Preview</button>
-          </div>
-        </div>
-        <pre class="lms-log-pre" aria-live="polite" style="margin-top: 0.85rem;">[Narrator / NVDA UIA]: <span x-text="uiaAnnouncement"></span>
-<span x-text="scriptTrace"></span></pre>
-      </div>
-    </section>
-
+  <main id="main-content" tabindex="-1" class="flex-1">
     
-    <section class="calc-panel" aria-label="RaggieSoft Showcase Studio Four-Edition Lineup and Roadmap Status">
-      <span class="eyebrow">Suite-Wide 4-Edition Symmetry • v0.1.0 Static /MT C++20 Shipping (x64 & ARM64) • Shared DRY Studio Canvas + _support\ Installers</span>
-      <h2 style="margin-top: 0.25rem;">RaggieSoft Showcase Studio — Four Named Editions (<code>Community == Architect</code>)</h2>
-      <p style="margin-top: 0;">
-        Available standalone or bundled inside the 8-tool <strong>All-Access RaggieSoft Studio Suite</strong>—including the free
-        <strong>RaggieSoft Studio Community Edition Suite</strong> for hobbyists, students, educators, and open-source authors.
-      </p>
-      <div class="pipeline-grid" style="margin-bottom: 1rem;">
-        <article class="pipeline-step">
-          <span class="pipeline-num">Free • Hobbyist, EDU &amp; OSS</span>
-          <h3>Community Edition</h3>
-          <p style="margin-bottom: 0;"><strong>100% technical parity with Architect Edition</strong>, zero watermarks, and full publisher ownership.</p>
-        </article>
-        <article class="pipeline-step">
-          <span class="pipeline-num">Commercial Tier 1 • 1 Seat</span>
-          <h3>Essentials Edition</h3>
-          <p style="margin-bottom: 0;">Visual <code>.rssp</code> 1990s <code>.BMP</code> &amp; Windows 11 <code>FluentMica</code> menus, Rect &amp; Polygon hotspots, <code>.vtt</code> audio, &amp; 4-way focus routing.</p>
-        </article>
-        <article class="pipeline-step">
-          <span class="pipeline-num">Commercial Tier 2 • + CI/CD</span>
-          <h3>Developer Edition</h3>
-          <p style="margin-bottom: 0;">Adds <code>RaggieScript</code> (<code>showcase.*</code> reactive menus &amp; live <code>MsiUpgradeCode</code> state switching), templates, &amp; CI/CD.</p>
-        </article>
-        <article class="pipeline-step">
-          <span class="pipeline-num">Commercial Tier 3 • Enterprise</span>
-          <h3>Architect Edition</h3>
-          <p style="margin-bottom: 0;">Adds Bespoke Full-Canvas Self-Extracting Installers (<code>_support\</code>, <code>fs.*</code>, <code>reg.*</code>, <code>shortcut.*</code>, UAC), Suite front-door, Kiosk Mode, &amp; Auto-VPAT 2.5.</p>
-        </article>
-      </div>
-      <div class="btn-row" style="margin-top: 0.5rem;">
-        <a class="btn btn-primary" href="/editions">Compare All 8 Products &amp; Suite Bundles &rarr;</a>
-        <a class="btn btn-outline" href="/raggiescript">Explore RaggieScript (.rssc) Profile &rarr;</a>
-      </div>
-    </section>
-  
-  
-    </main>
+      <section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-900 dark:text-amber-300 border border-amber-600/30 mb-5">
+              <span>Status: In Active Development &bull; Public Binaries Not Yet Released</span>
+            </div>
+            <div class="text-xs font-mono uppercase tracking-wider text-blue-700 dark:text-sky-400 mb-1.5">
+              Pillar 01: Software Packaging &amp; Zero-Infrastructure Delivery
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-950 dark:text-white leading-tight">
+              RaggieSoft Showcase Studio
+            </h1>
+            <p class="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+              Compile custom-branded offline deployment media, field-technician USB/ISO launchpads, and locked-down air-gapped facility kiosk menus with full keyboard and screen-reader conformance.
+            </p>
 
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-links">
-          <a href="/">Suite Overview (8 Tools)</a>
-          <a href="/download">Suite Download Center (v0.1.0)</a>
-          <a href="/download/previous-versions">Release Archive (v0.1.0)</a>
-          <a href="/editions">Suite Editions &amp; Bundles</a>
-          <a href="/raggiescript">RaggieScript (.rssc)</a>
-          <a href="/installer-studio">Installer Studio (v0.1.0)</a>
-          <a href="/accessibility-studio">Accessibility Studio (v0.1.0)</a>
-          <a href="/training-studio">Training Studio (v0.1.0)</a>
-          <a href="/help-studio">Help Studio (.CHM / F1)</a>
-          <a href="/document-studio">Document Studio (PDF/UA-1)</a>
-          <a href="/localization-studio">Localization Studio</a>
-          <a href="/launcher-studio">Launcher Studio</a>
-          <a href="/showcase-studio">Showcase Studio</a>
-          <a href="/installer-studio/editions">Installer Editions</a>
-          <a href="/installer-studio/screenshots">Installer Screenshots</a>
-          <a href="/installer-studio/roadmap">Installer Roadmap</a>
-          <a href="/installer-studio/docs">Installer Docs &amp; Spec</a>
-          <a href="/installer-studio/faq">Installer FAQ</a>
-          <a href="/installer-studio/changelog">Changelog</a>
-          <a href="/installer-studio/vpat">VPAT 2.5</a>
-          <a href="/installer-studio/security">Security</a>
-          <a href="/llms.txt">Suite /llms.txt</a>
-          <a href="/installer-studio/llms-full.txt">Installer /llms-full.txt</a>
-          <a href="/training-studio/llms-full.txt">Training /llms-full.txt</a>
-          <a href="https://github.com/raggiesoft/installer-studio">Installer GitHub</a>
-          <a href="https://github.com/raggiesoft/accessibility-studio">Accessibility GitHub</a>
-          <a href="https://raggiesoft.dev/ui-shell">Switchable UI Shell Showcase</a>
-          <a href="https://raggiesoft.dev">Engineered by RaggieSoft (raggiesoft.dev)</a>
-          <a href="https://raggiesoft.com/about/privacy">Privacy Policy</a>
-          <a href="https://raggiesoft.com/about/terms">Terms of Service</a>
-          <a href="https://raggiesoft.com/about/ai-disclaimer">AI &amp; Creative Process | RaggieSoft Governance</a>
+            <dl class="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-4 p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-xs">
+              <div>
+                <dt class="text-slate-500 dark:text-slate-400">Planned Headless CLI</dt>
+                <dd class="mt-1 font-mono font-semibold text-slate-950 dark:text-white">rssbuild.exe</dd>
+              </div>
+              <div>
+                <dt class="text-slate-500 dark:text-slate-400">Plain-Text Schema</dt>
+                <dd class="mt-1 font-mono font-semibold text-slate-950 dark:text-white">.rssp</dd>
+              </div>
+              <div>
+                <dt class="text-slate-500 dark:text-slate-400">Compliance Output</dt>
+                <dd class="mt-1 font-semibold text-emerald-700 dark:text-emerald-400">HTML5 VPAT 2.5</dd>
+              </div>
+            </dl>
+
+            <div class="mt-8 p-5 rounded-2xl border border-blue-600/30 dark:border-sky-500/30 bg-blue-50/40 dark:bg-slate-900">
+              <h2 class="text-sm font-bold text-slate-950 dark:text-white">
+                Evaluating RaggieSoft Studio Today?
+              </h2>
+              <p class="mt-1 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                <strong>RaggieSoft Showcase Studio</strong> is currently being built and will publish downloadable binaries at <code class="font-mono text-xs">https://raggiesoftstudio.com/showcase-studio</code> once engineering verification is complete. Today, you can evaluate our shipped flagship <strong>RaggieSoft Installer Studio (v0.1.0)</strong> or contact enterprise licensing for roadmap scheduling.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-3">
+                <a href="/installer-studio" class="inline-flex items-center px-4 py-2 rounded-lg text-xs font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors">
+                  Evaluate Installer Studio v0.1.0 Now
+                </a>
+                <a href="mailto:licensing@raggiesoftstudio.com?subject=RaggieSoft%20Showcase%20Studio%20Roadmap%20Inquiry" class="inline-flex items-center px-4 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                  Request Roadmap Briefing
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-5">
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6 flex flex-col items-center">
+              <img src="https://assets.raggiesoft.com/raggiesoft-studio/boxes/box-showcase-studio.png" alt="3D software box art for RaggieSoft Showcase Studio" class="max-h-60 w-auto object-contain drop-shadow-md" />
+              <img src="https://assets.raggiesoft.com/raggiesoft-studio/mockups/mockup-showcase-modern-fluent.png" alt="Preview of RaggieSoft Showcase Studio modern Windows 11 Fluent deployment launchpad." loading="lazy" class="mt-5 w-full max-h-56 object-cover rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-950" />
+            </div>
+          </div>
         </div>
-        <p>
-          Copyright &copy; 2026 Michael P. Ragsdale / RaggieSoft. Open-source software code licensed under the MIT License;
-          documentation licensed under CC BY-SA 4.0. Feedback &amp; engineering inquiries:
-          <a href="mailto:hello@michaelpragsdale.com">hello@michaelpragsdale.com</a>.
-        </p>
-        <p class="disclaimer-box">Fictitious Persons & Entities Disclaimer: All sample narrative characters, bands (including The Stardust Engine), biographies, universities (including Commonwealth Polytechnic Institute / CPI, Virginia Dominion University / VDU, The Forgers, and The Crucible), corporations (including OmniCorp, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (BRT and CVTA), in-universe legal filings, and events referenced in RaggieSoft sample content packs are works of fiction. In real life, RaggieSoft, RaggieSoft Home, RaggieSoft Studio, RaggieSoft Media, Engine Room Records, Ocean View Archives, and RaggieSoft Story Crossroads are unincorporated personal creative and software imprints of Michael P. Ragsdale (not registered corporations or LLCs).</p>
+      </section>
+
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+          Explore Other RaggieSoft Studio Platform Modules
+        </h2>
+        <div class="flex flex-wrap gap-2.5">
+          <a href="/installer-studio" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-600 dark:hover:border-sky-400">Installer Studio</a>
+            <a href="/launcher-studio" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-600 dark:hover:border-sky-400">Launcher Studio</a>
+            <a href="/accessibility-studio" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-600 dark:hover:border-sky-400">Accessibility Studio</a>
+            <a href="/document-studio" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-600 dark:hover:border-sky-400">Document Studio</a>
+            <a href="/training-studio" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-600 dark:hover:border-sky-400">Training Studio</a>
+        </div>
+      </section>
+    
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <img src="https://assets.raggiesoft.com/raggiesoft-studio/logo/raggiesoft-studio-logo.svg" alt="" width="24" height="24" class="w-6 h-6" />
+            <span class="font-bold text-slate-950 dark:text-white">RaggieSoft Studio</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Enterprise Software Delivery &amp; Accessibility Tooling.<br />
+            Norfolk, Virginia, USA
+          </p>
+          <p class="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+            A RaggieSoft Media Enterprise
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200 mb-3">Platform &amp; Evaluation</h2>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/installer-studio" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Installer Studio (v0.1.0 Preview)</a></li>
+            <li><a href="/#platform" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">8-Tool Platform Roadmap</a></li>
+            <li><a href="/why-switch" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Executive &amp; Procurement Brief</a></li>
+            <li><a href="/licensing" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Licensing &amp; Path to v1.0 GA</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200 mb-3">Governance &amp; AI Specs</h2>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/trust" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Trust, InfoSec &amp; Air-Gap Center</a></li>
+            <li><a href="/vpat/raggiesoft-installer-studio-vpat-2.5.html" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Sample Compiled VPAT 2.5 Report</a></li>
+            <li><a href="/docs" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">CLI, MSI &amp; Schema Documentation</a></li>
+            <li><a href="/llms.txt" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Machine-Readable /llms.txt &amp; SKILL.md</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200 mb-3">Enterprise Contacts</h2>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <span class="block text-xs text-slate-500 dark:text-slate-400">Commercial Licensing &amp; POs:</span>
+              <a href="mailto:licensing@raggiesoftstudio.com" class="font-mono text-xs text-blue-700 dark:text-sky-400 hover:underline">licensing@raggiesoftstudio.com</a>
+            </li>
+            <li>
+              <span class="block text-xs text-slate-500 dark:text-slate-400">InfoSec &amp; Vendor Risk:</span>
+              <a href="mailto:security@raggiesoftstudio.com" class="font-mono text-xs text-blue-700 dark:text-sky-400 hover:underline">security@raggiesoftstudio.com</a>
+            </li>
+            <li>
+              <span class="block text-xs text-slate-500 dark:text-slate-400">Engineering Evaluation Support:</span>
+              <a href="mailto:support@raggiesoftstudio.com" class="font-mono text-xs text-blue-700 dark:text-sky-400 hover:underline">support@raggiesoftstudio.com</a>
+            </li>
+          </ul>
+        </div>
       </div>
-    </footer>
-  </div>
-    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261202a" defer></script>
-  </body>
+
+      <div class="pt-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <p class="text-xs text-slate-600 dark:text-slate-400">
+          Copyright &copy; 2026 Michael P. Ragsdale (d/b/a RaggieSoft Studio). All rights reserved. Governed by the <a href="/licensing" class="underline hover:text-blue-700 dark:hover:text-sky-400">RaggieSoft Studio Software License Terms</a>.
+        </p>
+
+        <a
+          href="/vpat/raggiesoft-installer-studio-vpat-2.5.html"
+          class="inline-flex items-center gap-2 self-start lg:self-auto px-3 py-1.5 rounded-full text-xs font-medium border border-emerald-700/30 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 hover:border-emerald-700 dark:hover:border-emerald-400 transition-colors"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true"></span>
+          <span>100% WCAG 2.2 AA Architecture &mdash; View Compiled VPAT 2.5</span>
+        </a>
+      </div>
+
+      <p class="mt-6 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+        Sample Content Notice: Fictional personas, bands (including The Stardust Engine), universities (CPI, VDU, The Forgers, The Crucible), corporations (OmniCorp, Apex Records, Prairie Coachworks, Sainte-Claire), transit agencies (BRT, CVTA), and events appearing in RaggieSoft Studio sample project templates are works of fiction. RaggieSoft Studio and RaggieSoft Media are unincorporated software and media imprints of Michael P. Ragsdale.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/scripts/studio-ui.js" defer></script>
+</body>
 </html>

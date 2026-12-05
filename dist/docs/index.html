@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Developer CLI, MSI &amp; AI Schema Docs | RaggieSoft Studio</title>
+  <meta name="description" content="Technical documentation for RaggieSoft Installer Studio: instbuild.exe CLI flags, plain-text .rsip/.rssc schemas, MSI Prism, llms.txt, and SKILL.md." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="https://raggiesoftstudio.com/docs" />
+  <link rel="icon" type="image/svg+xml" href="https://assets.raggiesoft.com/raggiesoft-studio/logo/raggiesoft-studio-logo.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RaggieSoft Studio" />
+  <meta property="og:title" content="Developer CLI, MSI &amp; AI Schema Docs | RaggieSoft Studio" />
+  <meta property="og:description" content="Technical documentation for RaggieSoft Installer Studio: instbuild.exe CLI flags, plain-text .rsip/.rssc schemas, MSI Prism, llms.txt, and SKILL.md." />
+  <meta property="og:url" content="https://raggiesoftstudio.com/docs" />
+  <meta property="og:image" content="https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-raggiesoft-studio-suite.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="RaggieSoft Studio — Enterprise Windows Software Packaging, Accessibility Compliance, and Offline Documentation Platform." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Developer CLI, MSI &amp; AI Schema Docs | RaggieSoft Studio" />
+  <meta name="twitter:description" content="Technical documentation for RaggieSoft Installer Studio: instbuild.exe CLI flags, plain-text .rsip/.rssc schemas, MSI Prism, llms.txt, and SKILL.md." />
+  <meta name="twitter:image" content="https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-raggiesoft-studio-suite.jpg" />
+  <meta name="twitter:image:alt" content="RaggieSoft Studio — Enterprise Windows Software Packaging, Accessibility Compliance, and Offline Documentation Platform." />
+
+  <link rel="stylesheet" href="/assets/studio.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://raggiesoftstudio.com/#organization","name":"RaggieSoft Studio","url":"https://raggiesoftstudio.com","logo":"https://assets.raggiesoft.com/raggiesoft-studio/logo/raggiesoft-studio-logo.svg","email":"licensing@raggiesoftstudio.com","address":{"@type":"PostalAddress","addressLocality":"Norfolk","addressRegion":"VA","addressCountry":"US"}},{"@type":"SoftwareApplication","name":"RaggieSoft Installer Studio","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 11 x64 (AMD64) & ARM64","softwareVersion":"0.1.0","releaseNotes":"Open Technical Preview (v0.1.0)","downloadUrl":"https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-v0.1.0-setup.exe","publisher":{"@id":"https://raggiesoftstudio.com/#organization"},"offers":{"@type":"Offer","price":"0.00","priceCurrency":"USD","description":"Free Open Technical Preview evaluation ahead of v1.0 GA Visual Studio-style licensing."}}]}</script>
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('rs-studio-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_e) {}
+    })();
+  </script>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 selection:bg-blue-700 selection:text-white dark:selection:bg-sky-400 dark:selection:text-slate-950">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div id="studio-live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="sticky top-0 z-40 border-b border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-slate-950/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-14 md:h-16 flex items-center justify-between gap-3">
+        <a href="/" class="inline-flex items-center gap-2.5 shrink-0 group">
+          <img
+            src="https://assets.raggiesoft.com/raggiesoft-studio/logo/raggiesoft-studio-logo.svg"
+            alt=""
+            width="28"
+            height="28"
+            class="w-7 h-7 shrink-0"
+          />
+          <span class="text-base sm:text-lg font-bold tracking-tight text-slate-950 dark:text-white">
+            RaggieSoft <span class="text-blue-700 dark:text-sky-400">Studio</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary Enterprise Navigation" class="hidden md:block">
+          <ul class="flex items-center gap-1">
+            <li><a href="/#platform" class="px-3 py-2 rounded-md text-sm transition-colors text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white font-medium">Platform</a></li>
+              <li><a href="/why-switch" class="px-3 py-2 rounded-md text-sm transition-colors text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white font-medium">Why Switch</a></li>
+              <li><a href="/trust" class="px-3 py-2 rounded-md text-sm transition-colors text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white font-medium">Trust &amp; Compliance</a></li>
+              <li><a href="/licensing" class="px-3 py-2 rounded-md text-sm transition-colors text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white font-medium">Licensing</a></li>
+              <li><a href="/docs" aria-current="page" class="px-3 py-2 rounded-md text-sm transition-colors text-blue-700 dark:text-sky-400 font-semibold">Docs</a></li>
+          </ul>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="Switch color theme"
+            class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          >
+            <svg class="w-5 h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <svg class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+
+          <a
+            href="/#download"
+            class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 shadow-xs transition-colors"
+          >
+            <span>Download Preview</span>
+            <span class="text-xs font-mono opacity-90">(v0.1.0)</span>
+          </a>
+
+          <button
+            type="button"
+            class="rs-mobile-header-toggle md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            data-rs-mobile-toggle
+            aria-expanded="false"
+            aria-controls="header-navigation-panel"
+            aria-label="Open main navigation menu"
+          >
+            <svg class="rs-icon-bars w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <svg class="rs-icon-close w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="header-navigation-panel"
+      data-rs-collapsible="true"
+      class="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-3 pb-5 shadow-lg"
+    >
+      <nav aria-label="Mobile Enterprise Navigation">
+        <ul class="space-y-1">
+          <li><a href="/#platform" class="block px-3.5 py-2.5 rounded-lg text-base text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/60 font-medium">Platform</a></li>
+            <li><a href="/why-switch" class="block px-3.5 py-2.5 rounded-lg text-base text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/60 font-medium">Why Switch</a></li>
+            <li><a href="/trust" class="block px-3.5 py-2.5 rounded-lg text-base text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/60 font-medium">Trust &amp; Compliance</a></li>
+            <li><a href="/licensing" class="block px-3.5 py-2.5 rounded-lg text-base text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/60 font-medium">Licensing</a></li>
+            <li><a href="/docs" aria-current="page" class="block px-3.5 py-2.5 rounded-lg text-base bg-blue-50 dark:bg-slate-800/90 text-blue-700 dark:text-sky-400 font-semibold">Docs</a></li>
+        </ul>
+        <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+          <a
+            href="/#download"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950"
+          >
+            Download Installer Studio v0.1.0 Preview
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="flex-1">
+    
+    <section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">
+          Engineering &amp; AI Agent Documentation Hub
+        </span>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-tight">
+          Technical Architecture, Headless CLI Reference &amp; Open Schemas
+        </h1>
+        <p class="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+          Deep systems documentation for release engineers, DevOps architects, and internal enterprise AI coding assistants evaluating <strong>RaggieSoft Installer Studio (v0.1.0)</strong>.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/llms.txt" class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors">
+            /llms.txt
+          </a>
+          <a href="/llms-full.txt" class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            /llms-full.txt
+          </a>
+          <a href="/SKILL.md" class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            /SKILL.md
+          </a>
+          <a href="https://raggiescript.raggiesoft.dev" class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            RaggieScript (.rssc) Reference Portal &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" aria-labelledby="toolchain-binaries-heading">
+      <h2 id="toolchain-binaries-heading" class="text-2xl font-bold text-slate-950 dark:text-white mb-6">
+        Core Binaries &amp; Win32 C++20 Architecture (RaggieSoft Installer Studio v0.1.0)
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+          <code class="text-xs font-mono font-bold text-blue-700 dark:text-sky-400">InstallerStudio.exe</code>
+          <h3 class="mt-2 text-base font-bold text-slate-950 dark:text-white">12-View Visual Packaging IDE</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+            Static <code class="font-mono">/MT</code> Win32 C++20 workstation with 3 live-switchable UI modes (Workstation Classic, Fluent Compact <code class="font-mono">Ctrl+P</code>, Tabbed Ribbon), 2D WYSIWYG dialog canvas, and lossless comment-preserving <code class="font-mono">.rsip</code> persistence.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+          <code class="text-xs font-mono font-bold text-blue-700 dark:text-sky-400">instbuild.exe</code>
+          <h3 class="mt-2 text-base font-bold text-slate-950 dark:text-white">Headless CI/CD &amp; VPAT Compiler</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+            Compiles <code class="font-mono">.rsip</code>, <code class="font-mono">.rsis</code>, and <code class="font-mono">.rssc</code> manifests into relational <code class="font-mono">.msi</code>/<code class="font-mono">.msm</code>/<code class="font-mono">.mst</code>/<code class="font-mono">.msp</code> databases, Universal <code class="font-mono">Setup.exe</code> stubs, JSON lint reports, and HTML5 VPAT 2.5 files.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+          <code class="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">SetupWizard.exe (REDIST)</code>
+          <h3 class="mt-2 text-base font-bold text-slate-950 dark:text-white">External-UI Bootstrapper Runtime</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+            Royalty-free redistributable wizard driving <code class="font-mono">MsiSetExternalUIRecord</code> across 11 visual styles, launching <code class="font-mono">asInvoker</code> for full screen-reader visibility and deferring UAC elevation until commit.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+          <code class="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">RsscMsiCa.dll &amp; raggiescript.exe</code>
+          <h3 class="mt-2 text-base font-bold text-slate-950 dark:text-white">Type-Checked RaggieScript Engine</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+            Compiles <code class="font-mono">.rssc</code> into SHA-256 verified <code class="font-mono">RSWBC2</code> bytecode with compile-time phase isolation (<code class="font-mono">RSW701</code>) and automatic <code class="font-mono">.rsw-rollback.jnl</code> LIFO undo journaling.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+          <code class="text-xs font-mono font-bold text-blue-700 dark:text-sky-400">msiprism.exe</code>
+          <h3 class="mt-2 text-base font-bold text-slate-950 dark:text-white">64-Bit MSI Relational SQL Inspector</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+            Interactive and headless read/write Windows Installer SQL table editor supporting <code class="font-mono">.msi</code>, <code class="font-mono">.msm</code>, <code class="font-mono">.mst</code>, and <code class="font-mono">.msp</code> inspection and JSON table export.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+          <code class="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">RaggieSoftHelp.exe (REDIST)</code>
+          <h3 class="mt-2 text-base font-bold text-slate-950 dark:text-white">Offline F1 Documentation Viewer</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+            Compact sub-650 KB native C++20 viewer with Named Pipe <code class="font-mono">F1</code> context routing and cross-suite federated keyword search for restricted environments.
+          </p>
+        </article>
+      </div>
+
+      <div class="mt-12 rounded-2xl border border-slate-800 bg-slate-950 text-slate-100 p-6 sm:p-8">
+        <div class="flex items-center justify-between gap-4 pb-4 mb-4 border-b border-slate-800">
+          <h3 class="text-base font-bold text-white">Common CI/CD Command-Line Workflows</h3>
+          <button
+            type="button"
+            data-copy-text="# Validate a project manifest in CI with machine-readable JSON diagnostics:
+instbuild.exe project.rsip --validate --diagnostics=json
+
+# Compile native x64 + ARM64 MSI databases, Universal Setup.exe, and HTML5 VPAT 2.5:
+instbuild.exe project.rsip --arch=x64 --universal --emit-vpat
+
+# Check active offline cryptographic license status (.rswlic or Community Edition):
+instbuild.exe --license-status
+
+# Inspect or query a compiled MSI database from the command line via MSI Prism:
+msiprism.exe Product.msi --export-table-json Component"
+            class="px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 cursor-pointer"
+          >
+            <span data-copy-label>Copy Commands</span>
+          </button>
+        </div>
+        <pre class="font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto text-slate-200"><code># Validate a project manifest in CI with machine-readable JSON diagnostics:
+instbuild.exe project.rsip --validate --diagnostics=json
+
+# Compile native x64 + ARM64 MSI databases, Universal Setup.exe, and HTML5 VPAT 2.5:
+instbuild.exe project.rsip --arch=x64 --universal --emit-vpat
+
+# Check active offline cryptographic license status (.rswlic or Community Edition):
+instbuild.exe --license-status
+
+# Inspect or query a compiled MSI database from the command line via MSI Prism:
+msiprism.exe Product.msi --export-table-json Component</code></pre>
+      </div>
+    </section>
+
+    <section class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 py-16" aria-labelledby="schemas-heading">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+          CC BY 4.0 Public Grammar Specifications
+        </span>
+        <h2 id="schemas-heading" class="mt-1.5 text-2xl font-bold text-slate-950 dark:text-white mb-6">
+          Published EBNF &amp; JSON Schemas (/schemas/v1/*)
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs font-mono">
+          <a href="/schemas/v1/rsip.ebnf" class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:border-blue-600 dark:hover:border-sky-400">
+            <div class="font-bold text-blue-700 dark:text-sky-400">/schemas/v1/rsip.ebnf</div>
+            <div class="font-sans text-slate-600 dark:text-slate-400 mt-1">Installer Studio .rsip project grammar</div>
+          </a>
+          <a href="/schemas/v1/rsis.ebnf" class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:border-blue-600 dark:hover:border-sky-400">
+            <div class="font-bold text-blue-700 dark:text-sky-400">/schemas/v1/rsis.ebnf</div>
+            <div class="font-sans text-slate-600 dark:text-slate-400 mt-1">Multi-product Suite .rsis grammar</div>
+          </a>
+          <a href="/schemas/v1/raggiescript-v1.ebnf" class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:border-blue-600 dark:hover:border-sky-400">
+            <div class="font-bold text-blue-700 dark:text-sky-400">/schemas/v1/raggiescript-v1.ebnf</div>
+            <div class="font-sans text-slate-600 dark:text-slate-400 mt-1">RaggieScript (.rssc) formal grammar</div>
+          </a>
+          <a href="/schemas/v1/rsip-ast.schema.json" class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:border-blue-600 dark:hover:border-sky-400">
+            <div class="font-bold text-blue-700 dark:text-sky-400">/schemas/v1/rsip-ast.schema.json</div>
+            <div class="font-sans text-slate-600 dark:text-slate-400 mt-1">Lossless AST JSON Schema</div>
+          </a>
+          <a href="/schemas/v1/cli-diagnostics.schema.json" class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:border-blue-600 dark:hover:border-sky-400">
+            <div class="font-bold text-blue-700 dark:text-sky-400">/schemas/v1/cli-diagnostics.schema.json</div>
+            <div class="font-sans text-slate-600 dark:text-slate-400 mt-1">Compiler --diagnostics=json schema</div>
+          </a>
+          <a href="/schemas/v1/apps-manifest.schema.json" class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:border-blue-600 dark:hover:border-sky-400">
+            <div class="font-bold text-blue-700 dark:text-sky-400">/schemas/v1/apps-manifest.schema.json</div>
+            <div class="font-sans text-slate-600 dark:text-slate-400 mt-1">Static-CDN updater catalog schema</div>
+          </a>
+        </div>
+      </div>
+    </section>
+  
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <img src="https://assets.raggiesoft.com/raggiesoft-studio/logo/raggiesoft-studio-logo.svg" alt="" width="24" height="24" class="w-6 h-6" />
+            <span class="font-bold text-slate-950 dark:text-white">RaggieSoft Studio</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Enterprise Software Delivery &amp; Accessibility Tooling.<br />
+            Norfolk, Virginia, USA
+          </p>
+          <p class="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+            A RaggieSoft Media Enterprise
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200 mb-3">Platform &amp; Evaluation</h2>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/installer-studio" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Installer Studio (v0.1.0 Preview)</a></li>
+            <li><a href="/#platform" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">8-Tool Platform Roadmap</a></li>
+            <li><a href="/why-switch" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Executive &amp; Procurement Brief</a></li>
+            <li><a href="/licensing" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Licensing &amp; Path to v1.0 GA</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200 mb-3">Governance &amp; AI Specs</h2>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/trust" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Trust, InfoSec &amp; Air-Gap Center</a></li>
+            <li><a href="/vpat/raggiesoft-installer-studio-vpat-2.5.html" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Sample Compiled VPAT 2.5 Report</a></li>
+            <li><a href="/docs" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">CLI, MSI &amp; Schema Documentation</a></li>
+            <li><a href="/llms.txt" class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-sky-400">Machine-Readable /llms.txt &amp; SKILL.md</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200 mb-3">Enterprise Contacts</h2>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <span class="block text-xs text-slate-500 dark:text-slate-400">Commercial Licensing &amp; POs:</span>
+              <a href="mailto:licensing@raggiesoftstudio.com" class="font-mono text-xs text-blue-700 dark:text-sky-400 hover:underline">licensing@raggiesoftstudio.com</a>
+            </li>
+            <li>
+              <span class="block text-xs text-slate-500 dark:text-slate-400">InfoSec &amp; Vendor Risk:</span>
+              <a href="mailto:security@raggiesoftstudio.com" class="font-mono text-xs text-blue-700 dark:text-sky-400 hover:underline">security@raggiesoftstudio.com</a>
+            </li>
+            <li>
+              <span class="block text-xs text-slate-500 dark:text-slate-400">Engineering Evaluation Support:</span>
+              <a href="mailto:support@raggiesoftstudio.com" class="font-mono text-xs text-blue-700 dark:text-sky-400 hover:underline">support@raggiesoftstudio.com</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <p class="text-xs text-slate-600 dark:text-slate-400">
+          Copyright &copy; 2026 Michael P. Ragsdale (d/b/a RaggieSoft Studio). All rights reserved. Governed by the <a href="/licensing" class="underline hover:text-blue-700 dark:hover:text-sky-400">RaggieSoft Studio Software License Terms</a>.
+        </p>
+
+        <a
+          href="/vpat/raggiesoft-installer-studio-vpat-2.5.html"
+          class="inline-flex items-center gap-2 self-start lg:self-auto px-3 py-1.5 rounded-full text-xs font-medium border border-emerald-700/30 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 hover:border-emerald-700 dark:hover:border-emerald-400 transition-colors"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true"></span>
+          <span>100% WCAG 2.2 AA Architecture &mdash; View Compiled VPAT 2.5</span>
+        </a>
+      </div>
+
+      <p class="mt-6 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+        Sample Content Notice: Fictional personas, bands (including The Stardust Engine), universities (CPI, VDU, The Forgers, The Crucible), corporations (OmniCorp, Apex Records, Prairie Coachworks, Sainte-Claire), transit agencies (BRT, CVTA), and events appearing in RaggieSoft Studio sample project templates are works of fiction. RaggieSoft Studio and RaggieSoft Media are unincorporated software and media imprints of Michael P. Ragsdale.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/scripts/studio-ui.js" defer></script>
+</body>
+</html>

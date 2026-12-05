@@ -1,8 +1,0 @@
-# RaggieSoft Publishing Studio v0.1.0 (`PublishingStudio.exe`, `rspub.exe`, & `rsbook.exe`)
-
-> Free MIT-licensed static `/MT` Win32 C++20 Digital Press IDE & CLI (Studio Tool #9 at `https://raggiesoftstudio.com/publishing-studio`) for authoring, importing, typesetting, WCAG-auditing, and packaging illustrated novels and interactive Story Crossroads books for RaggieSoft Book Reader.
-
-- Manifest: `.rspub` (comment-preserving, plus `.rsbp` compatibility) — `[Publication]`, `[Assets]`, `[Installer]`, `[Theme.<slug>]`, `[Shelf]`, `[Signing]`
-- Importers: Zero-dependency `.epub` (EPUB 2/3), `.docx` (Word OpenXML), and Markdown folders
-- Target Host: `RaggieSoft Book Reader` (`{71EC9272-2D8E-5089-82E3-4D296C1D7CAC}` -> `%LOCALAPPDATA%\RaggieSoft\Book Reader\Books\<publisher--slug>\`)
-- Diagnostics: `RSP001`–`RSP040` (WCAG 2.2 AA `alt` text, `>= 4.5:1` custom theme contrast, Story Crossroads DAG/dead-end/sandbox verification, and Bring-Your-Own Authenticode enforcement)

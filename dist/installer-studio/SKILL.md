@@ -5,7 +5,7 @@ description: Author, lint, audit VPAT 2.5 accessibility, and compile Windows 11 
 
 # RaggieSoft Installer Studio (`.rsip` / `.rsis`) Authoring Skill
 
-Always read [`llms-full.txt`](llms-full.txt) in this folder for the authoritative `v0.1.0` `.rsip` project and `.rsis` suite grammar, AI Pre-Flight Checklist, and copy-paste blueprints emitted directly by `instbuild.exe`.
+Always read [`llms-full.txt`](llms-full.txt) in this folder for the authoritative `v0.1.x` `.rsip` project and `.rsis` suite grammar, AI Pre-Flight Checklist, and copy-paste blueprints emitted directly by `instbuild.exe`. **Versioning Governance**: All Studio and Consumer software is on `0.1.x` (`0.1.0` baseline); **ONLY Michael (the human)** may approve Major (`1.x.x`) or Minor (`0.2.x`) bumps—AI may only increment Revision/Patch (`0.1.1`, `0.1.2`..., Win32 field 4 pinned at `.0`).
 
 ## Mandatory 4-Step Agent Workflow
 
