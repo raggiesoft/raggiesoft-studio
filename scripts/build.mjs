@@ -141,10 +141,10 @@ function verifyRenderedPageQa(route) {
     );
   }
 
-  // Verify zero consumer network bar bleed on B2B enterprise pages.
-  if (/rs-network-bar/i.test(route.html)) {
+  // Verify zero consumer network bar bleed or false corporate/DBA registration labels.
+  if (/rs-network-bar|\bd\/b\/a\b|\bdba\b|raggiesoft\s+media\s+enterprise/i.test(route.html)) {
     throw new Error(
-      `[BRAND ISOLATION QA FAIL] Route "${route.routePath}" contains consumer network bar markup!`
+      `[BRAND / ENTITY QA FAIL] Route "${route.routePath}" contains consumer network bar or forbidden DBA/entity claim!`
     );
   }
 }

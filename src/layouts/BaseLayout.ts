@@ -22,10 +22,10 @@
  *       3. Semantic `<main id="main-content">` Landmark:
  *          Paired with a keyboard Skip-to-Main-Content link at the very top of
  *          `<body>` for screen-reader and keyboard-only evaluators.
- *       4. Authoritative Corporate `<footer>`:
- *          Anchors the company in Norfolk, Virginia, USA ("A RaggieSoft Media
- *          Enterprise"), surfaces dedicated `licensing@`, `security@`, and
- *          `support@` aliases, links directly to compiled VPAT 2.5 and AI
+ *       4. Authoritative `<footer>`:
+ *          Anchors the imprint in Norfolk, Virginia, USA ("An Unincorporated
+ *          Personal Software Brand of Michael P. Ragsdale"), surfaces
+ *          `info@raggiesoftstudio.com`, links directly to compiled VPAT 2.5 and AI
  *          specifications (`/llms.txt`, `/SKILL.md`), and includes the required
  *          sample-content Fictitious Entities notice in clean legal type.
  * ============================================================================
@@ -67,7 +67,7 @@ export function escapeHtml(raw: string): string {
 
 // Required legal notice clarifying that fictional names used in Studio sample packs are works of fiction.
 const SAMPLE_PACK_FICTITIOUS_NOTICE =
-  'Sample Content Notice: Fictional personas, bands (including The Stardust Engine), universities (CPI, VDU, The Forgers, The Crucible), corporations (OmniCorp, Apex Records, Prairie Coachworks, Sainte-Claire), transit agencies (BRT, CVTA), and events appearing in RaggieSoft Studio sample project templates are works of fiction. RaggieSoft Studio and RaggieSoft Media are unincorporated software and media imprints of Michael P. Ragsdale.';
+  'Fictitious Entities & Personal Brand Notice: Fictional personas, bands (including The Stardust Engine), universities (CPI, VDU, The Forgers, The Crucible), corporations (OmniCorp, Apex Records, Prairie Coachworks, Sainte-Claire), transit agencies (BRT, CVTA), and events appearing in RaggieSoft Studio sample project templates are works of fiction. In real life, RaggieSoft, RaggieSoft Home, RaggieSoft Studio, and RaggieSoft Media are unincorporated personal brand names of Michael P. Ragsdale—not registered corporations, LLCs, or trade-name filings.';
 
 /**
  * Primary top-level B2B navigation links tailored to engineering managers,
@@ -100,11 +100,10 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Organization',
-        '@id': `${releaseData.siteOrigin}/#organization`,
-        name: releaseData.brandName,
+        '@type': 'Person',
+        '@id': `${releaseData.siteOrigin}/#author`,
+        name: 'Michael P. Ragsdale',
         url: releaseData.siteOrigin,
-        logo: releaseData.flagship.logoSvgUrl,
         email: releaseData.contacts.licensing,
         address: {
           '@type': 'PostalAddress',
@@ -121,8 +120,11 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
         softwareVersion: releaseData.flagship.numericVersion,
         releaseNotes: `${releaseData.flagship.stage} (${releaseData.flagship.version})`,
         downloadUrl: releaseData.flagship.primaryDownload.url,
+        author: {
+          '@id': `${releaseData.siteOrigin}/#author`
+        },
         publisher: {
-          '@id': `${releaseData.siteOrigin}/#organization`
+          '@id': `${releaseData.siteOrigin}/#author`
         },
         offers: {
           '@type': 'Offer',
@@ -312,7 +314,7 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
             ${escapeHtml(releaseData.location)}
           </p>
           <p class="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-            ${escapeHtml(releaseData.corporateAttribution)}
+            ${escapeHtml(releaseData.imprintAttribution)}
           </p>
         </div>
 
@@ -352,7 +354,7 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
 
       <div class="pt-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <p class="text-xs text-slate-600 dark:text-slate-400">
-          Copyright &copy; 2026 Michael P. Ragsdale (d/b/a RaggieSoft Studio). All rights reserved. Governed by the <a href="/licensing" class="underline hover:text-blue-700 dark:hover:text-sky-400">RaggieSoft Studio Software License Terms</a>.
+          Copyright &copy; 2026 Michael P. Ragsdale. All rights reserved. RaggieSoft, RaggieSoft Studio, and RaggieSoft Media are personal brand names of Michael P. Ragsdale. Governed by the <a href="/licensing" class="underline hover:text-blue-700 dark:hover:text-sky-400">RaggieSoft Studio Software License Terms</a>.
         </p>
 
         <a
