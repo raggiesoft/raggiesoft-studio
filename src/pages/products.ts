@@ -108,7 +108,7 @@ export function buildProductsDirectoryPage(): PageLayoutOptions {
         <section id="${escapeHtml(secId)}" class="scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100/60 dark:bg-slate-900/40 p-6 sm:p-8" aria-labelledby="${escapeHtml(secId)}-heading">
           <div class="max-w-3xl mb-6">
             <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">
-              <i class="ph-duotone ph-layers" aria-hidden="true"></i>
+              <i class="ph-duotone ph-stack" aria-hidden="true"></i>
               <span>${escapeHtml(pillar.number)} &bull; Commercial Enterprise Line</span>
             </span>
             <h2 id="${escapeHtml(secId)}-heading" class="mt-1 text-xl sm:text-2xl font-bold text-slate-950 dark:text-white">${escapeHtml(pillar.title)}</h2>

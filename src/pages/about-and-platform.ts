@@ -88,7 +88,7 @@ export function buildPlatformPage(): PageLayoutOptions {
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-8">
           <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">
-            <i class="ph-duotone ph-layers text-sm" aria-hidden="true"></i>
+            <i class="ph-duotone ph-stack text-sm" aria-hidden="true"></i>
             <span>Unified Ecosystem Engineering Charter</span>
           </span>
           <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-tight">
@@ -215,7 +215,7 @@ export function buildPlatformPage(): PageLayoutOptions {
     includePlatformCatalogJsonLd: true,
     sidebar: {
       sectionLinks: [
-        { id: 'overview', label: 'Architecture Overview', icon: 'ph-duotone ph-layers' },
+        { id: 'overview', label: 'Architecture Overview', icon: 'ph-duotone ph-stack' },
         { id: 'shared-engine', label: '01: C++20 & Clean-Room', icon: 'ph-duotone ph-cpu' },
         { id: 'ui-and-canvas', label: '02: UI Shell & RaggieScript', icon: 'ph-duotone ph-app-window' },
         { id: 'suite-governance', label: '03: Suite & Offline F1 Help', icon: 'ph-duotone ph-lifebuoy' },

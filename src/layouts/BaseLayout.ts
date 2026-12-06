@@ -129,7 +129,7 @@ const TOP_NAV_ITEMS: readonly {
   {
     href: '/platform',
     label: 'Platform',
-    icon: 'ph-duotone ph-layers',
+    icon: 'ph-duotone ph-stack',
     matchPrefix: '/platform'
   },
   {
@@ -513,7 +513,7 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
     const activeClasses = isHighlighted
       ? 'bg-blue-50/90 dark:bg-slate-800/90 text-blue-700 dark:text-sky-400 font-semibold'
       : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-slate-950 dark:hover:text-white font-medium';
-    return `<li><a href="${item.href}"${ariaCurrent} class="inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-lg text-sm transition-colors ${activeClasses}"><i class="${item.icon} text-base text-blue-700 dark:text-sky-400 shrink-0" aria-hidden="true"></i><span>${escapeHtml(item.label)}</span></a></li>`;
+    return `<li class="shrink-0"><a href="${item.href}"${ariaCurrent} class="inline-flex items-center gap-1.5 px-2 xl:px-3 py-2 rounded-lg text-[13px] xl:text-sm whitespace-nowrap transition-colors ${activeClasses}"><i class="${item.icon} hidden xl:inline-block text-base text-blue-700 dark:text-sky-400 shrink-0" aria-hidden="true"></i><span>${escapeHtml(item.label)}</span></a></li>`;
   }).join('\n              ');
 
   const mobileNavHtml = TOP_NAV_ITEMS.map((item) => {
@@ -534,9 +534,10 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
     : '';
   // Always include the 10-product family inside the mobile hamburger drawer, even on `/`!
   const mobileSidebarDrawerHtml = renderMobileDrawerSidebarSections(opts.routePath, opts.sidebar);
-  const headerContainerClass = hasSidebar
-    ? 'w-full px-4 sm:px-6 lg:px-6'
-    : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
+  // Always use the full-width header container across `/` and internal pages
+  // so the top navigation bar has identical breathing room to `/trust` and
+  // never jumps horizontally when moving between routes!
+  const headerContainerClass = 'w-full px-4 sm:px-6 lg:px-6';
 
   const renderFooterProductLinks = (items: readonly StudioProductProfile[]): string =>
     items
@@ -620,35 +621,35 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
             height="28"
             class="w-7 h-7 shrink-0"
           />
-          <span class="text-base sm:text-lg font-bold tracking-tight text-slate-950 dark:text-white">
+          <span class="text-base sm:text-lg font-bold tracking-tight whitespace-nowrap text-slate-950 dark:text-white">
             RaggieSoft <span class="text-blue-700 dark:text-sky-400">Studio</span>
           </span>
         </a>
 
-        <nav aria-label="Primary Enterprise Navigation" class="hidden lg:block">
-          <ul class="flex items-center gap-0.5">
+        <nav aria-label="Primary Enterprise Navigation" class="hidden lg:block shrink-0">
+          <ul class="flex items-center gap-0.5 whitespace-nowrap">
             ${desktopNavHtml}
           </ul>
         </nav>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 shrink-0">
           <button
             type="button"
             data-theme-toggle
             aria-label="Color theme: Auto (follows system). Activate to switch to Light mode."
-            class="hidden lg:inline-flex items-center gap-1.5 h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            class="hidden lg:inline-flex items-center gap-1.5 h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-900 text-xs font-semibold whitespace-nowrap shrink-0 text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-slate-800 transition-colors cursor-pointer"
           >
-            <i class="ph-duotone ph-desktop text-base text-blue-700 dark:text-sky-400 rs-theme-icon-auto" aria-hidden="true"></i>
-            <i class="ph-duotone ph-sun-dim text-base text-amber-600 rs-theme-icon-light" aria-hidden="true"></i>
-            <i class="ph-duotone ph-moon text-base text-sky-400 rs-theme-icon-dark" aria-hidden="true"></i>
+            <i class="ph-duotone ph-desktop text-base text-blue-700 dark:text-sky-400 shrink-0 rs-theme-icon-auto" aria-hidden="true"></i>
+            <i class="ph-duotone ph-sun-dim text-base text-amber-600 shrink-0 rs-theme-icon-light" aria-hidden="true"></i>
+            <i class="ph-duotone ph-moon text-base text-sky-400 shrink-0 rs-theme-icon-dark" aria-hidden="true"></i>
             <span data-theme-label>Auto</span>
           </button>
 
           <a
             href="/download"
-            class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 shadow-xs transition-colors"
+            class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 shadow-xs transition-colors"
           >
-            <i class="ph-bold ph-download-simple text-base" aria-hidden="true"></i>
+            <i class="ph-bold ph-download-simple text-base shrink-0" aria-hidden="true"></i>
             <span>Download Center</span>
           </a>
 

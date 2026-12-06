@@ -65,7 +65,7 @@ export interface InternalSidebarConfig {
  */
 export const DEFAULT_STUDIO_SIDEBAR_LINKS: readonly SidebarPageLink[] = [
   { href: '/products', label: 'All 10 Studio Products', icon: 'ph-duotone ph-squares-four' },
-  { href: '/platform', label: 'Suite Architecture', icon: 'ph-duotone ph-layers' },
+  { href: '/platform', label: 'Suite Architecture', icon: 'ph-duotone ph-stack' },
   { href: '/download', label: 'Download Center', icon: 'ph-duotone ph-download-simple' },
   { href: '/why-switch', label: 'Why Switch Brief', icon: 'ph-duotone ph-chart-line-up' },
   { href: '/trust', label: 'Trust & VPAT 2.5', icon: 'ph-duotone ph-shield-check' },
