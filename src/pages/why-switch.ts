@@ -49,7 +49,7 @@ export function buildWhySwitchPage(): PageLayoutOptions {
             class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors"
           >
             <i class="ph-duotone ph-squares-four" aria-hidden="true"></i>
-            <span>Explore All 10 Studio Products</span>
+            <span>Explore All 8 Studio Products</span>
           </a>
           <a
             href="/download"
@@ -83,12 +83,12 @@ export function buildWhySwitchPage(): PageLayoutOptions {
       <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
-            <caption class="sr-only">Comparison between Fragmented Legacy Point-Tool Sprawl and the Unified RaggieSoft Studio 10-Product Ecosystem</caption>
+            <caption class="sr-only">Comparison between Fragmented Legacy Point-Tool Sprawl and the Unified RaggieSoft Studio 8-Product Ecosystem</caption>
             <thead>
               <tr class="bg-slate-100/90 dark:bg-slate-950/80 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                 <th scope="col" class="py-4 px-5 w-1/5">Decision Driver</th>
                 <th scope="col" class="py-4 px-5 w-2/5">Fragmented Legacy Point-Tool Sprawl (1990s&ndash;2010s)</th>
-                <th scope="col" class="py-4 px-5 w-2/5 text-blue-800 dark:text-sky-300">RaggieSoft Studio 10-Tool Ecosystem</th>
+                <th scope="col" class="py-4 px-5 w-2/5 text-blue-800 dark:text-sky-300">RaggieSoft Studio 8-Tool Ecosystem</th>
               </tr>
             </thead>
             <tbody class="text-sm divide-y divide-slate-200 dark:divide-slate-800">
@@ -122,7 +122,7 @@ export function buildWhySwitchPage(): PageLayoutOptions {
                   Multi-gigabyte build-agent installs, hardware dongles, cloud license checkouts that fail during outages, and SaaS translation clouds that require uploading pre-release UI strings outside your firewall.
                 </td>
                 <td class="py-4 px-5 text-slate-800 dark:text-slate-200 align-top font-medium">
-                  <strong>100% Local &amp; Air-Gap Ready.</strong> Zero outbound telemetry across all 10 Studio tools, unmetered headless build runners in Enterprise Edition, and offline NIST P-256 ECDSA <code class="font-mono text-xs">.rswlic</code> verification in under 0.2ms.
+                  <strong>100% Local &amp; Air-Gap Ready.</strong> Zero outbound telemetry across all 8 Studio tools, unmetered headless build runners in Enterprise Edition, and offline NIST P-256 ECDSA <code class="font-mono text-xs">.rswlic</code> verification in under 0.2ms.
                 </td>
               </tr>
               <tr>
@@ -170,7 +170,7 @@ export function buildWhySwitchPage(): PageLayoutOptions {
           Procurement Due Diligence
         </span>
         <h2 id="continuity-heading" class="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
-          Engineered for Zero Vendor Lock-In Across All 10 Workstations
+          Engineered for Zero Vendor Lock-In Across All 8 Workstations
         </h2>
         <p class="mt-3 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
           Enterprise procurement officers rightly evaluate vendor longevity before standardizing on developer and compliance infrastructure. Across every product in the RaggieSoft Studio family, lock-in is eliminated structurally:
@@ -180,7 +180,7 @@ export function buildWhySwitchPage(): PageLayoutOptions {
           <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6">
             <h3 class="text-base font-bold text-slate-950 dark:text-white">1. Plain-Text Git-Native Files</h3>
             <p class="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Every <code class="font-mono text-xs">.rsip</code>, <code class="font-mono text-xs">.rslp</code>, <code class="font-mono text-xs">.rssp</code>, <code class="font-mono text-xs">.a11yproj</code>, <code class="font-mono text-xs">.rsdp</code>, <code class="font-mono text-xs">.rstp</code>, <code class="font-mono text-xs">.rshp</code>, <code class="font-mono text-xs">.rsloc</code>, <code class="font-mono text-xs">.rspub</code>, and <code class="font-mono text-xs">.rsap</code> file is documented UTF-8 plain text stored in your own Git repositories.
+              Every <code class="font-mono text-xs">.rsdp</code>, <code class="font-mono text-xs">.rsds</code>, <code class="font-mono text-xs">.rshp</code>, <code class="font-mono text-xs">.a11yproj</code>, <code class="font-mono text-xs">.rsdoc</code>, <code class="font-mono text-xs">.rstp</code>, <code class="font-mono text-xs">.rsloc</code>, <code class="font-mono text-xs">.rspub</code>, and <code class="font-mono text-xs">.rsap</code> file is documented UTF-8 plain text stored in your own Git repositories.
             </p>
           </article>
 
@@ -222,8 +222,8 @@ export function buildWhySwitchPage(): PageLayoutOptions {
     breadcrumbLabel: 'Why Switch (Executive Brief)',
     seoTitle: 'Why Switch | Suite Executive Brief | RaggieSoft Studio',
     seoDescription:
-      'Executive TCO, compliance, and risk comparison between fragmented legacy point tools and the unified 10-product RaggieSoft Studio ecosystem.',
-    ogImageAlt: 'Executive & Procurement Comparison Brief for the 10-Product RaggieSoft Studio Ecosystem.',
+      'Executive TCO, compliance, and risk comparison between fragmented legacy point tools and the unified 8-product RaggieSoft Studio ecosystem.',
+    ogImageAlt: 'Executive & Procurement Comparison Brief for the 8-Product RaggieSoft Studio Ecosystem.',
     sidebar: {
       sectionLinks: [
         { id: 'overview', label: 'Executive Summary', icon: 'ph-duotone ph-chart-line-up' },

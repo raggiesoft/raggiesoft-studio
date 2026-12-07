@@ -114,7 +114,7 @@ async function buildTailwindCss() {
   const assetsDir = path.join(distDir, 'assets');
   fs.mkdirSync(assetsDir, { recursive: true });
   const headerComment =
-    '/* RaggieSoft Studio 10-Product Ecosystem Portal — Compiled Tailwind CSS v4 (WCAG 2.2 AA Light & Dark) */\n';
+    '/* RaggieSoft Studio 8-Product Ecosystem Portal — Compiled Tailwind CSS v4 (WCAG 2.2 AA Light & Dark) */\n';
   fs.writeFileSync(path.join(assetsDir, 'studio.css'), headerComment + optimized.code, 'utf8');
 }
 
@@ -195,42 +195,43 @@ function emitAiAndVpatArtifacts(releaseData, allProducts, publishedSchemas) {
   const origin = releaseData.siteOrigin;
   const s = releaseData.suite;
 
-  // 1. Copy compiled HTML5 VPAT 2.5 report into `/vpat/...` and `/installer-studio/vpat/...`
+  // 1. Copy compiled HTML5 VPAT 2.5 report into `/vpat/...` and `/delivery-studio/vpat/...`
   const vpatSrc = vpatSourceCandidates.find((p) => fs.existsSync(p));
   if (vpatSrc) {
-    for (const relDir of ['vpat', 'installer-studio/vpat']) {
+    for (const relDir of ['vpat', 'delivery-studio/vpat']) {
       const targetDir = path.join(distDir, relDir);
       fs.mkdirSync(targetDir, { recursive: true });
+      fs.copyFileSync(vpatSrc, path.join(targetDir, 'raggiesoft-delivery-studio-vpat-2.5.html'));
       fs.copyFileSync(vpatSrc, path.join(targetDir, 'raggiesoft-installer-studio-vpat-2.5.html'));
     }
   }
 
-  // 2. Emit `/llms.txt` — Complete 10-Product RaggieSoft Studio Ecosystem Index (CC BY 4.0)
+  // 2. Emit `/llms.txt` — Complete 8-Product RaggieSoft Studio Ecosystem Index (CC BY 4.0)
   const llmsTxt = [
-    `# ${releaseData.brandName} — 10-Product Software Delivery, Accessibility & Documentation Ecosystem (${origin})`,
+    `# ${releaseData.brandName} — 8-Product Software Delivery, Accessibility & Documentation Ecosystem (${origin})`,
     '',
-    `> Official enterprise & developer portal for **${releaseData.brandName}** (${releaseData.location}), an unincorporated personal software brand of Michael P. Ragsdale. RaggieSoft Studio is a cohesive family of 10 native Windows 11 x64 & ARM64 workstations and headless CI/CD compilers sharing plain-text Git manifests, zero outbound telemetry, offline ECDSA licensing, and compile-time WCAG 2.2 AA / Section 508 HTML5 VPAT 2.5 reporting.`,
+    `> Official enterprise & developer portal for **${releaseData.brandName}** (${releaseData.location}), an unincorporated personal software brand of Michael P. Ragsdale. RaggieSoft Studio is a cohesive family of 8 native Windows 11 x64 & ARM64 workstations and headless CI/CD compilers sharing plain-text Git manifests, zero outbound telemetry, offline ECDSA licensing, and compile-time WCAG 2.2 AA / Section 508 HTML5 VPAT 2.5 reporting.`,
     '',
     '## Core Ecosystem Pages',
     `- [RaggieSoft Studio Ecosystem Overview](${origin}/)`,
-    `- [All 10 Studio Products & Comparison Matrix](${origin}/products)`,
+    `- [All 8 Studio Products & Comparison Matrix](${origin}/products)`,
     `- [Shared Static C++20, Switchable UI Shell & RaggieScript Architecture](${origin}/platform)`,
     `- [Studio Release & Download Center](${origin}/download)`,
     `- [Suite Executive & Procurement Brief (Why Switch)](${origin}/why-switch)`,
     `- [Trust, InfoSec, Air-Gap & SHA-256 Verification Center](${origin}/trust)`,
     `- [Suite & Per-Product Licensing Roadmap](${origin}/licensing)`,
-    `- [Suite CLI, RaggieScript & 15 Open Schemas Hub](${origin}/docs)`,
+    `- [Suite CLI, RaggieScript & 16 Open Schemas Hub](${origin}/docs)`,
     `- [About RaggieSoft Studio & Principal Architect](${origin}/about)`,
     `- [Sample Compiled HTML5 VPAT 2.5 Conformance Report](${origin}${s.sampleVpatLocalPath})`,
     '',
-    '## Complete 10-Product RaggieSoft Studio Family (Co-Equal Product Routes & AI Specs)',
+    '## Complete 8-Product RaggieSoft Studio Family (Co-Equal Product Routes & AI Specs)',
     ...allProducts.map(
       (p) =>
         `- [${p.name} (${p.status})](${origin}${p.route}) — IDE: \`${p.ideBinary}\`, CLI: \`${p.cliBinary}\`, Schema: \`${p.manifestExt}\` ([llms-full.txt](${origin}${p.route}/llms-full.txt) | [SKILL.md](${origin}${p.route}/SKILL.md))`
     ),
     '',
     '## Licensing & Governance (`/licensing`)',
-    '- **8 Commercial Enterprise B2B Workstations** (`Installer`, `Launcher`, `Showcase`, `Accessibility`, `Document`, `Training`, `Help`, `Localization Studio`): Proprietary commercial software governed by the **Common Paper Software License Agreement v1.1** (free non-production evaluation during pre-1.0 Open Technical Previews; 3-tier `Community` $0 / `Professional` / `Enterprise & CI/CD` per-product or full-suite licensing at v1.0 GA).',
+    '- **6 Commercial Enterprise B2B Workstations** (`Delivery`, `Help`, `Accessibility`, `Document`, `Training`, `Localization Studio`): Proprietary commercial software governed by the **Common Paper Software License Agreement v1.1** (free non-production evaluation during pre-1.0 Open Technical Previews; 3-tier `Community` $0 / `Professional` / `Enterprise & CI/CD` per-product or full-suite licensing at v1.0 GA).',
     '- **2 Creator Workstations** (`Publishing Studio` & `Audio Studio`): 100% Free & Open Source under the **MIT License**.',
     '- **2 Companion Desktop Utilities** (`RaggieSoft Prism` `msiprism.exe` & `RaggieSoft Capsule` `rswsfx.exe`): 100% Free & Open Source under **MPL-2.0**.',
     '- **Runtime Stubs & Schemas**: Unmodified runtime binaries carry a royalty-free `REDIST` grant; all `/schemas/v1/*`, `/llms*.txt`, and `/SKILL.md` files are **CC BY 4.0**.',
@@ -240,7 +241,7 @@ function emitAiAndVpatArtifacts(releaseData, allProducts, publishedSchemas) {
 
   // 3. Emit `/llms-full.txt` — Suite-Wide Technical Compiler, Manifest & Schema Specification
   const llmsFullTxt = [
-    `# ${releaseData.brandName} — Complete 10-Product Suite CLI, Manifest & Schema Specification`,
+    `# ${releaseData.brandName} — Complete 8-Product Suite CLI, Manifest & Schema Specification`,
     '',
     'Specification License: CC BY 4.0 International.',
     `Target Platforms: ${s.platforms}`,
@@ -252,7 +253,7 @@ function emitAiAndVpatArtifacts(releaseData, allProducts, publishedSchemas) {
     '- `<compiler>.exe --emit-ai-spec` (emits machine-readable CLI & manifest grammar)',
     '- `<compiler>.exe --license-status [--license-file=<path.rswlic>]`',
     '',
-    '## 2. All 10 RaggieSoft Studio Products & Manifest Examples',
+    '## 2. All 8 RaggieSoft Studio Products & Manifest Examples',
     ...allProducts.flatMap((p) => [
       `### ${p.name} (\`${origin}${p.route}\`)`,
       `- **Status:** ${p.status}`,
@@ -281,19 +282,19 @@ function emitAiAndVpatArtifacts(releaseData, allProducts, publishedSchemas) {
   const rootSkillMd = [
     '---',
     'name: raggiesoft-studio',
-    'description: Author, validate (--validate --diagnostics=json), and compile plain-text manifests across all 10 RaggieSoft Studio Windows x64/ARM64 toolchains (Installer, Launcher, Showcase, Accessibility, Document, Training, Help, Localization, Publishing, and Audio Studio) with automated WCAG 2.2 AA / Section 508 HTML5 VPAT 2.5 reporting.',
+    'description: Author, validate (--validate --diagnostics=json), and compile plain-text manifests across all 8 RaggieSoft Studio Windows x64/ARM64 toolchains (Delivery, Help, Accessibility, Document, Training, Localization, Publishing, and Audio Studio) with automated WCAG 2.2 AA / Section 508 HTML5 VPAT 2.5 reporting.',
     '---',
     '',
     '# RaggieSoft Studio Ecosystem Agent Skill (`CC BY 4.0`)',
     '',
-    'Use this skill whenever working with any of the 10 **RaggieSoft Studio** project manifest formats or headless CLI compilers:',
+    'Use this skill whenever working with any of the 8 **RaggieSoft Studio** project manifest formats or headless CLI compilers:',
     '',
     ...allProducts.map(
       (p) =>
         `- **${p.name}** (\`${p.manifestExt}\` via \`${p.cliBinary}\`): See ${origin}${p.route}/SKILL.md and ${origin}${p.route}/llms-full.txt`
     ),
     '',
-    '## Universal Agent Rules Across All 10 Studio Compilers',
+    '## Universal Agent Rules Across All 8 Studio Compilers',
     '1. Keep all Studio manifests in clean UTF-8 plain text; preserve `;` and `#` inline comments.',
     '2. Validate manifests non-interactively with `--validate --diagnostics=json` before packaging.',
     '3. Pass `--emit-vpat` to generate an HTML5 ITI VPAT 2.5 accessibility conformance report alongside deliverables.',
@@ -310,7 +311,7 @@ function emitAiAndVpatArtifacts(releaseData, allProducts, publishedSchemas) {
     const prodLlmsTxt = [
       `# ${prod.name} — Technical CLI, Manifest & Compliance Specification`,
       '',
-      `Part of the 10-Product **${releaseData.brandName}** Ecosystem (${origin}${prod.route})`,
+      `Part of the 8-Product **${releaseData.brandName}** Ecosystem (${origin}${prod.route})`,
       'Specification License: CC BY 4.0 International.',
       `Current Status: ${prod.status}`,
       `Software License: ${prod.licenseSummary}`,
@@ -468,7 +469,7 @@ async function buildSite() {
     'User-agent: *',
     'Allow: /',
     '',
-    '# AI Search & Coding Agent Discovery (10-Product RaggieSoft Studio Ecosystem):',
+    '# AI Search & Coding Agent Discovery (8-Product RaggieSoft Studio Ecosystem):',
     `# Ecosystem Summary: ${releaseData.siteOrigin}/llms.txt`,
     `# Complete Suite Spec: ${releaseData.siteOrigin}/llms-full.txt`,
     `# Ecosystem Agent Skill: ${releaseData.siteOrigin}/SKILL.md`,
@@ -479,10 +480,10 @@ async function buildSite() {
 
   const webManifest = JSON.stringify(
     {
-      name: 'RaggieSoft Studio — 10-Product Delivery, Accessibility & Documentation Suite',
+      name: 'RaggieSoft Studio — 8-Product Delivery, Accessibility & Documentation Suite',
       short_name: 'RaggieSoft Studio',
       description:
-        'Ten integrated Windows x64/ARM64 workstations and headless CI/CD compilers for software packaging, WCAG 2.2 AA & PDF/UA-1 compliance, SCORM training, offline F1 help, localization, and digital publishing.',
+        'Eight integrated Windows x64/ARM64 workstations and headless CI/CD compilers for software delivery, launchpads, WCAG 2.2 AA & PDF/UA-1 compliance, SCORM training, offline F1 help, localization, and digital publishing.',
       start_url: '/',
       display: 'standalone',
       background_color: '#020617',
@@ -508,8 +509,8 @@ async function buildSite() {
     'Location: Norfolk, Virginia, USA',
     '',
     '/* ECOSYSTEM */',
-    `Suite: ${releaseData.suite.name} (10 Native Windows x64 & ARM64 Workstations & Compilers)`,
-    'Products: Installer Studio, Launcher Studio, Showcase Studio, Accessibility Studio, Document Studio, Training Studio, Help Studio, Localization Studio, Publishing Studio (MIT), Audio Studio (MIT)',
+    `Suite: ${releaseData.suite.name} (8 Native Windows x64 & ARM64 Workstations & Compilers)`,
+    'Products: Delivery Studio, Help Studio, Accessibility Studio, Document Studio, Training Studio, Localization Studio, Publishing Studio (MIT), Audio Studio (MIT)',
     'Standards: WCAG 2.2 Level AA, Revised Section 508, ISO 14289-1 (PDF/UA-1), EN 301 549, ITI VPAT 2.5 INT, Schema.org JSON-LD, OpenGraph, llms.txt',
     ''
   ].join('\n');
@@ -518,7 +519,7 @@ async function buildSite() {
 
   const elapsedMs = Date.now() - startedAt;
   console.log(
-    `[raggiesoftstudio.com] Built ${renderedRoutes.length} static routes + Tailwind CSS v4 + VPAT 2.5 + 10-product AI specs in ${elapsedMs}ms -> ./dist`
+    `[raggiesoftstudio.com] Built ${renderedRoutes.length} static routes + Tailwind CSS v4 + VPAT 2.5 + 8-product AI specs in ${elapsedMs}ms -> ./dist`
   );
 }
 

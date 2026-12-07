@@ -1,0 +1,102 @@
+(* ================================================================================
+   FILE: public/schemas/v1/rsdp.ebnf
+   STANDARD: ISO/IEC 14977 Extended Backus-Naur Form (EBNF)
+   PROJECT: RaggieSoft Delivery Studio v0.1.0 ("Install Without Limits")
+   WEBSITE: https://raggiesoftstudio.com/schemas/v1/rsdp.ebnf
+   LICENSE: CC BY 4.0 International (Copyright (c) 2026 Michael P. Ragsdale)
+
+   PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS & AI AGENTS:
+     Authoritative formal grammar for RaggieSoft Delivery Studio '.rsdp' v1.0
+     unified project manifests (backward-compatible superset of '.rsip' and '.rssp').
+     Compiles via 'rsdeliver.exe' into:
+       1. Stage 1 Tiny '.ico'-Only Web Bootstrappers ('*-web-setup.exe' via RsWebStub.exe)
+       2. Stage 2 Full-Screen Immersive Collector / DVD Launchpads & Setup Wizards
+       3. Native x64 & ARM64 Windows Installer '.msi', '.msm', '.mst', '.msp' packages
+       4. Locked-down Kiosk Launchpads ('PackageKind = kiosk') & Static-CDN App Hubs
+   ================================================================================ *)
+
+rsdp_project           = { include_directive | rsdp_section } ;
+
+rsdp_section           = package_section
+                       | web_bootstrapper_section
+                       | media_section
+                       | upgrade_section
+                       | requirements_section
+                       | install_section
+                       | ui_section
+                       | audio_section
+                       | host_app_section
+                       | build_hook_section
+                       | signing_section
+                       | compliance_section
+                       | prerequisite_section
+                       | merge_module_section
+                       | feature_section
+                       | setup_type_section
+                       | download_asset_section
+                       | component_section
+                       | payload_section
+                       | folder_section
+                       | shortcut_section
+                       | registry_section
+                       | environment_section
+                       | ini_file_section
+                       | file_assoc_section
+                       | dialog_section
+                       | control_section
+                       | msi_dialog_section
+                       | msi_control_section
+                       | service_section
+                       | firewall_section
+                       | custom_action_section
+                       | suite_package_section ;
+
+package_section        = "[Package]", { package_prop } ;
+package_prop           = ( "SchemaVersion", "=", ( "1.0" | "0.9" ) )
+                       | ( "Name" | "Tagline" | "Description" | "Manufacturer" | "WebsiteLabel" | "AboutUrl" | "WebStubCaption" ), "=", text
+                       | ( "Version", "=", three_or_four_part_version )
+                       | ( "UpgradeCode" | "ProductCode" ), "=", guid_literal
+                       | ( "PackageKind", "=", ( "msi" | "msm" | "sfx" | "addon" | "suite" | "showcase" | "kiosk" | "launcher" ) )
+                       | ( "Engine", "=", ( "msi" | "raggiescript-msi" | "raggiescript" | "native" ) )
+                       | ( "RaggieScriptFile" | "OutputName" | "UniversalOutputName" | "UniversalDownloadBaseUrl" | "OutputDir" ), "=", text
+                       | ( "Architecture", "=", ( "x64" | "arm64" | "universal" | "$(ARCH)" ) )
+                       | ( "Scope", "=", ( "machine" | "user" ) )
+                       | ( "RequestedExecutionLevel", "=", ( "asInvoker" | "highestAvailable" | "requireAdministrator" ) )
+                       | ( "BuildBootstrapper" | "BuildUniversal" | "EmitWebBootstrapper" | "HideFromInstalledApps" ), "=", boolean
+                       | ( "CabinetCompression", "=", ( "mszip" | "lzx" | "lzms" | "none" ) )
+                       | ( "SuiteRollbackPolicy", "=", ( "rollback_new" | "keep_completed" ) ) ;
+
+web_bootstrapper_section = "[WebBootstrapper]", {
+                             ( "Enabled", "=", boolean )
+                           | ( "Caption" | "OutputName" | "IconFile" | "Stage2BundleUrl" | "ReleaseManifestUrl" ), "=", text } ;
+
+media_section          = "[Media]", {
+                             ( "EmitDiscManifest" | "EmitReleaseManifest" | "EmitAutorunInf" ), "=", boolean
+                           | ( "DiscLabel" | "DiscVolumeId" | "BaseDownloadUrl" ), "=", text } ;
+
+ui_section             = "[UI]", {
+                             ( "WizardLayout", "=", wizard_layout_enum )
+                           | ( "PresentationMode", "=", ( "windowed" | "fullscreen" | "kiosk_fullscreen" ) )
+                           | ( "AccentPrimaryHex" | "AccentSecondaryHex" | "DarkBackgroundHex" | "LightBackgroundHex" | "DarkTextHex" | "LightTextHex" ), "=", hex_color
+                           | ( "LicenseRtf" | "IconFile" | "BannerImage" | "BackgroundBitmap" | "LightBackgroundBitmap" | "WelcomeHeadline" ), "=", text
+                           | ( "InstallButtonText" | "FinishLaunchCheckbox" ), "=", mnemonic_text
+                           | ( "RespectOsTheme" | "RespectReducedMotion" | "AllowChangeFolder" | "OfferLaunchOnFinish" ), "=", boolean } ;
+
+audio_section          = "[Audio]", {
+                             ( "AudioMode", "=", ( "muted_by_default" | "immersive_world" | "disabled" ) )
+                           | ( "ThemeTrack" | "CaptionVtt" ), "=", text
+                           | ( "InitialVolumePercent", "=", integer ) } ;
+
+signing_section        = "[Signing]", {
+                             ( "Enabled", "=", boolean )
+                           | ( "Thumbprint" | "SubjectName" | "CertStore" | "PfxFile" | "PfxPasswordEnv"
+                             | "TimestampUrl" | "AzureDlibPath" | "AzureMetadataJson" | "Description" ), "=", text } ;
+
+download_asset_section = "[DownloadAsset.", id, "]", {
+                             ( "Title" | "Description" | "FileName" | "Url" | "Sha256" | "DiscRelativePath" ), "=", text
+                           | ( "SizeBytes", "=", integer )
+                           | ( "Optional", "=", boolean ) } ;
+
+wizard_layout_enum     = "standard" | "fluentmica" | "aerowizard" | "autorun16x9"
+                       | "collector_world" | "simple" | "oneclick" | "passivetoast"
+                       | "wizard97" | "wizard95" | "fullscreenblue" | "fullscreenteal" ;

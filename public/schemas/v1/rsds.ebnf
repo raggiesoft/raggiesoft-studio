@@ -1,0 +1,27 @@
+(* ================================================================================
+   FILE: public/schemas/v1/rsds.ebnf
+   STANDARD: ISO/IEC 14977 Extended Backus-Naur Form (EBNF)
+   PROJECT: RaggieSoft Delivery Studio Suite Workspace ('.rsds')
+   WEBSITE: https://raggiesoftstudio.com/schemas/v1/rsds.ebnf
+   LICENSE: CC BY 4.0 International (Copyright (c) 2026 Michael P. Ragsdale)
+
+   PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS & AI AGENTS:
+     Formal grammar for multi-project RaggieSoft Delivery Studio '.rsds' suite
+     workspaces (backward-compatible superset of '.rsis'). Coordinates deterministic
+     multi-package builds, shared variables, unified workload chainers, and static
+     'apps-manifest.json' / 'release-manifest.json' feeds via 'rsdeliver.exe'.
+   ================================================================================ *)
+
+rsds_workspace         = { include_directive | suite_section | variable_section | project_section } ;
+
+suite_section          = "[Suite]", {
+                           ( "Name" | "Version" | "Manufacturer" | "OutputDir" | "FeedBaseUrl" | "FrontDoorProject" ), "=", text
+                         | ( "SingleInstalledAppsEntry" | "EmitAppsManifest" | "EmitReleaseManifest" ), "=", boolean
+                         | ( "RollbackPolicy", "=", ( "rollback_new" | "keep_completed" ) ) } ;
+
+variable_section       = "[Variables]", { identifier, "=", text } ;
+
+project_section        = "[Project.", identifier, "]", {
+                           ( "Path" | "DependsOn" | "WorkloadCategory" ), "=", text
+                         | ( "Required" | "DefaultSelected" ), "=", boolean
+                         | ( "Delivery", "=", ( "embedded" | "side-by-side" | "web" ) ) } ;

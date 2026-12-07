@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raggiesoftstudio.com/schemas/v1/disc-manifest.schema.json",
+  "title": "RaggieSoft Delivery Studio Offline DVD / USB Disc Hub Manifest Schema (v1.0)",
+  "description": "Validates disc-manifest.json placed adjacent to setup.exe on offline DVD-ROM .ISO or USB deployment media so SetupWizard.exe runs 100% offline in Disc Hub mode.",
+  "type": "object",
+  "required": ["schemaVersion", "discTitle", "version", "offlineMode"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "discTitle": { "type": "string" },
+    "volumeLabel": { "type": "string", "maxLength": 32 },
+    "version": { "type": "string" },
+    "offlineMode": { "type": "boolean", "const": true },
+    "upgradeCode": { "type": "string", "pattern": "^\\{[0-9A-Fa-f-]{36}\\}$" },
+    "presentationMode": { "type": "string", "enum": ["windowed", "fullscreen", "kiosk_fullscreen"] },
+    "audioMode": { "type": "string", "enum": ["muted_by_default", "immersive_world", "disabled"] },
+    "localPackages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "arch", "relativePath", "sha256"],
+        "properties": {
+          "id": { "type": "string" },
+          "arch": { "type": "string", "enum": ["x64", "arm64", "universal", "neutral"] },
+          "relativePath": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[0-9A-Fa-f]{64}$" }
+        }
+      }
+    },
+    "bonusVault": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "title", "relativePath"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string", "enum": ["jukebox", "booklet", "artbook", "novel", "help_module", "archive"] },
+          "title": { "type": "string" },
+          "relativePath": { "type": "string" },
+          "captionVttPath": { "type": "string" }
+        }
+      }
+    }
+  }
+}

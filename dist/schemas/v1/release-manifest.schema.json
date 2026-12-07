@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raggiesoftstudio.com/schemas/v1/release-manifest.schema.json",
+  "title": "RaggieSoft Delivery Studio Two-Stage Web & Collector Release Manifest Schema (v1.0)",
+  "description": "Validates release-manifest.json consumed by RsWebStub.exe (Stage 1 Tiny Web Bootstrapper) and SetupWizard.exe (Stage 2 Immersive Collector & Enterprise Setup Hub).",
+  "type": "object",
+  "required": ["schemaVersion", "productSlug", "productName", "version", "stage2Bundle"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "productSlug": { "type": "string" },
+    "productName": { "type": "string" },
+    "version": { "type": "string" },
+    "upgradeCode": { "type": "string", "pattern": "^\\{[0-9A-Fa-f-]{36}\\}$" },
+    "stage2Bundle": {
+      "type": "object",
+      "required": ["fileName", "url", "sha256", "entryExecutable"],
+      "properties": {
+        "fileName": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "sha256": { "type": "string", "pattern": "^[0-9A-Fa-f]{64}$" },
+        "sizeBytes": { "type": "integer", "minimum": 0 },
+        "entryExecutable": { "type": "string" }
+      }
+    },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "arch", "url", "sha256"],
+        "properties": {
+          "id": { "type": "string" },
+          "arch": { "type": "string", "enum": ["x64", "arm64", "universal", "neutral"] },
+          "fileName": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "sha256": { "type": "string", "pattern": "^[0-9A-Fa-f]{64}$" },
+          "sizeBytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "downloadAssets": {
+      "type": "array",
+      "description": "Optional a-la-carte Collector archives (e.g., DVD .ISO or zipped Red Book Audio CD .BIN/.CUE).",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "fileName", "url", "sha256"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "fileName": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "sha256": { "type": "string", "pattern": "^[0-9A-Fa-f]{64}$" },
+          "sizeBytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

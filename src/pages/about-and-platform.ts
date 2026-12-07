@@ -92,14 +92,14 @@ export function buildPlatformPage(): PageLayoutOptions {
             <span>Unified Ecosystem Engineering Charter</span>
           </span>
           <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-tight">
-            How the 10-Product RaggieSoft Studio Platform Works as One Suite
+            How the 8-Product RaggieSoft Studio Platform Works as One Suite
           </h1>
           <p class="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-            Rather than bolted-together acquisitions with conflicting UI paradigms and separate cloud logins, all ten <strong>RaggieSoft Studio</strong> workstations share one deterministic native C++20 architecture, one convertible UI shell, one scripting language, and one cross-suite compliance framework.
+            Rather than bolted-together acquisitions with conflicting UI paradigms and separate cloud logins, all eight <strong>RaggieSoft Studio</strong> workstations share one deterministic native C++20 architecture, one convertible UI shell, one scripting language, and one cross-suite compliance framework.
           </p>
         </div>
         <div class="lg:col-span-4 flex justify-center lg:justify-end">
-          <img src="${escapeHtml(s.suiteBoxArtUrl)}" alt="3D Collector's Box Art for the 10-product RaggieSoft Studio Suite" width="160" height="200" class="max-h-48 w-auto object-contain drop-shadow-md" />
+          <img src="${escapeHtml(s.suiteBoxArtUrl)}" alt="3D Collector's Box Art for the 8-product RaggieSoft Studio Suite" width="160" height="200" class="max-h-48 w-auto object-contain drop-shadow-md" />
         </div>
       </div>
     </section>`;
@@ -141,13 +141,13 @@ export function buildPlatformPage(): PageLayoutOptions {
         <article class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
           <h3 class="font-bold text-slate-950 dark:text-white">Shared 2D Visual Canvas</h3>
           <p class="mt-2 leading-relaxed text-slate-600 dark:text-slate-400">
-            <strong>Installer</strong>, <strong>Showcase</strong>, <strong>Document</strong>, <strong>Launcher</strong>, and <strong>Publishing Studio</strong> share one header-only C++20 WYSIWYG canvas with 8-grip snap guides, tab-order badges, and keyboard-only arrow nudging.
+            <strong>Delivery</strong>, <strong>Document</strong>, and <strong>Publishing Studio</strong> share one header-only C++20 WYSIWYG canvas with 8-grip snap guides, tab-order badges, and keyboard-only arrow nudging.
           </p>
         </article>
         <article class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
           <h3 class="font-bold text-slate-950 dark:text-white">Sandboxed RaggieScript (.rssc)</h3>
           <p class="mt-2 leading-relaxed text-slate-600 dark:text-slate-400">
-            One gradual type-checked language compiles to <code class="font-mono">RSWBC2</code> bytecode or zero-<code class="font-mono">eval()</code> ES2022 across domain sandboxes (<code class="font-mono">use installer;</code>, <code class="font-mono">use help;</code>, <code class="font-mono">use showcase;</code>, <code class="font-mono">use crossroads;</code>).
+            One gradual type-checked language compiles to <code class="font-mono">RSWBC2</code> bytecode or zero-<code class="font-mono">eval()</code> ES2022 across domain sandboxes (<code class="font-mono">use delivery;</code>, <code class="font-mono">use help;</code>, <code class="font-mono">use training;</code>, <code class="font-mono">use crossroads;</code>).
           </p>
         </article>
       </div>
@@ -179,11 +179,11 @@ export function buildPlatformPage(): PageLayoutOptions {
         <div>
           <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">04 &bull; Product Lineup</span>
           <h2 id="map-heading" class="mt-1 text-2xl font-bold text-slate-950 dark:text-white">
-            The 10 Workstations Built on This Platform
+            The 8 Workstations Built on This Platform
           </h2>
         </div>
         <a href="/products" class="text-xs font-semibold text-blue-700 dark:text-sky-400 hover:underline">
-          Open Full 10-Product Comparison Matrix &rarr;
+          Open Full 8-Product Comparison Matrix &rarr;
         </a>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -209,9 +209,9 @@ export function buildPlatformPage(): PageLayoutOptions {
     breadcrumbLabel: 'Suite Architecture',
     seoTitle: 'Shared Suite Architecture & C++20 Engine | RaggieSoft Studio',
     seoDescription:
-      'Discover the shared static Win32 C++20 engine, 3-mode Switchable UI Shell, RaggieScript language, and VPAT 2.5 pipeline uniting all 10 Studio products.',
+      'Discover the shared static Win32 C++20 engine, 3-mode Switchable UI Shell, RaggieScript language, and VPAT 2.5 pipeline uniting all 8 Studio products.',
     ogImageUrl: s.suiteOgImageUrl,
-    ogImageAlt: 'RaggieSoft Studio 10-Product Shared Enterprise Systems and Accessibility Architecture.',
+    ogImageAlt: 'RaggieSoft Studio 8-Product Shared Enterprise Systems and Accessibility Architecture.',
     includePlatformCatalogJsonLd: true,
     sidebar: {
       sectionLinks: [
@@ -219,7 +219,7 @@ export function buildPlatformPage(): PageLayoutOptions {
         { id: 'shared-engine', label: '01: C++20 & Clean-Room', icon: 'ph-duotone ph-cpu' },
         { id: 'ui-and-canvas', label: '02: UI Shell & RaggieScript', icon: 'ph-duotone ph-app-window' },
         { id: 'suite-governance', label: '03: Suite & Offline F1 Help', icon: 'ph-duotone ph-lifebuoy' },
-        { id: 'ecosystem-map', label: '04: All 10 Workstations', icon: 'ph-duotone ph-squares-four' }
+        { id: 'ecosystem-map', label: '04: All 8 Workstations', icon: 'ph-duotone ph-squares-four' }
       ]
     },
     bodyHtml: `${topHero}<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14 space-y-12">${innerContent}</div>`
@@ -245,7 +245,7 @@ export function buildAboutPage(): PageLayoutOptions {
           Deterministic Systems Engineering &amp; Compile-Time Accessibility&mdash;Built as One Ecosystem
         </h1>
         <p class="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-          <strong>RaggieSoft Studio</strong> is an independent enterprise software engineering brand founded and architected in Norfolk, Virginia by <strong><a href="https://michaelpragsdale.com" class="underline hover:text-blue-700 dark:hover:text-sky-400">Michael P. Ragsdale</a></strong>&mdash;dedicated to replacing fragmented, telemetry-heavy legacy desktop and compliance tools with a unified ten-product Windows toolchain.
+          <strong>RaggieSoft Studio</strong> is an independent enterprise software engineering brand founded and architected in Norfolk, Virginia by <strong><a href="https://michaelpragsdale.com" class="underline hover:text-blue-700 dark:hover:text-sky-400">Michael P. Ragsdale</a></strong>&mdash;dedicated to replacing fragmented, telemetry-heavy legacy desktop and compliance tools with a unified eight-product Windows toolchain.
         </p>
       </div>
     </section>`;
@@ -321,11 +321,11 @@ export function buildAboutPage(): PageLayoutOptions {
             </div>
             <h3 class="mt-2 text-base font-bold text-slate-950 dark:text-white">RaggieSoft Studio (This Site)</h3>
             <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-              Dedicated portal for the 10-product RaggieSoft Studio ecosystem, signed evaluation binaries, VPAT 2.5 reports, SHA-256 ledgers, and licensing governance.
+              Dedicated portal for the 8-product RaggieSoft Studio ecosystem, signed evaluation binaries, VPAT 2.5 reports, SHA-256 ledgers, and licensing governance.
             </p>
           </div>
           <a href="/products" class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-blue-700 dark:text-sky-400 hover:underline">
-            <span>Explore All 10 Products</span>
+            <span>Explore All 8 Products</span>
             <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
           </a>
         </article>
@@ -398,7 +398,7 @@ export function buildAboutPage(): PageLayoutOptions {
     isAboutPage: true,
     seoTitle: 'About RaggieSoft Studio & Architect | Michael P. Ragsdale',
     seoDescription:
-      'Meet Michael P. Ragsdale (Norfolk, VA), Architect of the 10-product RaggieSoft Studio ecosystem, and explore our 3-domain software architecture.',
+      'Meet Michael P. Ragsdale (Norfolk, VA), Architect of the 8-product RaggieSoft Studio ecosystem, and explore our 3-domain software architecture.',
     ogImageUrl: s.suiteOgImageUrl,
     ogImageAlt: 'About RaggieSoft Studio — Founded and Architected by Michael P. Ragsdale in Norfolk, Virginia.',
     sidebar: {

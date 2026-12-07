@@ -7,9 +7,9 @@
  *   What is this file?
  *     This module aggregates every pre-rendered page definition across
  *     `raggiesoftstudio.com` into a single deterministic array and exports
- *     `renderAllStudioRoutes()` so `scripts/build.mjs` can render all 20
+ *     `renderAllStudioRoutes()` so `scripts/build.mjs` can render all 18
  *     static HTML5 routes (`/`, `/products`, `/platform`, `/why-switch`,
- *     `/trust`, `/licensing`, `/docs`, `/about`, `/download`, all 10 Studio
+ *     `/trust`, `/licensing`, `/docs`, `/about`, `/download`, all 8 Studio
  *     product routes, and `/404`), validate SEO `<title>` / `<meta>` budgets,
  *     and emit `sitemap.xml` from one canonical source of truth.
  * ============================================================================
@@ -43,7 +43,7 @@ export interface RenderedRouteArtifact {
 /**
  * Collects and renders every static HTML5 route on `raggiesoftstudio.com`,
  * including `/`, `/products`, `/platform`, `/why-switch`, `/trust`,
- * `/licensing`, `/docs`, `/about`, `/download`, all 10 Studio product URL
+ * `/licensing`, `/docs`, `/about`, `/download`, all 8 Studio product URL
  * slugs, and `/404`.
  */
 export function renderAllStudioRoutes(): readonly RenderedRouteArtifact[] {
@@ -68,7 +68,7 @@ export function renderAllStudioRoutes(): readonly RenderedRouteArtifact[] {
     ogImageUrl: spec.ogImageUrl ?? releaseData.suite.suiteOgImageUrl,
     ogImageAlt:
       spec.ogImageAlt ??
-      'RaggieSoft Studio — 10-Product Enterprise Windows Software Delivery, Accessibility Compliance, and Offline Documentation Ecosystem.',
+      'RaggieSoft Studio — 8-Product Enterprise Windows Software Delivery, Accessibility Compliance, and Offline Documentation Ecosystem.',
     noIndex: Boolean(spec.noIndex),
     html: renderBaseLayout(spec)
   }));

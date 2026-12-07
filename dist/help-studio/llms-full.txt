@@ -1,6 +1,6 @@
 # RaggieSoft Help Studio — Technical CLI, Manifest & Compliance Specification
 
-Part of the 10-Product **RaggieSoft Studio** Ecosystem (https://raggiesoftstudio.com/help-studio)
+Part of the 8-Product **RaggieSoft Studio** Ecosystem (https://raggiesoftstudio.com/help-studio)
 Specification License: CC BY 4.0 International.
 Current Status: Upcoming Release — In Active Development
 Software License: Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)
@@ -15,25 +15,32 @@ Target Platforms: Windows 11 x64 (AMD64) & ARM64
 
 ## Core Capabilities
 - **Pure C++20 .CHM & Classic WinHelp (.HLP/.CNT) Clean-Room Rescue:** Decompiles legacy ITSF/LZX HTML Help (.chm) and 16/32-bit WinHelp (.hlp/.cnt/.hpj) archives natively in C++20, sanitizing legacy HTML for modern Dark Mode and High-Contrast safety.
-- **Sub-5ms Named Pipe F1 IPC & Cross-Suite Federated Search:** Routes WM_HELP numeric and symbolic Context IDs in under 5 milliseconds into RaggieSoftHelp.exe, with instant full-text search across all installed HelpModules.
-- **Multi-Language F1 Context-ID SDK & use help; RaggieScript:** Emits type-safe C/C++, C#, Classic VB6, and TypeScript context-ID headers alongside sandboxed RaggieScript hooks for conditional topics and search aliases.
-- **Three-Column WCAG 2.2 AA Web Portals & AI Spec Generation:** Compiles the exact same .rshp source into standalone LZMS single-EXE viewers, modular .rshm.json packs, and static web reference portals with built-in /llms-full.txt output.
+- **Sub-5ms Caret-Aware Named Pipe F1 IPC & Federated Search:** Routes WM_HELP numeric Context IDs and HH_AKLINK-style OpenKeywordHelp editor-caret symbol queries in under 5 milliseconds into RaggieSoftHelp.exe across all installed HelpModules.
+- **Modular .RSHI Scale, RSH070 Version Hygiene & use help; RaggieScript:** Author 100+ topic manuals with @include "*.rshi", YAML frontmatter, {{PRODUCT_VERSION}} RSH070 lint gates, AutoIndexMode, C++/C#/VB6/TS SDKs, and RSW702-sandboxed RaggieScript hooks.
+- **White-Label LZMS Help.exe, RichEdit 4.1 Tables & 3-Column Web Portals:** Compiles one .rshp source into white-labeled <Product>Help.exe viewers (clickable links, multi-column RTF tables, WIC diagrams), .rshm.json packs, and static web portals with /llms-full.txt.
 
 ## Sample CLI & Manifest (`workstation-manual.rshp`)
 ```bash
-rshbuild.exe workstation-manual.rshp --emit-module --emit-web-portal --emit-vpat
+rshbuild.exe workstation-manual.rshp --with-vpat --strict-versions
 ```
 
 ```ini
-[HelpProject]
+[Project]
 ModuleId        = contoso.endpoint.agent
-Title           = Contoso Endpoint Agent Administration Reference
-DefaultTopic    = welcome.md
-EmitHeaderCpp   = .\include\HelpContextIds.h
+Name            = Contoso Endpoint Agent
+Version         = 1.0.0
+DefaultTopic    = welcome
 
-[Portal]
-Theme           = dual_light_dark
-EmitLlmsFullTxt = true
+[UI]
+AccentPrimaryHex= #107C74
+IconFile        = assets/EndpointHelp.ico
+
+[Build]
+AutoIndexMode   = all
+VersionHygiene  = error
+RaggieScript    = scripts/help-rules.rssc
+
+@include "includes/context-ids.rshi"
 ```
 
 ## Published Schemas

@@ -182,7 +182,7 @@ Get-FileHash .\\<raggiesoft-studio-artifact>.exe -Algorithm SHA256`;
           <span class="text-xs font-mono font-semibold text-blue-700 dark:text-sky-400">01 &bull; Data Sovereignty Boundary</span>
           <h3 class="mt-2 text-lg font-bold text-slate-950 dark:text-white">Zero Telemetry &amp; 100% Local Execution</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            All ten RaggieSoft Studio desktop IDEs and headless CLI compilers execute exclusively on your organization&rsquo;s workstations and self-hosted CI/CD runners. Source code, pre-release UI strings, manuals, training slides, and signing keys never touch RaggieSoft servers.
+            All eight RaggieSoft Studio desktop IDEs and headless CLI compilers execute exclusively on your organization&rsquo;s workstations and self-hosted CI/CD runners. Source code, pre-release UI strings, manuals, training slides, and signing keys never touch RaggieSoft servers.
           </p>
         </article>
 
@@ -228,14 +228,14 @@ Get-FileHash .\\<raggiesoft-studio-artifact>.exe -Algorithm SHA256`;
         <div class="lg:col-span-5 flex flex-col gap-3">
           <a href="/llms.txt" class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-blue-600 dark:hover:border-sky-400 transition-colors">
             <div class="font-mono text-xs font-semibold text-blue-700 dark:text-sky-400">/llms.txt</div>
-            <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">10-product ecosystem &amp; licensing index for enterprise AI context windows.</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">8-product ecosystem &amp; licensing index for enterprise AI context windows.</div>
           </a>
           <a href="/llms-full.txt" class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-blue-600 dark:hover:border-sky-400 transition-colors">
             <div class="font-mono text-xs font-semibold text-blue-700 dark:text-sky-400">/llms-full.txt</div>
             <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Suite-wide compiler matrix, plain-text manifest specs, and schema directory.</div>
           </a>
           <a href="/docs#open-schemas" class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-blue-600 dark:hover:border-sky-400 transition-colors">
-            <div class="font-mono text-xs font-semibold text-blue-700 dark:text-sky-400">/schemas/v1/* (15 Schemas)</div>
+            <div class="font-mono text-xs font-semibold text-blue-700 dark:text-sky-400">/schemas/v1/* (16 Schemas)</div>
             <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Formal EBNF &amp; JSON Schemas across Studio manifests and RaggieScript.</div>
           </a>
         </div>
@@ -298,7 +298,7 @@ Get-FileHash .\\<raggiesoft-studio-artifact>.exe -Algorithm SHA256`;
     breadcrumbLabel: 'Trust, Security & VPAT 2.5',
     seoTitle: 'Trust, Security & VPAT 2.5 Center | RaggieSoft Studio',
     seoDescription:
-      'Suite-wide InfoSec & VRM Center: zero telemetry across all 10 Studio tools, offline ECDSA P-256 keys, SHA-256 ledgers, and HTML5 VPAT 2.5 reports.',
+      'Suite-wide InfoSec & VRM Center: zero telemetry across all 8 Studio tools, offline ECDSA P-256 keys, SHA-256 ledgers, and HTML5 VPAT 2.5 reports.',
     ogImageAlt: 'RaggieSoft Studio Ecosystem Trust & InfoSec Center — Zero Telemetry, Offline ECDSA Keys, and VPAT 2.5 Compliance.',
     sidebar: {
       sectionLinks: [

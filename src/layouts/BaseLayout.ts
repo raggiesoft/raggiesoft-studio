@@ -8,7 +8,7 @@
  *   What does `renderBaseLayout` produce?
  *     Every page on `raggiesoftstudio.com` wraps its content inside one shared,
  *     accessible, search-engine and AI-discoverable HTML5 document shell built
- *     around the **entire 10-product RaggieSoft Studio ecosystem** (rather than
+ *     around the **entire 8-product RaggieSoft Studio ecosystem** (rather than
  *     treating one single application as the whole brand):
  *       1. `<head>` SEO, OpenGraph, Twitter Card & Ecosystem Schema.org JSON-LD:
  *          Emits validated `<= 60` char `<title>` and `<= 155` char `<meta>`
@@ -256,7 +256,7 @@ function buildRouteJsonLdGraph(
     image: s.suiteBoxArtUrl,
     license: `${origin}/licensing`,
     description:
-      'Integrated 10-product Windows software delivery, compile-time WCAG 2.2 AA & Section 508 VPAT 2.5 accessibility compliance, PDF/UA-1 document, SCORM/xAPI training, offline F1 help, localization, and digital publishing ecosystem.',
+      'Integrated 8-product Windows software delivery, compile-time WCAG 2.2 AA & Section 508 VPAT 2.5 accessibility compliance, PDF/UA-1 document, SCORM/xAPI training, offline F1 help, localization, and digital publishing ecosystem.',
     hasPart: allProducts.map((p) => ({
       '@type': 'SoftwareApplication',
       '@id': `${origin}${p.route}#software`,
@@ -363,7 +363,7 @@ function buildRouteJsonLdGraph(
       image: s.suiteOgImageUrl,
       slogan: s.tagline,
       description:
-        'Unincorporated enterprise software engineering brand of Michael P. Ragsdale building the 10-product RaggieSoft Studio ecosystem for Windows software packaging, WCAG 2.2 AA / Section 508 VPAT 2.5 compliance, PDF/UA-1 documents, SCORM/xAPI training, offline F1 help, localization, and digital publishing.'
+        'Unincorporated enterprise software engineering brand of Michael P. Ragsdale building the 8-product RaggieSoft Studio ecosystem for Windows software delivery, WCAG 2.2 AA / Section 508 VPAT 2.5 compliance, PDF/UA-1 documents, SCORM/xAPI training, offline F1 help, localization, and digital publishing.'
     },
     {
       '@type': 'WebSite',
@@ -372,7 +372,7 @@ function buildRouteJsonLdGraph(
       name: releaseData.brandName,
       inLanguage: 'en-US',
       description:
-        'Unified 10-product Windows software delivery, compile-time WCAG 2.2 AA & Section 508 VPAT 2.5 accessibility compliance, and air-gapped developer workstation ecosystem.',
+        'Unified 8-product Windows software delivery, compile-time WCAG 2.2 AA & Section 508 VPAT 2.5 accessibility compliance, and air-gapped developer workstation ecosystem.',
       publisher: { '@id': `${origin}/#author` },
       brand: { '@id': `${origin}/#brand` }
     },
@@ -452,14 +452,14 @@ function buildRouteJsonLdGraph(
     graph.push(buildProductJsonLdNode(opts.productProfile, origin));
   }
 
-  // On `/`, `/products`, `/platform`, and `/download`, emit the complete 10-tool Studio ItemList!
+  // On `/`, `/products`, `/platform`, and `/download`, emit the complete 8-tool Studio ItemList!
   if (opts.includePlatformCatalogJsonLd) {
     graph.push({
       '@type': 'ItemList',
       '@id': `${origin}/#platform-catalog`,
-      name: 'RaggieSoft Studio 10-Product Ecosystem Catalog',
+      name: 'RaggieSoft Studio 8-Product Ecosystem Catalog',
       description:
-        'Complete 10-product RaggieSoft Studio software family: 8 commercial enterprise delivery, compliance, documentation, training, and localization workstations plus 2 free MIT creator workstations.',
+        'Complete 8-product RaggieSoft Studio software family: 6 commercial enterprise delivery, compliance, documentation, training, and localization workstations plus 2 free MIT creator workstations.',
       numberOfItems: allProducts.length,
       itemListElement: allProducts.map((tool, index) => ({
         '@type': 'ListItem',
@@ -489,7 +489,7 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
   const ogImgMime = ogImg.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
   const ogAlt =
     opts.ogImageAlt ??
-    'RaggieSoft Studio — 10-Product Enterprise Windows Software Delivery, Accessibility Compliance, and Offline Documentation Ecosystem.';
+    'RaggieSoft Studio — 8-Product Enterprise Windows Software Delivery, Accessibility Compliance, and Offline Documentation Ecosystem.';
   const robotsContent = opts.noIndex
     ? 'noindex,follow'
     : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1';
@@ -498,10 +498,10 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
   const allProducts = getAllStudioProducts();
   const isProductRoute = Boolean(opts.productProfile);
 
-  // Split the 10 Studio products evenly (5 + 5) across two footer columns so
+  // Split the 8 Studio products evenly (4 + 4) across two footer columns so
   // every product in the RaggieSoft Studio ecosystem gets co-equal footer links!
-  const firstFiveProducts = allProducts.slice(0, 5);
-  const secondFiveProducts = allProducts.slice(5, 10);
+  const firstFiveProducts = allProducts.slice(0, 4);
+  const secondFiveProducts = allProducts.slice(4, 8);
 
   // Render desktop & mobile navigation items with Phosphor icons and `aria-current="page"` on active routes.
   const desktopNavHtml = TOP_NAV_ITEMS.map((item) => {
@@ -731,7 +731,7 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
                 <span class="font-bold text-slate-950 dark:text-white">RaggieSoft Studio</span>
               </div>
               <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                10-Product Desktop Delivery, Accessibility &amp; Documentation Ecosystem.<br />
+                8-Product Desktop Delivery, Accessibility &amp; Documentation Ecosystem.<br />
                 ${escapeHtml(releaseData.location)}
               </p>
               <p class="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -757,7 +757,7 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
               <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200 mb-3">Delivery &amp; Compliance Line</h2>
               <ul class="space-y-2 text-sm">
                 ${renderFooterProductLinks(firstFiveProducts)}
-                <li class="pt-1"><a href="/products" class="font-semibold text-blue-700 dark:text-sky-400 hover:underline">Compare All 10 Products &rarr;</a></li>
+                <li class="pt-1"><a href="/products" class="font-semibold text-blue-700 dark:text-sky-400 hover:underline">Compare All 8 Products &rarr;</a></li>
               </ul>
             </div>
 

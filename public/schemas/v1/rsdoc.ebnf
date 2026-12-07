@@ -1,0 +1,29 @@
+(* ================================================================================
+   FILE: public/schemas/v1/rsdoc.ebnf
+   STANDARD: ISO/IEC 14977 Extended Backus-Naur Form (EBNF)
+   PROJECT: RaggieSoft Document Studio ('.rsdoc' & '.rsdf' AcroForms)
+   WEBSITE: https://raggiesoftstudio.com/schemas/v1/rsdoc.ebnf
+   LICENSE: CC BY 4.0 International (Copyright (c) 2026 Michael P. Ragsdale)
+
+   PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS & AI AGENTS:
+     Formal grammar for RaggieSoft Document Studio '.rsdoc' ISO 14289-1 (PDF/UA-1)
+     manual and accessible AcroForm projects compiled via 'rsdoc.exe'.
+   ================================================================================ *)
+
+rsdoc_project          = { include_directive | document_section | content_section | form_section | theme_section } ;
+
+document_section       = "[Document]", {
+                           ( "Title" | "Author" | "Subject" | "Language" ), "=", text
+                         | ( "Standard", "=", ( "PDF_UA_1" | "PDF_A_2A" ) )
+                         | ( "DisplayDocTitle" | "EmbedFonts" ), "=", boolean } ;
+
+content_section        = "[Content]", {
+                           ( "Chapters" | "FrontMatter" | "Glossary" ), "=", text
+                         | ( "VerifyContrast", "=", number ) } ;
+
+form_section           = "[Forms]", {
+                           ( "Include", "=", text )
+                         | ( "RequireTooltips" | "TabOrderFollowsStructure" ), "=", boolean } ;
+
+theme_section          = "[Typography]", {
+                           ( "BodyFont" | "HeadingFont" | "MonoFont" | "PageSize" ), "=", text } ;

@@ -10,7 +10,7 @@
  *        hiding the other nine RaggieSoft Studio products. Now, every internal
  *        and product page surfaces three clean, keyboard-accessible sections:
  *          - "On This Page" (`#anchor` jump links within the active page).
- *          - "RaggieSoft Studio Family (10)" — listing all 10 Studio products
+ *          - "RaggieSoft Studio Family (8)" — listing all 8 Studio products
  *            in canonical order so visitors move effortlessly between sibling
  *            products just like switching apps inside an office suite.
  *          - "Suite Governance & Docs" — linking to `/products`, `/platform`,
@@ -64,7 +64,7 @@ export interface InternalSidebarConfig {
  * treats RaggieSoft Studio as one unified ecosystem).
  */
 export const DEFAULT_STUDIO_SIDEBAR_LINKS: readonly SidebarPageLink[] = [
-  { href: '/products', label: 'All 10 Studio Products', icon: 'ph-duotone ph-squares-four' },
+  { href: '/products', label: 'All 8 Studio Products', icon: 'ph-duotone ph-squares-four' },
   { href: '/platform', label: 'Suite Architecture', icon: 'ph-duotone ph-stack' },
   { href: '/download', label: 'Download Center', icon: 'ph-duotone ph-download-simple' },
   { href: '/why-switch', label: 'Why Switch Brief', icon: 'ph-duotone ph-chart-line-up' },
@@ -198,7 +198,7 @@ export function renderDesktopFlushSidebar(
     <nav aria-label="RaggieSoft Studio Product Family">
       <div class="flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-3 pb-2 mb-1.5 border-b border-slate-200 dark:border-slate-800">
         <i class="ph-duotone ph-squares-four text-sm text-blue-700 dark:text-sky-400" aria-hidden="true"></i>
-        <span>Studio Family (10)</span>
+        <span>Studio Family (8)</span>
       </div>
       <ul class="space-y-0.5">
         ${productItemsHtml}
@@ -253,7 +253,7 @@ export function renderMobileDrawerSidebarSections(
     <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
       <div class="flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-3 mb-2">
         <i class="ph-duotone ph-squares-four text-sm text-blue-700 dark:text-sky-400" aria-hidden="true"></i>
-        <span>RaggieSoft Studio Product Family (10)</span>
+        <span>RaggieSoft Studio Product Family (8)</span>
       </div>
       <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1">
         ${productLinks

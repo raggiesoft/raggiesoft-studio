@@ -1,6 +1,6 @@
 # RaggieSoft Localization Studio — Technical CLI, Manifest & Compliance Specification
 
-Part of the 10-Product **RaggieSoft Studio** Ecosystem (https://raggiesoftstudio.com/localization-studio)
+Part of the 8-Product **RaggieSoft Studio** Ecosystem (https://raggiesoftstudio.com/localization-studio)
 Specification License: CC BY 4.0 International.
 Current Status: Upcoming Release — In Active Development
 Software License: Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)
@@ -14,7 +14,7 @@ Target Platforms: Windows 11 x64 (AMD64) & ARM64
 - Compliance Output: HTML5 VPAT 2.5 + Token/Mnemonic/CPS Integrity Report
 
 ## Core Capabilities
-- **Multi-Format Lossless String & Caption Engine:** Edits and compiles .RESX (.NET), XLIFF 2.1 (.xlf), JSON/ARB bundles, Installer Studio .rslang tables, Training Studio .rstp decks, and multilingual WebVTT (.vtt) captions locally.
+- **Multi-Format Lossless String & Caption Engine:** Edits and compiles .RESX (.NET), XLIFF 2.1 (.xlf), JSON/ARB bundles, Delivery Studio .rslang tables, Training Studio .rstp decks, and multilingual WebVTT (.vtt) captions locally.
 - **Compile-Time Format Placeholder & Token Guard:** Verifies that positional and named format tokens ({0}, {1:N2}, %s, %1, $(ARCH), $(VERSION), [INSTALLDIR]) survive every translation intact before binaries compile.
 - **Win32 &Key Keyboard Mnemonic Clash & Coverage Auditor:** Detects missing keyboard accelerators or duplicate &Key collisions within the same menu or dialog across every target locale so localized UIs stay 100% keyboard-accessible.
 - **Pseudo-Localization, RTL Expansion & <= 22 CPS Caption Gates:** Generates instant pseudo-localized builds ([!! Test !!]) and right-to-left (ar, he) layout previews while flagging translated .vtt cues that exceed WCAG reading-speed thresholds.
@@ -32,7 +32,7 @@ AuditWin32Mnemonics = true
 MaxCaptionCps      = 22
 
 [Bundles]
-InstallerStrings   = .\installer\ui-*.rslang
+DeliveryStrings    = .\delivery\ui-*.rslang
 AppResources       = .\src\Resources\Strings.*.resx
 TrainingCaptions   = .\courses\captions\*.vtt
 ```

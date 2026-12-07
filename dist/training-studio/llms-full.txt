@@ -1,6 +1,6 @@
 # RaggieSoft Training Studio — Technical CLI, Manifest & Compliance Specification
 
-Part of the 10-Product **RaggieSoft Studio** Ecosystem (https://raggiesoftstudio.com/training-studio)
+Part of the 8-Product **RaggieSoft Studio** Ecosystem (https://raggiesoftstudio.com/training-studio)
 Specification License: CC BY 4.0 International.
 Current Status: Upcoming Release — In Active Development
 Software License: Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)

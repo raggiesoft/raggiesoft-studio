@@ -1,14 +1,12 @@
 /**
  * ============================================================================
  * FILE: src/pages/product-pages.ts
- * ROUTES: All 10 RaggieSoft Studio Product Pages
- *   - `/installer-studio`     (`installwithoutlimits.com` 301 target)
- *   - `/launcher-studio`
- *   - `/showcase-studio`
+ * ROUTES: All 8 RaggieSoft Studio Product Pages
+ *   - `/delivery-studio`      (`installwithoutlimits.com` 301 target)
+ *   - `/help-studio`
  *   - `/accessibility-studio` (`a11y.raggiesoft.com` 301 target)
  *   - `/document-studio`
  *   - `/training-studio`
- *   - `/help-studio`
  *   - `/localization-studio`
  *   - `/publishing-studio`
  *   - `/audio-studio`
@@ -56,12 +54,8 @@ import { escapeHtml, type PageLayoutOptions } from '../layouts/BaseLayout.js';
  * domain expertise.
  */
 const PRODUCT_SEO_DESCRIPTIONS: Readonly<Record<string, string>> = {
-  'installer-studio':
-    'RaggieSoft Installer Studio: native Windows 11 x64/ARM64 MSI, RaggieScript & Suite compiler with automated Section 508 / WCAG 2.2 AA VPAT 2.5 output.',
-  'launcher-studio':
-    'RaggieSoft Launcher Studio: compile zero-backend static-CDN and air-gapped intranet Windows app shelves with SHA-256 and Authenticode verification.',
-  'showcase-studio':
-    'RaggieSoft Showcase Studio: compile accessible Windows 11 FluentMica suite launchpads, offline USB/ISO deployment menus, and locked facility kiosks.',
+  'delivery-studio':
+    'RaggieSoft Delivery Studio: unified Windows x64/ARM64 MSI, Two-Stage Web EXE, Collector DVD Hub, Kiosk & App Shelf compiler with VPAT 2.5 output.',
   'accessibility-studio':
     'RaggieSoft Accessibility Studio: source-level HTML5, WAI-ARIA, CSS contrast, and WebVTT caption auditor with guided diffs and SARIF 2.1.0 CI/CD gates.',
   'document-studio':
@@ -124,11 +118,11 @@ function renderProductDistributionSection(prod: StudioProductProfile): string {
       .join('\n');
 
     const companionNote =
-      prod.slug === 'installer-studio'
+      prod.slug === 'delivery-studio'
         ? `<div class="mt-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
              <div class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                <strong class="text-slate-950 dark:text-white">Bundled &amp; Standalone Open-Source Companion Tools (MPL-2.0):</strong>
-               Installer Studio includes <strong>RaggieSoft Prism</strong> (<code class="font-mono">msiprism.exe</code> 64-bit MSI SQL editor &amp; Two-MSI &rarr; <code class="font-mono">.MSP</code> Patch Builder) and <strong>RaggieSoft Capsule</strong> (<code class="font-mono">rswsfx.exe</code> LZMS self-extractor), also available as standalone downloads in the Studio Download Center.
+               Delivery Studio includes <strong>RaggieSoft Prism</strong> (<code class="font-mono">msiprism.exe</code> 64-bit MSI SQL editor &amp; Two-MSI &rarr; <code class="font-mono">.MSP</code> Patch Builder) and <strong>RaggieSoft Capsule</strong> (<code class="font-mono">rswsfx.exe</code> LZMS self-extractor), also available as standalone downloads in the Studio Download Center.
              </div>
              <a href="/download#companion-utilities" class="shrink-0 text-xs font-semibold text-blue-700 dark:text-sky-400 hover:underline">
                Standalone MPL-2.0 Utilities &rarr;
@@ -190,11 +184,11 @@ function renderProductDistributionSection(prod: StudioProductProfile): string {
             Release Distribution Channel &bull; ${escapeHtml(prod.status)}
           </span>
           <h2 id="dist-heading" class="mt-1 text-xl sm:text-2xl font-bold text-slate-950 dark:text-white">
-            Upcoming Release Packaging &amp; Governance Specification
+            Coming Soon &mdash; Release Packaging &amp; Governance Specification
           </h2>
         </div>
-        <span class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
-          Binaries In Active Engineering
+        <span class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-slate-800 text-blue-800 dark:text-sky-300 border border-blue-600/25 dark:border-sky-500/30">
+          Coming Soon
         </span>
       </div>
 
@@ -258,12 +252,17 @@ export function buildProductPages(): readonly PageLayoutOptions[] {
       : prod.categoryKind === 'creator-mit'
         ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 dark:bg-slate-900 text-blue-800 dark:text-sky-300 border border-blue-600/25">
              <i class="ph-duotone ph-code" aria-hidden="true"></i>
-             <span>Upcoming Release &bull; 100% Free MIT License</span>
+             <span>Coming Soon &bull; 100% Free MIT License</span>
            </span>`
-        : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
-             <i class="ph-duotone ph-wrench" aria-hidden="true"></i>
-             <span>Upcoming Release &bull; In Active Development</span>
-           </span>`;
+        : prod.slug === 'delivery-studio'
+          ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-slate-900 text-blue-800 dark:text-sky-300 border border-blue-600/25">
+               <i class="ph-duotone ph-package" aria-hidden="true"></i>
+               <span>Coming Soon &bull; Unifying Installer, Launcher &amp; Showcase Studio</span>
+             </span>`
+          : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+               <i class="ph-duotone ph-wrench" aria-hidden="true"></i>
+               <span>Coming Soon &bull; In Active Development</span>
+             </span>`;
 
     const heroCtasHtml =
       isShipping && r
@@ -553,7 +552,7 @@ ${prod.manifestSnippet}`;
             </h2>
           </div>
           <a href="/products" class="shrink-0 text-xs font-semibold text-blue-700 dark:text-sky-400 hover:underline">
-            View All 10 Studio Products &rarr;
+            View All 8 Studio Products &rarr;
           </a>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -572,7 +571,7 @@ ${prod.manifestSnippet}`;
       seoTitle,
       seoDescription,
       ogImageUrl: prod.ogImageUrl,
-      ogImageAlt: `${prod.name} — Part of the 10-Product RaggieSoft Studio Ecosystem (${prod.cliBinary}, ${prod.manifestExt}).`,
+      ogImageAlt: `${prod.name} — Part of the 8-Product RaggieSoft Studio Ecosystem (${prod.cliBinary}, ${prod.manifestExt}).`,
       productProfile: prod,
       sidebar: {
         sectionLinks: [

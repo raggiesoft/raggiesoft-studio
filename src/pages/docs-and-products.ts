@@ -52,9 +52,9 @@ export function buildDocsPage(): PageLayoutOptions {
 #   --license-status      Verify offline NIST P-256 ECDSA .rswlic or Community Edition state
 
 # Examples across the RaggieSoft Studio toolchain:
-instbuild.exe project.rsip --arch=x64 --universal --emit-vpat --diagnostics=json
+rsdeliver.exe project.rsdp --arch=x64 --universal --emit-web-bootstrapper --emit-vpat --diagnostics=json
 a11y-studio-cli.exe portal.a11yproj --format=sarif --emit-vpat
-rsdbuild.exe manual.rsdp --verify-matterhorn --emit-vpat
+rsdoc.exe manual.rsdoc --verify-matterhorn --emit-vpat
 rstbuild.exe security-101.rstp --standard=scorm2004-4th --emit-vpat
 rshbuild.exe workstation-help.rshp --emit-module --emit-web-portal --emit-vpat
 rsloc.exe suite-strings.rsloc --verify-placeholders --verify-accelerators
@@ -109,7 +109,7 @@ msiprism.exe --build-msp Baseline.msi Upgraded.msi Patch.msp`;
           RaggieSoft Studio Compilers, RaggieScript &amp; Open Schemas
         </h1>
         <p class="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-          Unified command-line conventions, capability-sandboxed <code class="font-mono text-sm">RaggieScript</code> (<code class="font-mono text-sm">.rssc</code>) profiles, and <code class="font-mono text-sm">CC BY 4.0</code> machine-readable EBNF &amp; JSON schemas across all ten <strong>RaggieSoft Studio</strong> toolchains.
+          Unified command-line conventions, capability-sandboxed <code class="font-mono text-sm">RaggieScript</code> (<code class="font-mono text-sm">.rssc</code>) profiles, and <code class="font-mono text-sm">CC BY 4.0</code> machine-readable EBNF &amp; JSON schemas across all eight <strong>RaggieSoft Studio</strong> toolchains.
         </p>
 
         <div class="mt-8 flex flex-wrap gap-3">
@@ -141,7 +141,7 @@ msiprism.exe --build-msp Baseline.msi Upgraded.msi Patch.msp`;
     <section id="compiler-fleet" class="scroll-mt-24" aria-labelledby="compiler-fleet-heading">
       <div class="max-w-3xl mb-6">
         <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">
-          10-Product Toolchain Index
+          8-Product Toolchain Index
         </span>
         <h2 id="compiler-fleet-heading" class="mt-1 text-2xl font-bold text-slate-950 dark:text-white">
           Headless CI/CD Compilers &amp; Workstation Binaries Across Studio
@@ -182,16 +182,16 @@ msiprism.exe --build-msp Baseline.msi Upgraded.msi Patch.msp`;
       </p>
       <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
         <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
-          <code class="font-mono font-bold text-blue-700 dark:text-sky-400">use installer;</code>
-          <p class="mt-1 text-slate-600 dark:text-slate-400">Wizard UI steps, Type 1 MSI Custom Actions (<code class="font-mono">msi.session.*</code>), Restart Manager, and LIFO <code class="font-mono">.rsw-rollback.jnl</code> undo journaling.</p>
+          <code class="font-mono font-bold text-blue-700 dark:text-sky-400">use delivery;</code>
+          <p class="mt-1 text-slate-600 dark:text-slate-400">Unified wizard UI steps, Type 1 MSI Custom Actions (<code class="font-mono">msi.session.*</code>), launchpad/kiosk state checks, and LIFO <code class="font-mono">.rsw-rollback.jnl</code> undo journaling.</p>
         </div>
         <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
           <code class="font-mono font-bold text-blue-700 dark:text-sky-400">use help;</code>
           <p class="mt-1 text-slate-600 dark:text-slate-400">Deterministic topic filtering (<code class="font-mono">help.includeWhen</code>), search alias registration, and <code class="font-mono">F1</code> Context-ID routing.</p>
         </div>
         <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
-          <code class="font-mono font-bold text-blue-700 dark:text-sky-400">use showcase;</code>
-          <p class="mt-1 text-slate-600 dark:text-slate-400">Deployment launchpad state checks, kiosk lock rules, and bespoke <code class="font-mono">_support\\</code> package staging.</p>
+          <code class="font-mono font-bold text-blue-700 dark:text-sky-400">use training;</code>
+          <p class="mt-1 text-slate-600 dark:text-slate-400">Zero-network SCORM/xAPI assessment scoring, slide branching predicates, and checkpoint state validation.</p>
         </div>
         <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
           <code class="font-mono font-bold text-emerald-700 dark:text-emerald-400">use crossroads;</code>
@@ -203,7 +203,7 @@ msiprism.exe --build-msp Baseline.msi Upgraded.msi Patch.msp`;
     <section id="open-schemas" class="scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-6 sm:p-8" aria-labelledby="schemas-heading">
       <div>
         <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-          CC BY 4.0 Public Grammar Specifications (15 Published Files)
+          CC BY 4.0 Public Grammar Specifications (${PUBLISHED_STUDIO_SCHEMAS.length} Published Files)
         </span>
         <h2 id="schemas-heading" class="mt-1.5 text-2xl font-bold text-slate-950 dark:text-white mb-6">
           Published EBNF &amp; JSON Schemas (/schemas/v1/*)
@@ -221,14 +221,14 @@ msiprism.exe --build-msp Baseline.msi Upgraded.msi Patch.msp`;
     breadcrumbLabel: 'Suite CLI & Schema Docs',
     seoTitle: 'Suite CLI, RaggieScript & Schema Docs | RaggieSoft Studio',
     seoDescription:
-      'Technical documentation across all 10 RaggieSoft Studio compilers: headless CLI flags, RaggieScript sandboxes, 15 CC BY 4.0 schemas, and /llms.txt.',
-    ogImageAlt: 'RaggieSoft Studio 10-Product Developer CLI, RaggieScript, and Open Schema Documentation Hub.',
+      'Technical documentation across all 8 RaggieSoft Studio compilers: headless CLI flags, RaggieScript sandboxes, 16 CC BY 4.0 schemas, and /llms.txt.',
+    ogImageAlt: 'RaggieSoft Studio 8-Product Developer CLI, RaggieScript, and Open Schema Documentation Hub.',
     sidebar: {
       sectionLinks: [
-        { id: 'compiler-fleet', label: '10-Product Compiler Index', icon: 'ph-duotone ph-cpu' },
+        { id: 'compiler-fleet', label: '8-Product Compiler Index', icon: 'ph-duotone ph-cpu' },
         { id: 'cli-workflows', label: 'Shared Headless CLI Flags', icon: 'ph-duotone ph-terminal-window' },
         { id: 'raggiescript-sandboxes', label: 'RaggieScript (.rssc) Profiles', icon: 'ph-duotone ph-code' },
-        { id: 'open-schemas', label: '15 CC BY 4.0 Schemas', icon: 'ph-duotone ph-brackets-curly' }
+        { id: 'open-schemas', label: '16 CC BY 4.0 Schemas', icon: 'ph-duotone ph-brackets-curly' }
       ]
     },
     bodyHtml: `${heroHtml}<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14 space-y-12">${innerDocsContent}</div>`
@@ -361,7 +361,7 @@ export function buildDownloadCenterPage(): PageLayoutOptions {
                 <a href="${escapeHtml(t.route)}" class="hover:text-blue-700 dark:hover:text-sky-400">${escapeHtml(t.name)}</a>
               </h3>
               <p class="text-xs text-slate-500 dark:text-slate-400">
-                ${escapeHtml(t.cliBinary)} &bull; ${t.categoryKind === 'creator-mit' ? 'Upcoming Free MIT Release' : 'Upcoming Technical Preview'}
+                ${escapeHtml(t.cliBinary)} &bull; ${t.categoryKind === 'creator-mit' ? 'Coming Soon (Free MIT)' : 'Coming Soon'}
               </p>
             </div>
           </div>
@@ -383,10 +383,27 @@ export function buildDownloadCenterPage(): PageLayoutOptions {
           Studio Release &amp; Download Center
         </h1>
         <p class="mt-3 text-base text-slate-600 dark:text-slate-300 max-w-3xl">
-          Central distribution ledger for the ten-product <strong>RaggieSoft Studio</strong> family and open-source companion utilities. Only products that have reached public release expose download links below; sibling Studio workstations join this ledger automatically as each enters Open Technical Preview.
+          Central distribution ledger for the eight-product <strong>RaggieSoft Studio</strong> family and open-source companion utilities. Only products that have completed signed public release promotion expose download links below; sibling Studio workstations join this ledger automatically as each enters Open Technical Preview.
         </p>
       </div>
     </section>`;
+
+  const availableWorkstationHtml =
+    shippedTools.length > 0
+      ? shippedSectionsHtml
+      : `<div class="rounded-2xl border border-blue-600/30 dark:border-sky-500/30 bg-white dark:bg-slate-900 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 shadow-xs">
+           <div class="space-y-1.5">
+             <span class="text-xs font-mono font-semibold text-blue-700 dark:text-sky-400">Flagship Consolidation Milestone &bull; Coming Soon</span>
+             <h3 class="text-lg font-bold text-slate-950 dark:text-white">RaggieSoft Delivery Studio &mdash; Coming Soon</h3>
+             <p class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+               <strong>Installer Studio</strong>, <strong>Launcher Studio</strong>, and <strong>Showcase Studio</strong> are folding into one unified flagship workstation: <strong>RaggieSoft Delivery Studio</strong> (combining MSI packaging, two-stage <code class="font-mono">.ico</code>-only web bootstrappers, Collector DVD launchpads, kiosks, and static-CDN app shelves). Previous standalone Installer Studio preview binaries have been retired while Delivery Studio completes integration; our open-source <code class="font-mono">MPL-2.0</code> companion tools below remain available immediately.
+             </p>
+           </div>
+           <a href="/delivery-studio" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950">
+             <span>Explore Delivery Studio</span>
+             <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+           </a>
+         </div>`;
 
   const dlContent = `
     <section id="available-releases" class="scroll-mt-24 space-y-8" aria-labelledby="avail-heading">
@@ -398,7 +415,7 @@ export function buildDownloadCenterPage(): PageLayoutOptions {
           Available Studio Workstation Releases
         </h2>
       </div>
-      ${shippedSectionsHtml}
+      ${availableWorkstationHtml}
     </section>
 
     <section id="companion-utilities" class="scroll-mt-24" aria-labelledby="comp-heading">
@@ -477,14 +494,14 @@ export function buildNotFoundPage(): PageLayoutOptions {
         The requested RaggieSoft Studio page could not be found.
       </h1>
       <p class="mt-3 text-base text-slate-600 dark:text-slate-300">
-        Explore all ten products in the RaggieSoft Studio ecosystem, visit the Download Center, or inspect our procurement and compliance documentation below.
+        Explore all eight products in the RaggieSoft Studio ecosystem, visit the Download Center, or inspect our procurement and compliance documentation below.
       </p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <a href="/" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950">
           Studio Ecosystem Home
         </a>
         <a href="/products" class="px-5 py-2.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
-          All 10 Products
+          All 8 Products
         </a>
         <a href="/download" class="px-5 py-2.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
           Download Center

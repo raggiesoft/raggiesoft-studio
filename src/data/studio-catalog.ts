@@ -5,36 +5,34 @@
  * ============================================================================
  * PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS:
  *   What is this file, and why does it exist?
- *     Think of **RaggieSoft Studio** the way you think of an integrated office
- *     productivity suite: instead of treating one single application as the
- *     entire company and relegating every other product to a tiny "coming soon"
- *     footnote, `raggiesoftstudio.com` treats **RaggieSoft Studio** as one
- *     unified 10-product software family where every product sits on co-equal
- *     architectural footing.
+ *     `raggiesoftstudio.com` treats **RaggieSoft Studio** as one unified
+ *     8-product software family (`4 × 2` pillar grouping: 6 commercial
+ *     enterprise B2B workstations across 3 operational pillars + 2 free MIT
+ *     creator workstations) where every product sits on co-equal architectural
+ *     footing.
  *
  *     What feeds into this module?
  *       - `src/data/release.json` holds live release facts: version numbers,
  *         whether a product currently offers public downloadable binaries
  *         (`hasPublicDownload: true | false`), CDN URLs, and SHA-256 digests.
- *       - This TypeScript catalog enriches every one of the 10 Studio products
+ *       - This TypeScript catalog enriches every one of the 8 Studio products
  *         with equal engineering depth:
  *           1. Taglines, Phosphor icons, and pillar classification.
  *           2. Four concrete capability cards explaining what each IDE and
  *              headless CLI compiler builds and validates.
  *           3. Real command-line switches and plain-text project manifest
- *              snippets (`.rsip`, `.rslp`, `.rssp`, `.a11yproj`, `.rsdp`,
- *              `.rstp`, `.rshp`, `.rsloc`, `.rspub`, `.rsap`).
+ *              snippets (`.rsdp`, `.rshp`, `.a11yproj`, `.rsdoc`, `.rstp`,
+ *              `.rsloc`, `.rspub`, `.rsap`).
  *           4. Visual gallery items (screenshots, UI mockups, and 1:1 master
  *              product emblems) for interactive `<dialog>` inspection.
  *           5. Cross-suite interoperability workflows showing how sibling
  *              Studio tools feed into one another.
  *
  *     How does future launch promotion work?
- *       Whenever a sibling Studio product graduates from active development to
- *       public release, flipping `"hasPublicDownload": true` and adding its
- *       artifact block under `"productReleases"` in `src/data/release.json`
- *       lights up its download buttons and SHA-256 tables automatically—without
- *       reorganizing a single page or URL!
+ *       Whenever a Studio product graduates to a signed public release,
+ *       flipping `"hasPublicDownload": true` and adding its artifact block
+ *       under `"productReleases"` in `src/data/release.json` lights up its
+ *       download buttons and SHA-256 tables automatically!
  * ============================================================================
  */
 
@@ -137,7 +135,7 @@ export interface EcosystemConnection {
 }
 
 /**
- * Complete, co-equal specification for any of the 10 RaggieSoft Studio products.
+ * Complete, co-equal specification for any of the 8 RaggieSoft Studio products.
  */
 export interface StudioProductProfile {
   readonly slug: string;
@@ -178,8 +176,9 @@ export interface StudioProductProfile {
 }
 
 /**
- * Complete index of all 13 public `CC BY 4.0` grammar & JSON Schema files
- * published inside `public/schemas/v1/` across the RaggieSoft Studio suite.
+ * Complete index of all 17 public `CC BY 4.0` grammar & JSON Schema files
+ * published inside `public/schemas/v1/` across the RaggieSoft Studio suite
+ * (including legacy `.rsip`/`.rsis`/`.rssp` compatibility grammars).
  */
 export const PUBLISHED_STUDIO_SCHEMAS: readonly PublishedSchemaSpec[] = [
   {
@@ -213,34 +212,40 @@ export const PUBLISHED_STUDIO_SCHEMAS: readonly PublishedSchemaSpec[] = [
     summary: 'Autonomous agent tool capability & guardrail manifest schema for internal LLM gateways.'
   },
   {
-    path: '/schemas/v1/rsip.ebnf',
+    path: '/schemas/v1/rsdp.ebnf',
     format: 'EBNF Grammar',
-    productLabel: 'Installer Studio (.rsip)',
-    summary: 'Complete 29-section Windows MSI, Add-On, SFX, and RaggieScript project grammar.'
+    productLabel: 'Delivery Studio (.rsdp)',
+    summary: 'Unified Windows MSI, Two-Stage Web Bootstrapper, Collector DVD Hub, Kiosk & App Shelf grammar.'
   },
   {
-    path: '/schemas/v1/rsis.ebnf',
+    path: '/schemas/v1/rsds.ebnf',
     format: 'EBNF Grammar',
-    productLabel: 'Installer Studio Suite (.rsis)',
-    summary: 'Multi-project workload suite chainer and coordinated build manifest grammar.'
+    productLabel: 'Delivery Studio Suite (.rsds)',
+    summary: 'Multi-project workload suite chainer, release feed, and coordinated build workspace grammar.'
   },
   {
-    path: '/schemas/v1/rsip-ast.schema.json',
+    path: '/schemas/v1/release-manifest.schema.json',
     format: 'JSON Schema',
-    productLabel: 'Installer Studio AST',
-    summary: 'Lossless Abstract Syntax Tree JSON representation for .rsip automated refactoring.'
+    productLabel: 'Delivery Studio Two-Stage Web Feed',
+    summary: 'Online SHA-256 Stage 2 bundle & a-la-carte Collector asset feed consumed by RsWebStub.exe & SetupWizard.exe.'
+  },
+  {
+    path: '/schemas/v1/disc-manifest.schema.json',
+    format: 'JSON Schema',
+    productLabel: 'Delivery Studio Offline Disc Hub',
+    summary: 'Adjacent offline DVD/ISO/USB manifest switching SetupWizard.exe into zero-network Disc Hub mode.'
   },
   {
     path: '/schemas/v1/apps-manifest.schema.json',
     format: 'JSON Schema',
-    productLabel: 'Launcher Studio & RsUpdate',
+    productLabel: 'Delivery Studio Shelf & RsUpdate',
     summary: 'Static-CDN software release shelf and SHA-256 update feed schema.'
   },
   {
-    path: '/schemas/v1/rssp.ebnf',
+    path: '/schemas/v1/rsdoc.ebnf',
     format: 'EBNF Grammar',
-    productLabel: 'Showcase Studio (.rssp)',
-    summary: 'Dual-era Windows 11 FluentMica launchpad, kiosk, and accessible autorun menu grammar.'
+    productLabel: 'Document Studio (.rsdoc)',
+    summary: 'Deterministic ISO 14289-1 (PDF/UA-1) structural manual and accessible AcroForm grammar.'
   },
   {
     path: '/schemas/v1/rstp.ebnf',
@@ -276,7 +281,6 @@ export const PUBLISHED_STUDIO_SCHEMAS: readonly PublishedSchemaSpec[] = [
 
 /**
  * Per-product deep engineering specifications keyed by canonical product `slug`.
- * Every entry here receives identical structural treatment on its product route!
  */
 interface ProductDeepSpec {
   readonly tagline: string;
@@ -295,262 +299,220 @@ interface ProductDeepSpec {
 }
 
 const DEEP_SPECS_BY_SLUG: Readonly<Record<string, ProductDeepSpec>> = {
-  'installer-studio': {
-    tagline: 'Install Without Limits — Deterministic Windows Packaging & Servicing',
+  'delivery-studio': {
+    tagline: 'Install Without Limits — Unified Packaging, Web Bootstrappers, Launchpads & App Shelves',
     icon: 'ph-duotone ph-package',
-    shortBadge: 'Preview 1',
-    runtimeBinaries: 'SetupWizard.exe, RsscMsiCa.dll, RsPatch.exe, RsUpdate.exe, DialogSampler.exe',
-    complianceOutput: 'HTML5 VPAT 2.5 (--emit-vpat) + ICE Validation',
+    shortBadge: 'Coming Soon',
+    runtimeBinaries: 'RsWebStub.exe (~200 KB Stage 1), SetupWizard.exe (Stage 2), RsscMsiCa.dll, RsPatch.exe, RsUpdate.exe',
+    complianceOutput: 'HTML5 VPAT 2.5 (--emit-vpat) + ICE & UIA Validation',
     problemSolved:
-      'Replaces opaque binary installer projects,cloud-tethered build dongles, and inaccessible fixed-pixel setup dialogs with plain-text Git manifests, native x64/ARM64 Windows Installer compilation, and automated Section 508 / WCAG 2.2 AA VPAT 2.5 conformance.',
+      'Consolidates separate legacy installer builders, DVD/ISO autorun launchpads, facility kiosks, and internal desktop update shelves into one plain-text C++20 toolchain—carrying forward our "Install Without Limits" (installwithoutlimits.com) installer philosophy by pairing a tiny .ico-only Stage 1 web bootstrapper with a unified Stage 2 Windows 11 & Wine/Whisky setup and hub runtime.',
     capabilities: [
+      {
+        icon: 'ph-duotone ph-rocket-launch',
+        title: 'Two-Stage .ico-Only Web EXE -> Immersive Full-Screen Setup',
+        description:
+          'Pairs a ~200 KB static /MT RsWebStub.exe (custom .ico + caption, Light/Dark/High-Contrast, pause-on-Cancel confirmation, bcrypt SHA-256) with a context-aware Stage 2 setup.exe driven by release-manifest.json or offline disc-manifest.json.'
+      },
       {
         icon: 'ph-duotone ph-cpu',
-        title: 'Native x64 & ARM64 MSI, MSM, MST, MSP & Universal Setup.exe',
+        title: '"Install Without Limits" — Native x64 & ARM64 MSI, MSM, MST, MSP & Suites',
         description:
-          'Compiles standard relational Windows Installer databases, Merge Modules, GPO Transforms, binary-delta patches, and smart Universal Web/Offline bootstrappers from human-readable .rsip manifests.'
-      },
-      {
-        icon: 'ph-duotone ph-wheelchair',
-        title: '11 Accessible Wizard Styles & Deferred-UAC Screen-Reader Tree',
-        description:
-          'Runs SetupWizard.exe un-elevated (asInvoker) via MsiSetExternalUIRecord so non-elevated screen readers traverse every step cleanly, syncing live with OS Dark, Light, and High-Contrast themes.'
-      },
-      {
-        icon: 'ph-duotone ph-code',
-        title: 'Type-Checked RaggieScript MSI & Atomic LIFO Rollback',
-        description:
-          'Pairs un-elevated wizard logic with static /MT C++20 Type 1 Custom Actions (RsscMsiCa.dll) and .rsw-rollback.jnl undo journaling while preserving 100% msiexec /qn silent Intune/GPO parity.'
-      },
-      {
-        icon: 'ph-duotone ph-squares-four',
-        title: 'Multi-Product Unified Suites (.rsis) & Companion MPL-2.0 Tools',
-        description:
-          'Chains multi-workload enterprise suites with monotonic dual-bar progress and single Installed Apps governance—and includes open-source RaggieSoft Prism (msiprism.exe) and Capsule (rswsfx.exe).'
-      }
-    ],
-    cliSampleCommand:
-      'instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json',
-    manifestFileName: 'app.rsip',
-    manifestSnippet: `[Package]
-Name           = Contoso Endpoint Telemetry Service
-Version        = 2.4.0
-Manufacturer   = Contoso Corporation
-UpgradeCode    = {8F4C2A10-9B3E-4D71-A211-524147474950}
-Architecture   = $(ARCH)
-Scope          = machine
-
-[UI]
-WizardLayout   = aerowizard
-RespectOsTheme = true
-
-[Feature.Core]
-Title          = Core Windows Service & CLI
-Required       = true`,
-    schemaLinks: ['/schemas/v1/rsip.ebnf', '/schemas/v1/rsis.ebnf', '/schemas/v1/rsip-ast.schema.json'],
-    ecosystemConnections: [
-      {
-        targetSlug: 'help-studio',
-        targetName: 'Help Studio',
-        targetRoute: '/help-studio',
-        workflow: 'Bundles compiled .rshm.json offline F1 help modules directly into workstation MSI installs.'
-      },
-      {
-        targetSlug: 'localization-studio',
-        targetName: 'Localization Studio',
-        targetRoute: '/localization-studio',
-        workflow: 'Verifies translated .rslang wizard tables for placeholder and &Key accelerator safety.'
-      },
-      {
-        targetSlug: 'showcase-studio',
-        targetName: 'Showcase Studio',
-        targetRoute: '/showcase-studio',
-        workflow: 'Pairs multi-product .rsis suite installers with accessible offline USB/ISO front-door stubs.'
-      },
-      {
-        targetSlug: 'launcher-studio',
-        targetName: 'Launcher Studio',
-        targetRoute: '/launcher-studio',
-        workflow: 'Emits deterministic SHA-256 apps-manifest.json update feeds for static-CDN enterprise hubs.'
-      }
-    ]
-  },
-
-  'launcher-studio': {
-    tagline: 'Zero-Backend Enterprise App Hubs & Static-CDN Software Shelves',
-    icon: 'ph-duotone ph-rocket-launch',
-    shortBadge: 'Upcoming',
-    runtimeBinaries: 'LauncherRuntime.exe (White-Label Static-CDN Desktop Hub)',
-    complianceOutput: 'HTML5 VPAT 2.5 + SHA-256 / WinVerifyTrust Gate',
-    problemSolved:
-      'Eliminates custom update-server maintenance, SQL databases, and forced employee login accounts when distributing internal desktop tools across corporate intranets, air-gapped shares, or static cloud object storage.',
-    capabilities: [
-      {
-        icon: 'ph-duotone ph-cloud-arrow-down',
-        title: '100% Static Object-Storage & SMB Intranet Distribution',
-        description:
-          'Publishes branded Windows 11 x64 & ARM64 application shelves backed by a static catalog.json file on S3, Cloudflare R2, DigitalOcean Spaces, GitHub Releases, or an internal SMB share.'
-      },
-      {
-        icon: 'ph-duotone ph-fingerprint',
-        title: 'Dual SHA-256 & WinVerifyTrust Authenticode Verification',
-        description:
-          'Verifies cryptographic file hashes and OS Authenticode certificate chains in memory before launching any installer or patch—preventing tampered CDN or share payloads from executing.'
-      },
-      {
-        icon: 'ph-duotone ph-arrows-clockwise',
-        title: 'Live Windows Installer UpgradeCode State Detection',
-        description:
-          'Queries MsiEnumRelatedProductsW and registry fingerprints locally in microseconds to switch action buttons cleanly between Install, Update Available, Repair, and Launch.'
-      },
-      {
-        icon: 'ph-duotone ph-shield-check',
-        title: 'Air-Gapped Offline Library Mode & Auto-VPAT 2.5',
-        description:
-          'Operates seamlessly inside disconnected defense, lab, and manufacturing networks using local directory mirrors while compiling an audit-ready Section 508 HTML5 VPAT 2.5 report.'
-      }
-    ],
-    cliSampleCommand:
-      'rslpbuild.exe internal-hub.rslp --arch=x64 --arch=arm64 --emit-catalog --emit-vpat',
-    manifestFileName: 'internal-hub.rslp',
-    manifestSnippet: `[Hub]
-Title            = Contoso Engineering Workstation Shelf
-Publisher        = Contoso IT Infrastructure
-CatalogUrl       = https://downloads.internal.contoso.com/catalog.json
-OfflineFallback  = \\\\fileserver\\software\\contoso-shelf
-RequireSignature = true
-
-[Channel.InstallerStudio]
-UpgradeCode      = {6C9D8B12-4F2A-4E19-9A77-524147474901}
-Category         = Build & Release Engineering`,
-    schemaLinks: ['/schemas/v1/apps-manifest.schema.json', '/schemas/v1/rsw-manifest-core.ebnf'],
-    extraGallery: [
-      {
-        id: 'launcher-ide-preview',
-        title: 'Launcher Studio Hub Designer & Static Feed Compiler',
-        caption: 'Configure application channels, UpgradeCode detection rules, and Authenticode trust policies without running a backend database.',
-        url: 'https://assets.raggiesoft.com/raggiesoft-studio/mockups/mockup-launcher-studio-ide.png',
-        alt: 'Preview of RaggieSoft Launcher Studio IDE configuring static software channels and cryptographic verification policies.'
-      },
-      {
-        id: 'launcher-keyart',
-        title: 'Launcher Studio Product Emblem',
-        caption: 'Ray-traced studio keyart representing zero-infrastructure desktop software distribution across global and air-gapped networks.',
-        url: 'https://assets.raggiesoft.com/raggiesoft-studio/keyart/keyart-launcher-studio.jpg',
-        alt: 'RaggieSoft Launcher Studio master keyart showing a precision chrome and cyan-glass gyroscopic astrolabe.'
-      }
-    ],
-    ecosystemConnections: [
-      {
-        targetSlug: 'installer-studio',
-        targetName: 'Installer Studio',
-        targetRoute: '/installer-studio',
-        workflow: 'Ingests signed .msi / Setup.exe deliverables and UpgradeCode metadata directly from .rsip builds.'
-      },
-      {
-        targetSlug: 'localization-studio',
-        targetName: 'Localization Studio',
-        targetRoute: '/localization-studio',
-        workflow: 'Localizes shelf categories, release notes, and accessible button labels across global offices.'
-      },
-      {
-        targetSlug: 'help-studio',
-        targetName: 'Help Studio',
-        targetRoute: '/help-studio',
-        workflow: 'Links per-application offline F1 manuals directly from each hub tile.'
-      }
-    ]
-  },
-
-  'showcase-studio': {
-    tagline: 'Accessible Deployment Launchpads, Suite Front-Doors & Facility Kiosks',
-    icon: 'ph-duotone ph-monitor-play',
-    shortBadge: 'Upcoming',
-    runtimeBinaries: 'ShowcaseStub.exe (< 1 MB, < 40ms Cold-Start Win32 Runtime)',
-    complianceOutput: 'HTML5 VPAT 2.5 + RSS030 Audio & UIA Gate',
-    problemSolved:
-      'Gives field-deployment teams, multi-product enterprise suites, offline USB/ISO distribution media, and locked-down facility kiosks a sub-megabyte, instant-start visual launchpad with 100% keyboard, D-pad, High-Contrast, and screen-reader accessibility.',
-    capabilities: [
-      {
-        icon: 'ph-duotone ph-layout',
-        title: 'Modern Windows 11 FluentMica 16:9 Launchpad & Kiosk Shell',
-        description:
-          'Renders Per-Monitor V2 DPI Mica launchpads with category rails, live MsiEnumRelatedProductsW Install/Launch state badges, and optional full-screen Kiosk lock for shared terminals.'
+          'Our signature installer engine (installwithoutlimits.com) compiles relational Windows Installer databases, Merge Modules, GPO Transforms, binary-delta patches, and monotonic dual-bar .rsds workload suites with deferred-UAC screen-reader parity and 100% msiexec /qn Intune compatibility.'
       },
       {
         icon: 'ph-duotone ph-disc',
-        title: 'WCAG-Upgraded Painted Bitmap & Collector Media Mode',
+        title: 'Collector DVD Hubs, Facility Kiosks & Static-CDN App Shelves',
         description:
-          'Supports classic painted bitmap autorun layouts backed by genuine Win32 UI Automation button peers, dual-ring focus frames, Alt+Key mnemonics, and High-Contrast theme fallback.'
+          'Compiles borderless MonitorFromWindow launchpads (zero resolution switching), a-la-carte archive streaming, static-CDN enterprise software shelves (apps-manifest.json), and Wine/Whisky-safe in-process ZIP extraction.'
       },
       {
-        icon: 'ph-duotone ph-lightning',
-        title: 'Sub-1 MB, Sub-40ms Zero-Dependency Single-EXE Runtime',
+        icon: 'ph-duotone ph-wheelchair',
+        title: '4-Preference Accessibility, Dual-Palette Themes & BYO Signing',
         description:
-          'Compiles into a standalone LZMS-compressed executable or offline USB/ISO folder tree with zero .NET, zero VCRUNTIME, and zero embedded browser engine overhead.'
-      },
-      {
-        icon: 'ph-duotone ph-selection-plus',
-        title: 'Shared 2D WYSIWYG Canvas & Bespoke _support\\ Staging',
-        description:
-          'Uses the cross-suite RaggieSoftVisualCanvas.hpp designer with 8-grip snap guides, keyboard-only arrow nudging, and optional RaggieScript _support\\ installer orchestration.'
+          'Honors WCAG 2.2 AA (>= 4.5:1, >= 44px), dual-palette Dark/Light world themes, Reduced Motion, High Contrast, SPI_GETSCREENREADER startup mute, themed in-canvas modals, and Cert Store / .PFX / Azure Artifact Signing.'
       }
     ],
     cliSampleCommand:
-      'rssbuild.exe field-media.rssp --target=disc-folder --arch=universal --emit-vpat',
-    manifestFileName: 'field-media.rssp',
-    manifestSnippet: `[Showcase]
-Title          = Contoso Field Technician Deployment Media
-Mode           = fluentmica_16x9
-AutoPlayAudio  = false
-RespectOsTheme = true
+      'rsdeliver.exe app.rsdp --arch=x64 --universal --emit-web-bootstrapper --emit-release-manifest --emit-vpat',
+    manifestFileName: 'app.rsdp',
+    manifestSnippet: `[Package]
+Name           = Contoso Field & Workstation Suite
+WebStubCaption = Contoso Suite Web Downloader
+Version        = 2.4.0
+Manufacturer   = Contoso Corporation
+UpgradeCode    = {8F4C2A10-9B3E-4D71-A211-524147474950}
+PackageKind    = msi
+Architecture   = $(ARCH)
 
-[Action.InstallSuite]
-Label          = &Install Workstation Suite
-DetectUpgrade  = {3A19C042-8D11-4B70-9E22-524147474910}
-Command        = .\\packages\\contoso-suite-setup.exe`,
-    schemaLinks: ['/schemas/v1/rssp.ebnf', '/schemas/v1/raggiescript-v1.ebnf'],
+[WebBootstrapper]
+Enabled        = true
+IconFile       = assets\\ContosoSuite.ico
+
+[UI]
+WizardLayout   = fluentmica
+RespectOsTheme = true`,
+    schemaLinks: [
+      '/schemas/v1/rsdp.ebnf',
+      '/schemas/v1/rsds.ebnf',
+      '/schemas/v1/release-manifest.schema.json',
+      '/schemas/v1/disc-manifest.schema.json',
+      '/schemas/v1/apps-manifest.schema.json'
+    ],
     extraGallery: [
       {
-        id: 'showcase-fluent-preview',
-        title: 'Windows 11 FluentMica 16:9 Enterprise Suite Launchpad',
-        caption: 'Modern Per-Monitor V2 DPI deployment launchpad with live installed-state detection and full keyboard/screen-reader semantics.',
+        id: 'delivery-ide-classic',
+        title: 'Delivery Studio 12-View C++20 Workstation IDE',
+        caption: '12-view tree-first Win32 C++20 IDE with 11 project templates across MSI setups, two-stage Collector editions, kiosks, and app shelves.',
+        url: 'https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/screenshots/v0100-ide-classic-ui.png',
+        alt: 'RaggieSoft Delivery Studio running in Workstation Classic UI mode showing project features, signing, and vector toolbar.'
+      },
+      {
+        id: 'delivery-ide-ribbon',
+        title: 'Convertible Tabbed Ribbon & Fluent Compact Modes',
+        caption: 'Switch live between Classic Menus, Fluent Compact (Ctrl+P), and Tabbed Ribbon without restarting.',
+        url: 'https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/screenshots/v0100-ide-ribbon-ui.png',
+        alt: 'RaggieSoft Delivery Studio running in Tabbed Ribbon UI mode.'
+      },
+      {
+        id: 'delivery-wizard-dark',
+        title: 'WCAG 2.2 AA Runtime Setup & Launchpad (OS Dark & Light Sync)',
+        caption: 'Stage 2 SetupWizard.exe adapts automatically to Windows 11 Dark Mode, Light Mode, Reduced Motion, and High-Contrast themes.',
+        url: 'https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/screenshots/setupwizard-setup-type.png',
+        alt: 'Compiled RaggieSoft SetupWizard.exe displaying Express and Custom installation cards in high-contrast Windows 11 Dark Mode.'
+      },
+      {
+        id: 'delivery-launchpad-fluent',
+        title: 'Unified Suite Launchpad, DVD Hub & Kiosk Mode',
+        caption: 'Compile Per-Monitor V2 DPI deployment launchpads, Collector Bonus Vaults, and locked facility kiosks from the same .rsdp toolchain.',
         url: 'https://assets.raggiesoft.com/raggiesoft-studio/mockups/mockup-showcase-modern-fluent.png',
-        alt: 'Preview of RaggieSoft Showcase Studio compiled FluentMica 16:9 launchpad on Windows 11.'
-      },
-      {
-        id: 'showcase-ide-preview',
-        title: 'Showcase Studio 2D Visual Canvas & Focus-Matrix IDE',
-        caption: 'Author interactive launchpad cards, polygon hotspots, tab order, and Alt+Key mnemonics on the shared C++20 visual canvas.',
-        url: 'https://assets.raggiesoft.com/raggiesoft-studio/mockups/mockup-showcase-studio-ide.png',
-        alt: 'Preview of RaggieSoft Showcase Studio IDE showing the visual hotspot canvas and accessibility inspector.'
-      },
-      {
-        id: 'showcase-retro-a11y',
-        title: 'Painted Bitmap Media Mode (Upgraded for WCAG 2.2 AA)',
-        caption: 'Pairs custom artwork with genuine Win32 UI Automation peers, high-visibility focus rings, and muted-by-default captioned audio.',
-        url: 'https://assets.raggiesoft.com/raggiesoft-studio/mockups/mockup-showcase-1990s-bmp-a11y.png',
-        alt: 'Preview of Showcase Studio painted bitmap autorun mode showing high-contrast keyboard focus rings and UI Automation labels.'
+        alt: 'Preview of RaggieSoft Delivery Studio compiled FluentMica 16:9 launchpad on Windows 11.'
       }
     ],
     ecosystemConnections: [
       {
-        targetSlug: 'installer-studio',
-        targetName: 'Installer Studio',
-        targetRoute: '/installer-studio',
-        workflow: 'Provides the interactive front-door menu for offline multi-product .rsis suite media.'
-      },
-      {
         targetSlug: 'help-studio',
         targetName: 'Help Studio',
         targetRoute: '/help-studio',
-        workflow: 'Opens offline release notes and workstation administration guides in RaggieSoftHelp.exe.'
+        workflow: 'Bundles compiled .rshm.json offline F1 help modules directly into workstation MSI installs and launchpad tiles.'
       },
       {
-        targetSlug: 'audio-studio',
-        targetName: 'Audio Studio',
-        targetRoute: '/audio-studio',
-        workflow: 'Shares WebVTT caption rules and strict AutoPlayAudio = false accessibility enforcement.'
+        targetSlug: 'localization-studio',
+        targetName: 'Localization Studio',
+        targetRoute: '/localization-studio',
+        workflow: 'Verifies translated .rslang wizard, launchpad, and shelf tables for placeholder and &Key accelerator safety.'
+      },
+      {
+        targetSlug: 'document-studio',
+        targetName: 'Document Studio',
+        targetRoute: '/document-studio',
+        workflow: 'Packages ISO 14289-1 PDF/UA-1 administrator guides and Collector booklets inside air-gapped .msi and DVD media.'
+      }
+    ]
+  },
+
+  'help-studio': {
+    tagline: 'Sub-Millisecond Offline F1 Viewers, Legacy CHM/WinHelp Rescue & Web Portals',
+    icon: 'ph-duotone ph-lifebuoy',
+    shortBadge: 'Upcoming',
+    runtimeBinaries: 'RaggieSoftHelp.exe (< 650 KB Native C++20 Offline F1 & CHM/HLP Viewer)',
+    complianceOutput: 'HTML5 VPAT 2.5 + RSH015–RSH099 WCAG Gates',
+    problemSolved:
+      'Rescues decades of mission-critical Windows .CHM and classic WinHelp (.HLP) archives while compiling instant, zero-telemetry offline F1 desktop manuals and three-column web reference portals for restricted and air-gapped environments.',
+    capabilities: [
+      {
+        icon: 'ph-duotone ph-archive-box',
+        title: 'Pure C++20 .CHM & Classic WinHelp (.HLP/.CNT) Clean-Room Rescue',
+        description:
+          'Decompiles legacy ITSF/LZX HTML Help (.chm) and 16/32-bit WinHelp (.hlp/.cnt/.hpj) archives natively in C++20, sanitizing legacy HTML for modern Dark Mode and High-Contrast safety.'
+      },
+      {
+        icon: 'ph-duotone ph-lightning',
+        title: 'Sub-5ms Caret-Aware Named Pipe F1 IPC & Federated Search',
+        description:
+          'Routes WM_HELP numeric Context IDs and HH_AKLINK-style OpenKeywordHelp editor-caret symbol queries in under 5 milliseconds into RaggieSoftHelp.exe across all installed HelpModules.'
+      },
+      {
+        icon: 'ph-duotone ph-brackets-angle',
+        title: 'Modular .RSHI Scale, RSH070 Version Hygiene & use help; RaggieScript',
+        description:
+          'Author 100+ topic manuals with @include "*.rshi", YAML frontmatter, {{PRODUCT_VERSION}} RSH070 lint gates, AutoIndexMode, C++/C#/VB6/TS SDKs, and RSW702-sandboxed RaggieScript hooks.'
+      },
+      {
+        icon: 'ph-duotone ph-globe',
+        title: 'White-Label LZMS Help.exe, RichEdit 4.1 Tables & 3-Column Web Portals',
+        description:
+          'Compiles one .rshp source into white-labeled <Product>Help.exe viewers (clickable links, multi-column RTF tables, WIC diagrams), .rshm.json packs, and static web portals with /llms-full.txt.'
+      }
+    ],
+    cliSampleCommand:
+      'rshbuild.exe workstation-manual.rshp --with-vpat --strict-versions',
+    manifestFileName: 'workstation-manual.rshp',
+    manifestSnippet: `[Project]
+ModuleId        = contoso.endpoint.agent
+Name            = Contoso Endpoint Agent
+Version         = 1.0.0
+DefaultTopic    = welcome
+
+[UI]
+AccentPrimaryHex= #107C74
+IconFile        = assets/EndpointHelp.ico
+
+[Build]
+AutoIndexMode   = all
+VersionHygiene  = error
+RaggieScript    = scripts/help-rules.rssc
+
+@include "includes/context-ids.rshi"`,
+    schemaLinks: ['/schemas/v1/rshp.ebnf', '/schemas/v1/rshm.schema.json', '/schemas/v1/raggiescript-v1.ebnf'],
+    extraGallery: [
+      {
+        id: 'help-ide-topics',
+        title: 'Help Studio 9-View Visual Authoring IDE',
+        caption: 'Tree-first topic, table-of-contents, index, and Context-ID authoring with live Dark/Light/High-Contrast preview.',
+        url: 'https://assets.raggiesoft.com/raggiesoft-studio/previews/helpstudio-ide-topics.png',
+        alt: 'Preview of RaggieSoft Help Studio IDE editing structured documentation topics and table of contents.'
+      },
+      {
+        id: 'help-ide-importer',
+        title: 'Turnkey Legacy .CHM & WinHelp (.HLP) Clean-Room Importer',
+        caption: 'Rescue legacy enterprise help archives into clean, Git-diffable Markdown/HTML5 projects with automatic Dark-Mode sanitization.',
+        url: 'https://assets.raggiesoft.com/raggiesoft-studio/previews/helpstudio-ide-importer.png',
+        alt: 'Preview of RaggieSoft Help Studio legacy .CHM and .HLP clean-room import wizard.'
+      },
+      {
+        id: 'help-context-map',
+        title: 'F1 Context-ID SDK Mapper (C++, C#, VB6 & TypeScript)',
+        caption: 'Verify zero broken F1 dialog hooks at compile time and emit strongly typed header constants automatically.',
+        url: 'https://assets.raggiesoft.com/raggiesoft-studio/previews/helpstudio-ide-context-map.png',
+        alt: 'Preview of RaggieSoft Help Studio F1 numeric and symbolic Context-ID mapping table.'
+      },
+      {
+        id: 'help-viewer-rescue',
+        title: 'Universal RaggieSoftHelp.exe Offline F1 & Legacy Viewer',
+        caption: 'Sub-650 KB native Win32 C++20 viewer rendering modular .rshm.json packs alongside legacy .CHM and .HLP files.',
+        url: 'https://assets.raggiesoft.com/raggiesoft-studio/previews/helpstudio-viewer-legacy-rescue.png',
+        alt: 'Preview of RaggieSoftHelp.exe displaying offline technical documentation with full-text search.'
+      }
+    ],
+    ecosystemConnections: [
+      {
+        targetSlug: 'delivery-studio',
+        targetName: 'Delivery Studio',
+        targetRoute: '/delivery-studio',
+        workflow: 'Registers compiled .rshm.json F1 help packs under HKLM\\Software\\RaggieSoft\\HelpModules during MSI setup.'
+      },
+      {
+        targetSlug: 'accessibility-studio',
+        targetName: 'Accessibility Studio',
+        targetRoute: '/accessibility-studio',
+        workflow: 'Verifies compiled web reference portals against WCAG 2.2 AA and Section 508 standards.'
+      },
+      {
+        targetSlug: 'document-studio',
+        targetName: 'Document Studio',
+        targetRoute: '/document-studio',
+        workflow: 'Pairs interactive F1 workstation help with printable ISO 14289-1 PDF/UA-1 manuals.'
       }
     ]
   },
@@ -637,7 +599,7 @@ MaxCaptionCps   = 22`,
     tagline: 'Zero-Post-Processing ISO 14289-1 (PDF/UA-1) Manuals & Accessible Forms',
     icon: 'ph-duotone ph-file-pdf',
     shortBadge: 'Upcoming',
-    runtimeBinaries: 'rsdbuild.exe (Deterministic PDF/UA-1 & Matterhorn Verifier)',
+    runtimeBinaries: 'rsdoc.exe (Deterministic PDF/UA-1 & Matterhorn Verifier)',
     complianceOutput: 'ISO 14289-1 PDF/UA-1 + Matterhorn Audit + VPAT 2.5',
     problemSolved:
       'Ends the tedious cycle of exporting untagged PDFs from word processors and paying per-seat remediation specialists to manually repair broken /StructTreeRoot tags, table headers, and fillable form tab orders after every text edit.',
@@ -664,12 +626,12 @@ MaxCaptionCps   = 22`,
         icon: 'ph-duotone ph-browsers',
         title: 'Simultaneous Accessible HTML5 Companion & VPAT 2.5 Output',
         description:
-          'Generates a responsive WCAG 2.2 AA HTML5 web edition and an HTML5 VPAT 2.5 conformance report from the exact same .rsdp manifest in a single headless build.'
+          'Generates a responsive WCAG 2.2 AA HTML5 web edition and an HTML5 VPAT 2.5 conformance report from the exact same .rsdoc manifest in a single headless build.'
       }
     ],
     cliSampleCommand:
-      'rsdbuild.exe operations-manual.rsdp --verify-matterhorn --emit-html --emit-vpat',
-    manifestFileName: 'operations-manual.rsdp',
+      'rsdoc.exe operations-manual.rsdoc --verify-matterhorn --emit-html --emit-vpat',
+    manifestFileName: 'operations-manual.rsdoc',
     manifestSnippet: `[Document]
 Title           = Enterprise Security & Operations Guide
 Language        = en-US
@@ -680,7 +642,7 @@ DisplayDocTitle = true
 Chapters        = .\\chapters\\*.md
 Forms           = .\\forms\\onboarding-acroform.rsdf
 VerifyContrast  = 4.5`,
-    schemaLinks: ['/schemas/v1/rsw-manifest-core.ebnf', '/schemas/v1/cli-diagnostics.schema.json'],
+    schemaLinks: ['/schemas/v1/rsdoc.ebnf', '/schemas/v1/rsw-manifest-core.ebnf', '/schemas/v1/cli-diagnostics.schema.json'],
     extraGallery: [
       {
         id: 'document-keyart',
@@ -692,10 +654,10 @@ VerifyContrast  = 4.5`,
     ],
     ecosystemConnections: [
       {
-        targetSlug: 'installer-studio',
-        targetName: 'Installer Studio',
-        targetRoute: '/installer-studio',
-        workflow: 'Compiles compliant PDF/UA-1 administrator guides bundled inside air-gapped .msi packages.'
+        targetSlug: 'delivery-studio',
+        targetName: 'Delivery Studio',
+        targetRoute: '/delivery-studio',
+        workflow: 'Compiles compliant PDF/UA-1 administrator guides bundled inside air-gapped .msi packages and offline DVD hubs.'
       },
       {
         targetSlug: 'localization-studio',
@@ -791,105 +753,6 @@ AutoPlayMedia   = false`,
     ]
   },
 
-  'help-studio': {
-    tagline: 'Sub-Millisecond Offline F1 Viewers, Legacy CHM/WinHelp Rescue & Web Portals',
-    icon: 'ph-duotone ph-lifebuoy',
-    shortBadge: 'Upcoming',
-    runtimeBinaries: 'RaggieSoftHelp.exe (< 650 KB Native C++20 Offline F1 & CHM/HLP Viewer)',
-    complianceOutput: 'HTML5 VPAT 2.5 + RSH015–RSH099 WCAG Gates',
-    problemSolved:
-      'Rescues decades of mission-critical Windows .CHM and classic WinHelp (.HLP) archives while compiling instant, zero-telemetry offline F1 desktop manuals and three-column web reference portals for restricted and air-gapped environments.',
-    capabilities: [
-      {
-        icon: 'ph-duotone ph-archive-box',
-        title: 'Pure C++20 .CHM & Classic WinHelp (.HLP/.CNT) Clean-Room Rescue',
-        description:
-          'Decompiles legacy ITSF/LZX HTML Help (.chm) and 16/32-bit WinHelp (.hlp/.cnt/.hpj) archives natively in C++20, sanitizing legacy HTML for modern Dark Mode and High-Contrast safety.'
-      },
-      {
-        icon: 'ph-duotone ph-lightning',
-        title: 'Sub-5ms Named Pipe F1 IPC & Cross-Suite Federated Search',
-        description:
-          'Routes WM_HELP numeric and symbolic Context IDs in under 5 milliseconds into RaggieSoftHelp.exe, with instant full-text search across all installed HelpModules.'
-      },
-      {
-        icon: 'ph-duotone ph-brackets-angle',
-        title: 'Multi-Language F1 Context-ID SDK & use help; RaggieScript',
-        description:
-          'Emits type-safe C/C++, C#, Classic VB6, and TypeScript context-ID headers alongside sandboxed RaggieScript hooks for conditional topics and search aliases.'
-      },
-      {
-        icon: 'ph-duotone ph-globe',
-        title: 'Three-Column WCAG 2.2 AA Web Portals & AI Spec Generation',
-        description:
-          'Compiles the exact same .rshp source into standalone LZMS single-EXE viewers, modular .rshm.json packs, and static web reference portals with built-in /llms-full.txt output.'
-      }
-    ],
-    cliSampleCommand:
-      'rshbuild.exe workstation-manual.rshp --emit-module --emit-web-portal --emit-vpat',
-    manifestFileName: 'workstation-manual.rshp',
-    manifestSnippet: `[HelpProject]
-ModuleId        = contoso.endpoint.agent
-Title           = Contoso Endpoint Agent Administration Reference
-DefaultTopic    = welcome.md
-EmitHeaderCpp   = .\\include\\HelpContextIds.h
-
-[Portal]
-Theme           = dual_light_dark
-EmitLlmsFullTxt = true`,
-    schemaLinks: ['/schemas/v1/rshp.ebnf', '/schemas/v1/rshm.schema.json', '/schemas/v1/raggiescript-v1.ebnf'],
-    extraGallery: [
-      {
-        id: 'help-ide-topics',
-        title: 'Help Studio 9-View Visual Authoring IDE',
-        caption: 'Tree-first topic, table-of-contents, index, and Context-ID authoring with live Dark/Light/High-Contrast preview.',
-        url: 'https://assets.raggiesoft.com/raggiesoft-studio/previews/helpstudio-ide-topics.png',
-        alt: 'Preview of RaggieSoft Help Studio IDE editing structured documentation topics and table of contents.'
-      },
-      {
-        id: 'help-ide-importer',
-        title: 'Turnkey Legacy .CHM & WinHelp (.HLP) Clean-Room Importer',
-        caption: 'Rescue legacy enterprise help archives into clean, Git-diffable Markdown/HTML5 projects with automatic Dark-Mode sanitization.',
-        url: 'https://assets.raggiesoft.com/raggiesoft-studio/previews/helpstudio-ide-importer.png',
-        alt: 'Preview of RaggieSoft Help Studio legacy .CHM and .HLP clean-room import wizard.'
-      },
-      {
-        id: 'help-context-map',
-        title: 'F1 Context-ID SDK Mapper (C++, C#, VB6 & TypeScript)',
-        caption: 'Verify zero broken F1 dialog hooks at compile time and emit strongly typed header constants automatically.',
-        url: 'https://assets.raggiesoft.com/raggiesoft-studio/previews/helpstudio-ide-context-map.png',
-        alt: 'Preview of RaggieSoft Help Studio F1 numeric and symbolic Context-ID mapping table.'
-      },
-      {
-        id: 'help-viewer-rescue',
-        title: 'Universal RaggieSoftHelp.exe Offline F1 & Legacy Viewer',
-        caption: 'Sub-650 KB native Win32 C++20 viewer rendering modular .rshm.json packs alongside legacy .CHM and .HLP files.',
-        url: 'https://assets.raggiesoft.com/raggiesoft-studio/previews/helpstudio-viewer-legacy-rescue.png',
-        alt: 'Preview of RaggieSoftHelp.exe displaying offline technical documentation with full-text search.'
-      }
-    ],
-    ecosystemConnections: [
-      {
-        targetSlug: 'installer-studio',
-        targetName: 'Installer Studio',
-        targetRoute: '/installer-studio',
-        workflow: 'Registers compiled .rshm.json F1 help packs under HKLM\\Software\\RaggieSoft\\HelpModules during MSI setup.'
-      },
-      {
-        targetSlug: 'accessibility-studio',
-        targetName: 'Accessibility Studio',
-        targetRoute: '/accessibility-studio',
-        workflow: 'Verifies compiled web reference portals against WCAG 2.2 AA and Section 508 standards.'
-      },
-      {
-        targetSlug: 'document-studio',
-        targetName: 'Document Studio',
-        targetRoute: '/document-studio',
-        workflow: 'Pairs interactive F1 workstation help with printable ISO 14289-1 PDF/UA-1 manuals.'
-      }
-    ]
-  },
-
   'localization-studio': {
     tagline: '100% Local String Table, Win32 Accelerator & Caption Localization',
     icon: 'ph-duotone ph-translate',
@@ -903,7 +766,7 @@ EmitLlmsFullTxt = true`,
         icon: 'ph-duotone ph-files',
         title: 'Multi-Format Lossless String & Caption Engine',
         description:
-          'Edits and compiles .RESX (.NET), XLIFF 2.1 (.xlf), JSON/ARB bundles, Installer Studio .rslang tables, Training Studio .rstp decks, and multilingual WebVTT (.vtt) captions locally.'
+          'Edits and compiles .RESX (.NET), XLIFF 2.1 (.xlf), JSON/ARB bundles, Delivery Studio .rslang tables, Training Studio .rstp decks, and multilingual WebVTT (.vtt) captions locally.'
       },
       {
         icon: 'ph-duotone ph-lock-laminated',
@@ -934,7 +797,7 @@ AuditWin32Mnemonics = true
 MaxCaptionCps      = 22
 
 [Bundles]
-InstallerStrings   = .\\installer\\ui-*.rslang
+DeliveryStrings    = .\\delivery\\ui-*.rslang
 AppResources       = .\\src\\Resources\\Strings.*.resx
 TrainingCaptions   = .\\courses\\captions\\*.vtt`,
     schemaLinks: ['/schemas/v1/rsw-manifest-core.ebnf', '/schemas/v1/cli-diagnostics.schema.json'],
@@ -949,9 +812,9 @@ TrainingCaptions   = .\\courses\\captions\\*.vtt`,
     ],
     ecosystemConnections: [
       {
-        targetSlug: 'installer-studio',
-        targetName: 'Installer Studio',
-        targetRoute: '/installer-studio',
+        targetSlug: 'delivery-studio',
+        targetName: 'Delivery Studio',
+        targetRoute: '/delivery-studio',
         workflow: 'Validates localized SetupWizard.exe .rslang tables for [INSTALLDIR] token and &Next/&Back mnemonic integrity.'
       },
       {
@@ -1027,10 +890,10 @@ RequireAuthorAuthenticode = true`,
     ],
     ecosystemConnections: [
       {
-        targetSlug: 'installer-studio',
-        targetName: 'Installer Studio',
-        targetRoute: '/installer-studio',
-        workflow: 'Uses Installer Studio’s host-verified Add-On packager while requiring independent publisher Authenticode signing (RSP040).'
+        targetSlug: 'delivery-studio',
+        targetName: 'Delivery Studio',
+        targetRoute: '/delivery-studio',
+        workflow: 'Uses Delivery Studio’s host-verified Add-On packager while requiring independent publisher Authenticode signing (RSP040).'
       },
       {
         targetSlug: 'audio-studio',
@@ -1118,18 +981,18 @@ RequireArtistAuthenticode = true`,
         workflow: 'Pairs synchronized chapter soundtracks and accessible transcripts with digital book editions.'
       },
       {
-        targetSlug: 'installer-studio',
-        targetName: 'Installer Studio',
-        targetRoute: '/installer-studio',
-        workflow: 'Compiles artist-signed HQ album add-on installers (RSA040) via Installer Studio’s verified host engine.'
+        targetSlug: 'delivery-studio',
+        targetName: 'Delivery Studio',
+        targetRoute: '/delivery-studio',
+        workflow: 'Compiles artist-signed HQ album add-on installers (RSA040) via Delivery Studio’s verified host engine.'
       }
     ]
   }
 };
 
 /**
- * Returns the complete, co-equal array of all 10 RaggieSoft Studio products
- * (8 Enterprise B2B tools across 3 operational pillars + 2 Free MIT Creator IDEs),
+ * Returns the complete, co-equal array of all 8 RaggieSoft Studio products
+ * (6 Enterprise B2B tools across 3 operational pillars + 2 Free MIT Creator IDEs),
  * enriched with any live `productReleases[<slug>]` entry from `release.json`.
  */
 export function getAllStudioProducts(): readonly StudioProductProfile[] {
@@ -1243,8 +1106,8 @@ export function getShippedStudioProducts(): readonly StudioProductProfile[] {
 }
 
 /**
- * Returns all RaggieSoft Studio products currently in active engineering
- * (`hasPublicDownload === false`).
+ * Returns the RaggieSoft Studio products currently in active engineering ahead
+ * of public binary release (`hasPublicDownload === false`).
  */
 export function getUpcomingStudioProducts(): readonly StudioProductProfile[] {
   return getAllStudioProducts().filter((p) => !p.hasPublicDownload);

@@ -1,33 +1,31 @@
-# RaggieSoft Studio — 10-Product Software Delivery, Accessibility & Documentation Ecosystem (https://raggiesoftstudio.com)
+# RaggieSoft Studio — 8-Product Software Delivery, Accessibility & Documentation Ecosystem (https://raggiesoftstudio.com)
 
-> Official enterprise & developer portal for **RaggieSoft Studio** (Norfolk, Virginia, USA), an unincorporated personal software brand of Michael P. Ragsdale. RaggieSoft Studio is a cohesive family of 10 native Windows 11 x64 & ARM64 workstations and headless CI/CD compilers sharing plain-text Git manifests, zero outbound telemetry, offline ECDSA licensing, and compile-time WCAG 2.2 AA / Section 508 HTML5 VPAT 2.5 reporting.
+> Official enterprise & developer portal for **RaggieSoft Studio** (Norfolk, Virginia, USA), an unincorporated personal software brand of Michael P. Ragsdale. RaggieSoft Studio is a cohesive family of 8 native Windows 11 x64 & ARM64 workstations and headless CI/CD compilers sharing plain-text Git manifests, zero outbound telemetry, offline ECDSA licensing, and compile-time WCAG 2.2 AA / Section 508 HTML5 VPAT 2.5 reporting.
 
 ## Core Ecosystem Pages
 - [RaggieSoft Studio Ecosystem Overview](https://raggiesoftstudio.com/)
-- [All 10 Studio Products & Comparison Matrix](https://raggiesoftstudio.com/products)
+- [All 8 Studio Products & Comparison Matrix](https://raggiesoftstudio.com/products)
 - [Shared Static C++20, Switchable UI Shell & RaggieScript Architecture](https://raggiesoftstudio.com/platform)
 - [Studio Release & Download Center](https://raggiesoftstudio.com/download)
 - [Suite Executive & Procurement Brief (Why Switch)](https://raggiesoftstudio.com/why-switch)
 - [Trust, InfoSec, Air-Gap & SHA-256 Verification Center](https://raggiesoftstudio.com/trust)
 - [Suite & Per-Product Licensing Roadmap](https://raggiesoftstudio.com/licensing)
-- [Suite CLI, RaggieScript & 15 Open Schemas Hub](https://raggiesoftstudio.com/docs)
+- [Suite CLI, RaggieScript & 16 Open Schemas Hub](https://raggiesoftstudio.com/docs)
 - [About RaggieSoft Studio & Principal Architect](https://raggiesoftstudio.com/about)
-- [Sample Compiled HTML5 VPAT 2.5 Conformance Report](https://raggiesoftstudio.com/vpat/raggiesoft-installer-studio-vpat-2.5.html)
+- [Sample Compiled HTML5 VPAT 2.5 Conformance Report](https://raggiesoftstudio.com/vpat/raggiesoft-delivery-studio-vpat-2.5.html)
 
-## Complete 10-Product RaggieSoft Studio Family (Co-Equal Product Routes & AI Specs)
-- [RaggieSoft Installer Studio (Open Technical Preview 1 — Available Now)](https://raggiesoftstudio.com/installer-studio) — IDE: `InstallerStudio.exe`, CLI: `instbuild.exe`, Schema: `.rsip / .rsis / .rssc` ([llms-full.txt](https://raggiesoftstudio.com/installer-studio/llms-full.txt) | [SKILL.md](https://raggiesoftstudio.com/installer-studio/SKILL.md))
-- [RaggieSoft Launcher Studio (Upcoming Release — In Active Development)](https://raggiesoftstudio.com/launcher-studio) — IDE: `LauncherStudio.exe`, CLI: `rslpbuild.exe`, Schema: `.rslp / catalog.json` ([llms-full.txt](https://raggiesoftstudio.com/launcher-studio/llms-full.txt) | [SKILL.md](https://raggiesoftstudio.com/launcher-studio/SKILL.md))
-- [RaggieSoft Showcase Studio (Upcoming Release — In Active Development)](https://raggiesoftstudio.com/showcase-studio) — IDE: `ShowcaseStudio.exe`, CLI: `rssbuild.exe`, Schema: `.rssp / .rssc` ([llms-full.txt](https://raggiesoftstudio.com/showcase-studio/llms-full.txt) | [SKILL.md](https://raggiesoftstudio.com/showcase-studio/SKILL.md))
-- [RaggieSoft Accessibility Studio (Upcoming Release — In Active Development)](https://raggiesoftstudio.com/accessibility-studio) — IDE: `AccessibilityStudio.exe`, CLI: `a11y-studio-cli.exe`, Schema: `.a11yproj` ([llms-full.txt](https://raggiesoftstudio.com/accessibility-studio/llms-full.txt) | [SKILL.md](https://raggiesoftstudio.com/accessibility-studio/SKILL.md))
-- [RaggieSoft Document Studio (Upcoming Release — In Active Development)](https://raggiesoftstudio.com/document-studio) — IDE: `DocumentStudio.exe`, CLI: `rsdbuild.exe`, Schema: `.rsdp` ([llms-full.txt](https://raggiesoftstudio.com/document-studio/llms-full.txt) | [SKILL.md](https://raggiesoftstudio.com/document-studio/SKILL.md))
-- [RaggieSoft Training Studio (Upcoming Release — In Active Development)](https://raggiesoftstudio.com/training-studio) — IDE: `TrainingStudio.exe`, CLI: `rstbuild.exe`, Schema: `.rstp` ([llms-full.txt](https://raggiesoftstudio.com/training-studio/llms-full.txt) | [SKILL.md](https://raggiesoftstudio.com/training-studio/SKILL.md))
+## Complete 8-Product RaggieSoft Studio Family (Co-Equal Product Routes & AI Specs)
+- [RaggieSoft Delivery Studio (Coming Soon — Unifying Installer, Launcher & Showcase Studio)](https://raggiesoftstudio.com/delivery-studio) — IDE: `DeliveryStudio.exe`, CLI: `rsdeliver.exe`, Schema: `.rsdp / .rsds / .rssc` ([llms-full.txt](https://raggiesoftstudio.com/delivery-studio/llms-full.txt) | [SKILL.md](https://raggiesoftstudio.com/delivery-studio/SKILL.md))
 - [RaggieSoft Help Studio (Upcoming Release — In Active Development)](https://raggiesoftstudio.com/help-studio) — IDE: `HelpStudio.exe`, CLI: `rshbuild.exe`, Schema: `.rshp / .rshm.json` ([llms-full.txt](https://raggiesoftstudio.com/help-studio/llms-full.txt) | [SKILL.md](https://raggiesoftstudio.com/help-studio/SKILL.md))
+- [RaggieSoft Accessibility Studio (Upcoming Release — In Active Development)](https://raggiesoftstudio.com/accessibility-studio) — IDE: `AccessibilityStudio.exe`, CLI: `a11y-studio-cli.exe`, Schema: `.a11yproj` ([llms-full.txt](https://raggiesoftstudio.com/accessibility-studio/llms-full.txt) | [SKILL.md](https://raggiesoftstudio.com/accessibility-studio/SKILL.md))
+- [RaggieSoft Document Studio (Upcoming Release — In Active Development)](https://raggiesoftstudio.com/document-studio) — IDE: `DocumentStudio.exe`, CLI: `rsdoc.exe`, Schema: `.rsdoc / .rsdf` ([llms-full.txt](https://raggiesoftstudio.com/document-studio/llms-full.txt) | [SKILL.md](https://raggiesoftstudio.com/document-studio/SKILL.md))
+- [RaggieSoft Training Studio (Upcoming Release — In Active Development)](https://raggiesoftstudio.com/training-studio) — IDE: `TrainingStudio.exe`, CLI: `rstbuild.exe`, Schema: `.rstp` ([llms-full.txt](https://raggiesoftstudio.com/training-studio/llms-full.txt) | [SKILL.md](https://raggiesoftstudio.com/training-studio/SKILL.md))
 - [RaggieSoft Localization Studio (Upcoming Release — In Active Development)](https://raggiesoftstudio.com/localization-studio) — IDE: `LocalizationStudio.exe`, CLI: `rsloc.exe`, Schema: `.rsloc / XLIFF 2.1` ([llms-full.txt](https://raggiesoftstudio.com/localization-studio/llms-full.txt) | [SKILL.md](https://raggiesoftstudio.com/localization-studio/SKILL.md))
 - [RaggieSoft Publishing Studio (Upcoming Release — Free MIT License)](https://raggiesoftstudio.com/publishing-studio) — IDE: `PublishingStudio.exe`, CLI: `rspub.exe`, Schema: `.rspub / .rssc` ([llms-full.txt](https://raggiesoftstudio.com/publishing-studio/llms-full.txt) | [SKILL.md](https://raggiesoftstudio.com/publishing-studio/SKILL.md))
 - [RaggieSoft Audio Studio (Upcoming Release — Free MIT License)](https://raggiesoftstudio.com/audio-studio) — IDE: `AudioStudio.exe`, CLI: `rsaudio.exe`, Schema: `.rsap / .vtt` ([llms-full.txt](https://raggiesoftstudio.com/audio-studio/llms-full.txt) | [SKILL.md](https://raggiesoftstudio.com/audio-studio/SKILL.md))
 
 ## Licensing & Governance (`/licensing`)
-- **8 Commercial Enterprise B2B Workstations** (`Installer`, `Launcher`, `Showcase`, `Accessibility`, `Document`, `Training`, `Help`, `Localization Studio`): Proprietary commercial software governed by the **Common Paper Software License Agreement v1.1** (free non-production evaluation during pre-1.0 Open Technical Previews; 3-tier `Community` $0 / `Professional` / `Enterprise & CI/CD` per-product or full-suite licensing at v1.0 GA).
+- **6 Commercial Enterprise B2B Workstations** (`Delivery`, `Help`, `Accessibility`, `Document`, `Training`, `Localization Studio`): Proprietary commercial software governed by the **Common Paper Software License Agreement v1.1** (free non-production evaluation during pre-1.0 Open Technical Previews; 3-tier `Community` $0 / `Professional` / `Enterprise & CI/CD` per-product or full-suite licensing at v1.0 GA).
 - **2 Creator Workstations** (`Publishing Studio` & `Audio Studio`): 100% Free & Open Source under the **MIT License**.
 - **2 Companion Desktop Utilities** (`RaggieSoft Prism` `msiprism.exe` & `RaggieSoft Capsule` `rswsfx.exe`): 100% Free & Open Source under **MPL-2.0**.
 - **Runtime Stubs & Schemas**: Unmodified runtime binaries carry a royalty-free `REDIST` grant; all `/schemas/v1/*`, `/llms*.txt`, and `/SKILL.md` files are **CC BY 4.0**.

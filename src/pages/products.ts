@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * FILE: src/pages/products.ts
- * ROUTE: `/products` (Co-Equal 10-Product Catalog & Comparison Matrix)
+ * ROUTE: `/products` (Co-Equal 8-Product Catalog & Comparison Matrix)
  * PROPERTY: https://raggiesoftstudio.com (RaggieSoft Studio Enterprise Portal)
  * ============================================================================
  * PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS:
@@ -42,12 +42,17 @@ function renderCatalogProductCard(prod: StudioProductProfile): string {
     : prod.categoryKind === 'creator-mit'
       ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-sky-50 dark:bg-slate-800 text-blue-800 dark:text-sky-300 border border-blue-600/25">
            <i class="ph-duotone ph-code" aria-hidden="true"></i>
-           <span>Upcoming &bull; Free MIT</span>
+           <span>Coming Soon &bull; Free MIT</span>
          </span>`
-      : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300/80 dark:border-slate-700">
-           <i class="ph-duotone ph-wrench" aria-hidden="true"></i>
-           <span>Upcoming Release</span>
-         </span>`;
+      : prod.slug === 'delivery-studio'
+        ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-slate-800 text-blue-800 dark:text-sky-300 border border-blue-600/25">
+             <i class="ph-duotone ph-package" aria-hidden="true"></i>
+             <span>Flagship &bull; Coming Soon</span>
+           </span>`
+        : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300/80 dark:border-slate-700">
+             <i class="ph-duotone ph-wrench" aria-hidden="true"></i>
+             <span>Coming Soon</span>
+           </span>`;
 
   return `
     <article class="rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-600/50 dark:hover:border-sky-400/50 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between shadow-xs transition-colors">
@@ -146,7 +151,7 @@ export function buildProductsDirectoryPage(): PageLayoutOptions {
             ${
               p.hasPublicDownload
                 ? `<a href="/download#${escapeHtml(p.slug)}" class="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">${escapeHtml(p.shortBadge)} (Download)</a>`
-                : `<a href="${escapeHtml(p.route)}" class="font-medium text-blue-700 dark:text-sky-400 hover:underline">Upcoming (Specs &rarr;)</a>`
+                : `<a href="${escapeHtml(p.route)}" class="font-medium text-blue-700 dark:text-sky-400 hover:underline">Coming Soon (Specs &rarr;)</a>`
             }
           </td>
         </tr>`
@@ -179,7 +184,7 @@ export function buildProductsDirectoryPage(): PageLayoutOptions {
         <div class="lg:col-span-8">
           <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">
             <i class="ph-duotone ph-squares-four text-sm" aria-hidden="true"></i>
-            <span>Complete Product Line &bull; 10 Native Workstations &amp; Compilers</span>
+            <span>Complete Product Line &bull; 8 Native Workstations &amp; Compilers</span>
           </span>
           <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-tight">
             RaggieSoft Studio Product Directory
@@ -189,7 +194,7 @@ export function buildProductsDirectoryPage(): PageLayoutOptions {
           </p>
         </div>
         <div class="lg:col-span-4 flex justify-center lg:justify-end">
-          <img src="${escapeHtml(s.suiteBoxArtUrl)}" alt="3D Collector's Box Art for the 10-product RaggieSoft Studio Suite" width="160" height="200" class="max-h-48 w-auto object-contain drop-shadow-md" />
+          <img src="${escapeHtml(s.suiteBoxArtUrl)}" alt="3D Collector's Box Art for the 8-product RaggieSoft Studio Suite" width="160" height="200" class="max-h-48 w-auto object-contain drop-shadow-md" />
         </div>
       </div>
     </section>`;
@@ -206,7 +211,7 @@ export function buildProductsDirectoryPage(): PageLayoutOptions {
         </span>
       </div>
       <p class="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
-        As sibling RaggieSoft Studio products launch alongside <a href="/installer-studio" class="underline font-semibold text-blue-700 dark:text-sky-400">Installer Studio</a>, organizations can deploy any individual tool on its own OR install multiple Studio workloads through one unified <strong>RaggieSoft Studio Suite</strong> bootstrapper—featuring monotonic dual-bar suite progress, shared <code class="font-mono text-xs">HKLM\\Software\\RaggieSoft\\HelpModules</code> offline <code class="font-mono text-xs">F1</code> search, and a single clean maintenance entry in Windows <em>Installed apps</em>.
+        As sibling RaggieSoft Studio products launch alongside flagship <a href="/delivery-studio" class="underline font-semibold text-blue-700 dark:text-sky-400">Delivery Studio</a>, organizations can deploy any individual tool on its own OR install multiple Studio workloads through one unified <strong>RaggieSoft Studio Suite</strong> bootstrapper—featuring monotonic dual-bar suite progress, shared <code class="font-mono text-xs">HKLM\\Software\\RaggieSoft\\HelpModules</code> offline <code class="font-mono text-xs">F1</code> search, and a single clean maintenance entry in Windows <em>Installed apps</em>.
       </p>
     </section>
 
@@ -222,7 +227,7 @@ export function buildProductsDirectoryPage(): PageLayoutOptions {
           Open-Source Digital Publishing &amp; Synchronized Audio Workstations
         </h2>
         <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-          Co-equal members of the 10-tool RaggieSoft Studio family licensed free forever under the MIT License for authors, academic presses, podcasters, and musicians.
+          Co-equal members of the 8-tool RaggieSoft Studio family licensed free forever under the MIT License for authors, academic presses, podcasters, and musicians.
         </p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -234,13 +239,13 @@ export function buildProductsDirectoryPage(): PageLayoutOptions {
       <div class="max-w-3xl mb-6">
         <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">Technical Fleet Summary</span>
         <h2 id="matrix-heading" class="mt-1 text-2xl font-bold text-slate-950 dark:text-white">
-          10-Product IDE, CLI, Schema &amp; Compliance Matrix
+          8-Product IDE, CLI, Schema &amp; Compliance Matrix
         </h2>
       </div>
       <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
-            <caption class="sr-only">Side-by-side comparison of all 10 RaggieSoft Studio products, binaries, schemas, compliance outputs, and release status</caption>
+            <caption class="sr-only">Side-by-side comparison of all 8 RaggieSoft Studio products, binaries, schemas, compliance outputs, and release status</caption>
             <thead>
               <tr class="bg-slate-100/90 dark:bg-slate-950/80 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                 <th scope="col" class="py-3 px-4">Product</th>
@@ -266,7 +271,7 @@ export function buildProductsDirectoryPage(): PageLayoutOptions {
           Free Standalone Companion Desktop Utilities
         </h2>
         <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
-          Shipped both inside Installer Studio and as standalone open-source Windows <code class="font-mono text-xs">x64</code> &amp; <code class="font-mono text-xs">ARM64</code> tools:
+          Shipped both inside Delivery Studio and as standalone open-source Windows <code class="font-mono text-xs">x64</code> &amp; <code class="font-mono text-xs">ARM64</code> tools:
         </p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -277,22 +282,22 @@ export function buildProductsDirectoryPage(): PageLayoutOptions {
 
   return {
     routePath: '/products',
-    breadcrumbLabel: 'All 10 Studio Products',
-    seoTitle: 'All 10 Products & Suite Matrix | RaggieSoft Studio',
+    breadcrumbLabel: 'All 8 Studio Products',
+    seoTitle: 'All 8 Products & Suite Matrix | RaggieSoft Studio',
     seoDescription:
-      'Compare all 10 RaggieSoft Studio products across software packaging, WCAG 2.2 AA & PDF/UA-1 compliance, SCORM training, F1 help, and localization.',
+      'Compare all 8 RaggieSoft Studio products across unified software delivery, WCAG 2.2 AA & PDF/UA-1 compliance, SCORM training, F1 help, and L10n.',
     ogImageUrl: s.suiteOgImageUrl,
-    ogImageAlt: 'Directory and comparison matrix of all 10 RaggieSoft Studio products.',
+    ogImageAlt: 'Directory and comparison matrix of all 8 RaggieSoft Studio products.',
     includePlatformCatalogJsonLd: true,
     sidebar: {
       sectionLinks: [
         { id: 'overview', label: 'Directory Overview', icon: 'ph-duotone ph-squares-four' },
         { id: 'suite-bundle', label: 'Unified Studio Suite', icon: 'ph-duotone ph-package' },
-        { id: 'line-delivery', label: 'Pillar 01: Packaging & Delivery', icon: 'ph-duotone ph-rocket-launch' },
+        { id: 'line-delivery', label: 'Pillar 01: Delivery & F1 Help', icon: 'ph-duotone ph-rocket-launch' },
         { id: 'line-compliance', label: 'Pillar 02: WCAG & PDF/UA-1', icon: 'ph-duotone ph-shield-check' },
-        { id: 'line-enablement', label: 'Pillar 03: Training, Help & L10n', icon: 'ph-duotone ph-graduation-cap' },
+        { id: 'line-enablement', label: 'Pillar 03: Training & L10n', icon: 'ph-duotone ph-graduation-cap' },
         { id: 'line-creator', label: 'Free MIT Creator IDEs', icon: 'ph-duotone ph-book-open-text' },
-        { id: 'comparison-matrix', label: '10-Product Spec Matrix', icon: 'ph-duotone ph-table' },
+        { id: 'comparison-matrix', label: '8-Product Spec Matrix', icon: 'ph-duotone ph-table' },
         { id: 'companion-utilities', label: 'MPL-2.0 Companion Tools', icon: 'ph-duotone ph-cube' }
       ]
     },

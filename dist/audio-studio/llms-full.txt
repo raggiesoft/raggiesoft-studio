@@ -1,6 +1,6 @@
 # RaggieSoft Audio Studio — Technical CLI, Manifest & Compliance Specification
 
-Part of the 10-Product **RaggieSoft Studio** Ecosystem (https://raggiesoftstudio.com/audio-studio)
+Part of the 8-Product **RaggieSoft Studio** Ecosystem (https://raggiesoftstudio.com/audio-studio)
 Specification License: CC BY 4.0 International.
 Current Status: Upcoming Release — Free MIT License
 Software License: 100% Free & Open Source (MIT License)

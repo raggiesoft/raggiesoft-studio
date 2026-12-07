@@ -1,7 +1,7 @@
 {
-  "name": "RaggieSoft Studio — 10-Product Delivery, Accessibility & Documentation Suite",
+  "name": "RaggieSoft Studio — 8-Product Delivery, Accessibility & Documentation Suite",
   "short_name": "RaggieSoft Studio",
-  "description": "Ten integrated Windows x64/ARM64 workstations and headless CI/CD compilers for software packaging, WCAG 2.2 AA & PDF/UA-1 compliance, SCORM training, offline F1 help, localization, and digital publishing.",
+  "description": "Eight integrated Windows x64/ARM64 workstations and headless CI/CD compilers for software delivery, launchpads, WCAG 2.2 AA & PDF/UA-1 compliance, SCORM training, offline F1 help, localization, and digital publishing.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#020617",

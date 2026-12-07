@@ -36,7 +36,10 @@ import { escapeHtml, type PageLayoutOptions, type StructuredFaqItem } from '../l
  */
 export function buildLicensingPage(): PageLayoutOptions {
   const shipped = getShippedStudioProducts();
-  const shippedSummary = shipped.map((p) => `${p.name} (${p.shortBadge})`).join(', ');
+  const shippedSummary =
+    shipped.length > 0
+      ? shipped.map((p) => `${p.name} (${p.shortBadge})`).join(', ')
+      : 'RaggieSoft Delivery Studio and sibling Open Technical Previews';
 
   const faqItems: readonly StructuredFaqItem[] = [
     {
@@ -49,13 +52,13 @@ export function buildLicensingPage(): PageLayoutOptions {
       question:
         'At v1.0 GA, will we be able to license individual Studio products or the entire RaggieSoft Studio Suite?',
       answer:
-        'Both. At v1.0 GA, organizations can license individual B2B workstations (such as Installer Studio, Document Studio, or Accessibility Studio) on their own OR adopt a unified RaggieSoft Studio Suite license covering all 8 commercial enterprise tools under one agreement.'
+        'Both. At v1.0 GA, organizations can license individual B2B workstations (such as Delivery Studio, Document Studio, or Accessibility Studio) on their own OR adopt a unified RaggieSoft Studio Suite license covering all 6 commercial enterprise tools under one agreement.'
     },
     {
       question:
-        'How are the 10 RaggieSoft Studio products, companion utilities, and schemas licensed?',
+        'How are the 8 RaggieSoft Studio products, companion utilities, and schemas licensed?',
       answer:
-        'The 8 B2B enterprise Studio workstations (Installer, Launcher, Showcase, Accessibility, Document, Training, Help, and Localization Studio) are proprietary commercial software under the Common Paper Software License Agreement v1.1. Creator workstations Publishing Studio and Audio Studio are 100% free under the MIT License; companion utilities RaggieSoft Prism and RaggieSoft Capsule are MPL-2.0; runtime stubs carry a royalty-free REDIST grant; and schemas/llms.txt specs are CC BY 4.0.'
+        'The 6 B2B enterprise Studio workstations (Delivery, Help, Accessibility, Document, Training, and Localization Studio) are proprietary commercial software under the Common Paper Software License Agreement v1.1. Creator workstations Publishing Studio and Audio Studio are 100% free under the MIT License; companion utilities RaggieSoft Prism and RaggieSoft Capsule are MPL-2.0; runtime stubs carry a royalty-free REDIST grant; and schemas/llms.txt specs are CC BY 4.0.'
     },
     {
       question: 'How do you define an Enterprise Organization at v1.0 GA?',
@@ -80,7 +83,7 @@ export function buildLicensingPage(): PageLayoutOptions {
           Predictable Ecosystem Licensing&mdash;Built for Audits, Air-Gaps, and Open Evaluation
         </h1>
         <p class="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-          RaggieSoft Studio combines clear commercial governance under the <strong>Common Paper Software License Agreement v1.1</strong> for our 8 enterprise B2B workstations with 100% free <strong>MIT</strong> creator workstations, free <strong>MPL-2.0</strong> companion utilities, and royalty-free runtime redistribution.
+          RaggieSoft Studio combines clear commercial governance under the <strong>Common Paper Software License Agreement v1.1</strong> for our 6 enterprise B2B workstations with 100% free <strong>MIT</strong> creator workstations, free <strong>MPL-2.0</strong> companion utilities, and royalty-free runtime redistribution.
         </p>
       </div>
     </section>`;
@@ -115,13 +118,13 @@ export function buildLicensingPage(): PageLayoutOptions {
     <section id="v1-editions" class="scroll-mt-24" aria-labelledby="tiers-heading">
       <div class="max-w-3xl mb-10">
         <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">
-          Phase 2 &bull; Planned v1.0 GA Commercial Framework (Individual Tool or Full 8-Tool B2B Suite)
+          Phase 2 &bull; Planned v1.0 GA Commercial Framework (Individual Tool or Full 6-Tool B2B Suite)
         </span>
         <h2 id="tiers-heading" class="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
-          Three Clear Editions Across the 8 Enterprise Studio Products
+          Three Clear Editions Across the 6 Enterprise Studio Products
         </h2>
         <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-          Our 8 commercial B2B workstations (<strong>Installer</strong>, <strong>Launcher</strong>, <strong>Showcase</strong>, <strong>Accessibility</strong>, <strong>Document</strong>, <strong>Training</strong>, <strong>Help</strong>, and <strong>Localization Studio</strong>) share one consistent 3-tier edition structure under the <strong>Common Paper Software License Agreement v1.1</strong>—purchasable per-product or as one consolidated <strong>RaggieSoft Studio Suite</strong> license.
+          Our 6 commercial B2B workstations (<strong>Delivery</strong>, <strong>Help</strong>, <strong>Accessibility</strong>, <strong>Document</strong>, <strong>Training</strong>, and <strong>Localization Studio</strong>) share one consistent 3-tier edition structure under the <strong>Common Paper Software License Agreement v1.1</strong>—purchasable per-product or as one consolidated <strong>RaggieSoft Studio Suite</strong> license.
         </p>
       </div>
 
@@ -192,7 +195,7 @@ export function buildLicensingPage(): PageLayoutOptions {
             <h4 class="mt-5 text-xs font-semibold uppercase tracking-wider text-slate-200">Everything in Professional, Plus</h4>
             <ul class="mt-3 space-y-2.5 text-sm text-slate-200">
               <li>&bull; <strong>Unmetered headless CI/CD build runners</strong> across GitHub Actions, Azure DevOps, GitLab, Jenkins &amp; air-gapped networks</li>
-              <li>&bull; Multi-Product <code class="font-mono text-xs">.rsis</code> Suites, <code class="font-mono text-xs">.MSP</code>/<code class="font-mono text-xs">.MST</code> servicing &amp; <code class="font-mono text-xs">SARIF 2.1.0</code> PR gates</li>
+              <li>&bull; Multi-Product <code class="font-mono text-xs">.rsds</code> Suites, <code class="font-mono text-xs">.MSP</code>/<code class="font-mono text-xs">.MST</code> servicing &amp; <code class="font-mono text-xs">SARIF 2.1.0</code> PR gates</li>
               <li>&bull; Air-gapped &amp; classified facility deployment rights</li>
               <li>&bull; Vendor risk / SBOM packet &amp; W-9 / Purchase Order invoicing</li>
               <li>&bull; Priority engineering support &amp; perpetual fallback</li>
@@ -234,13 +237,13 @@ export function buildLicensingPage(): PageLayoutOptions {
           <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-6">
             <h3 class="text-base font-bold text-slate-950 dark:text-white">Zero End-User Royalties (REDIST.md)</h3>
             <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              Licensed users receive a worldwide, royalty-free right to embed and distribute unmodified Studio runtime stubs (<code class="font-mono text-xs">SetupWizard.exe</code>, <code class="font-mono text-xs">RsscMsiCa.dll</code>, <code class="font-mono text-xs">RsUpdate.exe</code>, <code class="font-mono text-xs">RaggieSoftHelp.exe</code>, <code class="font-mono text-xs">ShowcaseStub.exe</code>, <code class="font-mono text-xs">LauncherRuntime.exe</code>, and SCORM JS) with zero watermarks.
+              Licensed users receive a worldwide, royalty-free right to embed and distribute unmodified Studio runtime stubs (<code class="font-mono text-xs">RsWebStub.exe</code>, <code class="font-mono text-xs">SetupWizard.exe</code>, <code class="font-mono text-xs">RsscMsiCa.dll</code>, <code class="font-mono text-xs">RsUpdate.exe</code>, <code class="font-mono text-xs">RaggieSoftHelp.exe</code>, and SCORM JS) with zero watermarks.
             </p>
           </div>
           <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-6">
             <h3 class="text-base font-bold text-slate-950 dark:text-white">100% Customer-Owned Manifests (CC BY 4.0)</h3>
             <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              Every project manifest you author across all 10 Studio products remains 100% your intellectual property in plain text, and all formal EBNF/JSON schemas (<code class="font-mono text-xs">/schemas/v1/*</code>) and AI specs are published under <strong>CC BY 4.0</strong>.
+              Every project manifest you author across all 8 Studio products remains 100% your intellectual property in plain text, and all formal EBNF/JSON schemas (<code class="font-mono text-xs">/schemas/v1/*</code>) and AI specs are published under <strong>CC BY 4.0</strong>.
             </p>
           </div>
         </div>
@@ -274,7 +277,7 @@ export function buildLicensingPage(): PageLayoutOptions {
     breadcrumbLabel: 'Suite Licensing & Governance',
     seoTitle: 'Suite & Product Licensing Roadmap | RaggieSoft Studio',
     seoDescription:
-      'Licensing across RaggieSoft Studio: Common Paper SLA v1.1 for 8 B2B tools, 100% free MIT Publishing & Audio Studio, MPL-2.0 utilities, and REDIST.',
+      'Licensing across RaggieSoft Studio: Common Paper SLA v1.1 for 6 B2B tools, 100% free MIT Publishing & Audio Studio, MPL-2.0 utilities, and REDIST.',
     ogImageAlt: 'RaggieSoft Studio Ecosystem Licensing — Common Paper SLA v1.1, MIT Creator Tools, and MPL-2.0 Utilities.',
     faqItems,
     sidebar: {

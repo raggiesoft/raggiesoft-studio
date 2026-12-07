@@ -1,0 +1,51 @@
+# RaggieSoft Delivery Studio — Technical CLI, Manifest & Compliance Specification
+
+Part of the 8-Product **RaggieSoft Studio** Ecosystem (https://raggiesoftstudio.com/delivery-studio)
+Specification License: CC BY 4.0 International.
+Current Status: Coming Soon — Unifying Installer, Launcher & Showcase Studio
+Software License: Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)
+Target Platforms: Windows 11 x64 (AMD64) & ARM64
+
+## Binaries & Schemas
+- Visual Workstation IDE: `DeliveryStudio.exe`
+- Headless CI/CD Compiler: `rsdeliver.exe`
+- Runtime / Output Engine: `RsWebStub.exe (~200 KB Stage 1), SetupWizard.exe (Stage 2), RsscMsiCa.dll, RsPatch.exe, RsUpdate.exe`
+- Plain-Text Manifests: `.rsdp / .rsds / .rssc`
+- Compliance Output: HTML5 VPAT 2.5 (--emit-vpat) + ICE & UIA Validation
+
+## Core Capabilities
+- **Two-Stage .ico-Only Web EXE -> Immersive Full-Screen Setup:** Pairs a ~200 KB static /MT RsWebStub.exe (custom .ico + caption, Light/Dark/High-Contrast, pause-on-Cancel confirmation, bcrypt SHA-256) with a context-aware Stage 2 setup.exe driven by release-manifest.json or offline disc-manifest.json.
+- **"Install Without Limits" — Native x64 & ARM64 MSI, MSM, MST, MSP & Suites:** Our signature installer engine (installwithoutlimits.com) compiles relational Windows Installer databases, Merge Modules, GPO Transforms, binary-delta patches, and monotonic dual-bar .rsds workload suites with deferred-UAC screen-reader parity and 100% msiexec /qn Intune compatibility.
+- **Collector DVD Hubs, Facility Kiosks & Static-CDN App Shelves:** Compiles borderless MonitorFromWindow launchpads (zero resolution switching), a-la-carte archive streaming, static-CDN enterprise software shelves (apps-manifest.json), and Wine/Whisky-safe in-process ZIP extraction.
+- **4-Preference Accessibility, Dual-Palette Themes & BYO Signing:** Honors WCAG 2.2 AA (>= 4.5:1, >= 44px), dual-palette Dark/Light world themes, Reduced Motion, High Contrast, SPI_GETSCREENREADER startup mute, themed in-canvas modals, and Cert Store / .PFX / Azure Artifact Signing.
+
+## Sample CLI & Manifest (`app.rsdp`)
+```bash
+rsdeliver.exe app.rsdp --arch=x64 --universal --emit-web-bootstrapper --emit-release-manifest --emit-vpat
+```
+
+```ini
+[Package]
+Name           = Contoso Field & Workstation Suite
+WebStubCaption = Contoso Suite Web Downloader
+Version        = 2.4.0
+Manufacturer   = Contoso Corporation
+UpgradeCode    = {8F4C2A10-9B3E-4D71-A211-524147474950}
+PackageKind    = msi
+Architecture   = $(ARCH)
+
+[WebBootstrapper]
+Enabled        = true
+IconFile       = assets\ContosoSuite.ico
+
+[UI]
+WizardLayout   = fluentmica
+RespectOsTheme = true
+```
+
+## Published Schemas
+- https://raggiesoftstudio.com/schemas/v1/rsdp.ebnf
+- https://raggiesoftstudio.com/schemas/v1/rsds.ebnf
+- https://raggiesoftstudio.com/schemas/v1/release-manifest.schema.json
+- https://raggiesoftstudio.com/schemas/v1/disc-manifest.schema.json
+- https://raggiesoftstudio.com/schemas/v1/apps-manifest.schema.json

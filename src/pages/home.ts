@@ -13,12 +13,12 @@
  *     ecosystem:
  *       1. Umbrella Ecosystem Hero:
  *          Introduces the RaggieSoft Studio product line as a whole alongside
- *          the 3D RaggieSoft Studio Suite collector's box and 10-obelisk
+ *          the 3D RaggieSoft Studio Suite collector's box and 8-obelisk
  *          suite emblem, framing our shared engineering charter: zero-telemetry
  *          native Windows x64/ARM64 workstations, plain-text Git manifests,
  *          and compile-time WCAG 2.2 AA / Section 508 VPAT 2.5 conformance.
- *       2. Co-Equal 10-Product Family Showcase:
- *          Gives every RaggieSoft Studio product (8 commercial enterprise tools
+ *       2. Co-Equal 8-Product Family Showcase:
+ *          Gives every RaggieSoft Studio product (6 commercial enterprise tools
  *          across 3 pillars + 2 free MIT creator workstations) equal visual
  *          stature, 3D box art, interactive `<dialog>` previews, CLI/manifest
  *          badges, transparent release-stage indicators, and dedicated links to
@@ -57,11 +57,15 @@ function renderEcosystemProductCard(tool: StudioProductProfile): string {
        </span>`
     : tool.categoryKind === 'creator-mit'
       ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-sky-50 dark:bg-slate-800 text-blue-800 dark:text-sky-300 border border-blue-600/25 dark:border-sky-500/30">
-           <span>Upcoming &bull; Free MIT</span>
+           <span>Coming Soon &bull; Free MIT</span>
          </span>`
-      : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300/80 dark:border-slate-700">
-           <span>Upcoming Release</span>
-         </span>`;
+      : tool.slug === 'delivery-studio'
+        ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-slate-800 text-blue-800 dark:text-sky-300 border border-blue-600/25 dark:border-sky-500/30">
+             <span>Flagship &bull; Coming Soon</span>
+           </span>`
+        : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300/80 dark:border-slate-700">
+             <span>Coming Soon</span>
+           </span>`;
 
   // Every product gets its own primary `Explore <ShortName>` CTA; shipped tools
   // additionally surface a clean secondary `Download` button.
@@ -160,7 +164,10 @@ export function buildHomePage(): PageLayoutOptions {
   const s = releaseData.suite;
   const allProducts = getAllStudioProducts();
   const shippedProducts = getShippedStudioProducts();
-  const shippedNames = shippedProducts.map((p) => `${p.name} (${p.shortBadge})`).join(', ');
+  const rolloutStatusHtml =
+    shippedProducts.length > 0
+      ? `Today, <a href="${escapeHtml(shippedProducts[0].route)}" class="underline font-semibold text-blue-700 dark:text-sky-400">${escapeHtml(shippedProducts.map((p) => `${p.name} (${p.shortBadge})`).join(', '))}</a> and our open-source <code class="font-mono">MPL-2.0</code> utilities are live for immediate sandbox download, while sibling Studio workstations advance toward their Open Technical Previews.`
+      : `Led by flagship <a href="/delivery-studio" class="underline font-semibold text-blue-700 dark:text-sky-400">RaggieSoft Delivery Studio</a> (<strong>Coming Soon</strong> &mdash; folding Installer Studio, Launcher Studio, and Showcase Studio into one unified workstation) alongside our live <code class="font-mono">MPL-2.0</code> companion utilities (<a href="/download#companion-utilities" class="underline font-semibold text-blue-700 dark:text-sky-400">Prism &amp; Capsule</a>), all eight Studio workstations are engineered on one native C++20 standard.`;
 
   // Group the 8 Enterprise products by Pillar, plus the 2 Free MIT Creator Workstations.
   const pillarsHtml = releaseData.pillars
@@ -193,11 +200,11 @@ a11y-studio-cli.exe portal.a11yproj --format=sarif --emit-vpat
 rsloc.exe suite-strings.rsloc --verify-placeholders --verify-accelerators
 
 # 3. Compile tagged ISO 14289-1 (PDF/UA-1) manuals & offline F1 help modules:
-rsdbuild.exe admin-guide.rsdp --verify-matterhorn --emit-vpat
+rsdoc.exe admin-guide.rsdoc --verify-matterhorn --emit-vpat
 rshbuild.exe workstation-help.rshp --emit-module --emit-vpat
 
-# 4. Package native x64 & ARM64 MSI + Universal Setup.exe + VPAT 2.5 report:
-instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json`;
+# 4. Package native x64 & ARM64 MSI + Two-Stage Web EXE + VPAT 2.5 report:
+rsdeliver.exe app.rsdp --arch=x64 --universal --emit-web-bootstrapper --emit-vpat --diagnostics=json`;
 
   const bodyHtml = `
     <section class="relative border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
@@ -206,7 +213,7 @@ instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json`;
           <div class="lg:col-span-7">
             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-50 dark:bg-slate-900 text-blue-800 dark:text-sky-300 border border-blue-600/25 dark:border-sky-500/30 mb-6">
               <i class="ph-duotone ph-squares-four text-sm" aria-hidden="true"></i>
-              <span>The RaggieSoft Studio Ecosystem &bull; 10 Integrated Windows Toolchains</span>
+              <span>The RaggieSoft Studio Ecosystem &bull; 8 Integrated Windows Toolchains</span>
             </div>
 
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.12]">
@@ -214,7 +221,7 @@ instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json`;
             </h1>
 
             <p class="mt-5 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 max-w-2xl">
-              <strong>RaggieSoft Studio</strong> is a cohesive family of ten native Windows <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">x64</code> and <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">ARM64</code> workstations and headless CI/CD compilers&mdash;uniting software packaging, source-level WCAG 2.2 AA auditing, tagged <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">PDF/UA-1</code> documents, <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">SCORM</code> compliance training, offline <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">F1</code> help, local-first localization, and digital publishing.
+              <strong>RaggieSoft Studio</strong> is a cohesive family of eight native Windows <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">x64</code> and <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">ARM64</code> workstations and headless CI/CD compilers&mdash;uniting software delivery &amp; launchpads, source-level WCAG 2.2 AA auditing, tagged <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">PDF/UA-1</code> documents, <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">SCORM</code> compliance training, offline <code class="font-mono text-sm px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">F1</code> help, local-first localization, and digital publishing.
             </p>
 
             <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3.5">
@@ -223,7 +230,7 @@ instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json`;
                 class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 shadow-sm transition-colors"
               >
                 <i class="ph-duotone ph-squares-four text-base" aria-hidden="true"></i>
-                <span>Explore All 10 Products</span>
+                <span>Explore All 8 Products</span>
               </a>
               <a
                 href="/download"
@@ -242,7 +249,7 @@ instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json`;
             </div>
 
             <div class="mt-5 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
-              <strong class="text-slate-900 dark:text-slate-200">Ecosystem Rollout Status:</strong> Every RaggieSoft Studio product owns a co-equal place in the architecture below. Today, <a href="/installer-studio" class="underline font-semibold text-blue-700 dark:text-sky-400">${escapeHtml(shippedNames)}</a> and our open-source <code class="font-mono">MPL-2.0</code> utilities are live for immediate sandbox download, while the remaining nine Studio workstations are in active engineering toward their Open Technical Previews.
+              <strong class="text-slate-900 dark:text-slate-200">Ecosystem Rollout Status:</strong> Every RaggieSoft Studio product owns a co-equal place in the <code class="font-mono">4 &times; 2</code> pillar architecture below. ${rolloutStatusHtml}
             </div>
           </div>
 
@@ -264,11 +271,11 @@ instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json`;
                     type="button"
                     data-open-dialog="dlg-suite-emblem"
                     class="group rounded-xl p-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-blue-600 dark:hover:border-sky-400 transition-colors cursor-pointer"
-                    aria-label="Inspect RaggieSoft Studio Suite collector box and 10-tool master keyart"
+                    aria-label="Inspect RaggieSoft Studio Suite collector box and 8-tool master keyart"
                   >
                     <img
                       src="${escapeHtml(s.suiteBoxArtUrl)}"
-                      alt="3D retail collector box for the 10-product RaggieSoft Studio Suite"
+                      alt="3D retail collector box for the 8-product RaggieSoft Studio Suite"
                       width="180"
                       height="220"
                       class="max-h-48 w-auto object-contain drop-shadow-md group-hover:scale-[1.02] transition-transform"
@@ -277,8 +284,8 @@ instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json`;
                 </div>
                 <div class="col-span-7 space-y-3 text-xs text-slate-700 dark:text-slate-300">
                   <div class="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                    <div class="font-semibold text-slate-950 dark:text-white">8 Enterprise B2B Workstations</div>
-                    <p class="mt-0.5 text-slate-600 dark:text-slate-400">Packaging, App Hubs, Launchpads, WCAG Auditing, PDF/UA, SCORM, F1 Help &amp; L10n.</p>
+                    <div class="font-semibold text-slate-950 dark:text-white">6 Enterprise B2B Workstations</div>
+                    <p class="mt-0.5 text-slate-600 dark:text-slate-400">Unified Delivery, Offline F1 Help, WCAG Auditing, PDF/UA-1, SCORM &amp; L10n.</p>
                   </div>
                   <div class="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
                     <div class="font-semibold text-slate-950 dark:text-white">2 Free MIT Creator IDEs</div>
@@ -299,7 +306,7 @@ instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json`;
             >
               <div class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
                 <div>
-                  <span class="text-xs font-mono uppercase tracking-wider text-blue-700 dark:text-sky-400">10-Product Ecosystem Architecture</span>
+                  <span class="text-xs font-mono uppercase tracking-wider text-blue-700 dark:text-sky-400">8-Product Ecosystem Architecture</span>
                   <h3 id="dlg-suite-emblem-title" class="text-base font-bold text-slate-950 dark:text-white">${escapeHtml(s.name)}</h3>
                 </div>
                 <button
@@ -315,9 +322,9 @@ instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json`;
                   <img src="${escapeHtml(s.suiteBoxArtUrl)}" alt="3D collector box for RaggieSoft Studio Suite" class="max-h-64 w-auto object-contain" />
                 </div>
                 <div class="md:col-span-2">
-                  <img src="${escapeHtml(s.suiteKeyartUrl)}" alt="RaggieSoft Studio Suite master emblem showing ten jewel-toned crystalline obelisks converging into a central brass armillary sphere" class="w-full max-h-72 object-contain rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-950" />
+                  <img src="${escapeHtml(s.suiteKeyartUrl)}" alt="RaggieSoft Studio Suite master emblem showing eight jewel-toned crystalline obelisks converging into a central brass armillary sphere" class="w-full max-h-72 object-contain rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-950" />
                   <p class="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                    Ten specialized desktop workstations and headless CI/CD compilers sharing one static <code class="font-mono text-xs">/MT</code> Win32 C++20 foundation, one 3-mode Switchable UI Shell, and cross-suite <code class="font-mono text-xs">RaggieScript</code> automation.
+                    Eight specialized desktop workstations and headless CI/CD compilers sharing one static <code class="font-mono text-xs">/MT</code> Win32 C++20 foundation, one 3-mode Switchable UI Shell, and cross-suite <code class="font-mono text-xs">RaggieScript</code> automation.
                   </p>
                 </div>
               </div>
@@ -328,8 +335,8 @@ instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json`;
         <dl class="mt-14 pt-10 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 lg:grid-cols-4 gap-6">
           <div>
             <dt class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Studio Product Line</dt>
-            <dd class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white">10 Tools</dd>
-            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">8 commercial B2B tools + 2 free MIT creator IDEs</p>
+            <dd class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white">8 Tools</dd>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">6 commercial B2B tools + 2 free MIT creator IDEs</p>
           </div>
           <div>
             <dt class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Outbound Telemetry</dt>
@@ -366,7 +373,7 @@ instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json`;
           class="self-start lg:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0"
         >
           <i class="ph-duotone ph-table text-base" aria-hidden="true"></i>
-          <span>Side-by-Side 10-Product Matrix &rarr;</span>
+          <span>Side-by-Side 8-Product Matrix &rarr;</span>
         </a>
       </div>
 
@@ -421,7 +428,7 @@ instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json`;
             <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-slate-800 border border-blue-600/25 flex items-center justify-center text-blue-700 dark:text-sky-400 text-xl mb-4"><i class="ph-duotone ph-git-merge" aria-hidden="true"></i></div>
             <h3 class="text-lg font-bold text-slate-950 dark:text-white">Native Cross-Tool File Interoperability</h3>
             <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              <strong>Localization Studio</strong> audits <code class="font-mono text-xs">.rsip</code> installer tables and <code class="font-mono text-xs">.rstp</code> training decks; <strong>Help Studio</strong> compiles <code class="font-mono text-xs">.rshm.json</code> F1 manuals bundled by <strong>Installer Studio</strong>; <strong>Showcase Studio</strong> fronts multi-product <code class="font-mono text-xs">.rsis</code> suites; and <strong>RaggieScript</strong> (<code class="font-mono text-xs">.rssc</code>) spans the suite.
+              <strong>Localization Studio</strong> audits <code class="font-mono text-xs">.rsdp</code> delivery tables and <code class="font-mono text-xs">.rstp</code> training decks; <strong>Help Studio</strong> compiles <code class="font-mono text-xs">.rshm.json</code> F1 manuals bundled by <strong>Delivery Studio</strong>; <strong>Document Studio</strong> builds <code class="font-mono text-xs">PDF/UA-1</code> guides; and <strong>RaggieScript</strong> (<code class="font-mono text-xs">.rssc</code>) spans the suite.
             </p>
           </article>
 
@@ -429,7 +436,7 @@ instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json`;
             <div class="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-600/25 flex items-center justify-center text-emerald-700 dark:text-emerald-400 text-xl mb-4"><i class="ph-duotone ph-lock-key" aria-hidden="true"></i></div>
             <h3 class="text-lg font-bold text-slate-950 dark:text-white">Air-Gapped CI/CD &amp; Zero Vendor Lock-In</h3>
             <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              Every project file across all ten tools is human-readable, comment-preserving UTF-8 plain text backed by public <code class="font-mono text-xs">CC BY 4.0</code> grammars and offline NIST P-256 ECDSA (<code class="font-mono text-xs">.rswlic</code>) certificates that verify in under 0.2ms with zero network calls.
+              Every project file across all eight tools is human-readable, comment-preserving UTF-8 plain text backed by public <code class="font-mono text-xs">CC BY 4.0</code> grammars and offline NIST P-256 ECDSA (<code class="font-mono text-xs">.rswlic</code>) certificates that verify in under 0.2ms with zero network calls.
             </p>
           </article>
         </div>
@@ -559,7 +566,7 @@ instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json`;
             Evaluate Shipped Studio Previews Today &amp; Track the Full Suite Rollout
           </h2>
           <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
-            Visit the <strong>RaggieSoft Studio Release &amp; Download Center</strong> for Azure Artifact Signed <code class="font-mono text-xs">x64</code> and <code class="font-mono text-xs">ARM64</code> evaluation binaries of currently released Studio tools (starting with <a href="/installer-studio" class="underline font-semibold text-blue-700 dark:text-sky-400">Installer Studio Open Technical Preview 1</a> and our free <code class="font-mono text-xs">MPL-2.0</code> utilities), or explore any sibling Studio workstation’s architecture and manifest specifications.
+            Visit the <strong>RaggieSoft Studio Release &amp; Download Center</strong> for Azure Artifact Signed <code class="font-mono text-xs">x64</code> and <code class="font-mono text-xs">ARM64</code> releases and open-source <code class="font-mono text-xs">MPL-2.0</code> utilities, or explore flagship <a href="/delivery-studio" class="underline font-semibold text-blue-700 dark:text-sky-400">RaggieSoft Delivery Studio</a> and every sibling Studio workstation&rsquo;s architecture and manifest specifications.
           </p>
         </div>
         <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
@@ -585,12 +592,12 @@ instbuild.exe app.rsip --arch=x64 --universal --emit-vpat --diagnostics=json`;
   return {
     routePath: '/',
     breadcrumbLabel: 'Ecosystem Overview',
-    seoTitle: 'RaggieSoft Studio | 10-Tool Delivery & Compliance Suite',
+    seoTitle: 'RaggieSoft Studio | 8-Tool Delivery & Compliance Suite',
     seoDescription:
-      'Explore RaggieSoft Studio: 10 native x64/ARM64 Windows tools for packaging, WCAG 2.2 AA & PDF/UA compliance, SCORM training, F1 help, and localization.',
+      'Explore RaggieSoft Studio: 8 native x64/ARM64 Windows tools for software delivery, WCAG 2.2 AA & PDF/UA compliance, SCORM training, F1 help, and L10n.',
     ogImageUrl: s.suiteOgImageUrl,
     ogImageAlt:
-      'RaggieSoft Studio — 10-Product Enterprise Windows Software Packaging, Accessibility Compliance, and Offline Documentation Ecosystem.',
+      'RaggieSoft Studio — 8-Product Enterprise Windows Software Delivery, Accessibility Compliance, and Offline Documentation Ecosystem.',
     includePlatformCatalogJsonLd: true,
     bodyHtml
   };
