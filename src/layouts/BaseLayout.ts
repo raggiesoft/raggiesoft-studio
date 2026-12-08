@@ -572,6 +572,7 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="${escapeHtml(releaseData.brandName)}" />
+  <meta property="og:logo" content="https://assets.raggiesoft.com/raggiesoft-studio/logo/raggiesoft-studio-logo.png" />
   <meta property="og:title" content="${escapeHtml(opts.seoTitle)}" />
   <meta property="og:description" content="${escapeHtml(opts.seoDescription)}" />
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
