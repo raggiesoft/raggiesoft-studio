@@ -12,24 +12,37 @@ Enterprise & Procurement Contact: info@raggiesoftstudio.com
 
 ## 2. All 8 RaggieSoft Studio Products & Manifest Examples
 ### RaggieSoft Delivery Studio (`https://raggiesoftstudio.com/delivery-studio`)
-- **Status:** Coming Soon — Unifying Installer, Launcher & Showcase Studio
+- **Status:** Open Technical Preview 1 (v0.1.0) — Available Now
 - **License:** Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Community)
 - **IDE / Headless CLI:** `DeliveryStudio.exe` / `rsdeliver.exe`
 - **Manifest Extensions:** `.rsdp / .rsds / .rssc`
-- **Sample CLI Invocation:** `rsdeliver.exe app.rsdp --arch=x64 --universal --emit-web-bootstrapper --emit-release-manifest --emit-vpat`
+- **Sample CLI Invocation:** `rsdeliver.exe app.rsdp --universal --with-vpat --emit-web-bootstrapper --emit-release-manifest`
+- **Primary Signed Download:** https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/raggiesoft-delivery-studio-v0.1.0-web-setup.exe (SHA-256: `6DF1084D0C0717A4BE76E2BA57FF0E47472B33FB7BE995B42531A52AEA4C8304`)
+- **Offline Air-Gapped Download:** https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/raggiesoft-delivery-studio-v0.1.0-offline-setup.exe (SHA-256: `C6A5CC70F6A0B486A9BA83DCD27E4D5D50126A16D934EB36B0ABDA9F4DAF61CA`)
 ```ini
 [Package]
 Name           = Contoso Field & Workstation Suite
-WebStubCaption = Contoso Suite Web Downloader
 Version        = 2.4.0
 Manufacturer   = Contoso Corporation
 UpgradeCode    = {8F4C2A10-9B3E-4D71-A211-524147474950}
-PackageKind    = msi
+Engine         = raggiescript-msi
 Architecture   = $(ARCH)
+SourceCache    = programdata
 
 [WebBootstrapper]
 Enabled        = true
 IconFile       = assets\ContosoSuite.ico
+
+[Localization]
+DefaultLocale        = en-US
+AutoDetectOsLanguage = true
+ShowLanguagePicker   = true
+PassLanguageToApp    = true
+
+[Prerequisite.DotNet11]
+Preset               = DotNet11Desktop
+Distribution         = download
+OfflineDistribution  = embedded
 
 [UI]
 WizardLayout   = fluentmica

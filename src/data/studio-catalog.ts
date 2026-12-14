@@ -302,29 +302,29 @@ const DEEP_SPECS_BY_SLUG: Readonly<Record<string, ProductDeepSpec>> = {
   'delivery-studio': {
     tagline: 'Install Without Limits — Unified Packaging, Web Bootstrappers, Launchpads & App Shelves',
     icon: 'ph-duotone ph-package',
-    shortBadge: 'Coming Soon',
-    runtimeBinaries: 'RsWebStub.exe (~200 KB Stage 1), SetupWizard.exe (Stage 2), RsscMsiCa.dll, RsPatch.exe, RsUpdate.exe',
-    complianceOutput: 'HTML5 VPAT 2.5 (--emit-vpat) + ICE & UIA Validation',
+    shortBadge: 'Open Technical Preview 1',
+    runtimeBinaries: 'RsWebStub.exe (~380 KB Stage 1), SetupWizard.exe (Stage 2), RsscMsiCa.dll, RsPatch.exe, RsUpdate.exe',
+    complianceOutput: 'HTML5 VPAT 2.5 (--with-vpat / --emit-vpat) + ICE & UIA Validation',
     problemSolved:
-      'Consolidates separate legacy installer builders, DVD/ISO autorun launchpads, facility kiosks, and internal desktop update shelves into one plain-text C++20 toolchain—carrying forward our "Install Without Limits" (installwithoutlimits.com) installer philosophy by pairing a tiny .ico-only Stage 1 web bootstrapper with a unified Stage 2 Windows 11 & Wine/Whisky setup and hub runtime.',
+      'Consolidates separate legacy installer builders, DVD/ISO autorun launchpads, facility kiosks, and internal desktop update shelves into one plain-text C++20 toolchain—carrying forward our "Install Without Limits" (installwithoutlimits.com) installer philosophy by pairing a tiny .ico-only Stage 1 web bootstrapper with an air-gapped OfflineDistribution = embedded universal offline package and a unified Stage 2 Windows 11 & Wine/Whisky setup and hub runtime.',
     capabilities: [
       {
         icon: 'ph-duotone ph-rocket-launch',
-        title: 'Two-Stage .ico-Only Web EXE -> Immersive Full-Screen Setup',
+        title: 'Two-Stage .ico-Only Web EXE + True Air-Gapped Offline Bundling',
         description:
-          'Pairs a ~200 KB static /MT RsWebStub.exe (custom .ico + caption, Light/Dark/High-Contrast, pause-on-Cancel confirmation, bcrypt SHA-256) with a context-aware Stage 2 setup.exe driven by release-manifest.json or offline disc-manifest.json.'
+          'Pairs a ~380 KB static /MT RsWebStub.exe (custom .ico + caption, Light/Dark/High-Contrast, bcrypt SHA-256) with a context-aware Stage 2 setup.exe, while OfflineDistribution = embedded bundles redistributables like the .NET 11 Desktop Runtime inside *-offline-setup.exe from one .rsdp manifest.'
       },
       {
         icon: 'ph-duotone ph-cpu',
         title: '"Install Without Limits" — Native x64 & ARM64 MSI, MSM, MST, MSP & Suites',
         description:
-          'Our signature installer engine (installwithoutlimits.com) compiles relational Windows Installer databases, Merge Modules, GPO Transforms, binary-delta patches, and monotonic dual-bar .rsds workload suites with deferred-UAC screen-reader parity and 100% msiexec /qn Intune compatibility.'
+          'Our signature installer engine (installwithoutlimits.com) compiles relational Windows Installer databases, hierarchical Feature_Parent install-on-demand trees, RaggieScript MSI Type 1 custom actions (RsscMsiCa.dll), Merge Modules, GPO Transforms, binary-delta patches, and .rsds suites with 100% msiexec /qn compatibility.'
       },
       {
-        icon: 'ph-duotone ph-disc',
-        title: 'Collector DVD Hubs, Facility Kiosks & Static-CDN App Shelves',
+        icon: 'ph-duotone ph-translate',
+        title: 'Multilingual .rslang Setups, DVD Hubs, Kiosks & Static-CDN Updaters',
         description:
-          'Compiles borderless MonitorFromWindow launchpads (zero resolution switching), a-la-carte archive streaming, static-CDN enterprise software shelves (apps-manifest.json), and Wine/Whisky-safe in-process ZIP extraction.'
+          'Supports OS-detected multilingual setups ([Localization] + UTF-8 .rslang catalogs with live language pickers and --lang= app handoff), borderless Collector DVD Hubs, locked kiosks, static-CDN app shelves, and turnkey bundled white-label RsUpdate.exe clients.'
       },
       {
         icon: 'ph-duotone ph-wheelchair',
@@ -334,20 +334,31 @@ const DEEP_SPECS_BY_SLUG: Readonly<Record<string, ProductDeepSpec>> = {
       }
     ],
     cliSampleCommand:
-      'rsdeliver.exe app.rsdp --arch=x64 --universal --emit-web-bootstrapper --emit-release-manifest --emit-vpat',
+      'rsdeliver.exe app.rsdp --universal --with-vpat --emit-web-bootstrapper --emit-release-manifest',
     manifestFileName: 'app.rsdp',
     manifestSnippet: `[Package]
 Name           = Contoso Field & Workstation Suite
-WebStubCaption = Contoso Suite Web Downloader
 Version        = 2.4.0
 Manufacturer   = Contoso Corporation
 UpgradeCode    = {8F4C2A10-9B3E-4D71-A211-524147474950}
-PackageKind    = msi
+Engine         = raggiescript-msi
 Architecture   = $(ARCH)
+SourceCache    = programdata
 
 [WebBootstrapper]
 Enabled        = true
 IconFile       = assets\\ContosoSuite.ico
+
+[Localization]
+DefaultLocale        = en-US
+AutoDetectOsLanguage = true
+ShowLanguagePicker   = true
+PassLanguageToApp    = true
+
+[Prerequisite.DotNet11]
+Preset               = DotNet11Desktop
+Distribution         = download
+OfflineDistribution  = embedded
 
 [UI]
 WizardLayout   = fluentmica

@@ -13,9 +13,9 @@
     "slug": "raggiesoft-studio-suite",
     "name": "RaggieSoft Studio Suite",
     "tagline": "One Deterministic Desktop Delivery, Accessibility & Documentation Ecosystem",
-    "status": "8-Tool Ecosystem — Coming Soon (6 Enterprise B2B Workstations + 2 Free MIT Creator IDEs)",
+    "status": "8-Tool Ecosystem — Flagship Delivery Studio v0.1.0 Open Technical Preview 1 Available Now",
     "hasPublicDownload": false,
-    "lastUpdated": "2026-12-06",
+    "lastUpdated": "2026-12-13",
     "platforms": "Windows 11 x64 (AMD64) & ARM64",
     "signingAuthority": "Microsoft Azure Artifact Signing (Authenticode + RFC 3161 SHA-256 Timestamp)",
     "logoSvgUrl": "https://assets.raggiesoft.com/raggiesoft-studio/logo/raggiesoft-studio-logo.svg",
@@ -24,7 +24,144 @@
     "suiteKeyartUrl": "https://assets.raggiesoft.com/raggiesoft-studio/keyart/keyart-raggiesoft-studio-suite.jpg",
     "sampleVpatLocalPath": "/vpat/raggiesoft-delivery-studio-vpat-2.5.html"
   },
-  "productReleases": {},
+  "productReleases": {
+    "delivery-studio": {
+      "slug": "delivery-studio",
+      "name": "RaggieSoft Delivery Studio",
+      "tagline": "Install Without Limits — Unified Packaging, Web Bootstrappers, Launchpads & App Shelves",
+      "stage": "Open Technical Preview 1",
+      "version": "v0.1.0",
+      "numericVersion": "0.1.0",
+      "win32FileVersion": "0.1.0.0",
+      "releaseDate": "2026-12-13",
+      "platforms": "Windows 11 x64 (AMD64) & ARM64",
+      "signingAuthority": "Microsoft Azure Artifact Signing (Authenticode + RFC 3161 SHA-256 Timestamp)",
+      "boxArtUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/box-delivery-studio.png",
+      "ogImageUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-delivery-studio.jpg",
+      "checksumsTxtUrl": "https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/SHA256SUMS.txt",
+      "vpatLocalPath": "/vpat/raggiesoft-delivery-studio-vpat-2.5.html",
+      "vpatCdnUrl": "https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/raggiesoft-delivery-studio-vpat-2.5.html",
+      "vpatSha256": "1006AC38BC2DC3075D2A3B7C945C56A32C7F6BAFB599DB24912682FDB9E1913C",
+      "primaryDownload": {
+        "label": "Tiny EXE Web Downloader",
+        "fileName": "raggiesoft-delivery-studio-v0.1.0-web-setup.exe",
+        "size": "449.9 KB",
+        "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/raggiesoft-delivery-studio-v0.1.0-web-setup.exe",
+        "sha256": "6DF1084D0C0717A4BE76E2BA57FF0E47472B33FB7BE995B42531A52AEA4C8304"
+      },
+      "offlineUniversalDownload": {
+        "label": "Universal Air-Gapped Offline EXE",
+        "fileName": "raggiesoft-delivery-studio-v0.1.0-offline-setup.exe",
+        "size": "29.18 MB",
+        "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/raggiesoft-delivery-studio-v0.1.0-offline-setup.exe",
+        "sha256": "C6A5CC70F6A0B486A9BA83DCD27E4D5D50126A16D934EB36B0ABDA9F4DAF61CA"
+      },
+      "artifacts": [
+        {
+          "role": "Stage 1 Tiny .ico-Only Web Bootstrapper EXE (Recommended Online)",
+          "fileName": "raggiesoft-delivery-studio-v0.1.0-web-setup.exe",
+          "arch": "Universal x64 / ARM64",
+          "size": "449.9 KB",
+          "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/raggiesoft-delivery-studio-v0.1.0-web-setup.exe",
+          "sha256": "6DF1084D0C0717A4BE76E2BA57FF0E47472B33FB7BE995B42531A52AEA4C8304"
+        },
+        {
+          "role": "Combined Air-Gapped Universal Offline Setup EXE (x64 + ARM64)",
+          "fileName": "raggiesoft-delivery-studio-v0.1.0-offline-setup.exe",
+          "arch": "Universal x64 + ARM64",
+          "size": "29.18 MB",
+          "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/raggiesoft-delivery-studio-v0.1.0-offline-setup.exe",
+          "sha256": "C6A5CC70F6A0B486A9BA83DCD27E4D5D50126A16D934EB36B0ABDA9F4DAF61CA"
+        },
+        {
+          "role": "Smart CPU-Aware Universal Web Dispatcher EXE",
+          "fileName": "raggiesoft-delivery-studio-v0.1.0-setup.exe",
+          "arch": "Universal x64 / ARM64",
+          "size": "3.17 MB",
+          "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/raggiesoft-delivery-studio-v0.1.0-setup.exe",
+          "sha256": "1F8BC2BBD535849549CD3C46FF63AA0ECEE68EF8701561B148696233ED13B767"
+        },
+        {
+          "role": "Native Windows 11 x64 (AMD64) Stage 2 Setup EXE",
+          "fileName": "raggiesoft-delivery-studio-v0.1.0-x64-setup.exe",
+          "arch": "Windows 11 x64",
+          "size": "14.94 MB",
+          "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/raggiesoft-delivery-studio-v0.1.0-x64-setup.exe",
+          "sha256": "33E423EADE70DEC883530D8BD93FB45AEA5647A268A3FB5C79531B7871324831"
+        },
+        {
+          "role": "Native Windows 11 ARM64 Stage 2 Setup EXE",
+          "fileName": "raggiesoft-delivery-studio-v0.1.0-arm64-setup.exe",
+          "arch": "Windows 11 ARM64",
+          "size": "14.97 MB",
+          "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/raggiesoft-delivery-studio-v0.1.0-arm64-setup.exe",
+          "sha256": "BD6DE3E1BE0BA96B8409738ADC995B3B4D1D1F18E678D5ADFFF01B17C29E1562"
+        },
+        {
+          "role": "Enterprise Silent / Intune Windows Installer MSI (x64)",
+          "fileName": "raggiesoft-delivery-studio-v0.1.0-x64.msi",
+          "arch": "Windows 11 x64",
+          "size": "13.11 MB",
+          "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/raggiesoft-delivery-studio-v0.1.0-x64.msi",
+          "sha256": "84E189884321EF89B3D7C6858EDE460A8BAB4D5297182F8AE6AF3927EEA494DA"
+        },
+        {
+          "role": "Enterprise Silent / Intune Windows Installer MSI (ARM64)",
+          "fileName": "raggiesoft-delivery-studio-v0.1.0-arm64.msi",
+          "arch": "Windows 11 ARM64",
+          "size": "13.18 MB",
+          "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/raggiesoft-delivery-studio-v0.1.0-arm64.msi",
+          "sha256": "8CDDBEC941510C8CD59F2DC62D2B69B89B705FCDA34C8742D7ED63702F641B0B"
+        },
+        {
+          "role": "Portable 11-Style Wizard Dialog Sampler (x64)",
+          "fileName": "RaggieSoft-DialogSampler-v0.1.0-x64.exe",
+          "arch": "Windows 11 x64",
+          "size": "2.04 MB",
+          "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/RaggieSoft-DialogSampler-v0.1.0-x64.exe",
+          "sha256": "F595AF16E14B6583553BB8BE016463339B3D3E0FDFF16B278F409802651112A9"
+        },
+        {
+          "role": "Portable 11-Style Wizard Dialog Sampler (ARM64)",
+          "fileName": "RaggieSoft-DialogSampler-v0.1.0-arm64.exe",
+          "arch": "Windows 11 ARM64",
+          "size": "2.11 MB",
+          "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/RaggieSoft-DialogSampler-v0.1.0-arm64.exe",
+          "sha256": "7C30F55283CDC9604D956A6EE14444939E75DF30464AB01E20BA91C228DE4AD2"
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "delivery-ide-classic",
+          "title": "Delivery Studio 12-View C++20 Workstation IDE",
+          "caption": "12-view tree-first Win32 C++20 IDE with 12 project templates across MSI setups, two-stage Collector editions, kiosks, and app shelves.",
+          "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/screenshots/v0100-ide-classic-ui.png",
+          "alt": "RaggieSoft Delivery Studio running in Workstation Classic UI mode showing project features, signing, and vector toolbar."
+        },
+        {
+          "id": "delivery-ide-ribbon",
+          "title": "Convertible Tabbed Ribbon & Fluent Compact Modes",
+          "caption": "Switch live between Classic Menus, Fluent Compact (Ctrl+P), and Tabbed Ribbon without restarting.",
+          "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/screenshots/v0100-ide-ribbon-ui.png",
+          "alt": "RaggieSoft Delivery Studio running in Tabbed Ribbon UI mode."
+        },
+        {
+          "id": "delivery-wizard-dark",
+          "title": "WCAG 2.2 AA Runtime Setup & Launchpad (OS Dark & Light Sync)",
+          "caption": "Stage 2 SetupWizard.exe adapts automatically to Windows 11 Dark Mode, Light Mode, Reduced Motion, and High-Contrast themes.",
+          "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/screenshots/setupwizard-setup-type.png",
+          "alt": "Compiled RaggieSoft SetupWizard.exe displaying Express and Custom installation cards in high-contrast Windows 11 Dark Mode."
+        },
+        {
+          "id": "delivery-dialog-sampler",
+          "title": "Interactive 11-Style Wizard Dialog Sampler & RaggieSoft Prism",
+          "caption": "Preview all 11 runtime wizard layouts live in DialogSampler.exe and inspect compiled MSI SQL tables & Two-MSI patches in RaggieSoft Prism (msiprism.exe).",
+          "url": "https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/screenshots/dialog-sampler.png",
+          "alt": "RaggieSoft DialogSampler.exe previewing built-in Windows 11 Fluent Mica, AeroWizard, Glass, and Full-Screen wizard themes."
+        }
+      ]
+    }
+  },
   "companionUtilities": [
     {
       "slug": "msi-prism",
@@ -71,8 +208,8 @@
         {
           "slug": "delivery-studio",
           "name": "RaggieSoft Delivery Studio",
-          "status": "Coming Soon — Unifying Installer, Launcher & Showcase Studio",
-          "hasPublicDownload": false,
+          "status": "Open Technical Preview 1 (v0.1.0) — Available Now",
+          "hasPublicDownload": true,
           "route": "/delivery-studio",
           "ogImageUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-delivery-studio.jpg",
           "boxArtUrl": "https://assets.raggiesoft.com/raggiesoft-studio/boxes/box-delivery-studio.png",

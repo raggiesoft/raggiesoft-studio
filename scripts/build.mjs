@@ -62,6 +62,11 @@ const distDir = path.resolve(projectRoot, astroConfig.outDir || './dist');
 const vpatSourceCandidates = [
   path.resolve(
     projectRoot,
+    '../../raggiesoft-assets/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/raggiesoft-delivery-studio-vpat-2.5.html'
+  ),
+  '/var/www/raggiesoft-assets/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/raggiesoft-delivery-studio-vpat-2.5.html',
+  path.resolve(
+    projectRoot,
     '../../raggiesoft-assets/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-installer-vpat-2.5.html'
   ),
   '/var/www/raggiesoft-assets/desktop-apps/windows/apps/installer-studio/releases/v0.1.0/raggiesoft-installer-studio-installer-vpat-2.5.html'

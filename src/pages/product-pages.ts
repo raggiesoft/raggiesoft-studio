@@ -396,6 +396,81 @@ ${prod.manifestSnippet}`;
 
     const distributionHtml = renderProductDistributionSection(prod);
 
+    const productionShowcaseHtml =
+      prod.slug === 'delivery-studio'
+        ? `
+      <section id="production-showcase" class="scroll-mt-24 rounded-2xl border border-blue-600/30 dark:border-sky-500/30 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-xs" aria-labelledby="showcase-heading">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-5 mb-5 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-sky-400">
+              Production Reference Deployment &bull; Powered by RaggieSoft Delivery Studio v0.1.0
+            </span>
+            <h2 id="showcase-heading" class="mt-1 text-xl sm:text-2xl font-bold text-slate-950 dark:text-white">
+              Live Reference Application: Lexic&ograve;n Valdaur&agrave;n
+            </h2>
+          </div>
+          <a
+            href="https://valdaura.raggiesoft.com/learn"
+            class="self-start inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 transition-colors shrink-0"
+          >
+            <span>Inspect Live Deployment (valdaura.raggiesoft.com)</span>
+            <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="rounded-xl border border-amber-600/30 dark:border-amber-500/30 bg-amber-50/80 dark:bg-amber-950/30 p-4 mb-6 text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-200" role="note" aria-label="Fictional worldbuilding context disclosure">
+          <strong class="text-slate-950 dark:text-white">Fictional Worldbuilding Context:</strong>
+          <em>Republica de Valdaura</em>, the <em>Institut Nacion&agrave;ld de la Lengua Valdaurana</em>, and the novel <em>The Keys to Pieralta</em> (<em>Ocean View Archives</em>) are <strong>works of fiction</strong> created by Michael P. Ragsdale (not a real-world sovereign state or government agency). <strong>Lexic&ograve;n Valdaur&agrave;n</strong> is a real, Microsoft Azure Artifact&ndash;signed Windows 11 (<code class="font-mono text-xs">x64</code> &amp; <code class="font-mono text-xs">ARM64</code>) <code class="font-mono text-xs">.NET 11</code> desktop dictionary and morphology suite packaged and delivered in production by <strong>RaggieSoft Delivery Studio v0.1.0</strong>.
+        </div>
+
+        <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300 mb-6">
+          Engineered specifically to put Windows Installer (<code class="font-mono text-xs">msi.dll</code>), <code class="font-mono text-xs">RsWebStub.exe</code>, and <code class="font-mono text-xs">SetupWizard.exe</code> through demanding enterprise scenarios, <strong>Lexic&ograve;n Valdaur&agrave;n</strong> exercises four core Delivery Studio capabilities from a single plain-text <code class="font-mono text-xs">.rsdp</code> manifest:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4">
+            <h3 class="font-bold text-slate-950 dark:text-white flex items-center gap-2">
+              <i class="ph-duotone ph-cloud-arrow-down text-blue-700 dark:text-sky-400 text-base" aria-hidden="true"></i>
+              <span>Tiny ~386 KB Web EXE + Air-Gapped .NET 11 Offline EXE</span>
+            </h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              Uses <code class="font-mono">Distribution = download</code> alongside <code class="font-mono">OfflineDistribution = embedded</code> on <code class="font-mono">[Prerequisite.DotNet11]</code> so online users download a ~386 KB Stage 1 bootstrapper while air-gapped workstations receive a self-contained Universal Offline EXE embedding Microsoft&rsquo;s signed <code class="font-mono">x64</code> and <code class="font-mono">ARM64</code> <code class="font-mono">.NET 11.0 Desktop Runtime</code> installers.
+            </p>
+          </article>
+
+          <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4">
+            <h3 class="font-bold text-slate-950 dark:text-white flex items-center gap-2">
+              <i class="ph-duotone ph-translate text-blue-700 dark:text-sky-400 text-base" aria-hidden="true"></i>
+              <span>9-Language Multilingual Setup (.rslang + App Handoff)</span>
+            </h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              Auto-detects Windows display locales across American, British, and Canadian English, German, European and Qu&eacute;bec French, Czech, Classical Roman Latin, and constructed Valdaur&agrave;n (<code class="font-mono">x-valdauran</code>), persisting <code class="font-mono">UI_LANGUAGE</code> and passing <code class="font-mono">--lang=</code> on first launch.
+            </p>
+          </article>
+
+          <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4">
+            <h3 class="font-bold text-slate-950 dark:text-white flex items-center gap-2">
+              <i class="ph-duotone ph-tree-structure text-blue-700 dark:text-sky-400 text-base" aria-hidden="true"></i>
+              <span>14-Feature, 3-Level msi.dll Install-on-Demand Tree</span>
+            </h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              Installs core <code class="font-mono">x-valdauran</code> and <code class="font-mono">en-US</code> packs locally while advertising 7 additional dictionary packs, spoken prosody cues, and a <strong>RaggieSoft Help Studio</strong> offline <code class="font-mono">F1</code> handbook (<code class="font-mono">SourceCache = programdata</code>) for live non-elevated <code class="font-mono">MsiConfigureFeatureW</code> materialization.
+            </p>
+          </article>
+
+          <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4">
+            <h3 class="font-bold text-slate-950 dark:text-white flex items-center gap-2">
+              <i class="ph-duotone ph-shield-check text-blue-700 dark:text-sky-400 text-base" aria-hidden="true"></i>
+              <span>RaggieScript MSI Custom Actions &amp; Bundled RsUpdate.exe</span>
+            </h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              Executes type-checked <code class="font-mono">use delivery;</code> custom actions inside the MSI transaction via <code class="font-mono">RsscMsiCa.dll</code> and bundles a white-labeled <code class="font-mono">LexiconValdauranUpdater.exe</code> verifying static-CDN <code class="font-mono">release-manifest.json</code> SHA-256 feeds.
+            </p>
+          </article>
+        </div>
+      </section>`
+        : '';
+
     const heroHtml = `
       <section id="overview" class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -541,6 +616,8 @@ ${prod.manifestSnippet}`;
 
       ${distributionHtml}
 
+      ${productionShowcaseHtml}
+
       <section id="ecosystem" class="scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-xs" aria-labelledby="eco-heading">
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
           <div>
@@ -584,6 +661,15 @@ ${prod.manifestSnippet}`;
             label: isShipping ? 'Downloads & SHA-256' : 'Release Specification',
             icon: isShipping ? 'ph-duotone ph-download-simple' : 'ph-duotone ph-package'
           },
+          ...(prod.slug === 'delivery-studio'
+            ? [
+                {
+                  id: 'production-showcase',
+                  label: 'Live Reference Case Study',
+                  icon: 'ph-duotone ph-globe-hemisphere-west'
+                }
+              ]
+            : []),
           { id: 'ecosystem', label: 'Suite Interoperability', icon: 'ph-duotone ph-git-merge' }
         ]
       },

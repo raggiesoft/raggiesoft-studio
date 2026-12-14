@@ -49,6 +49,8 @@ rsdp_section           = package_section
                        | service_section
                        | firewall_section
                        | custom_action_section
+                       | localization_section
+                       | locale_section
                        | suite_package_section ;
 
 package_section        = "[Package]", { package_prop } ;
@@ -99,10 +101,26 @@ signing_section        = "[Signing]", {
                            | ( "Thumbprint" | "SubjectName" | "CertStore" | "PfxFile" | "PfxPasswordEnv"
                              | "TimestampUrl" | "AzureDlibPath" | "AzureMetadataJson" | "Description" ), "=", text } ;
 
+prerequisite_section   = "[Prerequisite.", id, "]", {
+                             ( "Preset" | "Name" | "SourceFile" | "OfflineSourceFile" | "FileName"
+                             | "Url" | "UrlX64" | "UrlArm64" | "Sha256" | "SilentArgs"
+                             | "SuccessExitCodes" | "RebootExitCodes" ), "=", text
+                           | ( "Distribution", "=", ( "download" | "embedded" | "side-by-side" ) )
+                           | ( "OfflineDistribution", "=", ( "inherit" | "embedded" | "download" ) )
+                           | ( "RequiresElevation" | "Optional" ), "=", boolean } ;
+
 download_asset_section = "[DownloadAsset.", id, "]", {
                              ( "Title" | "Description" | "FileName" | "Url" | "Sha256" | "DiscRelativePath" ), "=", text
                            | ( "SizeBytes", "=", integer )
                            | ( "Optional", "=", boolean ) } ;
+
+localization_section   = "[Localization]", {
+                             ( "DefaultLocale" | "MsiLanguageProperty" ), "=", text
+                           | ( "AutoDetectOsLanguage" | "ShowLanguagePicker" | "PersistToUiPreferences" | "PassLanguageToApp" ), "=", boolean } ;
+
+locale_section         = "[Locale.", id, "]", {
+                             ( "Code" | "NativeName" | "Catalog" ), "=", text
+                           | ( "Lcid", "=", integer ) } ;
 
 wizard_layout_enum     = "standard" | "fluentmica" | "aerowizard" | "autorun16x9"
                        | "collector_world" | "simple" | "oneclick" | "passivetoast"
