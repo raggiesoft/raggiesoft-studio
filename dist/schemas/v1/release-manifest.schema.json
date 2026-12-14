@@ -10,6 +10,7 @@
     "productSlug": { "type": "string" },
     "productName": { "type": "string" },
     "version": { "type": "string" },
+    "fileVersion": { "type": "string" },
     "upgradeCode": { "type": "string", "pattern": "^\\{[0-9A-Fa-f-]{36}\\}$" },
     "stage2Bundle": {
       "type": "object",

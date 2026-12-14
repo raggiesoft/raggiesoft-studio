@@ -3,7 +3,7 @@
    STANDARD: ISO/IEC 14977 Extended Backus-Naur Form (EBNF)
    PROJECT: RaggieSoft Installer Studio v1.0.0 ("Install Without Limits")
    WEBSITE: https://raggiesoftstudio.com/schemas/v1/rsip.ebnf
-   LICENSE: MIT License (Copyright (c) 2026 Michael P. Ragsdale / RaggieSoft)
+   LICENSE: CC BY 4.0 International (Copyright (c) 2026 Michael P. Ragsdale)
 
    PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS & AI AGENTS:
      Authoritative formal grammar for RaggieSoft Installer Studio '.rsip' v1.0
@@ -71,10 +71,11 @@ package_prop           = ( "SchemaVersion", "=", ( "1.0" | "0.9" | "0.8" ) )
                        | ( "SuiteRollbackPolicy", "=", ( "rollback_new" | "keep_completed" ) ) ;
 
 upgrade_section        = "[Upgrade]", {
-                           ( "Strategy", "=", ( "major" | "minor" | "small" | "side_by_side" ) )
+                           ( "Strategy", "=", ( "major" | "minor" | "small_hotfix" | "small" | "side_by_side" ) )
                          | ( "Schedule", "=", ( "early" | "late" ) )
-                         | ( "MigrateFeatures" | "AllowSameVersion" | "AllowDowngrade" ), "=", boolean
-                         | ( "BaselineMsi" | "UpdateFeedUrl" ), "=", text } ;
+                         | ( "MigrateFeatures" | "AllowSameVersion" | "AllowDowngrade" | "BundleUpdater" ), "=", boolean
+                         | ( "BaselineMsi" | "UpdateFeedUrl" | "UpdaterExecutableName" | "UpdaterFeature" ), "=", text
+                         | ( "UpdateChannel", "=", ( "stable" | "preview" ) ) } ;
 
 requirements_section   = "[Requirements]", {
                            ( "MinWindowsBuild", "=", integer )

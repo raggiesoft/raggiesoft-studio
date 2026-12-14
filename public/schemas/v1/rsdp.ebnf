@@ -74,6 +74,13 @@ media_section          = "[Media]", {
                              ( "EmitDiscManifest" | "EmitReleaseManifest" | "EmitAutorunInf" ), "=", boolean
                            | ( "DiscLabel" | "DiscVolumeId" | "BaseDownloadUrl" ), "=", text } ;
 
+upgrade_section        = "[Upgrade]", {
+                             ( "Strategy", "=", ( "major" | "minor" | "small_hotfix" ) )
+                           | ( "Schedule", "=", ( "early" | "late" ) )
+                           | ( "MigrateFeatures" | "AllowSameVersion" | "BundleUpdater" ), "=", boolean
+                           | ( "BaselineMsi" | "UpdateFeedUrl" | "UpdaterExecutableName" | "UpdaterFeature" ), "=", text
+                           | ( "UpdateChannel", "=", ( "stable" | "preview" ) ) } ;
+
 ui_section             = "[UI]", {
                              ( "WizardLayout", "=", wizard_layout_enum )
                            | ( "PresentationMode", "=", ( "windowed" | "fullscreen" | "kiosk_fullscreen" ) )
