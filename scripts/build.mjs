@@ -510,7 +510,7 @@ async function buildSite() {
     '/* TEAM */',
     'Author & Systems Architect: Michael P. Ragsdale',
     'Brand: RaggieSoft Studio (Unincorporated Personal Software Brand)',
-    'Contact: info@raggiesoftstudio.com',
+    'Contact: info@raggiesoftstudio.com (English / en-US correspondence only)',
     'Location: Norfolk, Virginia, USA',
     '',
     '/* ECOSYSTEM */',

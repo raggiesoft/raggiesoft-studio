@@ -203,7 +203,7 @@ export function buildWhySwitchPage(): PageLayoutOptions {
           <div>
             <h3 class="text-lg font-bold text-slate-950 dark:text-white">Ready to Authorize an Internal Sandbox Pilot?</h3>
             <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              Review our InfoSec &amp; VRM architecture packet on <a href="/trust" class="underline font-medium text-blue-700 dark:text-sky-400">/trust</a> or request v1.0 GA suite procurement documentation directly.
+              Review our InfoSec &amp; VRM architecture packet on <a href="/trust" class="underline font-medium text-blue-700 dark:text-sky-400">/trust</a> or request v1.0 GA suite procurement documentation directly (correspondence offered in English / <code class="font-mono">en-US</code> only).
             </p>
           </div>
           <a

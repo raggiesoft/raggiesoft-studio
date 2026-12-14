@@ -211,6 +211,9 @@ export function buildLicensingPage(): PageLayoutOptions {
           </div>
         </article>
       </div>
+      <p class="mt-4 text-xs text-slate-500 dark:text-slate-400">
+        Language &amp; Governing Text Notice: All licensing, procurement, and support correspondence via <code class="font-mono">${escapeHtml(releaseData.contacts.licensing)}</code> is offered in English (US / <code class="font-mono">en-US</code>) only.
+      </p>
     </section>
 
     <section id="creator-mit" class="scroll-mt-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-6 sm:p-8" aria-labelledby="redist-heading">

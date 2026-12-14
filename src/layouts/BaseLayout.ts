@@ -823,6 +823,9 @@ export function renderBaseLayout(opts: PageLayoutOptions): string {
               >
                 ${escapeHtml(releaseData.contacts.licensing)}
               </a>
+              <p class="mt-1.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+                Email correspondence, licensing &amp; technical support are offered in English (US / <code class="font-mono">en-US</code>) only.
+              </p>
             </div>
           </div>
 

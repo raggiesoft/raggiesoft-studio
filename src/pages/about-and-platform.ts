@@ -372,6 +372,9 @@ export function buildAboutPage(): PageLayoutOptions {
         <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
           Questions on piloting shipped RaggieSoft Studio previews, upcoming Studio workstation milestones, security/VRM questionnaires, or planned v1.0 GA suite licensing? Reach out directly to the architect.
         </p>
+        <p class="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+          Please note: All direct engineering, licensing, and technical support email correspondence is offered in English (US / <code class="font-mono">en-US</code>) only.
+        </p>
       </div>
       <div class="shrink-0 flex flex-wrap gap-3">
         <a

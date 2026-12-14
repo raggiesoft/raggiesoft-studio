@@ -168,6 +168,9 @@ Get-FileHash .\\<raggiesoft-studio-artifact>.exe -Algorithm SHA256`;
             <span>${escapeHtml(releaseData.contacts.security)}</span>
           </a>
         </div>
+        <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
+          InfoSec, VRM, and accessibility email inquiries are answered in English (US / <code class="font-mono">en-US</code>) only.
+        </p>
       </div>
     </section>`;
 
