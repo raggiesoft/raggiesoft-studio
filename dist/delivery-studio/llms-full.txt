@@ -7,8 +7,8 @@ Software License: Common Paper SLA v1.1 (Commercial B2B + Free Qualifying Commun
 Target Platforms: Windows 11 x64 (AMD64) & ARM64
 
 ## Signed Public Evaluation Downloads
-- Universal Web Setup: https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/raggiesoft-delivery-studio-v0.1.0-web-setup.exe (SHA-256: 6DF1084D0C0717A4BE76E2BA57FF0E47472B33FB7BE995B42531A52AEA4C8304)
-- Air-Gapped Offline Setup: https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/raggiesoft-delivery-studio-v0.1.0-offline-setup.exe (SHA-256: C6A5CC70F6A0B486A9BA83DCD27E4D5D50126A16D934EB36B0ABDA9F4DAF61CA)
+- Universal Web Setup: https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/raggiesoft-delivery-studio-v0.1.0-web-setup.exe (SHA-256: DE5AC5B06CB957096C006C44016DA571FF194000347B7F7D49FA6E4BECDFB603)
+- Air-Gapped Offline Setup: https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/raggiesoft-delivery-studio-v0.1.0-offline-setup.exe (SHA-256: EF3C63F5CE4383FEE1178CABE320ED932DEA503DDF61B1F1C854197F79CDD3C1)
 - Checksums Ledger: https://assets.raggiesoft.com/desktop-apps/windows/apps/delivery-studio/releases/v0.1.0/SHA256SUMS.txt
 
 ## Binaries & Schemas
